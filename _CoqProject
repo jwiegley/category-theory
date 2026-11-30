@@ -343,6 +343,7 @@ Instance/Fun.v
 Instance/Fun/Eval.v
 Instance/Fun/Eval/Cat.v
 Instance/Fun/Limit.v
+Instance/Fun/Colimit.v
 Instance/Fun/Creation.v
 Instance/Fun/Cartesian.v
 Instance/Fun/Terminal.v
@@ -1107,6 +1108,7 @@ Test/ProbeProjective429.v
 Test/ProbeFreeAbNotContinuous430.v
 Test/ProbeFunEval424.v
 Test/ProbeFunLimit425.v
+Test/ProbeFunColimit715.v
 Test/ProbeFunctorCategory431.v
 Test/ProbeFunCreation426.v
 Test/ProbeNoAdjoint432.v
