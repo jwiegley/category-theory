@@ -7517,6 +7517,21 @@ print-assumptions: category-theory
 	} >> .pa-tmp/pa.v
 	@{ \
 	  echo 'Require Import Category.Instance.Fun.Limit.'; \
+	  echo 'Require Category.Instance.Fun.Colimit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.pointwise_op_diagram.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.pointwise_dual_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.PointwiseColimit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.PointwiseColimitCocone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.pointwise_op_cone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.PointwiseIsColimitCocone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Functor_Category_pointwise_colimit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Eval_pointwise_IsColimitCocone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Eval_PreservesColimitCocone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Eval_colimit_comparison_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Fun_HasColimitsOfShape.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Functor_Category_Cocomplete.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.ev_PreservesAllColimits.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Colimit.Presheaf_Cocomplete.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Limit.Eval_ContinuousFunctor.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Limit.Eval_pointwise_IsLimitCone.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Limit.Eval_PreservesAllLimits.'; \
