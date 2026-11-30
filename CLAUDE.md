@@ -305,10 +305,10 @@ package set. Earlier compiler versions are outside this release target.
 The target was 9.2.0 (Stdlib 9.1.0, Equations 1.3.2+9.2) until 2026-11-23;
 a readback, count or diagnostic recorded before that date and not marked
 otherwise was measured on 9.2.0 or earlier. On 9.3.0 `About` separates
-binders from constraints with `|` where 9.2.0 printed `|=`, and none of the
-14,506 declarations of the `make print-assumptions` list has `eq.u0` in its
-context: their bounds on equality name `eq_sym.u0` and
-`eq_rew_r_dep.u0`/`.u1` instead.
+binders from constraints with `|` where 9.2.0 printed `|=`. The 9.3.0
+migration audit found no `eq.u0` in the contexts of the 14,506 declarations
+then queried by `make print-assumptions`. Their bounds on equality named
+`eq_sym.u0` and `eq_rew_r_dep.u0`/`.u1` instead.
 
 ## Testing Individual Theorems
 

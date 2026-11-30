@@ -2,12 +2,14 @@ Require Import Category.Lib.
 Require Import Category.Theory.Category.
 Require Import Category.Theory.Functor.
 Require Import Category.Theory.Natural.Transformation.
+Require Import Category.Construction.Opposite.
 Require Import Category.Structure.Cone.
 Require Import Category.Structure.Limit.
 Require Import Category.Structure.Limit.Preservation.
 Require Import Category.Instance.Fun.
 Require Import Category.Instance.Fun.Eval.
 Require Import Category.Instance.Fun.Colimit.
+Require Import Category.Instance.Sets.
 
 Section Pointwise.
 Context {J P X : Category} (D : J ⟶ [P, X]) (L : ∀ p : P, Colimit (Eval p ◯ D)).
@@ -43,3 +45,17 @@ Proof.
 Qed.
 
 End Pointwise.
+
+(* The shape's object universe may be strictly smaller than the carrier
+   universe in Sets. Applying the presheaf corollary must keep them apart. *)
+Section PresheafSizes.
+
+Universe shape carrier objs.
+Constraint shape < carrier.
+
+Context (C : Category@{carrier carrier carrier}) (J : Category@{shape carrier carrier}).
+Context (D : J ⟶ [C^op, Sets@{carrier objs}]).
+
+Example p715_smaller_shape : Colimit D := Presheaf_Cocomplete C J D.
+
+End PresheafSizes.
