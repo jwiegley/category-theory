@@ -243,7 +243,7 @@ Lemma dec_cospan_compose_assoc {X Y Z W : C}
 Proof.
   unshelve econstructor.
   - exact (cospan_compose_assoc HP (dc_cospan h) (dc_cospan g) (dc_cospan f)).
-  - simpl. exact (dc_compose_assoc_dec h g f).
+  - exact (dc_compose_assoc_dec h g f).
 Qed.
 
 Lemma dec_cospan_compose_assoc_sym {X Y Z W : C}
