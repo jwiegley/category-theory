@@ -693,6 +693,7 @@ Structure/Biproduct.v
 Structure/Biproduct/Cartesian.v
 Structure/Biproduct/Finite.v
 Structure/Biproduct/Comparison.v
+Structure/Biproduct/Functor.v
 Structure/Preadditive.v
 Structure/Preadditive/ZeroObject.v
 Structure/Premonoidal.v
@@ -1044,6 +1045,7 @@ Test/ProbeMatrix336.v
 Test/ProbeMatrixComparison336.v
 Test/ProbePreadditiveZero533.v
 Test/ProbePreadditiveBiproduct534.v
+Test/ProbeBiproductFunctor535.v
 Test/ProbeFiniteBiproduct536.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
