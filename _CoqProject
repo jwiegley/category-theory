@@ -68,6 +68,7 @@ Construction/Displayed/Codomain.v
 Construction/Displayed/Total.v
 Construction/Elements.v
 Construction/Elements/Kan.v
+Construction/Elements/Slice.v
 Construction/Enriched.v
 Construction/Enriched/Natural.v
 Construction/Enriched/Compose.v
@@ -1109,6 +1110,7 @@ Test/ProbeFreeAbNotContinuous430.v
 Test/ProbeFunEval424.v
 Test/ProbeFunLimit425.v
 Test/ProbeFunColimit715.v
+Test/ProbeElementsSlice716.v
 Test/ProbeFunctorCategory431.v
 Test/ProbeFunCreation426.v
 Test/ProbeNoAdjoint432.v
