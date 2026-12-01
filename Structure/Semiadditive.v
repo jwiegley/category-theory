@@ -247,9 +247,10 @@ Definition cartesian_has_biproducts : HasBiproducts C := {|
 
 End CartesianBiproduct.
 
-(** A coproduct with projections satisfying the four Kronecker equations
-    is also a product. The general form applies even without a chosen
-    [Cocartesian] structure, e.g. to the image of an individual coproduct. *)
+(** In a preadditive category with a zero object, a coproduct equipped
+    with projections satisfying the four Kronecker equations is also a
+    product. The bridge needs the universal property of this coproduct,
+    not a [Cocartesian] structure on the whole category. *)
 Module CoproductBridge.
 (* Preserve the section dependencies of the original adjunction API. *)
 Local Set Default Proof Using "All".
