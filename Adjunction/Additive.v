@@ -828,109 +828,19 @@ Require Import Category.Structure.Semiadditive.
 
 (** *** The biproduct bridge, coproduct orientation
 
-    Dual to Semiadditive.v's [cartesian_bi_is_coproduct]: there a
-    product plus preadditivity yields the coproduct half; here a
-    coproduct plus preadditivity yields the product half.  The pivot is
-    the same in both, the decomposition of the identity as the sum of
-    the two "project then reinject" idempotents — which on this side is
-    proved by the coproduct's own uniqueness clause. *)
+    The image of an individual coproduct need not come from a chosen
+    [Cocartesian] structure. Use the general bridge shared with
+    [cocartesian_biproduct], retaining its original names here. *)
+Include Semiadditive.CoproductBridge.
+(* [Include] creates aliases. Keep the three former [Qed] names opaque
+   to clients by default; the computational definitions still reduce. *)
+#[global] Opaque additive_coprod_ext coprod_id_decomp bridge_inl_strict.
 
 Section CoproductBiproduct.
 
 Context {C : Category}.
 Context `{Z : @ZeroObject C}.
 Context `{P : @Preadditive C}.
-
-Section Bridge.
-
-Context {x y b : C}.
-Context (i1 : x ~> b) (i2 : y ~> b) (p1 : b ~> x) (p2 : b ~> y).
-Context (H11 : p1 ∘ i1 ≈ id) (H22 : p2 ∘ i2 ≈ id).
-Context (H12 : p1 ∘ i2 ≈ zero_mor) (H21 : p2 ∘ i1 ≈ zero_mor).
-Context (Hco : ∀ (z : C) (f : x ~> z) (g : y ~> z),
-                 ∃! h : b ~> z, (h ∘ i1 ≈ f) ∧ (h ∘ i2 ≈ g)).
-
-(* Two morphisms out of b that agree on both injections agree. *)
-Lemma additive_coprod_ext {z : C} (u v : b ~> z) :
-  u ∘ i1 ≈ v ∘ i1 → u ∘ i2 ≈ v ∘ i2 → u ≈ v.
-Proof.
-  intros Hl Hr.
-  transitivity (unique_obj (Hco z (u ∘ i1) (u ∘ i2))).
-  - symmetry.
-    apply (uniqueness (Hco z (u ∘ i1) (u ∘ i2)) u).
-    split; reflexivity.
-  - apply (uniqueness (Hco z (u ∘ i1) (u ∘ i2)) v).
-    split; [ now symmetry | now symmetry ].
-Qed.
-
-(* The identity decomposition.  Both sides restrict to i1 along i1 and
-   to i2 along i2, so [additive_coprod_ext] identifies them. *)
-Lemma coprod_id_decomp : padd (i1 ∘ p1) (i2 ∘ p2) ≈ id.
-Proof.
-  apply additive_coprod_ext.
-  - rewrite compose_padd_right.
-    rewrite <- !comp_assoc.
-    rewrite H11, H21.
-    rewrite id_right, zero_mor_left.
-    rewrite <- pzero_zero_mor.
-    now rewrite padd_zero_right, id_left.
-  - rewrite compose_padd_right.
-    rewrite <- !comp_assoc.
-    rewrite H12, H22.
-    rewrite id_right, zero_mor_left.
-    rewrite <- pzero_zero_mor.
-    now rewrite padd_zero_left, id_left.
-Qed.
-
-(* The product half: the mediator into b is the sum of the reinjected
-   legs, and uniqueness is [coprod_id_decomp] applied to a competitor. *)
-Definition coprod_is_product (z : C) (f : z ~> x) (g : z ~> y) :
-  ∃! h : z ~> b, (p1 ∘ h ≈ f) ∧ (p2 ∘ h ≈ g).
-Proof.
-  unshelve refine {| unique_obj := padd (i1 ∘ f) (i2 ∘ g) |}.
-  - split.
-    + rewrite compose_padd_left.
-      rewrite !comp_assoc.
-      rewrite H11, H12.
-      rewrite id_left, zero_mor_right.
-      rewrite <- pzero_zero_mor.
-      apply padd_zero_right.
-    + rewrite compose_padd_left.
-      rewrite !comp_assoc.
-      rewrite H21, H22.
-      rewrite id_left, zero_mor_right.
-      rewrite <- pzero_zero_mor.
-      apply padd_zero_left.
-  - intros v [Hl Hr].
-    symmetry.
-    transitivity (padd (i1 ∘ p1) (i2 ∘ p2) ∘ v).
-    + now rewrite coprod_id_decomp, id_left.
-    + rewrite compose_padd_right.
-      rewrite <- !comp_assoc.
-      now rewrite Hl, Hr.
-Defined.
-
-Definition biproduct_of_coproduct : Biproduct x y := {|
-  biproduct_obj := b;
-  bi_inl := i1;
-  bi_inr := i2;
-  bi_exl := p1;
-  bi_exr := p2;
-  bi_exl_inl := H11;
-  bi_exr_inr := H22;
-  bi_exl_inr := H12;
-  bi_exr_inl := H21;
-  bi_is_product := coprod_is_product;
-  bi_is_coproduct := Hco
-|}.
-
-(* The bridge keeps the data it was given: the object and all four
-   structure maps are the supplied ones on the nose, so a consumer may
-   read them back without a comparison morphism. *)
-Example bridge_inl_strict : bi_inl biproduct_of_coproduct = i1.
-Proof. exact eq_refl. Qed.
-
-End Bridge.
 
 (* The enrichment addition read off a biproduct through the coproduct
    mediator alone: f + g ≈ [f, g] ∘ Δ.  This is [bi_copair_pair] at

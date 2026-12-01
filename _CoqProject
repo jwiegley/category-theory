@@ -1043,6 +1043,7 @@ Test/ProbeFiniteProducts335.v
 Test/ProbeMatrix336.v
 Test/ProbeMatrixComparison336.v
 Test/ProbePreadditiveZero533.v
+Test/ProbePreadditiveBiproduct534.v
 Test/ProbeFiniteBiproduct536.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v

@@ -28,11 +28,11 @@ Generalizable All Variables.
    (i)  [biproduct_addition]: in a category enriched in commutative monoids
         (a [Preadditive] category in the CMon sense of
         Structure/Preadditive.v) with a zero object, biproducts express the
-        enrichment: f + g ≈ ∇ ∘ (f ⊕ g) ∘ Δ.  Moreover the enrichment
-        already forces every product to be a biproduct
-        ([cartesian_biproduct]), the key identity being the decomposition
-        of the identity [biproduct_id_decomp]:
-        inl ∘ exl + inr ∘ exr ≈ id.
+        enrichment: f + g ≈ ∇ ∘ (f ⊕ g) ∘ Δ. The enrichment makes each
+        chosen product and each chosen coproduct a biproduct
+        ([cartesian_biproduct], [cocartesian_biproduct]). If both are
+        given, [can_comparison_iso] inverts the specified comparison,
+        without identifying their carriers.
 
    (ii) [bicartesian_preadditive]: conversely, in a bicartesian category
         with a zero object where the canonical comparison morphism
@@ -247,6 +247,131 @@ Definition cartesian_has_biproducts : HasBiproducts C := {|
 
 End CartesianBiproduct.
 
+(** A coproduct with projections satisfying the four Kronecker equations
+    is also a product. The general form applies even without a chosen
+    [Cocartesian] structure, e.g. to the image of an individual coproduct. *)
+Module CoproductBridge.
+(* Preserve the section dependencies of the original adjunction API. *)
+Local Set Default Proof Using "All".
+Section CoproductBiproduct.
+
+Context {C : Category}.
+Context `{Z : @ZeroObject C}.
+Context `{P : @Preadditive C}.
+
+Section Bridge.
+
+Context {x y b : C}.
+Context (i1 : x ~> b) (i2 : y ~> b) (p1 : b ~> x) (p2 : b ~> y).
+Context (H11 : p1 ∘ i1 ≈ id) (H22 : p2 ∘ i2 ≈ id).
+Context (H12 : p1 ∘ i2 ≈ zero_mor) (H21 : p2 ∘ i1 ≈ zero_mor).
+Context (Hco : ∀ (z : C) (f : x ~> z) (g : y ~> z),
+                 ∃! h : b ~> z, (h ∘ i1 ≈ f) ∧ (h ∘ i2 ≈ g)).
+
+(* Two morphisms out of b that agree on both injections agree. *)
+Lemma additive_coprod_ext {z : C} (u v : b ~> z) :
+  u ∘ i1 ≈ v ∘ i1 → u ∘ i2 ≈ v ∘ i2 → u ≈ v.
+Proof.
+  intros Hl Hr.
+  transitivity (unique_obj (Hco z (u ∘ i1) (u ∘ i2))).
+  - symmetry.
+    apply (uniqueness (Hco z (u ∘ i1) (u ∘ i2)) u).
+    split; reflexivity.
+  - apply (uniqueness (Hco z (u ∘ i1) (u ∘ i2)) v).
+    split; [ now symmetry | now symmetry ].
+Qed.
+
+(* The identity decomposition.  Both sides restrict to i1 along i1 and
+   to i2 along i2, so [additive_coprod_ext] identifies them. *)
+Lemma coprod_id_decomp : padd (i1 ∘ p1) (i2 ∘ p2) ≈ id.
+Proof.
+  apply additive_coprod_ext.
+  - rewrite compose_padd_right.
+    rewrite <- !comp_assoc.
+    rewrite H11, H21.
+    rewrite id_right, zero_mor_left.
+    rewrite <- pzero_zero_mor.
+    now rewrite padd_zero_right, id_left.
+  - rewrite compose_padd_right.
+    rewrite <- !comp_assoc.
+    rewrite H12, H22.
+    rewrite id_right, zero_mor_left.
+    rewrite <- pzero_zero_mor.
+    now rewrite padd_zero_left, id_left.
+Qed.
+
+(* The product half: the mediator into b is the sum of the reinjected
+   legs, and uniqueness is [coprod_id_decomp] applied to a competitor. *)
+Definition coprod_is_product (z : C) (f : z ~> x) (g : z ~> y) :
+  ∃! h : z ~> b, (p1 ∘ h ≈ f) ∧ (p2 ∘ h ≈ g).
+Proof.
+  unshelve refine {| unique_obj := padd (i1 ∘ f) (i2 ∘ g) |}.
+  - split.
+    + rewrite compose_padd_left.
+      rewrite !comp_assoc.
+      rewrite H11, H12.
+      rewrite id_left, zero_mor_right.
+      rewrite <- pzero_zero_mor.
+      apply padd_zero_right.
+    + rewrite compose_padd_left.
+      rewrite !comp_assoc.
+      rewrite H21, H22.
+      rewrite id_left, zero_mor_right.
+      rewrite <- pzero_zero_mor.
+      apply padd_zero_left.
+  - intros v [Hl Hr].
+    symmetry.
+    transitivity (padd (i1 ∘ p1) (i2 ∘ p2) ∘ v).
+    + now rewrite coprod_id_decomp, id_left.
+    + rewrite compose_padd_right.
+      rewrite <- !comp_assoc.
+      now rewrite Hl, Hr.
+Defined.
+
+Definition biproduct_of_coproduct : Biproduct x y := {|
+  biproduct_obj := b;
+  bi_inl := i1;
+  bi_inr := i2;
+  bi_exl := p1;
+  bi_exr := p2;
+  bi_exl_inl := H11;
+  bi_exr_inr := H22;
+  bi_exl_inr := H12;
+  bi_exr_inl := H21;
+  bi_is_product := coprod_is_product;
+  bi_is_coproduct := Hco
+|}.
+
+(* The bridge keeps the data it was given: the object and all four
+   structure maps are the supplied ones on the nose, so a consumer may
+   read them back without a comparison morphism. *)
+Example bridge_inl_strict : bi_inl biproduct_of_coproduct = i1.
+Proof. exact eq_refl. Qed.
+
+End Bridge.
+End CoproductBiproduct.
+End CoproductBridge.
+
+Section CocartesianBiproduct.
+
+Context {C : Category}.
+Context `{Z : @ZeroObject C} `{P : @Preadditive C} `{D : @Cocartesian C}.
+
+(** Mac Lane VIII.2, Theorem 2, coproduct direction. Retain the chosen
+    object and injections; the projections are the cotuples [id ▽ zero_mor]
+    and [zero_mor ▽ id]. Its coproduct property is the product UMP in [C^op]. *)
+Definition cocartesian_biproduct (x y : C) : Biproduct x y :=
+  @CoproductBridge.biproduct_of_coproduct C Z P x y (x + y)%object
+    inl inr (id ▽ zero_mor) (zero_mor ▽ id)
+    (inl_merge id zero_mor) (inr_merge zero_mor id)
+    (inr_merge id zero_mor) (inl_merge zero_mor id)
+    (@cartesian_bi_is_product (C^op) D x y).
+
+Definition cocartesian_has_biproducts : HasBiproducts C :=
+  {| biproduct := cocartesian_biproduct |}.
+
+End CocartesianBiproduct.
+
 (** ** Theorem (ii): semiadditivity from a bicartesian category with an
     invertible canonical comparison *)
 
@@ -321,7 +446,36 @@ Proof.
   apply exr_fork.
 Qed.
 
-(* Semiadditivity hypothesis: the canonical comparison is invertible. *)
+(** Mac Lane VIII.2, Exercise 1. The inverse sends the two biproduct
+    injections into the product back to the chosen coproduct injections.
+    Uniqueness out of these two coproducts gives the inverse laws. *)
+Definition can_comparison_iso `{P : @Preadditive C} (x y : C) :
+  IsIsomorphism (can_comparison x y).
+Proof.
+  pose (B := @cartesian_biproduct C Z P HC x y).
+  pose (v := bi_copair B (@inl C HD x y) (@inr C HD x y)).
+  assert (vl : v ∘ bi_inl B ≈ inl) by apply bi_copair_inl.
+  assert (vr : v ∘ bi_inr B ≈ inr) by apply bi_copair_inr.
+  refine (@Build_IsIsomorphism C _ _ (can_comparison x y) v _ _).
+  - apply (bi_copair_eq B (bi_inl B) (bi_inr B)).
+    + transitivity (can_comparison x y ∘ (v ∘ bi_inl B)).
+      * apply comp_assoc_sym.
+      * rewrite vl. apply can_inl.
+    + transitivity (can_comparison x y ∘ (v ∘ bi_inr B)).
+      * apply comp_assoc_sym.
+      * rewrite vr. apply can_inr.
+    + apply id_left.
+    + apply id_left.
+  - apply merge_ext.
+    + transitivity (v ∘ (can_comparison x y ∘ inl)).
+      * apply comp_assoc_sym.
+      * rewrite can_inl, id_left. exact vl.
+    + transitivity (v ∘ (can_comparison x y ∘ inr)).
+      * apply comp_assoc_sym.
+      * rewrite can_inr, id_left. exact vr.
+Defined.
+
+(* Converse direction: here no enrichment is given, so invertibility is a hypothesis. *)
 Context (E : ∀ x y : C, IsIsomorphism (can_comparison x y)).
 
 Definition can_inv (x y : C) : x × y ~{C}~> x + y :=

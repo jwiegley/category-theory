@@ -3691,6 +3691,11 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.finite_can_matrix_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.fin_can_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.finite_can_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Semiadditive.cocartesian_biproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Semiadditive.cocartesian_has_biproducts.'; \
+	  echo 'Print Assumptions Category.Structure.Semiadditive.can_comparison_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.preadditive_fin_can_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.preadditive_finite_can_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \

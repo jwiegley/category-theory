@@ -10,6 +10,8 @@ Require Import Category.Structure.ZeroObject.
 Require Import Category.Structure.Cartesian.
 Require Import Category.Structure.Cocartesian.
 Require Import Category.Structure.Biproduct.
+Require Import Category.Structure.Preadditive.
+Require Import Category.Structure.Semiadditive.
 Require Import Category.Structure.Limit.Product.
 Require Import Category.Structure.Limit.Coproduct.
 Require Import Category.Structure.Limit.Product.Finite.
@@ -102,3 +104,23 @@ Definition finite_can_iso {HP : HasFiniteProducts C} {HQ : HasFiniteCoproducts C
   finite_can_matrix_iso A (finite_coproduct_ump A) (finite_product_ump A).
 
 End Finite.
+
+(** Exercise 1 for finite families. The caller's chosen finite
+    (co)products remain independent; the enrichment supplies the binary
+    biproducts required by the finite comparison theorem. *)
+Section PreadditiveFinite.
+Context {C : Category} `{Z : @ZeroObject C} `{P : @Preadditive C}.
+
+Definition preadditive_fin_can_iso {CP : @Cartesian C} {T : @Terminal C}
+  (CC : @Cocartesian C) (I : @Initial C) {n : nat} (A : Fin.t n → C) :
+  IsIsomorphism (@fin_can C Z CP T CC I n A) :=
+  @fin_can_iso C Z (@cocartesian_has_biproducts C Z P CC) CP T CC I n A.
+
+Definition preadditive_finite_can_iso {HP : HasFiniteProducts C}
+  {HQ : HasFiniteCoproducts C} {n : nat} (A : Fin.t n → C) :
+  IsIsomorphism (@finite_can C Z HP HQ n A) :=
+  @finite_can_iso C Z
+    (@cocartesian_has_biproducts C Z P (HasFiniteCoproducts_Cocartesian HQ))
+    HP HQ n A.
+
+End PreadditiveFinite.
