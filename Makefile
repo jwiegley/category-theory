@@ -1937,6 +1937,20 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Elements.'; \
 	  echo 'Print Assumptions Elements_proj.'; \
 	  echo 'Print Assumptions Elements_Comma.'; \
+	  echo 'Require Category.Construction.Elements.Slice.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.PresheafRepresentable.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.YonedaComma.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.elements_to_yoneda_comma.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.yoneda_comma_to_elements.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.elements_yoneda_comma_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.elements_yoneda_comma_projection.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.YonedaSlice_sub.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.YonedaSlice.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.YonedaSlice_inclusion_full.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.elements_to_yoneda_slice.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.elements_yoneda_slice_equiv.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.covariant_elements_yoneda_comma_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Elements.Slice.covariant_elements_yoneda_comma_projection.'; \
 	  echo 'Print Assumptions Diagonal_Coproduct_Adjunction.'; \
 	  echo 'Print Assumptions coproduct_unit_is_unit.'; \
 	  echo 'Print Assumptions coproduct_counit_is_counit.'; \
