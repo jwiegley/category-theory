@@ -24,7 +24,10 @@ Generalizable All Variables.
 
 (** Awodey §8.6 and §9.7; Riehl §2.4. In the comma presentation an
     object supplies an actual Yoneda domain. In the full slice it may
-    supply any domain isomorphic to one. *)
+    supply any domain isomorphic to one.
+
+    The slice equivalence and both comma isomorphisms use [Yoneda_Lemma],
+    which identifies the object, hom and proof universes of [C]. *)
 
 Definition PresheafRepresentable {C : Category} (Q : C^op ⟶ Sets) :=
   @Representable (C^op) Q.
@@ -195,8 +198,7 @@ Local Definition slice_arrow {q r : YonedaSlice}
   ((f; T); I).
 
 Local Definition element_slice_obj (u : El) : YonedaSlice :=
-  ((Y (`1 u); name_element (`2 u));
-   @Build_Representable (C^op) (Y (`1 u)) (`1 u) (@iso_id PS (Y (`1 u)))).
+  ((Y (`1 u); name_element (`2 u)); @Hom_Representable (C^op) (`1 u)).
 
 Local Definition element_slice_map {u v : El} (h : u ~{El}~> v) :
   element_slice_obj u ~{YonedaSlice}~> element_slice_obj v :=
