@@ -272,9 +272,11 @@ Generalizable All Variables.
 
    ** NOT delivered
 
-   For finite biproducts, [matrix_compose] in Structure/Biproduct/Finite.v
-   gives the sum over middle indices. It uses this file's [matrix_mor] and
-   its entry laws; the arbitrary-index construction here needs no addition.
+   In Structure/Biproduct/Finite.v, [hom_matrix_iso] uses [matrix_mor]
+   to reconstruct an arrow; [matrix_entry] and [matrix_mor_entry] give
+   the inverse laws. [matrix_compose] instead uses [finite_biproduct_contract]
+   to insert completeness at the middle biproduct. The arbitrary-index
+   entry and reconstruction laws here do not require addition.
 
    The separate question in #336 asks when the identity-matrix comparison
    is invertible under weaker bicartesian hypotheses. The finite biproduct
