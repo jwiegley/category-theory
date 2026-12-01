@@ -136,15 +136,12 @@ Generalizable All Variables.
    spent -- the retraction [id ▽ zero_mor] cannot be written without
    [zero_mor], and [zero_mor] cannot be written without a zero object.
 
-   ** Riehl's abelian-category footnote is not pursued, and cannot be
+   ** Riehl's abelian-category footnote
 
-   Riehl remarks that the identity matrix is invertible in any abelian
-   category.  As this library is arranged that is not a theorem waiting to
-   be proved but a statement with no content: Structure/Abelian.v
-   carries [abelian_additive : Additive C] and Structure/Additive.v
-   carries [additive_biproducts : HasBiproducts] as DATA, so an in-tree
-   abelian category HAS biproducts by hypothesis and there is nothing left
-   to derive.  The remark is therefore stated here and left alone.
+   In this library [abelian_additive] and [additive_biproducts] supply
+   binary biproducts as data. Thus the finite comparison theorem in
+   Structure/Biproduct/Comparison.v applies to an abelian category;
+   it does not derive binary biproducts from exactness.
 
    ** Strengths measured, strict first
 
@@ -270,7 +267,7 @@ Generalizable All Variables.
    Structure/Additive.v.  Each was checked by reading the
    declaration.
 
-   ** NOT delivered
+   ** Finite direct sums and boundaries
 
    In Structure/Biproduct/Finite.v, [hom_matrix_iso] uses [matrix_mor]
    to reconstruct an arrow; [matrix_entry] and [matrix_mor_entry] give
@@ -278,18 +275,14 @@ Generalizable All Variables.
    to insert completeness at the middle biproduct. The arbitrary-index
    entry and reconstruction laws here do not require addition.
 
-   The separate question in #336 asks when the identity-matrix comparison
-   is invertible under weaker bicartesian hypotheses. The finite biproduct
-   object from #536 is available, but that criterion is not proved here.
-   #336 states that it "cannot close while [these boxes] are unproved",
-   so this commit ADVANCES #336 rather than closing it: the other box of
-   that pair, the arbitrary-index matrix determination, IS delivered
-   above, and both of its halves are.  Also absent: no invertibility criterion
-   for [can_matrix] and so no n-ary semiadditivity (the binary version is
-   Structure/Semiadditive.v's [E] hypothesis); no functoriality of
-   [matrix_mor] in the two families; no naturality; no transpose or duality
-   statement relating the J-indexed and K-indexed sides; no concrete
-   category with a zero object is instantiated IN THIS FILE, so
+   Structure/Biproduct/Comparison.v shows that [can_matrix] is invertible
+   exactly when the Kronecker legs into the chosen product exhibit a
+   coproduct of the same family. For a finite family, binary biproducts
+   and a zero object suffice by [finite_can_matrix_iso]. The product
+   and coproduct need not be chosen on the same carrier.
+
+   Naturality of [matrix_mor] in its two families and transposition are
+   not asserted. No category with a zero object is instantiated in this file, so
    [can_matrix], [fin_can], [finite_can] and the Exercise 3.1.ix results
    are conditionals here (the [Coq] examples witness only (1), [Coq]
    having no zero object -- its initial object is [False] and its terminal
@@ -308,11 +301,11 @@ Generalizable All Variables.
    out of THIS file for a measured reason: [Instance/Ab] is not in this
    file's dependency closure (0 of 19 modules), while
    Instance/Ab/Coproduct.v's own closure is 17, so importing it here would
-   nearly double a [Structure/] file's footprint for two [Example]s.  What
-   remains genuinely unwitnessed is the [can_matrix] family, which needs a
-   zero object AND a decidable index AND both indexed structures; and
-   nothing is said about when the comparison is an isomorphism in any
-   particular category. *)
+   nearly double a [Structure/] file's footprint for two [Example]s.
+   Test/ProbeMatrixComparison336.v instantiates the finite comparison
+   at [CMon]. The optional proper-monic example in pointed sets (#261),
+   proper-epi example in groups (#255), and classical matrix reading in
+   finite-dimensional vector spaces (#244) are separate follow-ups. *)
 
 (** ** Entries *)
 

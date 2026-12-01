@@ -692,6 +692,7 @@ Structure/Binoidal/Central.v
 Structure/Biproduct.v
 Structure/Biproduct/Cartesian.v
 Structure/Biproduct/Finite.v
+Structure/Biproduct/Comparison.v
 Structure/Preadditive.v
 Structure/Premonoidal.v
 Structure/Premonoidal/Monoidal.v
@@ -1039,6 +1040,7 @@ Test/ProbeSetsPullback333.v
 Test/ProbeLimitInitial334.v
 Test/ProbeFiniteProducts335.v
 Test/ProbeMatrix336.v
+Test/ProbeMatrixComparison336.v
 Test/ProbeFiniteBiproduct536.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v

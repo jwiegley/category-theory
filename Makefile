@@ -1692,6 +1692,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Instance.Sets.CokernelPair.'; \
 	  echo 'Require Import Category.Structure.Biproduct.Cartesian.'; \
 	  echo 'Require Import Category.Structure.Biproduct.Finite.'; \
+	  echo 'Require Category.Structure.Biproduct.Comparison.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Mod.Coproduct.'; \
@@ -3685,6 +3686,10 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.biproduct_entry.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.hom_matrix_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.matrix_compose.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.can_matrix_iso_iff_coproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.finite_can_matrix_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.fin_can_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.finite_can_iso.'; \
 	  echo 'Print Assumptions CMon_Cartesian.'; \
 	  echo 'Print Assumptions CMon_Cocartesian.'; \
 	  echo 'Print Assumptions Ab_product.'; \
