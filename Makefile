@@ -1693,6 +1693,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Biproduct.Cartesian.'; \
 	  echo 'Require Import Category.Structure.Biproduct.Finite.'; \
 	  echo 'Require Category.Structure.Biproduct.Comparison.'; \
+	  echo 'Require Category.Structure.Biproduct.Functor.'; \
 	  echo 'Require Category.Structure.Preadditive.ZeroObject.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
@@ -3696,6 +3697,13 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Semiadditive.can_comparison_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.preadditive_fin_can_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.preadditive_finite_can_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.BiproductFunctor.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.bimap_as_copair.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.biproduct_comparison_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.bi_comm.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.bi_assoc.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.bi_comm_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Functor.bi_assoc_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
