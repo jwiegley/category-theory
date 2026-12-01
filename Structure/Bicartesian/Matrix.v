@@ -272,21 +272,13 @@ Generalizable All Variables.
 
    ** NOT delivered
 
-   The general matrix composition formula -- that composing two matrices
-   multiplies them, entry (j,l) of [v ∘ u] being the sum over k of
-   (entry (k,l) of v) ∘ (entry (j,k) of u) -- is NOT proved here.  It is
-   OWNED by issue #536, whose QA correction on #336 says to "cite it
-   rather than re-proving", so it is cross-referenced and nothing below
-   depends on it.
+   For finite biproducts, [matrix_compose] in Structure/Biproduct/Finite.v
+   gives the sum over middle indices. It uses this file's [matrix_mor] and
+   its entry laws; the arbitrary-index construction here needs no addition.
 
-   THE SECOND DEFERRAL IS NOT THE SAME KIND, and an earlier draft of this
-   header wrongly said "both are owned by issue #536".  #336's remaining
-   Riehl box asks that the identity-matrix comparison BE AN ISOMORPHISM
-   for finite index, with the direct sum [⊕] as the common value.  Only
-   the OBJECT is #536's -- its QA correction says the object "is #536's
-   first Work item; consume it" -- while the box's own text says "the
-   n-ary case is genuine new work".  So that box is #336's OWN work,
-   BLOCKED on #536's [⊕], and DEFERRED here; it is not owned elsewhere.
+   The separate question in #336 asks when the identity-matrix comparison
+   is invertible under weaker bicartesian hypotheses. The finite biproduct
+   object from #536 is available, but that criterion is not proved here.
    #336 states that it "cannot close while [these boxes] are unproved",
    so this commit ADVANCES #336 rather than closing it: the other box of
    that pair, the arbitrary-index matrix determination, IS delivered
