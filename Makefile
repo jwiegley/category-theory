@@ -1691,6 +1691,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Theory.Morphisms.CokernelPair.'; \
 	  echo 'Require Import Category.Instance.Sets.CokernelPair.'; \
 	  echo 'Require Import Category.Structure.Biproduct.Cartesian.'; \
+	  echo 'Require Import Category.Structure.Biproduct.Finite.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Mod.Coproduct.'; \
@@ -3664,6 +3665,26 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions biproduct_coump.'; \
 	  echo 'Print Assumptions biproduct_roundtrip_inl.'; \
 	  echo 'Print Assumptions biproduct_roundtrip_inr.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_hom_sum.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_hom_sum_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.compose_finite_hom_sum.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_hom_sum_compose.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.biproduct_preadditive.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_proj.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_product.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_inj.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_entry.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_diag.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_off.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_complete_for.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_contract.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_complete.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.finite_biproduct_coproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.biproduct_matrices.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.biproduct_entry.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.hom_matrix_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Biproduct.Finite.matrix_compose.'; \
 	  echo 'Print Assumptions CMon_Cartesian.'; \
 	  echo 'Print Assumptions CMon_Cocartesian.'; \
 	  echo 'Print Assumptions Ab_product.'; \
