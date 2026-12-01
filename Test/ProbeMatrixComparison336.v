@@ -1,4 +1,4 @@
-Require Import Coq.Vectors.Fin.
+From Stdlib Require Import Vectors.Fin.
 
 Require Import Category.Lib.
 Require Import Category.Theory.Category.
