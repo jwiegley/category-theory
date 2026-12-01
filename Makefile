@@ -1693,6 +1693,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Biproduct.Cartesian.'; \
 	  echo 'Require Import Category.Structure.Biproduct.Finite.'; \
 	  echo 'Require Category.Structure.Biproduct.Comparison.'; \
+	  echo 'Require Category.Structure.Preadditive.ZeroObject.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Mod.Coproduct.'; \
@@ -3690,6 +3691,11 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.finite_can_matrix_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.fin_can_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Biproduct.Comparison.finite_can_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
+	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
+	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
+	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_from_initial.'; \
+	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_from_terminal.'; \
 	  echo 'Print Assumptions CMon_Cartesian.'; \
 	  echo 'Print Assumptions CMon_Cocartesian.'; \
 	  echo 'Print Assumptions Ab_product.'; \
