@@ -9,7 +9,6 @@ Require Import Category.Structure.ZeroObject.
 Require Import Category.Structure.Preadditive.
 Require Import Category.Structure.Preadditive.ZeroObject.
 Require Import Category.Structure.Biproduct.
-Require Import Category.Structure.Semiadditive.
 Require Import Category.Structure.AbCategory.
 Require Import Category.Adjunction.Additive.
 
@@ -38,12 +37,23 @@ Definition BinaryBiproductEntries {C : Category} `{P : @Preadditive C}
   {x y b : C} (p : b ~> x) (q : b ~> y) (i : x ~> b) (j : y ~> b) : Type :=
   ((p ∘ i ≈ id) ∧ (p ∘ j ≈ pzero)) ∧ ((q ∘ i ≈ pzero) ∧ (q ∘ j ≈ id)).
 
-Definition PreservesBinaryBiproducts {C D : Category} `{Z : @ZeroObject C}
-  `{PD : @Preadditive D} (F : C ⟶ D) : Type :=
-  ∀ (x y : C) (B : Biproduct x y),
-    let p := fmap[F] (bi_exl B) in let q := fmap[F] (bi_exr B) in
-    let i := fmap[F] (bi_inl B) in let j := fmap[F] (bi_inr B) in
-    BinaryBiproductEntries p q i j * (BinaryProductLegs p q * BinaryCoproductLegs i j).
+(** Four specified legs make a binary biproduct diagram. Only enrichment
+    zeros occur in its equations: this also makes sense in a category
+    with no nullary biproduct. *)
+Definition BinaryBiproductLegs {C : Category} {P : @Preadditive C}
+  {x y b : C} (p : b ~> x) (q : b ~> y) (i : x ~> b) (j : y ~> b) : Type :=
+  BinaryBiproductEntries p q i j * (BinaryProductLegs p q * BinaryCoproductLegs i j).
+
+Definition BinaryBiproductDiagrams (C : Category) {P : @Preadditive C} : Type :=
+  ∀ x y : C, { b : C & { pq : ((b ~> x) * (b ~> y))%type &
+    { ij : ((x ~> b) * (y ~> b))%type &
+      BinaryBiproductLegs (fst pq) (snd pq) (fst ij) (snd ij) } } }.
+
+Definition PreservesBinaryBiproducts {C D : Category}
+  {PC : @Preadditive C} {PD : @Preadditive D} (F : C ⟶ D) : Type :=
+  ∀ (x y b : C) (p : b ~> x) (q : b ~> y) (i : x ~> b) (j : y ~> b),
+    BinaryBiproductLegs p q i j →
+    BinaryBiproductLegs (fmap[F] p) (fmap[F] q) (fmap[F] i) (fmap[F] j).
 
 Section Split.
 Context {C : Category} `{P : @Preadditive C} {x y b : C}.
@@ -77,29 +87,21 @@ Defined.
 
 End Split.
 
-Local Definition coproduct_of_product {C : Category} `{P : @Preadditive C} {x y b : C}
-  (p : b ~> x) (q : b ~> y) (i : x ~> b) (j : y ~> b)
-  (E : BinaryBiproductEntries p q i j) (U : BinaryProductLegs p q) :
-  BinaryCoproductLegs i j.
-Proof.
-  apply (@product_of_sum_identity (C^op) (Preadditive_op P) x y b i j p q).
-  - destruct E as [[H11 H12] [H21 H22]]. exact ((H11,H21),(H12,H22)).
-  - exact (sum_identity_of_product p q i j E U).
-Defined.
-
 Section MapEntries.
 Context {C D : Category} `{PC : @Preadditive C} `{PD : @Preadditive D} (F : C ⟶ D).
 
-Local Lemma fmap_entries (H0 : ∀ x y, fmap[F] (@pzero C PC x y) ≈ pzero)
-  {x y b : C} (p : b ~> x) (q : b ~> y) (i : x ~> b) (j : y ~> b)
+Local Lemma fmap_entries {x y b : C}
+  (p : b ~> x) (q : b ~> y) (i : x ~> b) (j : y ~> b)
+  (Hz12 : fmap[F] (@pzero C PC y x) ≈ pzero)
+  (Hz21 : fmap[F] (@pzero C PC x y) ≈ pzero)
   (E : BinaryBiproductEntries p q i j) :
   BinaryBiproductEntries (fmap[F] p) (fmap[F] q) (fmap[F] i) (fmap[F] j).
 Proof.
   destruct E as [[H11 H12] [H21 H22]].
   repeat split; rewrite <- fmap_comp.
   - rewrite H11; apply fmap_id.
-  - rewrite H12; apply H0.
-  - rewrite H21; apply H0.
+  - rewrite H12; apply Hz12.
+  - rewrite H21; apply Hz21.
   - rewrite H22; apply fmap_id.
 Qed.
 
@@ -121,6 +123,41 @@ Proof.
 Qed.
 End MapEntries.
 
+(** For a fork on two copies of [y], the codiagonal is [p + q].
+    Pair [f,g] on the source. In the image its pair is the sum of the
+    two reinjected components, by the image product UMP. Postcomposing
+    with the mapped codiagonal reads off their sum. No image coproduct
+    or zero object is needed. *)
+Section Transfer.
+Context {C D : Category} {PC : @Preadditive C} {PD : @Preadditive D} (F : C ⟶ D).
+
+Local Lemma fmap_padd_of_image_fork {x y b : C} (p q : b ~> y) (i j : y ~> b)
+  (E : BinaryBiproductEntries p q i j) (U : BinaryProductLegs p q)
+  (V : BinaryProductLegs (fmap[F] p) (fmap[F] q)) (f g : x ~> y) :
+  fmap[F] (padd f g) ≈ padd (fmap[F] f) (fmap[F] g).
+Proof.
+  pose (t := U x f g); destruct (unique_property t) as [Hf Hg].
+  assert (H0 : fmap[F] (@pzero C PC y y) ≈ pzero)
+    by exact (pzero_of_image_fork F p q V).
+  pose proof (fmap_entries F p q i j H0 H0 E) as M.
+  assert (Hpair : fmap[F] (unique_obj t) ≈
+    padd (fmap[F] i ∘ fmap[F] f) (fmap[F] j ∘ fmap[F] g)).
+  { pose (u := V (F x) (fmap[F] f) (fmap[F] g)).
+    transitivity (unique_obj u).
+    - symmetry; apply (uniqueness u); split; rewrite <- fmap_comp;
+        apply fmap_respects; assumption.
+    - apply (uniqueness u); apply (sum_legs _ _ _ _ M). }
+  destruct E as [[H11 H12] [H21 H22]].
+  assert (Hi : fmap[F] (padd p q) ∘ fmap[F] i ≈ id).
+  { rewrite <- fmap_comp, compose_padd_right, H11, H21, padd_zero_right; apply fmap_id. }
+  assert (Hj : fmap[F] (padd p q) ∘ fmap[F] j ≈ id).
+  { rewrite <- fmap_comp, compose_padd_right, H12, H22, padd_zero_left; apply fmap_id. }
+  transitivity (fmap[F] (padd p q ∘ unique_obj t)).
+  - apply fmap_respects; now rewrite compose_padd_right, Hf, Hg.
+  - now rewrite fmap_comp, Hpair, compose_padd_left, !comp_assoc, Hi, Hj, !id_left.
+Qed.
+End Transfer.
+
 Section Forward.
 Context {C D : Category} {AC : AbEnriched C} {AD : AbEnriched D} (F : C ⟶ D).
 
@@ -136,7 +173,8 @@ Proof.
   destruct (unique_property l) as [H11 H21]; destruct (unique_property r) as [H12 H22].
   assert (E : BinaryBiproductEntries p q i j) by exact ((H11,H12),(H21,H22)).
   apply (product_of_sum_identity (fmap[F] p) (fmap[F] q) (fmap[F] i) (fmap[F] j)).
-  - exact (fmap_entries F (fun u v => @fmap_pzero C D AC AD F A u v) p q i j E).
+  - exact (fmap_entries F p q i j (@fmap_pzero C D AC AD F A y x)
+             (@fmap_pzero C D AC AD F A x y) E).
   - rewrite <- !fmap_comp, <- fmap_padd, (sum_identity_of_product p q i j E U).
     apply fmap_id.
 Defined.
@@ -159,95 +197,95 @@ Definition additive_preserves_binary_coproducts {C D : Category}
     (AbEnriched_op AD) (Opposite_Functor F) (AdditiveFunctor_op F A).
 
 Section Characterization.
-Context {C D : Category} {AC : AbEnriched C} {AD : AbEnriched D}.
-Context `{Z : @ZeroObject C} (F : C ⟶ D).
-Local Notation "'PC'" := (@abenriched_preadditive C AC).
-Local Notation "'PD'" := (@abenriched_preadditive D AD).
-
-Local Lemma biproduct_entries {x y : C} (B : Biproduct x y) :
-  BinaryBiproductEntries (bi_exl B) (bi_exr B) (bi_inl B) (bi_inr B).
-Proof.
-  repeat split.
-  - apply bi_exl_inl.
-  - rewrite bi_exl_inr; symmetry; apply pzero_zero_mor.
-  - rewrite bi_exr_inl; symmetry; apply pzero_zero_mor.
-  - apply bi_exr_inr.
-Qed.
+Context {C D : Category} {AC : AbEnriched C} {AD : AbEnriched D} (F : C ⟶ D).
 
 Definition additive_preserves_biproducts (A : AdditiveFunctor F) :
   PreservesBinaryBiproducts F.
 Proof.
-  intros x y B; split.
-  - apply fmap_entries; [exact (fun u v => @fmap_pzero C D AC AD F A u v) | apply biproduct_entries].
+  intros x y b p q i j [E [U V]]; split.
+  - exact (fmap_entries F p q i j (@fmap_pzero C D AC AD F A y x)
+             (@fmap_pzero C D AC AD F A x y) E).
   - split.
-    + apply (additive_preserves_binary_products F A x y (biproduct_obj B)
-               (bi_exl B) (bi_exr B)); exact (bi_is_product B).
-    + apply (additive_preserves_binary_coproducts F A x y (biproduct_obj B)
-               (bi_inl B) (bi_inr B)); exact (bi_is_coproduct B).
+    + exact (additive_preserves_binary_products F A x y b p q U).
+    + exact (additive_preserves_binary_coproducts F A x y b i j V).
 Defined.
 
-Context `{BC : @HasBiproducts C Z}.
-Local Notation "'MapZero'" := (∀ u v : C, fmap[F] (@pzero C PC u v) ≈ pzero).
-Local Notation "'SelfCoprod'" := (∀ a : C,
-  BinaryCoproductLegs (fmap[F] (bi_inl (biproduct a a))) (fmap[F] (bi_inr (biproduct a a)))).
-
-Local Lemma pzero_of_image_copairs (U : SelfCoprod) : MapZero.
-Proof.
-  intros x y. pose (B := biproduct y y).
-  exact (@pzero_of_image_fork (C^op) (D^op) (Preadditive_op PC) (Preadditive_op PD)
-    (Opposite_Functor F) y x (biproduct_obj B) (bi_inl B) (bi_inr B) (U y)).
-Qed.
-
-(** With zero preservation established independently, the image of the
-    source zero supplies the zero-object argument to the coproduct
-    transfer lemma. No zero object is assumed in [D]. *)
-Local Definition additive_from_copairs_and_zero (U : SelfCoprod) (H0 : MapZero) :
-  AdditiveFunctor F.
-Proof.
-  pose (z := @zero_obj C Z).
-  assert (Hz : id[z] ≈ pzero) by apply (one_unique (x:=z)).
-  assert (HF : id[F z] ≈ pzero).
-  { rewrite <- (@fmap_id C D F z), Hz; apply H0. }
-  pose (ZD := @preadditive_zero_from_terminal D PD
-                (Terminal_from_IsTerminalObj (snd (preadditive_terminal_iff_id_pzero (F z)) HF))).
-  assert (H : ∀ u v : C, fmap[F] (@zero_mor C Z u v) ≈ @zero_mor D ZD (F u) (F v)).
-  { intros u v; rewrite <- (@pzero_zero_mor C PC Z u v), H0; apply pzero_zero_mor. }
-  constructor. intros a c f g.
-  exact (@fmap_padd_of_preserved_coproduct D C ZD Z PD PC F a c
-           (biproduct a a) H (U a) f g).
-Defined.
-
-Local Definition additive_of_image_copairs (U : SelfCoprod) : AdditiveFunctor F :=
-  additive_from_copairs_and_zero U (pzero_of_image_copairs U).
-
-Definition additive_of_preserved_products (H : PreservesBinaryProducts F) : AdditiveFunctor F.
-Proof using Type BC.
-  pose (U := fun a : C => let B := biproduct a a in
-    H a a (biproduct_obj B) (bi_exl B) (bi_exr B) (bi_is_product B)).
-  assert (H0 : MapZero).
-  { intros x y; exact (pzero_of_image_fork F (bi_exl (biproduct x x))
-                         (bi_exr (biproduct x x)) (y:=y) (U x)). }
-  apply additive_from_copairs_and_zero; [|exact H0]. intro a; pose (B := biproduct a a).
-  apply (coproduct_of_product (fmap[F] (bi_exl B)) (fmap[F] (bi_exr B))
-           (fmap[F] (bi_inl B)) (fmap[F] (bi_inr B))).
-  - apply fmap_entries; [exact H0 | apply biproduct_entries].
-  - exact (U a).
-Defined.
+Context (B : BinaryBiproductDiagrams C).
 
 Definition additive_iff_preserves_biproduct :
   AdditiveFunctor F ↔ PreservesBinaryBiproducts F.
-Proof using Type BC.
+Proof using Type B.
   split; [apply additive_preserves_biproducts |].
-  intro H; apply additive_of_image_copairs. intro a; exact (snd (snd (H a a (biproduct a a)))).
+  intro H; constructor; intros x y f g.
+  destruct (B y y) as [b [[p q] [[i j] L]]].
+  exact (fmap_padd_of_image_fork F p q i j (fst L) (fst (snd L))
+           (fst (snd (H y y b p q i j L))) f g).
 Defined.
 
-Definition additive_iff_preserves_products : AdditiveFunctor F ↔ PreservesBinaryProducts F :=
-  (additive_preserves_binary_products F, additive_of_preserved_products).
+Definition additive_iff_preserves_products :
+  AdditiveFunctor F ↔ PreservesBinaryProducts F.
+Proof using Type B.
+  split; [apply additive_preserves_binary_products |].
+  intro H; constructor; intros x y f g.
+  destruct (B y y) as [b [[p q] [[i j] [E [U V]]]]].
+  exact (fmap_padd_of_image_fork F p q i j E U (H y y b p q U) f g).
+Defined.
 
-Definition additive_iff_preserves_coproducts : AdditiveFunctor F ↔ PreservesBinaryCoproducts F.
-Proof using Type BC.
+Definition additive_iff_preserves_coproducts :
+  AdditiveFunctor F ↔ PreservesBinaryCoproducts F.
+Proof using Type B.
   split; [apply additive_preserves_binary_coproducts |].
-  intro H; apply additive_of_image_copairs. intro a; pose (B := biproduct a a).
-  exact (H a a (biproduct_obj B) (bi_inl B) (bi_inr B) (bi_is_coproduct B)).
+  intro H; constructor; intros x y f g.
+  destruct (B x x) as [b [[p q] [[i j] [E [U V]]]]].
+  destruct E as [[H11 H12] [H21 H22]].
+  exact (@fmap_padd_of_image_fork (C^op) (D^op)
+           (Preadditive_op (@abenriched_preadditive C AC))
+           (Preadditive_op (@abenriched_preadditive D AD)) (Opposite_Functor F)
+           y x b i j p q ((H11,H21),(H12,H22)) V (H x x b i j V) f g).
 Defined.
 End Characterization.
+
+(** The library's bundled [Biproduct] uses arrows through a chosen zero
+    object. They agree with the enrichment zeros, so each such diagram
+    supplies precisely the legs used above. *)
+Section Bundled.
+Context {C : Category} {P : @Preadditive C} {Z : @ZeroObject C}.
+
+Definition bundled_biproduct_legs {x y : C} (B : Biproduct x y) :
+  BinaryBiproductLegs (bi_exl B) (bi_exr B) (bi_inl B) (bi_inr B).
+Proof.
+  split.
+  - repeat split.
+    + apply bi_exl_inl.
+    + rewrite bi_exl_inr; symmetry; apply pzero_zero_mor.
+    + rewrite bi_exr_inl; symmetry; apply pzero_zero_mor.
+    + apply bi_exr_inr.
+  - exact (bi_is_product B, bi_is_coproduct B).
+Defined.
+
+Definition bundled_biproduct_diagrams {BC : @HasBiproducts C Z} :
+  BinaryBiproductDiagrams C.
+Proof.
+  intros x y; pose (B := biproduct x y).
+  exists (biproduct_obj B), (bi_exl B, bi_exr B), (bi_inl B, bi_inr B).
+  exact (bundled_biproduct_legs B).
+Defined.
+End Bundled.
+
+Section BundledCharacterization.
+Context {C D : Category} {AC : AbEnriched C} {AD : AbEnriched D}
+  {Z : @ZeroObject C} {BC : @HasBiproducts C Z} (F : C ⟶ D).
+
+Definition additive_iff_preserves_bundled_biproduct : AdditiveFunctor F ↔
+  (∀ (x y : C) (B : Biproduct x y),
+    BinaryBiproductLegs (fmap[F] (bi_exl B)) (fmap[F] (bi_exr B))
+                       (fmap[F] (bi_inl B)) (fmap[F] (bi_inr B))).
+Proof using Type BC.
+  split.
+  - intros A x y B; apply (additive_preserves_biproducts F A x y (biproduct_obj B)).
+    apply bundled_biproduct_legs.
+  - intro H; constructor; intros x y f g; pose (B := biproduct y y).
+    exact (fmap_padd_of_image_fork F (bi_exl B) (bi_exr B) (bi_inl B) (bi_inr B)
+             (fst (bundled_biproduct_legs B)) (bi_is_product B) (fst (snd (H y y B))) f g).
+Defined.
+End BundledCharacterization.
