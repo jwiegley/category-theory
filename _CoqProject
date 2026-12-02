@@ -74,6 +74,11 @@ Construction/Enriched/Natural.v
 Construction/Enriched/Compose.v
 Construction/Enriched/Ab.v
 Construction/FreeAb.v
+Construction/Additive/Completion/Matrix.v
+Construction/Additive/Completion/Blocks.v
+Construction/Additive/Completion/Universal.v
+Construction/Additive/Completion/RingMatrices.v
+Construction/Additive/Completion.v
 Construction/Enriched/Fun.v
 Construction/Enriched/Sets.v
 Construction/Enriched/Two.v
@@ -1055,6 +1060,7 @@ Test/ProbeAdditivePreservation537.v
 Test/ProbeInfiniteComparison538.v
 Test/ProbeNegationWitness539.v
 Test/ProbeFreeAb540.v
+Test/ProbeAdditiveCompletion541.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
