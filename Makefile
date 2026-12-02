@@ -1698,6 +1698,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Preadditive.ZeroObject.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
+	  echo 'Require Category.Instance.Ab.InfiniteBiproduct.'; \
 	  echo 'Require Import Category.Instance.Mod.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Top.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Top.Wedge.'; \
@@ -3709,6 +3710,14 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Functor.Structure.Additive.additive_iff_preserves_products.'; \
 	  echo 'Print Assumptions Category.Functor.Structure.Additive.additive_iff_preserves_coproducts.'; \
 	  echo 'Print Assumptions Category.Functor.Structure.Additive.additive_preserves_zero_object.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.Ab_countable_comparison_additive.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.integer_direct_sum_coproduct.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.integer_product_ump.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_coefficient.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_monic.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_eventually_zero.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_not_epic.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_not_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
