@@ -686,6 +686,7 @@ Solver/Reify.v
 Structure/Abelian.v
 Structure/AbCategory.v
 Structure/Additive.v
+Structure/Additive/FromSemiadditive.v
 Structure/BiCCC.v
 Structure/BiCCC/Strict.v
 Structure/Bicartesian.v
@@ -1051,6 +1052,7 @@ Test/ProbeBiproductFunctor535.v
 Test/ProbeFiniteBiproduct536.v
 Test/ProbeAdditivePreservation537.v
 Test/ProbeInfiniteComparison538.v
+Test/ProbeNegationWitness539.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
