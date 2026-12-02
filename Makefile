@@ -1696,6 +1696,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Biproduct.Functor.'; \
 	  echo 'Require Category.Functor.Structure.Additive.'; \
 	  echo 'Require Category.Structure.Preadditive.ZeroObject.'; \
+	  echo 'Require Category.Structure.Additive.FromSemiadditive.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Category.Instance.Ab.InfiniteBiproduct.'; \
@@ -3718,6 +3719,10 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_eventually_zero.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_not_epic.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.InfiniteBiproduct.infinite_can_not_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.padd_source_negation.'; \
+	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.abenriched_from_negation_witnesses.'; \
+	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.negation_witnesses_natural.'; \
+	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.additive_from_negation_witnesses.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
