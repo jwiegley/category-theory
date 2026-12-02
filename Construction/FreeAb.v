@@ -33,10 +33,22 @@ Proof.
 Qed.
 
 Section Linearization.
-Context (C : Category).
+Universes o h p.
+Context (C : Category@{o h p}).
 
-Definition free_ab_arrows (x y : C) : SetoidObject :=
-  {| carrier := x ~{C}~> y; is_setoid := @homset C x y |}.
+(** The free group takes an object of [Sets], whose carrier and relation
+    live at one level. Repack the original arrows at their relation's
+    level; neither the arrows nor their equivalence changes. *)
+Definition free_ab_arrows (x y : C) : SetoidObject@{p p}.
+Proof.
+  unshelve refine {| carrier := x ~{C}~> y;
+    is_setoid := {| equiv := fun f g => @equiv _ (@homset C x y) f g;
+                    setoid_equiv := _ |} |}.
+  constructor.
+  - intro f; exact (@Equivalence_Reflexive _ _ (@setoid_equiv _ (@homset C x y)) f).
+  - intros f g H; exact (@Equivalence_Symmetric _ _ (@setoid_equiv _ (@homset C x y)) f g H).
+  - intros f g k H K; exact (@Equivalence_Transitive _ _ (@setoid_equiv _ (@homset C x y)) f g k H K).
+Defined.
 
 Definition free_ab_hom (x y : C) : AbObject :=
   FreeAbObject (free_ab_arrows x y).
@@ -185,7 +197,9 @@ Definition FreeAb_enriched (C : Category) : @Enriched Ab Ab_Monoidal :=
     [FreeAb_universal_enriched] takes the tensor-enriched target directly. *)
 
 Section Extension.
-Context {C D : Category} (AD : AbEnriched D) (LP : LocallyPropositional D).
+Universes co ch p dob.
+Context {C : Category@{co ch p}} {D : Category@{dob p p}}
+  (AD : AbEnriched D) (LP : LocallyPropositional D).
 Context (F : C ⟶ D).
 
 Local Abbreviation H u v := (@ehom_ab D AD LP u v).
@@ -193,7 +207,8 @@ Local Abbreviation G x y := (free_ab_hom C x y).
 
 Definition free_ab_image_generators (x y : C) :
   free_ab_arrows C x y ~{Sets}~> Ab_Forget (H (F x) (F y)) :=
-  @Build_SetoidMorphism _ _ _ _ (@fmap C D F x y) (@fmap_respects C D F x y).
+  @Build_SetoidMorphism _ (is_setoid (free_ab_arrows C x y)) _ (@homset D (F x) (F y))
+    (fun f => fmap[F] f) (fun f g Hfg => @fmap_respects C D F x y f g Hfg).
 
 Definition FreeAb_extend_hom (x y : C) : G x y ~{Ab}~> H (F x) (F y) :=
   free_ab_extend (free_ab_image_generators x y).
@@ -225,12 +240,21 @@ Definition FreeAb_extend_additive :
   @AdditiveFunctor (FreeAbCategory C) D (FreeAb_AbEnriched C) AD FreeAb_extend.
 Proof. constructor; intros x y; exact (cmon_map_plus (FreeAb_extend_hom x y)). Defined.
 
-Lemma FreeAb_extend_restrict : F ≈ FreeAb_extend ◯ FreeAb_inclusion C.
+(** The usual functor equivalence describes this same natural isomorphism
+    on restrictions, but its setoid puts all homs at one level. State its
+    generator squares directly so a source can have smaller arrows. *)
+Definition FreeAb_generator_agreement (B : FreeAbCategory C ⟶ D) :=
+  { i : ∀ x : C, F x ≅ B x
+  & ∀ (x y : C) (f : x ~> y),
+      fmap[F] f ≈ from (i y) ∘[D] fmap[B] (fmap[FreeAb_inclusion C] f) ∘[D] to (i x) }.
+
+Lemma FreeAb_extend_generators : FreeAb_generator_agreement FreeAb_extend.
 Proof.
   exists (fun x => iso_id).
   intros x y f; change (fmap[F] f ≈ id ∘[D] fmap[F] f ∘[D] id).
   now rewrite id_left, id_right.
 Qed.
+
 
 Section Competitor.
 Context (B : FreeAbCategory C ⟶ D).
@@ -244,7 +268,8 @@ Definition free_ab_competitor_hom (x y : C) : G x y ~{Ab}~> H (B x) (B y) :=
 
 (** Generator agreement may use nonidentity comparison isomorphisms:
     the same components conjugate both homomorphisms on every formal sum. *)
-Lemma FreeAb_extend_unique (p : F ≈ B ◯ FreeAb_inclusion C) : FreeAb_extend ≈ B.
+Lemma FreeAb_extend_unique_on_generators (p : FreeAb_generator_agreement B) :
+  FreeAb_extend ≈ B.
 Proof using AB AD B C D F LP.
   destruct p as [i Hi]; exists i; intros x y t.
   refine (free_ab_hom_ext (FreeAb_extend_hom x y)
@@ -254,18 +279,49 @@ Proof using AB AD B C D F LP.
   intro f; exact (Hi x y f).
 Qed.
 
+
 End Competitor.
+
+(** No common object universe for [C] and [D] is needed here. Uniqueness
+    compares the underlying extension functors by the library's [≈]. *)
+Theorem FreeAb_universal_on_generators :
+  ∃! B : FreeAbCategory C ⟶ D,
+    (@AdditiveFunctor _ D (FreeAb_AbEnriched C) AD B * FreeAb_generator_agreement B)%type.
+Proof using AD C D F LP.
+  unshelve eexists.
+  - exact FreeAb_extend.
+  - split; [exact FreeAb_extend_additive | exact FreeAb_extend_generators].
+  - intros B [AB p]; exact (FreeAb_extend_unique_on_generators B AB p).
+Qed.
+
+End Extension.
+
+(** The functor setoid expresses generator agreement as [F ≈ B ◯ J]
+    when the source and target have a common diagonal hom universe.
+    Bundling the functors in [AbCat] also identifies object universes. *)
+Section BundledExtension.
+Context {C D : Category} (AD : AbEnriched D) (LP : LocallyPropositional D).
+Context (F : C ⟶ D).
+
+Lemma FreeAb_extend_restrict : F ≈ FreeAb_extend AD LP F ◯ FreeAb_inclusion C.
+Proof. exact (FreeAb_extend_generators AD LP F). Qed.
+
+Lemma FreeAb_extend_unique (B : FreeAbCategory C ⟶ D)
+  (AB : @AdditiveFunctor _ D (FreeAb_AbEnriched C) AD B)
+  (p : F ≈ B ◯ FreeAb_inclusion C) : FreeAb_extend AD LP F ≈ B.
+Proof. exact (FreeAb_extend_unique_on_generators AD LP F B AB p). Qed.
 
 Theorem FreeAb_universal :
   ∃! B : FreeAb_bundle C ~{AbCat}~> (D; AD), F ≈ (`1 B) ◯ FreeAb_inclusion C.
 Proof using AD C D F LP.
+  pose (U := FreeAb_universal_on_generators AD LP F).
   unshelve eexists.
-  - exact (FreeAb_extend; FreeAb_extend_additive).
-  - exact FreeAb_extend_restrict.
-  - intros [B AB] p; exact (FreeAb_extend_unique B AB p).
+  - exact (unique_obj U; fst (unique_property U)).
+  - exact (snd (unique_property U)).
+  - intros [B AB] p; exact (uniqueness U B (AB, p)).
 Qed.
 
-End Extension.
+End BundledExtension.
 
 Corollary FreeAb_universal_enriched {C : Category} (E : @Enriched Ab Ab_Monoidal)
   (F : C ⟶ Category_of_Enriched_Ab E) :

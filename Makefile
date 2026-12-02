@@ -3730,6 +3730,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_inclusion.'; \
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_extend.'; \
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_extend_additive.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal_on_generators.'; \
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal.'; \
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal_enriched.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \

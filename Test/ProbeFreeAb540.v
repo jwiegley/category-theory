@@ -76,3 +76,32 @@ Example p540_tensor_generator_square {C : Category} (E : @Enriched Ab Ab_Monoida
   to (i y) ∘ fmap[F] f
     ≈ fmap[`1 (unique_obj U)] (fmap[FreeAb_inclusion C] f) ∘ to (i x).
 Proof. exact (fun_equiv_to_fmap (unique_property (FreeAb_universal_enriched E F)) x y f). Qed.
+
+(** Both size gaps are strict: the source's arrows live below their
+    equivalences, and the target's objects live above the source's. *)
+Section SplitSizes.
+Universes co h p dob.
+Constraint h < p.
+Constraint co < dob.
+Context {C : Category@{co h p}} {D : Category@{dob p p}}
+  (AD : AbEnriched D) (LP : LocallyPropositional D) (F : C ⟶ D).
+
+Example p540_split_generator_square {x y : C} (f : x ~> y) :
+  let U := FreeAb_universal_on_generators AD LP F in
+  let i := `1 (snd (unique_property U)) in
+  fmap[F] f ≈ from (i y) ∘[D] fmap[unique_obj U] (fmap[FreeAb_inclusion C] f) ∘[D] to (i x).
+Proof.
+  exact ((`2 (snd (unique_property (FreeAb_universal_on_generators AD LP F)))) x y f).
+Qed.
+
+Example p540_split_competitors (B B' : FreeAbCategory C ⟶ D)
+  (AB : @AdditiveFunctor _ D (FreeAb_AbEnriched C) AD B)
+  (AB' : @AdditiveFunctor _ D (FreeAb_AbEnriched C) AD B')
+  (q : FreeAb_generator_agreement F B) (q' : FreeAb_generator_agreement F B') : B ≈ B'.
+Proof using AD C D F LP.
+  pose (U := FreeAb_universal_on_generators AD LP F).
+  transitivity (unique_obj U).
+  - symmetry; exact (uniqueness U B (AB, q)).
+  - exact (uniqueness U B' (AB', q')).
+Qed.
+End SplitSizes.
