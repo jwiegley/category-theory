@@ -231,6 +231,7 @@ Functor/Representable/Functorial.v
 Functor/Representable/Additive.v
 Functor/Strong.v
 Functor/Strong/Product.v
+Functor/Structure/Additive.v
 Functor/Structure/Cartesian.v
 Functor/Structure/Cartesian/Closed.v
 Functor/Structure/Constant.v
@@ -1047,6 +1048,7 @@ Test/ProbePreadditiveZero533.v
 Test/ProbePreadditiveBiproduct534.v
 Test/ProbeBiproductFunctor535.v
 Test/ProbeFiniteBiproduct536.v
+Test/ProbeAdditivePreservation537.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
