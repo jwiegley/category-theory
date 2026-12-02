@@ -1698,6 +1698,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Preadditive.ZeroObject.'; \
 	  echo 'Require Category.Structure.Additive.FromSemiadditive.'; \
 	  echo 'Require Category.Construction.FreeAb.'; \
+	  echo 'Require Category.Construction.Additive.Completion.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Category.Instance.Ab.InfiniteBiproduct.'; \
@@ -3733,6 +3734,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal_on_generators.'; \
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal.'; \
 	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal_enriched.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Matrix.Add.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Matrix.Add_AbEnriched.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Matrix.Add_inclusion_additive.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Blocks.Add_biproducts.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Blocks.Add_additive.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Universal.Add_extend_additive.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Universal.Add_extend_restrict.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.Universal.Add_universal.'; \
+	  echo 'Print Assumptions Category.Construction.Additive.Completion.RingMatrices.Add_K_Matr.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
