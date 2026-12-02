@@ -267,6 +267,7 @@ Instance/Ab/Monoidal.v
 Instance/Ab/ModFunctor.v
 Instance/Ab/Graded.v
 Instance/Ab/Subtract.v
+Instance/Ab/Equalizer.v
 Instance/Ab/DirectedColimit.v
 Instance/Ab/TorsionFree.v
 Instance/Ab/Torsion.v
@@ -388,6 +389,7 @@ Instance/Grp/Pushout.v
 Instance/Grp/Colimit.v
 Instance/Grp/Colimit/Presentation.v
 Instance/Grp/Quotient.v
+Instance/Grp/Equalizer.v
 Instance/Grp/Quotient/Colimit.v
 Instance/Grp/Quotient/Isomorphism.v
 Instance/Grp/Coequalizer.v
@@ -738,6 +740,7 @@ Structure/Distributive.v
 Structure/End.v
 Structure/Equalizer.v
 Structure/Equalizer/Fork.v
+Structure/Equalizer/Difference.v
 Structure/Equalizer/Wide.v
 Structure/Equalizer/Coreflexive.v
 Structure/Factorization.v
@@ -1061,6 +1064,7 @@ Test/ProbeInfiniteComparison538.v
 Test/ProbeNegationWitness539.v
 Test/ProbeFreeAb540.v
 Test/ProbeAdditiveCompletion541.v
+Test/ProbeKernelDifference530.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
