@@ -73,6 +73,7 @@ Construction/Enriched.v
 Construction/Enriched/Natural.v
 Construction/Enriched/Compose.v
 Construction/Enriched/Ab.v
+Construction/FreeAb.v
 Construction/Enriched/Fun.v
 Construction/Enriched/Sets.v
 Construction/Enriched/Two.v
@@ -1053,6 +1054,7 @@ Test/ProbeFiniteBiproduct536.v
 Test/ProbeAdditivePreservation537.v
 Test/ProbeInfiniteComparison538.v
 Test/ProbeNegationWitness539.v
+Test/ProbeFreeAb540.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v

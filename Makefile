@@ -1697,6 +1697,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Functor.Structure.Additive.'; \
 	  echo 'Require Category.Structure.Preadditive.ZeroObject.'; \
 	  echo 'Require Category.Structure.Additive.FromSemiadditive.'; \
+	  echo 'Require Category.Construction.FreeAb.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Category.Instance.Ab.InfiniteBiproduct.'; \
@@ -3723,6 +3724,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.abenriched_from_negation_witnesses.'; \
 	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.negation_witnesses_natural.'; \
 	  echo 'Print Assumptions Category.Structure.Additive.FromSemiadditive.additive_from_negation_witnesses.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAbCategory.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_AbEnriched.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_enriched.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_inclusion.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_extend.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_extend_additive.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal_on_generators.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal.'; \
+	  echo 'Print Assumptions Category.Construction.FreeAb.FreeAb_universal_enriched.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
