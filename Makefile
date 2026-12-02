@@ -8,7 +8,9 @@ MISSING	 =									\
 
 all: category-theory
 
-category-theory: Makefile.coq $(wildcard *.v)
+# Makefile.coq owns the source dependencies. Listing .v files here would
+# start parallel submakes through the catch-all rule, racing on .Makefile.coq.d.
+category-theory: Makefile.coq
 	$(MAKE) -f Makefile.coq
 
 Makefile.coq: _CoqProject
@@ -15633,7 +15635,7 @@ force _CoqProject Makefile: ;
 %: Makefile.coq force
 	@+$(MAKE) -f Makefile.coq $@
 
-.PHONY: all clean force lint format-check format admitted-count admitted-check
+.PHONY: all category-theory clean force lint format-check format admitted-count admitted-check
 .PHONY: bench-config-check bench-config-check-selftest timing timing-report
 .PHONY: claude-md-counts-check build-strict check print-assumptions
 .PHONY: probe-arity-unit probe-arity-check probe-arity-coq-selftest
