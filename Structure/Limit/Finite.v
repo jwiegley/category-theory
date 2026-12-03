@@ -868,7 +868,9 @@ Defined.
     Riehl, [Category Theory in Context], Epilogue §E.4, printed p. 256.
     We use the generators of finite limits: the terminal object, binary
     products and pullbacks. For a cospan, the image of the supplied
-    limiting cone, with its mapped legs, must itself be limiting. *)
+    limiting cone, with its mapped legs, must itself be limiting.
+    The source and target may have different object universes, but their
+    morphisms and hom-setoid equivalence proofs share one universe. *)
 Section FiniteLimitPreservation.
 
 Context {C D : Category} (F : C ⟶ D).
