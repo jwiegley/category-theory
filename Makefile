@@ -1705,6 +1705,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Instance.Grp.Equalizer.'; \
 	  echo 'Require Category.Instance.Ab.Equalizer.'; \
 	  echo 'Require Category.Structure.Abelian.Limits.'; \
+	  echo 'Require Category.Structure.Abelian.Image.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3765,6 +3766,9 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Limits.abelian_finitely_complete.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Limits.abelian_finitely_cocomplete.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.abelian_balanced.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Image.abelian_coimage.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Image.abelian_coimage_image_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Image.abelian_coimage_image_recognition.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
