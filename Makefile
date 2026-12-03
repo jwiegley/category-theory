@@ -1706,6 +1706,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Instance.Ab.Equalizer.'; \
 	  echo 'Require Category.Structure.Abelian.Limits.'; \
 	  echo 'Require Category.Structure.Abelian.Image.'; \
+	  echo 'Require Category.Structure.Abelian.Exact.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3769,6 +3770,16 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Image.abelian_coimage.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Image.abelian_coimage_image_iso.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Image.abelian_coimage_image_recognition.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.ExactAt.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.exact_at_zero_tests.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.exact_at_quotients.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.exact_at_char.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.exact_at_zero_left.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.exact_at_zero_right.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.ShortExact.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.short_left_exact_iff_kernel.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.short_right_exact_iff_cokernel.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.short_exact_char.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
