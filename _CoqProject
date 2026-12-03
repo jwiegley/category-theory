@@ -696,6 +696,7 @@ Solver/Expr.v
 Solver/Normal.v
 Solver/Reify.v
 Structure/Abelian.v
+Structure/Abelian/Image.v
 Structure/Abelian/Limits.v
 Structure/AbCategory.v
 Structure/Additive.v
@@ -1072,6 +1073,7 @@ Test/ProbeAdditiveCompletion541.v
 Test/ProbeKernelDifference530.v
 Test/ProbeAbelianLimits542.v
 Test/ProbeAbelian543.v
+Test/ProbeAbelianCoimage544.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
