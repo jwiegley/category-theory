@@ -125,6 +125,7 @@ Construction/Product.v
 Construction/Product/Special.v
 Construction/Product/Indexed.v
 Construction/Product/Limit.v
+Construction/Product/Abelian.v
 Construction/Product/Comma.v
 Construction/Profunctor/Compose.v
 Construction/Profunctor/Laws.v
@@ -357,6 +358,9 @@ Instance/Fun/Colimit.v
 Instance/Fun/Creation.v
 Instance/Fun/Cartesian.v
 Instance/Fun/Terminal.v
+Instance/Fun/Additive.v
+Instance/Fun/Kernels.v
+Instance/Fun/Abelian.v
 Instance/Fun/Closed.v
 Instance/Fun/Exponential.v
 Instance/Fun/Morphisms.v
@@ -1067,6 +1071,7 @@ Test/ProbeFreeAb540.v
 Test/ProbeAdditiveCompletion541.v
 Test/ProbeKernelDifference530.v
 Test/ProbeAbelianLimits542.v
+Test/ProbeAbelian543.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
