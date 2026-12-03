@@ -1701,6 +1701,9 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Additive.FromSemiadditive.'; \
 	  echo 'Require Category.Construction.FreeAb.'; \
 	  echo 'Require Category.Construction.Additive.Completion.'; \
+	  echo 'Require Category.Structure.Equalizer.Difference.'; \
+	  echo 'Require Category.Instance.Grp.Equalizer.'; \
+	  echo 'Require Category.Instance.Ab.Equalizer.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Category.Instance.Ab.InfiniteBiproduct.'; \
@@ -3745,6 +3748,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Additive.Completion.Universal.Add_extend_restrict.'; \
 	  echo 'Print Assumptions Category.Construction.Additive.Completion.Universal.Add_universal.'; \
 	  echo 'Print Assumptions Category.Construction.Additive.Completion.RingMatrices.Add_K_Matr.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Difference.equalizer_iff_kernel_sub.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Difference.coequalizer_iff_cokernel_sub.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Difference.equalizers_from_kernels.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Difference.coequalizers_from_cokernels.'; \
+	  echo 'Print Assumptions Category.Instance.Grp.Equalizer.grp_subgroup_equalizer.'; \
+	  echo 'Print Assumptions Category.Instance.Grp.Equalizer.grp_kernel_is_kernel.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.Equalizer.ab_difference_member.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.Equalizer.ab_equalizer_on_kernel.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.Equalizer.Ab_kernel_equalizers.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \
