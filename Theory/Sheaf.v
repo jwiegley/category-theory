@@ -81,8 +81,8 @@ Generalizable All Variables.
    themselves are Theory/Sieve.v.
 
    The utility runs well past geometry.  For a site the sheaves form a
-   Grothendieck topos: a reflective, left-exact localization of a
-   presheaf topos, carrying a subobject classifier and an internal
+   Grothendieck topos (Structure/Topos/Grothendieck.v, [GrothendieckTopos]).
+   Such a topos carries a subobject classifier and an internal
    higher-order intuitionistic logic whose truth values form a Heyting
    algebra rather than two points (Mac Lane, Moerdijk, "Sheaves in
    Geometry and Logic: A First Introduction to Topos Theory", Springer
@@ -90,9 +90,9 @@ Generalizable All Variables.
    proved in tree: Instance/Fun/Classifier.v's [Fun_Classifier]
    classifies subobjects in [[C^op, Sets]] over the sieve presheaf of
    Theory/Sieve.v, conditionally on #402's [Untruncate].  Nothing below
-   consumes it — this file's [Class Site] is untouched — and the sheaf
-   topos, the localization and the Heyting structure remain narrative
-   prose.  Such a topos is read as the sheaf theory of a generalized
+   consumes it: neither a left-exact reflector onto this file's sheaves
+   nor their internal Heyting structure is constructed here. Such a
+   topos is read as the sheaf theory of a generalized
    space, and for a subcanonical topology the Yoneda map composed with
    sheafification embeds that space fully faithfully into its own sheaves
    (nLab, "Grothendieck topology").  Fong and Spivak model a behavior

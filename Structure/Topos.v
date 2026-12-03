@@ -75,8 +75,10 @@ Generalizable All Variables.
    spaces adequate for sheaf cohomology — the étale cohomology built to
    study the Weil conjectures — a Grothendieck topos being the category
    of sheaves on a small site (SGA 4, Tome 1, exposé IV "Topos", by
-   Grothendieck and Verdier).  Independently, around 1969-1970, Lawvere
-   and Tierney isolated a first-order, finitely axiomatizable description:
+   Grothendieck and Verdier). [GrothendieckTopos] in
+   Structure/Topos/Grothendieck.v gives the left-exact localization
+   definition. Independently, around 1969-1970, Lawvere and Tierney
+   isolated a first-order, finitely axiomatizable description:
    a category with finite limits that is cartesian closed and carries a
    subobject classifier.  The adjective "elementary" marks exactly this,
    that the axioms pass almost directly into first-order logic, unlike the

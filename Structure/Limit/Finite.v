@@ -4,6 +4,8 @@ Require Import Category.Theory.Functor.
 Require Import Category.Theory.Morphisms.
 Require Import Category.Construction.Opposite.
 Require Import Category.Functor.Opposite.
+Require Import Category.Functor.Structure.Terminal.
+Require Import Category.Functor.Structure.Cartesian.
 Require Import Category.Construction.Quotient.
 Require Import Category.Structure.Terminal.
 Require Import Category.Structure.Cartesian.
@@ -200,7 +202,7 @@ Open Scope category_scope.
    sentence is corrected in this commit (line-neutrally), and nothing here
    consumes that module.
 
-   COUNTS.  94 constants: 77 [Definition], 11 [Qed]-closed lemmas ([Print
+   COUNTS AT #417, before the preservation section and its imports.  94 constants: 77 [Definition], 11 [Qed]-closed lemmas ([Print
    Module] renders them [Parameter]), the 3 records and their 3 [Build_*],
    all in the [make print-assumptions] gate FULLY QUALIFIED together with
    Instance/Cones/Limit.v's 7; closure 66 modules excluding self, of which
@@ -226,9 +228,9 @@ Open Scope category_scope.
    being allowed to resolve globally); no closure of [FiniteCategory] under
    products or coproducts of shapes, under quotients, or under [Sub]; no
    bijective enumeration, no cardinality and no decidable equality of
-   arrows — [fc_size] is a bound; no creation or preservation vocabulary at
-   finite shapes (Structure/Limit/Creation.v's scope note is repointed, not
-   discharged; no [PreservesFiniteLimits], no left-exact functors); no
+   arrows — [fc_size] is a bound; no creation or preservation theorem
+   over arbitrary finite shapes (the [PreservesFiniteLimits] record below
+   instead uses the terminal, binary-product and pullback generators); no
    comparison of [finite_limit] with a [Complete] category's chosen limit
    at any strength; a computing witness only since #415: by the pullback
    route at [FinSet] the terminal object from the empty finite limit is
@@ -860,3 +862,35 @@ Proof.
     unshelve econstructor;
       [ exact eq_refl | exact eq_refl | cbn; first [ reflexivity | exact I ] ].
 Defined.
+
+(** ** Finite-limit-preserving functors
+
+    Riehl, [Category Theory in Context], Epilogue §E.4, printed p. 256.
+    We use the generators of finite limits: the terminal object, binary
+    products and pullbacks. For a cospan, the image of the supplied
+    limiting cone, with its mapped legs, must itself be limiting.
+    The source and target may have different object universes, but their
+    morphisms and hom-setoid equivalence proofs share one universe. *)
+Section FiniteLimitPreservation.
+
+Context {C D : Category} (F : C ⟶ D).
+Context {TC : @Terminal C} {TD : @Terminal D}.
+Context {PC : @Cartesian C} {PD : @Cartesian D}.
+
+Record PreservesFiniteLimits : Type := {
+  pfl_terminal : @TerminalFunctor C D F TC TD;
+  pfl_cartesian : @CartesianFunctor C D F PC PD;
+  pfl_cospan : ∀ K : Cospan C, PreservesLimitCone K F
+}.
+
+(* Forgetting the specified legs gives the older apex-only witness. *)
+Definition pfl_cospan_apex (P : PreservesFiniteLimits) (K : Cospan C) :
+  PreservesLimit K F :=
+  PreservesLimitCone_PreservesLimit (pfl_cospan P K).
+
+End FiniteLimitPreservation.
+
+Arguments pfl_terminal {_ _ _ _ _ _ _} _.
+Arguments pfl_cartesian {_ _ _ _ _ _ _} _.
+Arguments pfl_cospan {_ _ _ _ _ _ _} _ _.
+Arguments pfl_cospan_apex {_ _ _ _ _ _ _} _ _.
