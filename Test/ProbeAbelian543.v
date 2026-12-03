@@ -73,8 +73,8 @@ Qed.
 End Diagrams.
 
 Section WalkingArrow.
-(** The existing bracket category shares its hom level with the shape;
-    the walking arrow has Set-sized homs. *)
+(** [Fun] requires its shape and target to share a hom/proof level.
+    Since [_2] has Set-sized homs, [C] uses [Set] for that level. *)
 Universe walk_obj.
 Context {C : Category@{walk_obj Set Set}} {AC : Abelian C} {F G : _2 ⟶ C} (a : F ⟹ G).
 
