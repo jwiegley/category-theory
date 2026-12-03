@@ -427,6 +427,12 @@ Proof using A C.
   exact (cokernel_regular_epi (abelian_epic_normal f He)).
 Qed.
 
+(** In an abelian category every bimorphism is an isomorphism
+    (Mac Lane, §VIII.3; Riehl, Exercise E.5.i(ii)). *)
+Definition abelian_balanced {x y : C} (f : x ~> y)
+  (Hm : Monic f) (He : Epic f) : IsIsomorphism f :=
+  strong_epi_mono_is_iso f (abelian_epic_strong f He) Hm.
+
 (* Epimorphisms lift uniquely against monomorphisms. *)
 Lemma abelian_epi_mono_ortho {a b u v : C} (e : a ~> b) (m : u ~> v) :
   Epic e → Monic m → e ⫫ m.

@@ -1704,6 +1704,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Equalizer.Difference.'; \
 	  echo 'Require Category.Instance.Grp.Equalizer.'; \
 	  echo 'Require Category.Instance.Ab.Equalizer.'; \
+	  echo 'Require Category.Structure.Abelian.Limits.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Ab.Coproduct.'; \
 	  echo 'Require Category.Instance.Ab.InfiniteBiproduct.'; \
@@ -3757,6 +3758,11 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Ab.Equalizer.ab_difference_member.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.Equalizer.ab_equalizer_on_kernel.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.Equalizer.Ab_kernel_equalizers.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Limits.additive_finitely_complete.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Limits.additive_finitely_cocomplete.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Limits.abelian_finitely_complete.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Limits.abelian_finitely_cocomplete.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.abelian_balanced.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_terminal_iff_id_pzero.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_zero_object_iff.'; \

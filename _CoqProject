@@ -692,6 +692,7 @@ Solver/Expr.v
 Solver/Normal.v
 Solver/Reify.v
 Structure/Abelian.v
+Structure/Abelian/Limits.v
 Structure/AbCategory.v
 Structure/Additive.v
 Structure/Additive/FromSemiadditive.v
@@ -1065,6 +1066,7 @@ Test/ProbeNegationWitness539.v
 Test/ProbeFreeAb540.v
 Test/ProbeAdditiveCompletion541.v
 Test/ProbeKernelDifference530.v
+Test/ProbeAbelianLimits542.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
