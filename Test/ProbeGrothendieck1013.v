@@ -48,7 +48,10 @@ Example p1013_mapped_ump (K : Cospan C) (N : Cone K) (H : IsLimitCone N)
 End Generators.
 
 Section Presentation.
-Context (G : GrothendieckTopos).
+Universes i h so.
+(* Test an arbitrary reflector with index objects strictly smaller than its homs. *)
+Constraint i < h, h < so.
+Context (G : GrothendieckTopos@{i h so _ _ _ _ _ _ _ _}).
 
 Example p1013_lift_arrow (x y : gt_category G)
   (f : gt_inclusion G x ~> gt_inclusion G y) :
@@ -58,7 +61,7 @@ Proof.
   reflexivity.
 Qed.
 
-Example p1013_reflector_ump (K : Cospan (@Presheaves (gt_index G) Sets))
+Example p1013_reflector_ump (K : Cospan (@Presheaves (gt_index G) Sets@{h so}))
   (N : Cone K) (H : IsLimitCone N) (M : Cone (gt_reflector G ◯ K)) :
   ∃! u : vertex_obj[M] ~{gt_category G}~> gt_reflector G (vertex_obj[N]),
     ∀ j : Roof^op, fmap[gt_reflector G] (cone_leg N j) ∘[gt_category G] u
