@@ -2485,6 +2485,12 @@ Among the 117:
   coherence at `EM_Comparison`) are pinned in
   `Test/ProbeResolution482.v`, not constants, and so are not in the gate
 
+The `print-assumptions` target checks these ten declarations from
+`Structure/Abelian/Exact.v`: `ExactAt`, `exact_at_zero_tests`,
+`exact_at_quotients`, `exact_at_char`, `exact_at_zero_left`,
+`exact_at_zero_right`, `ShortExact`, `short_left_exact_iff_kernel`,
+`short_right_exact_iff_cokernel`, and `short_exact_char`.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
