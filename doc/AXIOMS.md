@@ -2491,6 +2491,11 @@ The `print-assumptions` target checks these ten declarations from
 `exact_at_zero_right`, `ShortExact`, `short_left_exact_iff_kernel`,
 `short_right_exact_iff_cokernel`, and `short_exact_char`.
 
+The finite-limit and Grothendieck topos checks cover `PreservesFiniteLimits`
+and `pfl_cospan_apex` in `Structure/Limit/Finite.v`, and `GrothendieckTopos`
+and its presheaf witness `Presheaves_GrothendieckTopos` in
+`Structure/Topos/Grothendieck.v`.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

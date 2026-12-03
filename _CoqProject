@@ -851,6 +851,7 @@ Structure/Topos.v
 Structure/Topos/Power.v
 Structure/Topos/Monadic.v
 Structure/Topos/Colimits.v
+Structure/Topos/Grothendieck.v
 Structure/Pullback/Limit.v
 Structure/Pullback/Reduction.v
 Structure/Pullback/Wide.v
@@ -1076,6 +1077,7 @@ Test/ProbeAbelianLimits542.v
 Test/ProbeAbelian543.v
 Test/ProbeAbelianCoimage544.v
 Test/ProbeAbelianExact545.v
+Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v

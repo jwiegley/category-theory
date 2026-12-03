@@ -7186,6 +7186,11 @@ print-assumptions: category-theory
 	} >> .pa-tmp/pa.v
 	@{ \
 	  echo 'Require Import Category.Structure.Limit.Finite.'; \
+	  echo 'Require Category.Structure.Topos.Grothendieck.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Finite.PreservesFiniteLimits.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Finite.pfl_cospan_apex.'; \
+	  echo 'Print Assumptions Category.Structure.Topos.Grothendieck.GrothendieckTopos.'; \
+	  echo 'Print Assumptions Category.Structure.Topos.Grothendieck.Presheaves_GrothendieckTopos.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Finite.ArrowHit.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Finite.Cocomplete_FinitelyCocomplete.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Finite.Complete_FinitelyComplete.'; \
