@@ -2496,6 +2496,13 @@ and `pfl_cospan_apex` in `Structure/Limit/Finite.v`, and `GrothendieckTopos`
 and its presheaf witness `Presheaves_GrothendieckTopos` in
 `Structure/Topos/Grothendieck.v`.
 
+The `Functor/Structure/Exact.v` checks cover `LeftExactFunctor`,
+`RightExactFunctor`, `ExactFunctor`, `left_exact_iff_finite_limits`,
+`right_exact_iff_finite_colimits`, `exact_iff_finite_limits_colimits`,
+`left_exact_iff_direct_sums_kernels`, `right_exact_iff_direct_sums_cokernels`,
+`exact_iff_additive_kernels_cokernels`, `exact_iff_preserves_sequences`, and
+`exact_iff_preserves_SES`.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

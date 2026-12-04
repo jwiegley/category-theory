@@ -1707,6 +1707,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Abelian.Limits.'; \
 	  echo 'Require Category.Structure.Abelian.Image.'; \
 	  echo 'Require Category.Structure.Abelian.Exact.'; \
+	  echo 'Require Category.Functor.Structure.Exact.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3780,6 +3781,17 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Exact.short_left_exact_iff_kernel.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Exact.short_right_exact_iff_cokernel.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Exact.short_exact_char.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.LeftExactFunctor.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.RightExactFunctor.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.ExactFunctor.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.left_exact_iff_finite_limits.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.right_exact_iff_finite_colimits.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_finite_limits_colimits.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.left_exact_iff_direct_sums_kernels.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.right_exact_iff_direct_sums_cokernels.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_additive_kernels_cokernels.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_preserves_sequences.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_preserves_SES.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
