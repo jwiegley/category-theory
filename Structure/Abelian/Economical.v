@@ -78,8 +78,8 @@ Proof using M E K P.
   destruct (E _ _ _ F) as [t [v Q]].
   assert (H : (u ∘ p1) ∘ i ≈ zero_mor) by (rewrite <- comp_assoc; exact Hu).
   pose proof (cokernel_desc (cokernel_of_any_kernel Q K) (u ∘ p1) H) as U.
-  (* Evaluate the descended map on the two injections. On the right it
-     vanishes, while on the left it recovers u. *)
+  (* Precomposing the descent equation with inr gives unique_obj U ≈ zero_mor;
+     precomposing it with inl gives unique_obj U ≈ u. *)
   assert (V : unique_obj U ≈ zero_mor).
   { transitivity ((unique_obj U ∘ fold_) ∘ inr).
     - rewrite <- comp_assoc. unfold fold_. now rewrite inr_merge, id_right.
