@@ -2509,6 +2509,12 @@ The economical abelian checks cover `abelian_can_comparison_iso` in
 `economical_additive`, and `abelian_from_economical_axioms` in
 `Structure/Abelian/Economical.v`.
 
+For Mac Lane VIII.3, Exercises 3–4, the audit checks `FinAb_Abelian` in
+`Instance/Ab/Finite/Abelian.v` and `FreeAbGroups_not_Abelian` in
+`Instance/Ab/Free/NonAbelian.v`. The finite-group construction does not require
+an abelian structure on ambient `Ab`; the free-group counterexample does not
+require decidable equality on the generators.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
