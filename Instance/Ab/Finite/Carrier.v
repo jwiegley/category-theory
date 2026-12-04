@@ -1,4 +1,4 @@
-Require Import Coq.Lists.List.
+From Stdlib Require Import Lists.List.
 Require Import Category.Lib.
 Require Import Category.Lib.Setoid.Propositional.
 Require Import Category.Theory.Category.

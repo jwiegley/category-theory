@@ -1830,7 +1830,7 @@ Proof.
     intros x x' Hx y y' Hy.
     assert (Hx' : x = x') by exact Hx.
     assert (Hy' : y = y') by exact Hy.
-    rewrite Hx', Hy'; reflexivity.
+    destruct Hx', Hy'; reflexivity.
   - (* cmon_plus_assoc *) intros x y z; destruct x, y, z; reflexivity.
   - (* cmon_plus_comm *) intros x y; destruct x, y; reflexivity.
   - (* cmon_plus_zero_l *) intros x; destruct x; reflexivity.

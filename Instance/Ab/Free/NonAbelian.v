@@ -7,6 +7,7 @@ Require Import Category.Construction.Subcategory.
 Require Import Category.Instance.Sets.
 Require Import Category.Instance.CMon.
 Require Import Category.Instance.Ab.
+Require Import Category.Instance.Ab.Character.Finite.
 Require Import Category.Instance.Ab.Free.
 Require Import Category.Instance.Ab.Free.Double.
 Require Import Category.Structure.AbCategory.
@@ -54,8 +55,8 @@ Proof.
   constructor; intros B h k H b; apply (free_ab_cancel_doubles A); exact (H b).
 Qed.
 
-(* Epicity uses cancellation in the target, not surjectivity of doubling.
-   In the ambient category Ab the quotient by 2 distinguishes the maps. *)
+(* Doubling is epic among free groups by cancellation in the target.
+   On rank one it is not epic in Ab: parity and zero agree after doubling. *)
 Lemma free_ab_doubling_epic (A : FreeAbGroups) : Epic (free_ab_doubling A).
 Proof.
   constructor; intros B h k H a; apply (free_ab_cancel_doubles B).
@@ -66,29 +67,14 @@ Qed.
 Definition free_ab_rank_one@{o so +} : FreeAbGroups :=
   free_ab_on (unit_setoid_object@{o o} : Sets@{o so}).
 
-(* Count occurrences modulo two. Negation preserves parity. This
-   evaluation into booleans is independent of the basis universe. *)
-Local Fixpoint parity {X : SetoidObject} (t : FATerm X) : bool :=
-  match t with
-  | fa_gen _ => true
-  | fa_zero => false
-  | fa_plus s u => xorb (parity s) (parity u)
-  | fa_neg s => parity s
-  end.
-
-Local Lemma parity_respects {X : SetoidObject} (s t : FATerm X) :
-  fa_eq s t -> parity s = parity t.
-Proof.
-  intro E; induction E; simpl; try congruence;
-    repeat match goal with |- context [parity ?u] => destruct (parity u) end; reflexivity.
-Qed.
-
 Lemma free_ab_double_no_section
   (s : free_ab_rank_one ~{FreeAbGroups}~> free_ab_rank_one) :
   free_ab_doubling free_ab_rank_one ∘ s ≈ id -> False.
 Proof.
   intro H; pose (e := @fa_gen unit_setoid_object ttt).
-  pose proof (parity_respects _ _ (H e)) as K.
+  pose (parity := @free_ab_extend unit_setoid_object ZMod2
+                    (fa_probe_const ZMod2 true)).
+  pose proof (proper_morphism (cmon_map parity) _ _ (H e)) as K.
   change (xorb (parity ((`1 s) e)) (parity ((`1 s) e)) = true) in K.
   destruct (parity ((`1 s) e)); discriminate.
 Qed.
