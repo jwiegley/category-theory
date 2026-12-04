@@ -239,6 +239,11 @@ Functor/Representable/Additive.v
 Functor/Strong.v
 Functor/Strong/Product.v
 Functor/Structure/Additive.v
+Functor/Structure/Exact/FiniteDiagrams.v
+Functor/Structure/Exact/Generators.v
+Functor/Structure/Exact/Sequences.v
+Functor/Structure/Exact/DirectSums.v
+Functor/Structure/Exact.v
 Functor/Structure/Cartesian.v
 Functor/Structure/Cartesian/Closed.v
 Functor/Structure/Constant.v
@@ -1077,6 +1082,7 @@ Test/ProbeAbelianLimits542.v
 Test/ProbeAbelian543.v
 Test/ProbeAbelianCoimage544.v
 Test/ProbeAbelianExact545.v
+Test/ProbeExactFunctor546.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
