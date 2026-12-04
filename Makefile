@@ -1711,6 +1711,8 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Abelian.Economical.'; \
 	  echo 'Require Category.Instance.Ab.Finite.Abelian.'; \
 	  echo 'Require Category.Instance.Ab.Free.NonAbelian.'; \
+	  echo 'Require Category.Instance.Mod.Noetherian.'; \
+	  echo 'Require Category.Instance.Mod.Noetherian.Necessity.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3803,6 +3805,8 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Economical.abelian_from_economical_axioms.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.Finite.Abelian.FinAb_Abelian.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.Free.NonAbelian.FreeAbGroups_not_Abelian.'; \
+	  echo 'Print Assumptions Category.Instance.Mod.Noetherian.fg_module_Abelian.'; \
+	  echo 'Print Assumptions Category.Instance.Mod.Noetherian.Necessity.fg_abelian_untruncate.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \

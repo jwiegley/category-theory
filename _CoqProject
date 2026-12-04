@@ -458,6 +458,11 @@ Instance/Mod/Quotient.v
 Instance/Mod/Quotient/Isomorphism.v
 Instance/Mod/Limit.v
 Instance/Mod/Spanning.v
+Instance/Mod/FiniteGeneration.v
+Instance/Mod/Noetherian/Submodules.v
+Instance/Mod/Noetherian/Structure.v
+Instance/Mod/Noetherian.v
+Instance/Mod/Noetherian/Necessity.v
 Instance/Mod/TensorAFT.v
 Instance/Mod/WellPowered.v
 Instance/Mod/Colimit.v
@@ -1093,6 +1098,7 @@ Test/ProbeAbelianExact545.v
 Test/ProbeExactFunctor546.v
 Test/ProbeEconomical547.v
 Test/ProbeFiniteFree548.v
+Test/ProbeNoetherian549.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
