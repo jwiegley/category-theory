@@ -28,20 +28,6 @@ Require Import Category.Structure.Abelian.
     [Untruncate] is separate: it supplies representatives for the two
     normality factorizations, not generators for kernels or quotients. *)
 
-#[local] Obligation Tactic := idtac.
-Program Definition rmod_sub_factor {R : RingObject} {D M : RModObject R}
-  (S : Submodule M) (h : RModHom D M)
-  (mem : forall d, smod_mem S (cmon_map (rm_hom h) d)) :
-  RModHom D (SubmoduleMod S) := {|
-  rm_hom := {| cmon_map := {| morphism := fun d =>
-    existT (smod_mem S) (cmon_map (rm_hom h) d) (mem d) |} |}
-|}.
-Next Obligation.
-  intros R D M S h mem x y E; exact (proper_morphism (cmon_map (rm_hom h)) _ _ E).
-Qed.
-Next Obligation. intros R D M S h mem; exact (cmon_map_zero (rm_hom h)). Qed.
-Next Obligation. intros R D M S h mem x y; exact (cmon_map_plus (rm_hom h) _ _). Qed.
-Next Obligation. intros R D M S h mem a x; exact (rm_map_smul h a _). Qed.
 
 Section Morphism.
 Context {R : RingObject} {X Y : FGMod R} (f : X ~{FGMod R}~> Y).
@@ -80,8 +66,8 @@ Proof.
       etransitivity; [exact (E a) | apply cmon_map_zero]. }
     pose (t := existT _ (projT1 h) kill : MKills (ImageSubmod F) (projT1 Z)).
     refine {| unique_obj := @fg_arrow R fg_coker_obj Z (mquot_med _ t) |}.
-    + intro b; reflexivity.
-    + intros v Hv b; symmetry; exact (Hv b).
+    + exact (mquot_med_commutes _ t).
+    + intros v Hv; exact (mquot_med_unique _ t (projT1 v) Hv).
 Defined.
 
 (** The regular module is cyclic, so testing a monomorphism on maps
@@ -151,11 +137,17 @@ Proof.
 Defined.
 End Morphism.
 
+Definition FGMod_HasKernels {R : RingObject} (H : LeftNoetherian R) :
+  @HasKernels (FGMod R) FGMod_Zero :=
+  @Build_HasKernels (FGMod R) FGMod_Zero
+    (fun _ _ f => (fg_kernel_obj f H; (fg_kernel f H; fg_kernel_is f H))).
+
+Definition FGMod_HasCokernels (R : RingObject) :
+  @HasCokernels (FGMod R) FGMod_Zero :=
+  @Build_HasCokernels (FGMod R) FGMod_Zero
+    (fun _ _ f => (fg_coker_obj f; (fg_coker f; fg_coker_is f))).
+
 Definition fg_module_Abelian {R : RingObject} (H : LeftNoetherian R) (U : Untruncate) :
   Abelian (FGMod R) :=
-  @Build_Abelian (FGMod R) FGMod_Additive
-    (@Build_HasKernels (FGMod R) FGMod_Zero
-      (fun _ _ f => (fg_kernel_obj f H; (fg_kernel f H; fg_kernel_is f H))))
-    (@Build_HasCokernels (FGMod R) FGMod_Zero
-      (fun _ _ f => (fg_coker_obj f; (fg_coker f; fg_coker_is f))))
+  @Build_Abelian (FGMod R) FGMod_Additive (FGMod_HasKernels H) (FGMod_HasCokernels R)
     (fun _ _ f => fg_monic_normal f U) (fun _ _ f => fg_epic_normal f H U).

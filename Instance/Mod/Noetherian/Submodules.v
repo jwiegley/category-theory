@@ -139,18 +139,25 @@ Proof.
 Defined.
 
 #[local] Obligation Tactic := idtac.
-Program Definition rmod_inverse_sub_map {R : RingObject} {M N : RModObject R}
-  (f : RModHom M N) (S : Submodule N) :
-  RModHom (SubmoduleMod (rmod_inverse_sub f S)) (SubmoduleMod S) := {|
-  rm_hom := {| cmon_map := {| morphism := fun x : smod_carrier (rmod_inverse_sub f S) =>
-    existT (smod_mem S) (cmon_map (rm_hom f) (projT1 x)) (projT2 x) |} |}
+Program Definition rmod_sub_factor {R : RingObject} {D M : RModObject R}
+  (S : Submodule M) (h : RModHom D M)
+  (mem : forall d, smod_mem S (cmon_map (rm_hom h) d)) :
+  RModHom D (SubmoduleMod S) := {|
+  rm_hom := {| cmon_map := {| morphism := fun d =>
+    existT (smod_mem S) (cmon_map (rm_hom h) d) (mem d) |} |}
 |}.
 Next Obligation.
-  intros R M N f S x y E; exact (proper_morphism (cmon_map (rm_hom f)) _ _ E).
+  intros R D M S h mem x y E; exact (proper_morphism (cmon_map (rm_hom h)) _ _ E).
 Qed.
-Next Obligation. intros R M N f S; exact (cmon_map_zero (rm_hom f)). Qed.
-Next Obligation. intros R M N f S x y; exact (cmon_map_plus (rm_hom f) _ _). Qed.
-Next Obligation. intros R M N f S a x; exact (rm_map_smul f a _). Qed.
+Next Obligation. intros R D M S h mem; exact (cmon_map_zero (rm_hom h)). Qed.
+Next Obligation. intros R D M S h mem x y; exact (cmon_map_plus (rm_hom h) _ _). Qed.
+Next Obligation. intros R D M S h mem a x; exact (rm_map_smul h a _). Qed.
+
+Definition rmod_inverse_sub_map {R : RingObject} {M N : RModObject R}
+  (f : RModHom M N) (S : Submodule N) :
+  RModHom (SubmoduleMod (rmod_inverse_sub f S)) (SubmoduleMod S) :=
+  rmod_sub_factor S (rmod_hom_compose f (smod_incl (rmod_inverse_sub f S)))
+    (fun x => projT2 x).
 
 Lemma noetherian_surjective {R : RingObject} {M N : RModObject R}
   (f : RModHom M N) : RModPropSurjective f -> NoetherianModule M -> NoetherianModule N.

@@ -32,7 +32,8 @@ Proof. intro a; apply (mquot_proj_kills EvenSub); exists a; apply Z.mul_comm. Qe
 
 Example p549_mod2_descent :
   ∃! u : fg_coker_obj d ~{C}~> Q, u ∘ fg_coker d ≈ p :=
-  cokernel_desc (fg_coker_is d) p kills_double.
+  cokernel_desc (projT2 (projT2 (cokernel (HasCokernels := FGMod_HasCokernels Int_Ring) d)))
+    p kills_double.
 
 Example p549_two_vanishes :
   cmon_map (rm_hom (projT1 (fg_coker d))) 2%Z ≈ cmon_zero (projT1 (fg_coker_obj d)) :=
@@ -52,7 +53,8 @@ Qed.
 Context (H : LeftNoetherian Int_Ring).
 Example p549_kernel_lift :
   ∃! u : Zr ~{C}~> fg_kernel_obj p H, fg_kernel p H ∘ u ≈ d :=
-  kernel_desc (fg_kernel_is p H) d kills_double.
+  kernel_desc (projT2 (projT2 (kernel (HasKernels := FGMod_HasKernels H) p)))
+    d kills_double.
 
 Local Lemma double_monic : Monic d.
 Proof.
