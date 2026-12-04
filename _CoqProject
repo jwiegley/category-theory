@@ -264,10 +264,15 @@ Instance/Ab.v
 Instance/Ab/Coproduct.v
 Instance/Ab/Generator.v
 Instance/Ab/Free.v
+Instance/Ab/Free/Double.v
+Instance/Ab/Free/NonAbelian.v
 Instance/Ab/FreeMonad.v
 Instance/Ab/Tensor.v
 Instance/Ab/Character.v
 Instance/Ab/Character/Finite.v
+Instance/Ab/Finite/Carrier.v
+Instance/Ab/Finite/Structure.v
+Instance/Ab/Finite/Abelian.v
 Instance/Ab/Character/NonNatural.v
 Instance/Ab/Monoidal.v
 Instance/Ab/ModFunctor.v
@@ -1087,6 +1092,7 @@ Test/ProbeAbelianCoimage544.v
 Test/ProbeAbelianExact545.v
 Test/ProbeExactFunctor546.v
 Test/ProbeEconomical547.v
+Test/ProbeFiniteFree548.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
