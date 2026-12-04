@@ -2515,6 +2515,15 @@ For Mac Lane VIII.3, Exercises 3–4, the audit checks `FinAb_Abelian` in
 an abelian structure on ambient `Ab`; the free-group counterexample does not
 require decidable equality on the generators.
 
+For Mac Lane VIII.3, Exercise 5, `fg_module_Abelian` takes both
+`LeftNoetherian R` and `Untruncate`. The former makes kernels finitely
+generated; the latter selects representatives for the normality maps.
+It is a hypothesis, not a global axiom. Conversely, over a nonzero ring,
+`fg_abelian_untruncate` recovers witness selection from any abelian
+structure on this full subcategory. Both definitions report “Closed
+under the global context”; neither supplies an unconditional inhabitant
+of `Untruncate`.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
