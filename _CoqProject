@@ -703,6 +703,9 @@ Solver/Reify.v
 Structure/Abelian.v
 Structure/Abelian/Image.v
 Structure/Abelian/Exact.v
+Structure/Abelian/Economical/ZeroTests.v
+Structure/Abelian/Economical/Comparison.v
+Structure/Abelian/Economical.v
 Structure/Abelian/Limits.v
 Structure/AbCategory.v
 Structure/Additive.v
@@ -1083,6 +1086,7 @@ Test/ProbeAbelian543.v
 Test/ProbeAbelianCoimage544.v
 Test/ProbeAbelianExact545.v
 Test/ProbeExactFunctor546.v
+Test/ProbeEconomical547.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v

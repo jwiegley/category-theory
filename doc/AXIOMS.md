@@ -2503,6 +2503,12 @@ The `Functor/Structure/Exact.v` checks cover `LeftExactFunctor`,
 `exact_iff_additive_kernels_cokernels`, `exact_iff_preserves_sequences`, and
 `exact_iff_preserves_SES`.
 
+The economical abelian checks cover `abelian_can_comparison_iso` in
+`Structure/Abelian/Economical/Comparison.v` and `economical_preadditive`,
+`fold_kernel_first_iso`, `economical_negative_identity_law`,
+`economical_additive`, and `abelian_from_economical_axioms` in
+`Structure/Abelian/Economical.v`.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
