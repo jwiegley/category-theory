@@ -1708,6 +1708,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Abelian.Image.'; \
 	  echo 'Require Category.Structure.Abelian.Exact.'; \
 	  echo 'Require Category.Functor.Structure.Exact.'; \
+	  echo 'Require Category.Structure.Abelian.Economical.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3792,6 +3793,12 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_additive_kernels_cokernels.'; \
 	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_preserves_sequences.'; \
 	  echo 'Print Assumptions Category.Functor.Structure.Exact.exact_iff_preserves_SES.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Economical.Comparison.abelian_can_comparison_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Economical.economical_preadditive.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Economical.fold_kernel_first_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Economical.economical_negative_identity_law.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Economical.economical_additive.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Economical.abelian_from_economical_axioms.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
