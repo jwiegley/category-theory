@@ -27,6 +27,14 @@ Definition PreservesKernels : Type :=
 Definition PreservesCokernels : Type :=
   ∀ (x y q : C) (f : x ~> y) (e : y ~> q),
     IsCokernel f e → IsCokernel (fmap[F] f) (fmap[F] e).
+
+Lemma additive_map_zero {AC : AbEnriched C} {AD : AbEnriched D}
+  (A : AdditiveFunctor F) {x y : C} :
+  fmap[F] (@zero_mor C ZC x y) ≈ @zero_mor D ZD (F x) (F y).
+Proof.
+  rewrite <- (@pzero_zero_mor C _ ZC x y), (@fmap_pzero C D AC AD F A x y).
+  apply pzero_zero_mor.
+Qed.
 End PointedFunctor.
 
 Section FactorTests.
@@ -123,8 +131,8 @@ Local Definition ses_epic {x y : C} (e : x ~> y) (E : Epic e) :
   fst (snd (fst (short_exact_char _ _)
     (H _ _ _ _ _ (ses_of_legs (abelian_kernel_is e) (abelian_epic_is_cokernel e E))))).
 
-(* A kernel pair (i,f) need not be short exact: f need not be epic.
-   Pass first to the epimorphism onto its image and cancel the mapped
+(* If i is a kernel of f, (i,f) need not be short exact: f need not be
+   epic. Pass to the epimorphism onto its image and cancel the mapped
    image inclusion, which is monic by the short exact sequence for it. *)
 Definition ses_preserves_kernels : PreservesKernels F.
 Proof using Type H.
@@ -160,18 +168,11 @@ End FromSES.
 Section AdditivePairs.
 Context (A : AdditiveFunctor F).
 
-Local Lemma map_zero {a b : C} :
-  fmap[F] (@zero_mor C _ a b) ≈ zero_mor.
-Proof using Type A.
-  rewrite <- (@pzero_zero_mor C _ _ a b), (@fmap_pzero C D _ _ F A a b).
-  apply pzero_zero_mor.
-Qed.
-
 Local Lemma map_vanishing {a b c : C} (g : b ~> c) (f : a ~> b)
   (V : g ∘ f ≈ zero_mor) : fmap[F] g ∘ fmap[F] f ≈ zero_mor.
 Proof using Type A.
   rewrite <- fmap_comp. transitivity (fmap[F] (@zero_mor C _ a c));
-    [now apply fmap_respects | apply map_zero].
+    [now apply fmap_respects | apply (additive_map_zero F A)].
 Qed.
 
 (* Factor the target's chosen test legs through the preserved ones;

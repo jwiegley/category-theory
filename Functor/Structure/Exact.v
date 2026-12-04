@@ -88,13 +88,6 @@ Section AdditiveTests.
 Context {C D : Category} {AC : AbEnriched C} {AD : AbEnriched D}
   {ZC : @ZeroObject C} {ZD : @ZeroObject D} (F : C ⟶ D) (A : AdditiveFunctor F).
 
-Local Lemma additive_map_zero {x y : C} :
-  fmap[F] (@zero_mor C ZC x y) ≈ @zero_mor D ZD (F x) (F y).
-Proof using Type A.
-  rewrite <- (@pzero_zero_mor C _ ZC x y), (@fmap_pzero C D AC AD F A x y).
-  apply pzero_zero_mor.
-Qed.
-
 Local Lemma additive_difference {x y : C} (f g : x ~> y) :
   fmap[F] (ab_difference f g) ≈ ab_difference (fmap[F] f) (fmap[F] g).
 Proof using Type A.
@@ -106,7 +99,7 @@ Definition additive_equalizers_iff_kernels : PreservesEqualizers F ↔ Preserves
 Proof using Type A.
   split.
   - intros G x y k f i E.
-    exact (equalizer_congr (reflexivity (fmap[F] f)) additive_map_zero
+    exact (equalizer_congr (reflexivity (fmap[F] f)) (additive_map_zero F A)
       (G x y f zero_mor k i E)).
   - intros K x y f g k i E. apply (snd (equalizer_iff_kernel_sub _ _ _)).
     exact (equalizer_congr (additive_difference f g) (reflexivity zero_mor)
@@ -120,7 +113,7 @@ Proof using Type A.
   split.
   - intros G x y q f p E. apply IsCoequalizer_of_IsEqualizer_op.
     exact (@equalizer_congr (D^op) _ _ _ _ _ _ _ (reflexivity (fmap[F] f))
-      additive_map_zero _ (G y x f (@zero_mor C ZC x y) q p (IsEqualizer_op_of_IsCoequalizer E))).
+      (additive_map_zero F A) _ (G y x f (@zero_mor C ZC x y) q p (IsEqualizer_op_of_IsCoequalizer E))).
   - intros Q y x f g q p E. apply IsEqualizer_op_of_IsCoequalizer.
     apply (snd (coequalizer_iff_cokernel_sub _ _ _)), IsCoequalizer_of_IsEqualizer_op.
     exact (@equalizer_congr (D^op) _ _ _ _ _ _ _ (additive_difference f g)
