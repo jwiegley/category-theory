@@ -2535,6 +2535,12 @@ For VIII.4, Proposition 2, the gate checks `abelian_pullback_epi`,
 `abelian_pullback_SES`, and `abelian_pushout_SES`. The abelian
 stability proofs require no `Regular` instance.
 
+For VIII.4, Theorem 3, the gate checks `member_equiv`, `Members`,
+`member_monic_zero`, `member_monic_injective`, `member_epic_surjective`,
+`member_zero_arrow`, `member_exact_at`, `member_subtraction` and their
+conjunction `member_rules`. Lifting a member along an epi changes the
+representative's domain; it does not choose a section of the epi.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

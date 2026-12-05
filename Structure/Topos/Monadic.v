@@ -474,15 +474,7 @@ Qed.
 Lemma IsPullback_sym {x y z : C} {f : x ~> z} {g : y ~> z}
       {P : C} {p1 : P ~> x} {p2 : P ~> y} :
   IsPullback f g P p1 p2 → IsPullback g f P p2 p1.
-Proof.
-  intros HP; constructor.
-  - symmetry; exact (is_pullback_commutes HP).
-  - intros Q q1 q2 Hq.
-    destruct (is_pullback_ump HP Q q2 q1 (symmetry Hq)) as [u [U1 U2] Uu].
-    unshelve refine {| unique_obj := u |}.
-    + split; assumption.
-    + intros v [V1 V2]; apply Uu; split; assumption.
-Qed.
+Proof using H. apply is_pullback_transpose. Qed.
 
 (* A pullback square multiplied on the left by a fixed object stays a
    pullback. *)
