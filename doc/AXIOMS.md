@@ -2530,6 +2530,11 @@ zero composite, not exactness of the pair. `rmod_subquotient_iso`
 compares the chosen cokernel with the usual module quotient without
 selecting representatives.
 
+For VIII.4, Proposition 2, the gate checks `abelian_pullback_epi`,
+`abelian_pushout_monic`, `pullback_kernel_is`, `pushout_cokernel_is`,
+`abelian_pullback_SES`, and `abelian_pushout_SES`. The abelian
+stability proofs require no `Regular` instance.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

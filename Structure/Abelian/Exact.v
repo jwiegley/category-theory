@@ -250,4 +250,9 @@ Proof.
            snd (short_right_exact_iff_cokernel f g) Q).
 Defined.
 
+Definition short_exact_kernel {a b c : C} {k : a ~> b} {e : b ~> c}
+  (H : ShortExact k e) : IsKernel e k := fst (snd (snd (fst (short_exact_char k e) H))).
+Definition short_exact_cokernel {a b c : C} {k : a ~> b} {e : b ~> c}
+  (H : ShortExact k e) : IsCokernel k e := snd (snd (snd (fst (short_exact_char k e) H))).
+
 End ExactSequences.

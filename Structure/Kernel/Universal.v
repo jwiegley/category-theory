@@ -261,10 +261,9 @@ Generalizable All Variables.
    until it is, "weaker" should be read as "not known here to be
    equivalent" rather than as a proved separation.
 
-   The class is declared HERE rather than in a file of its own because
-   nothing else in the tree consumes it yet; promoting it to
-   Structure/ZeroMorphisms.v when a second consumer appears would be a
-   move, not a redesign. *)
+   The class was introduced here for [IsKernelOf]. The base-change
+   construction in Structure/Abelian/Pullback.v also uses that predicate,
+   in both variances. *)
 Class ZeroMorphisms (C : Category) := {
   zmor {x y : C} : x ~> y;
   zmor_absorb_l {x y z : C} (g : y ~> z) : g ∘ @zmor x y ≈ @zmor x z;
@@ -280,6 +279,13 @@ Class ZeroMorphisms (C : Category) := {
     (fun x y => @zero_mor C Z x y)
     (fun x y z g => @zero_mor_left C Z x y z g)
     (fun x y z g => @zero_mor_right C Z x y z g).
+
+(* The same zero maps, with their absorption laws interchanged. Keep this
+   a named choice rather than a recursive instance for opposites. *)
+Definition ZeroMorphisms_op {C : Category} (Z : ZeroMorphisms C) : ZeroMorphisms (C^op) :=
+  @Build_ZeroMorphisms (C^op) (fun x y => @zmor C Z y x)
+    (fun x y z f => @zmor_absorb_r C Z z y x f)
+    (fun x y z f => @zmor_absorb_l C Z z y x f).
 
 (** ** The kill-f presheaf *)
 
