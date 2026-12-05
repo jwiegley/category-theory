@@ -2541,6 +2541,13 @@ For VIII.4, Theorem 3, the gate checks `member_equiv`, `Members`,
 conjunction `member_rules`. Lifting a member along an epi changes the
 representative's domain; it does not choose a section of the epi.
 
+For the category of short exact sequences (§VIII.4, Exercise 7), the gate
+checks `Ses`, `SesMiddle_Faithful`, `short_exact_biproduct`, `Ses_Additive`,
+`ses_switch_bimorphic`, `ses_switch_no_right_inverse`, `ses_not_abelian`
+and `FinAb_Ses_not_Abelian`. The last specializes the obstruction to ℤ/2
+in the abelian category of finite abelian groups, without a nontriviality
+hypothesis or an ambient `Abelian FinAb` parameter.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

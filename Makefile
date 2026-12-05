@@ -1717,6 +1717,8 @@ print-assumptions: category-theory
 	  echo 'Require Category.Instance.Mod.Subquotient.'; \
 	  echo 'Require Category.Structure.Abelian.Pullback.'; \
 	  echo 'Require Category.Structure.Abelian.Member.'; \
+	  echo 'Require Category.Construction.Ses.'; \
+	  echo 'Require Category.Instance.Ab.Finite.Ses.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3829,6 +3831,14 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_exact_at.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_subtraction.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_rules.'; \
+	  echo 'Print Assumptions Category.Construction.Ses.Ladder.Ses.'; \
+	  echo 'Print Assumptions Category.Construction.Ses.Ladder.SesMiddle_Faithful.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Exact.Biproduct.short_exact_biproduct.'; \
+	  echo 'Print Assumptions Category.Construction.Ses.Ses_Additive.'; \
+	  echo 'Print Assumptions Category.Construction.Ses.ses_switch_bimorphic.'; \
+	  echo 'Print Assumptions Category.Construction.Ses.ses_switch_no_right_inverse.'; \
+	  echo 'Print Assumptions Category.Construction.Ses.ses_not_abelian.'; \
+	  echo 'Print Assumptions Category.Instance.Ab.Finite.Ses.FinAb_Ses_not_Abelian.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
