@@ -1716,6 +1716,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Abelian.Subquotient.'; \
 	  echo 'Require Category.Instance.Mod.Subquotient.'; \
 	  echo 'Require Category.Structure.Abelian.Pullback.'; \
+	  echo 'Require Category.Structure.Abelian.Member.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3819,6 +3820,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Pullback.pushout_cokernel_is.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Pullback.abelian_pullback_SES.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Pullback.abelian_pushout_SES.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.Equivalence.member_equiv.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.Equivalence.Members.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_monic_zero.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_monic_injective.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_epic_surjective.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_zero_arrow.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_exact_at.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_subtraction.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Member.member_rules.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \

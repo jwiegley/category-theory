@@ -60,6 +60,18 @@ Record IsPullback {C : Category} {x y z : C} (f : x ~> z) (g : y ~> z)
 Arguments is_pullback_commutes {C x y z f g P p1 p2} _.
 Arguments is_pullback_ump {C x y z f g P p1 p2} _ Q q1 q2 _.
 
+(* Interchanging the two legs uses only the universal property. *)
+Lemma is_pullback_transpose {C : Category} {x y z : C} {f : x ~> z} {g : y ~> z}
+      {p : C} {l : p ~> x} {r : p ~> y} :
+  IsPullback f g p l r → IsPullback g f p r l.
+Proof.
+  intro S; constructor.
+  - symmetry; exact (is_pullback_commutes S).
+  - intros q u v H. destruct (is_pullback_ump S q v u (symmetry H)) as [w [L R] U].
+    refine {| unique_obj := w; unique_property := (R, L) |}.
+    intros t [R' L']. exact (U t (L', R')).
+Qed.
+
 (* Both conversions with the bundled record are field repackagings. *)
 
 Definition pullback_is_pullback {C : Category} {x y z : C}
