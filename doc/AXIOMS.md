@@ -2548,6 +2548,11 @@ and `FinAb_Ses_not_Abelian`. The last specializes the obstruction to ℤ/2
 in the abelian category of finite abelian groups, without a nontriviality
 hypothesis or an ambient `Abelian FinAb` parameter.
 
+For the five lemma (§VIII.4, Lemmas 1 and 4), the gate checks
+`four_lemma_monic`, `four_lemma_epic`, `five_lemma`, `short_five_lemma`
+and `short_five_lemma_iso`. The epic half uses the member subtraction
+rule in the given category, not a chase in its opposite.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
