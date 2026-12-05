@@ -1719,6 +1719,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Structure.Abelian.Member.'; \
 	  echo 'Require Category.Construction.Ses.'; \
 	  echo 'Require Category.Instance.Ab.Finite.Ses.'; \
+	  echo 'Require Category.Structure.Abelian.FiveLemma.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3839,6 +3840,11 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Ses.ses_switch_no_right_inverse.'; \
 	  echo 'Print Assumptions Category.Construction.Ses.ses_not_abelian.'; \
 	  echo 'Print Assumptions Category.Instance.Ab.Finite.Ses.FinAb_Ses_not_Abelian.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.FiveLemma.Four.four_lemma_monic.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.FiveLemma.Four.four_lemma_epic.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.FiveLemma.five_lemma.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.FiveLemma.short_five_lemma.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.FiveLemma.short_five_lemma_iso.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
