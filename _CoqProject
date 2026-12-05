@@ -39,6 +39,8 @@ Adjunction/Right.v
 Construction/Arrow.v
 Construction/Arrow/Functor.v
 Construction/Arrow/Limit.v
+Construction/Ses/Ladder.v
+Construction/Ses.v
 Comonad/Core.v
 Comonad/CoKleisli.v
 Comonad/Coalgebra.v
@@ -273,6 +275,7 @@ Instance/Ab/Character/Finite.v
 Instance/Ab/Finite/Carrier.v
 Instance/Ab/Finite/Structure.v
 Instance/Ab/Finite/Abelian.v
+Instance/Ab/Finite/Ses.v
 Instance/Ab/Character/NonNatural.v
 Instance/Ab/Monoidal.v
 Instance/Ab/ModFunctor.v
@@ -714,6 +717,7 @@ Solver/Reify.v
 Structure/Abelian.v
 Structure/Abelian/Image.v
 Structure/Abelian/Exact.v
+Structure/Abelian/Exact/Biproduct.v
 Structure/Abelian/Subquotient.v
 Structure/Abelian/Economical/ZeroTests.v
 Structure/Abelian/Economical/Comparison.v
@@ -1108,6 +1112,7 @@ Test/ProbeNoetherian549.v
 Test/ProbeSubquotient550.v
 Test/ProbeAbelianPullback552.v
 Test/ProbeMembers551.v
+Test/ProbeSes553.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
