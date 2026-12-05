@@ -1721,6 +1721,7 @@ print-assumptions: category-theory
 	  echo 'Require Category.Instance.Ab.Finite.Ses.'; \
 	  echo 'Require Category.Structure.Abelian.FiveLemma.'; \
 	  echo 'Require Category.Structure.Abelian.Snake.'; \
+	  echo 'Require Category.Structure.Abelian.NineLemma.'; \
 	  echo 'Require Category.Instance.Fun.Abelian.'; \
 	  echo 'Require Category.Construction.Product.Abelian.'; \
 	  echo 'Require Import Category.Instance.CMon.Coproduct.'; \
@@ -3852,6 +3853,11 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Abelian.Snake.Connecting.snake_zigzag.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Snake.snake_lemma.'; \
 	  echo 'Print Assumptions Category.Structure.Abelian.Snake.Natural.snake_connecting_natural.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.NineLemma.nine_lemma.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.NineLemma.Snake.nine_top_from_snake.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.NineLemma.Snake.nine_bottom_from_snake.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.NineLemma.Snake.nine_middle_from_snake.'; \
+	  echo 'Print Assumptions Category.Structure.Abelian.Composite.composite_ker_coker_sequence.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Abelian.Fun_Abelian.'; \
 	  echo 'Print Assumptions Category.Construction.Product.Abelian.Product_Abelian.'; \
 	  echo 'Print Assumptions Category.Structure.Preadditive.ZeroObject.preadditive_initial_iff_id_pzero.'; \
