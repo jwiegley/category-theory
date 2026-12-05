@@ -2559,6 +2559,11 @@ For the snake lemma (§VIII.4, Lemma 5 and Exercises 3–4), the gate checks
 the given abelian category, natural in a morphism of short exact sequences;
 its construction does not select representatives of quotient objects.
 
+For Exercises 5–6 the gate checks `nine_lemma`, the separate deductions
+`nine_top_from_snake`, `nine_bottom_from_snake` and `nine_middle_from_snake`,
+and `composite_ker_coker_sequence`. The zero composite required for the
+middle nine lemma is a hypothesis on the given arrows, not an axiom.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
