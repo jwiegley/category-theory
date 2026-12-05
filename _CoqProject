@@ -719,6 +719,8 @@ Structure/Abelian/Economical/ZeroTests.v
 Structure/Abelian/Economical/Comparison.v
 Structure/Abelian/Economical.v
 Structure/Abelian/Limits.v
+Structure/Abelian/Pullback/Stability.v
+Structure/Abelian/Pullback.v
 Structure/AbCategory.v
 Structure/Additive.v
 Structure/Additive/FromSemiadditive.v
@@ -1102,6 +1104,7 @@ Test/ProbeEconomical547.v
 Test/ProbeFiniteFree548.v
 Test/ProbeNoetherian549.v
 Test/ProbeSubquotient550.v
+Test/ProbeAbelianPullback552.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v

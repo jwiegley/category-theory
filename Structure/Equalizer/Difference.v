@@ -40,13 +40,20 @@ Proof.
   - intro H. unfold ab_difference; rewrite H; apply padd_abneg.
 Qed.
 
+Lemma ab_difference_precompose {x y z : C} (f g : y ~> z) (h : x ~> y) :
+  ab_difference f g ∘ h ≈ ab_difference (f ∘ h) (g ∘ h).
+Proof. unfold ab_difference. now rewrite compose_padd_right, compose_abneg_right. Qed.
+
+Lemma ab_difference_postcompose {x y z : C} (h : y ~> z) (f g : x ~> y) :
+  h ∘ ab_difference f g ≈ ab_difference (h ∘ f) (h ∘ g).
+Proof. unfold ab_difference. now rewrite compose_padd_left, compose_abneg_left. Qed.
+
 Context {Z : @ZeroObject C}.
 
 Lemma difference_fork_iff {x y z : C} (f g : x ~> y) (h : z ~> x) :
   ab_difference f g ∘ h ≈ zero_mor ∘ h ↔ f ∘ h ≈ g ∘ h.
 Proof.
-  assert (D : ab_difference f g ∘ h ≈ ab_difference (f ∘ h) (g ∘ h)).
-  { unfold ab_difference. now rewrite compose_padd_right, compose_abneg_right. }
+  pose proof (ab_difference_precompose f g h) as D.
   assert (O : zero_mor ∘ h ≈ @pzero C _ z y).
   { rewrite zero_mor_right. symmetry; apply pzero_zero_mor. }
   split; intro H.
@@ -57,8 +64,7 @@ Qed.
 Lemma difference_cofork_iff {x y z : C} (f g : x ~> y) (h : y ~> z) :
   h ∘ ab_difference f g ≈ h ∘ zero_mor ↔ h ∘ f ≈ h ∘ g.
 Proof.
-  assert (D : h ∘ ab_difference f g ≈ ab_difference (h ∘ f) (h ∘ g)).
-  { unfold ab_difference. now rewrite compose_padd_left, compose_abneg_left. }
+  pose proof (ab_difference_postcompose h f g) as D.
   assert (O : h ∘ zero_mor ≈ @pzero C _ x z).
   { rewrite zero_mor_left. symmetry; apply pzero_zero_mor. }
   split; intro H.
