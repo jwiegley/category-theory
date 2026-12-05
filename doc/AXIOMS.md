@@ -2553,6 +2553,12 @@ For the five lemma (§VIII.4, Lemmas 1 and 4), the gate checks
 and `short_five_lemma_iso`. The epic half uses the member subtraction
 rule in the given category, not a chase in its opposite.
 
+For the snake lemma (§VIII.4, Lemma 5 and Exercises 3–4), the gate checks
+`snake_kernel_row`, `snake_coker_row`, `snake_connecting`, `snake_zigzag`,
+`snake_lemma` and `snake_connecting_natural`. The boundary is an arrow in
+the given abelian category, natural in a morphism of short exact sequences;
+its construction does not select representatives of quotient objects.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
