@@ -11,9 +11,7 @@ Require Import Category.Structure.Pullback.
 Require Import Category.Structure.Pushout.
 Require Import Category.Structure.Pullback.Reduction.
 Require Import Category.Structure.Limit.Finite.
-Require Import Category.Structure.Additive.
 Require Import Category.Structure.Abelian.
-Require Import Category.Structure.Additive.
 Require Import Category.Structure.Abelian.Exact.
 Require Import Category.Structure.Additive.
 Require Import Category.Structure.Abelian.Limits.
