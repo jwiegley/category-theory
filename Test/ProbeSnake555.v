@@ -8,9 +8,7 @@ Require Import Category.Construction.Ses.
 Require Import Category.Structure.ZeroObject.
 Require Import Category.Structure.Kernel.
 Require Import Category.Structure.Biproduct.
-Require Import Category.Structure.Additive.
 Require Import Category.Structure.Abelian.
-Require Import Category.Structure.Additive.
 Require Import Category.Structure.Abelian.Member.
 Require Import Category.Structure.Additive.
 Require Import Category.Structure.Abelian.Snake.

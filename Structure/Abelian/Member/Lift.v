@@ -53,8 +53,10 @@ Defined.
 Lemma ab_difference_killed {z a b : C} (g : a ~> b) (x y : z ~> a) :
   g ∘ x ≈ g ∘ y → g ∘ ab_difference x y ≈ zero_mor.
 Proof.
-  intro E. rewrite ab_difference_postcompose. transitivity (@pzero C (@additive_preadditive C abelian_additive) z b);
-    [exact (snd (ab_difference_zero_iff (A := Additive_AbEnriched abelian_additive) _ _) E) | apply pzero_zero_mor].
+  intro E. etransitivity.
+  - exact (snd (difference_cofork_iff (A := Additive_AbEnriched abelian_additive)
+                  (Z := @additive_zero C abelian_additive) x y g) E).
+  - apply zero_mor_left.
 Qed.
 Lemma ab_difference_unchanged {z a b : C} (g : a ~> b) (x y : z ~> a) :
   g ∘ y ≈ zero_mor → g ∘ ab_difference x y ≈ g ∘ x.
