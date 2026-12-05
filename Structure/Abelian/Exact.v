@@ -88,6 +88,19 @@ Proof.
              (cokernel_comp_zero (abelian_coimage_is g)) f H).
 Defined.
 
+(** A zero composite gives both order witnesses without requiring exactness. *)
+Definition image_le_kernel_of_zero {a b c : C} (f : a ~> b) (g : b ~> c)
+  (H : g ∘ f ≈ zero_mor) :
+  sub_le (abelian_image_subobject f) (abelian_kernel_subobject g) :=
+  snd (into_kernel (abelian_image_subobject f) (abelian_kernel_subobject g)
+    g (abelian_kernel_is g)) (snd (kills_image f g) H).
+
+Definition coimage_le_coker_of_zero {a b c : C} (f : a ~> b) (g : b ~> c)
+  (H : g ∘ f ≈ zero_mor) :
+  quot_le (abelian_coimage_quotient g) (abelian_coker_quotient f) :=
+  snd (out_of_cokernel (abelian_coimage_quotient g) (abelian_coker_quotient f)
+    f (abelian_coker_is f)) (snd (killed_by_coimage f g) H).
+
 (* The two subobject inequalities have independent zero tests. The
    second one is also what lets a map out of b descend on the dual side. *)
 Lemma exact_at_zero_tests {a b c : C} (f : a ~> b) (g : b ~> c) :
@@ -100,7 +113,7 @@ Proof.
   - intro H. destruct (fst (sub_equiv_iff_mutual I K) H) as [l r].
     split; [exact (fst (kills_image f g) (fst L l)) | exact (fst R r)].
   - intros [H Z]. apply (snd (sub_equiv_iff_mutual I K)); split.
-    + exact (snd L (snd (kills_image f g) H)).
+    + exact (image_le_kernel_of_zero f g H).
     + exact (snd R Z).
 Defined.
 
@@ -114,7 +127,7 @@ Proof.
   - intro H. destruct (fst (exact_at_zero_tests f g) H) as [Z V].
     apply (snd (quot_equiv_iff_mutual Q R)); split.
     + exact (snd L V).
-    + exact (snd M (snd (killed_by_coimage f g) Z)).
+    + exact (coimage_le_coker_of_zero f g Z).
   - intro H. destruct (fst (quot_equiv_iff_mutual Q R) H) as [l r].
     apply (snd (exact_at_zero_tests f g)); split.
     + exact (fst (killed_by_coimage f g) (fst M r)).

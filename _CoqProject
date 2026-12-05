@@ -463,6 +463,7 @@ Instance/Mod/Noetherian/Submodules.v
 Instance/Mod/Noetherian/Structure.v
 Instance/Mod/Noetherian.v
 Instance/Mod/Noetherian/Necessity.v
+Instance/Mod/Subquotient.v
 Instance/Mod/TensorAFT.v
 Instance/Mod/WellPowered.v
 Instance/Mod/Colimit.v
@@ -713,6 +714,7 @@ Solver/Reify.v
 Structure/Abelian.v
 Structure/Abelian/Image.v
 Structure/Abelian/Exact.v
+Structure/Abelian/Subquotient.v
 Structure/Abelian/Economical/ZeroTests.v
 Structure/Abelian/Economical/Comparison.v
 Structure/Abelian/Economical.v
@@ -1099,6 +1101,7 @@ Test/ProbeExactFunctor546.v
 Test/ProbeEconomical547.v
 Test/ProbeFiniteFree548.v
 Test/ProbeNoetherian549.v
+Test/ProbeSubquotient550.v
 Test/ProbeGrothendieck1013.v
 Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v

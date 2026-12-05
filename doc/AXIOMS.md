@@ -2524,6 +2524,12 @@ structure on this full subcategory. Both definitions report “Closed
 under the global context”; neither supplies an unconditional inhabitant
 of `Untruncate`.
 
+For Exercise 6, `subquotient` only needs chosen cokernels in a category
+with a zero object. `subquotient_iso` uses the abelian structure and a
+zero composite, not exactness of the pair. `rmod_subquotient_iso`
+compares the chosen cokernel with the usual module quotient without
+selecting representatives.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
