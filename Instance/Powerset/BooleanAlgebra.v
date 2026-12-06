@@ -66,7 +66,8 @@ Lemma powerset_lattice_le (S T : Subset) :
   lattice_le powerset_lattice S T ↔ subset_le S T.
 Proof.
   split.
-  - intros h x sx. exact (subset_meet_r S T x (proj2 (h x) sx)).
+  - intros h x sx. apply (proj2 (h x)) in sx.
+    now apply subset_meet_at in sx as [_ tx].
   - intros h x; change (subset_meet S T x <-> S x); rewrite subset_meet_at.
     split; [apply proj1|intro sx; exact (conj sx (h x sx))].
 Qed.

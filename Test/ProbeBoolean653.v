@@ -14,7 +14,8 @@ Example p653_disjoint_not_complement :
   lattice_le Two_Boolean false (ba_compl Two_Boolean false) ∧
   ((false : carrier Two_Boolean) ≈ ba_compl Two_Boolean false → False).
 Proof.
-  split; [apply (snd (ba_disjoint_iff Two_Boolean _ _)); reflexivity|discriminate].
+  destruct (ba_disjoint_iff Two_Boolean false false) as [_ le_of_disjoint].
+  split; [apply le_of_disjoint; reflexivity|discriminate].
 Qed.
 
 (** Negation is a setoid map, but cannot be an arrow of [Bool] on [2]. *)
@@ -93,9 +94,11 @@ Qed.
 Example p653_disjoint_subsets (S T : carrier P) :
   subset_le S (subset_complement T) ↔ subset_meet S T ≈ @subset_bot X.
 Proof.
+  destruct (ba_disjoint_iff P S T) as [disjoint_of_le le_of_disjoint].
+  destruct (powerset_lattice_le S (subset_complement T)) as [subset_of_le le_of_subset].
   split; intro h.
-  - apply (fst (ba_disjoint_iff P S T)), (snd (powerset_lattice_le _ _)); exact h.
-  - apply (fst (powerset_lattice_le _ _)), (snd (ba_disjoint_iff P S T)); exact h.
+  - apply disjoint_of_le, le_of_subset; exact h.
+  - apply subset_of_le, le_of_disjoint; exact h.
 Qed.
 End Flip.
 
@@ -111,3 +114,22 @@ Example p653_separate_universes (f : BooleanHom A B) (g : BooleanHom B C) :
   (g ∘[Bool] f) ∘[Bool] id{Bool} ≈ boolean_compose g f.
 Proof. exact (@id_right Bool A C (g ∘[Bool] f)). Qed.
 End SeparateLevels.
+
+(** These closed universe binders require only the constraints of [SetoidLattice]
+    and [BooleanHom], respectively. A proof that projects an [iffT] with
+    monomorphic [fst] or [snd] would add an upper bound on [p]. *)
+Example p653_uncapped_join@{o p q | o <= q, p <= q}
+  (L : SetoidLattice@{o p q}) (x y z : carrier L)
+  (hx : lattice_le L x z) (hy : lattice_le L y z) : lattice_le L (sl_join L x y) z.
+Proof.
+  destruct (lattice_join_le L x y z) as [_ upper]. apply upper; split; assumption.
+Qed.
+
+Example p653_uncapped_complement@{o p q | o <= p, p <= q}
+  {A B : BooleanAlgebra@{o p q}} (f : BooleanHom A B) (x : carrier A) :
+  f (ba_compl A x) ≈ ba_compl B (f x) := boolean_map_compl f x.
+
+(** Subset inclusion likewise adds no upper bound on the points' universe. *)
+Example p653_uncapped_inclusion@{o + | Set < o}
+  {X : SetoidObject@{o o}} (S T : carrier (Powerset_Prop_obj X)) :
+  lattice_le powerset_lattice S T ↔ subset_le S T := powerset_lattice_le S T.

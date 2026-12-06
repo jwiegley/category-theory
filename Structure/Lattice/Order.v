@@ -49,7 +49,10 @@ Proof.
 Qed.
 
 Lemma lattice_bot_le (x : carrier L) : lattice_le (sl_bot L) x.
-Proof. apply (snd (lattice_le_join _ _)), sl_join_bot_l. Qed.
+Proof.
+  destruct (lattice_le_join (sl_bot L) x) as [_ le_of_join].
+  apply le_of_join, sl_join_bot_l.
+Qed.
 
 Lemma lattice_le_top (x : carrier L) : lattice_le x (sl_top L).
 Proof. apply sl_meet_top_r. Qed.
@@ -75,9 +78,11 @@ Proof.
     + eapply lattice_le_trans; [|exact h]; apply sl_absorb_meet.
     + eapply lattice_le_trans; [|exact h].
       unfold lattice_le; rewrite (sl_join_comm L x y); apply sl_absorb_meet.
-  - intros [h k]. apply (snd (lattice_le_join _ _)).
-    rewrite sl_join_assoc, (fst (lattice_le_join _ _) k).
-    exact (fst (lattice_le_join _ _) h).
+  - intros [h k].
+    destruct (lattice_le_join (x ⊔ y) z) as [_ le_of_join].
+    destruct (lattice_le_join x z) as [join_x _].
+    destruct (lattice_le_join y z) as [join_y _].
+    apply le_of_join. now rewrite sl_join_assoc, (join_y k), (join_x h).
 Qed.
 
 End LatticeOrder.

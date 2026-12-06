@@ -52,7 +52,8 @@ Lemma ba_compl_unique (x c : carrier B) :
   x ⊓ c ≈ sl_bot B → x ⊔ c ≈ sl_top B → c ≈ ba_compl B x.
 Proof.
   intros h k; apply (lattice_le_antisym B).
-  - apply (snd (ba_disjoint_iff _ _)); rewrite sl_meet_comm; exact h.
+  - destruct (ba_disjoint_iff c x) as [_ le_of_disjoint].
+    apply le_of_disjoint. now rewrite sl_meet_comm.
   - apply (ba_le_other_summand _ x _); [|exact k].
     rewrite sl_meet_comm; apply ba_meet_compl.
 Qed.
