@@ -2,7 +2,6 @@ Require Import Category.Lib.
 Require Import Category.Instance.Sets.
 Require Import Category.Structure.Lattice.
 Require Import Category.Structure.BooleanAlgebra.
-Require Import Category.Structure.HeytingAlgebra.
 
 (** * Left adjoints to meet and to join
 
