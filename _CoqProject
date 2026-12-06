@@ -860,12 +860,14 @@ Structure/Lattice.v
 Structure/Lattice/Order.v
 Structure/Lattice/Category.v
 Structure/Lattice/Lift.v
+Structure/Lattice/Complete.v
 Structure/BooleanAlgebra.v
 Structure/BooleanAlgebra/Closed.v
 Structure/HeytingAlgebra.v
 Structure/HeytingAlgebra/Category.v
 Structure/HeytingAlgebra/FromCategory.v
 Structure/HeytingAlgebra/Subtraction.v
+Structure/Frame.v
 Structure/Monoidal.v
 Structure/Monoidal/Balanced.v
 Structure/Monoidal/Braided.v
@@ -1154,6 +1156,7 @@ Test/ProbeRingLattice340.v
 Test/ProbeBoolean653.v
 Test/ProbeExponentialUnit682.v
 Test/ProbeHeyting683.v
+Test/ProbeFrame684.v
 Test/ProbePowersetClosed389.v
 Test/ProbePowersetBoolean383.v
 Test/ProbeGroupRepr341.v

@@ -4080,6 +4080,27 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_join_adj.'; \
 	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_impl_adj.'; \
 	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_modus_ponens_at.'; \
+	  echo 'Require Category.Structure.Lattice.Complete.'; \
+	  echo 'Require Category.Structure.Frame.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.join_lower_bounds_spec.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.all_meets_of_joins.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.all_joins_of_meets.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.complete_iff_cocomplete.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.meet_round_trip.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.join_round_trip.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Complete.proset_complete_iff_cocomplete.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.LatticeJoins.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.lattice_joins_of_sup.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.lattice_inf_spec.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.lattice_sup_colimit.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.Frame.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.hey_sup_meet.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.frame_of_complete_heyting.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.frame_implication.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.frame_implication_eval.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.frame_transposition.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.complete_heyting_of_frame.'; \
+	  echo 'Print Assumptions Category.Structure.Frame.hey_frame_implication.'; \
 	  echo 'Require Category.Instance.Two.Predicates.'; \
 	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.boolean_eval.'; \
 	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.boolean_curry.'; \
