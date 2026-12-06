@@ -2590,6 +2590,16 @@ The converse bridge uses object antisymmetry; `hey_not_involutive`
 takes double-negation elimination as an argument. Neither that principle
 nor propositional extensionality is assumed for `Props_Heyting`.
 
+For Awodey §6.3, Definition 6.8 and Proposition 6.9, and Seven Sketches
+Proposition 2.96, `make print-assumptions` checks the same-preorder bound
+constructions (`all_meets_of_joins`, `all_joins_of_meets`), their equivalence,
+round trips and categorical reading in `Structure/Lattice/Complete.v`.
+In `Structure/Frame.v` it checks the chosen joins, the infimum and colimit
+constructions, `Frame`, both directions of the frame criterion, and the
+constructed implication with its evaluation, transposition and comparison
+to the original implication. The computations use the supplied universal
+properties, not a choice principle.
+
 For Mac Lane §IV.6 Exercise 1, `make print-assumptions` checks
 `Boolean_Closed`, `Powerset_Closed`, `Two_Closed`, `Two_predicates_Closed`,
 the Boolean evaluation and transposes, and the quantifier derivation and
