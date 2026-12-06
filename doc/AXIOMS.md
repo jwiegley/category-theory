@@ -2564,6 +2564,14 @@ For Exercises 5–6 the gate checks `nine_lemma`, the separate deductions
 and `composite_ker_coker_sequence`. The zero composite required for the
 middle nine lemma is a hypothesis on the given arrows, not an axiom.
 
+For Awodey's Boolean algebras (§2.2), the gate checks `BooleanAlgebra`,
+`ba_disjoint_iff`, `Bool`, `boolean_map_compl`, `Two_Boolean`,
+`Powerset_Boolean` and `subset_complement_cover_em`. The powerset
+construction takes `∀ P : Prop, P \/ ~ P` as an argument. Its closed
+assumption report does not make excluded middle a theorem; the converse
+extracts excluded middle from the complement-cover law at an inhabited
+carrier.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

@@ -294,6 +294,7 @@ Instance/Adj/Forgetful.v
 Instance/Adj/Bicategory.v
 Instance/Adjoints.v
 Instance/CMon.v
+Instance/Bool.v
 Instance/CMon/Biproduct.v
 Instance/CMon/Grothendieck.v
 Instance/CMon/Coproduct.v
@@ -577,6 +578,7 @@ Instance/Sets/Generator.v
 Instance/Sets/Cogenerator.v
 Instance/Sets/SubobjectLattice.v
 Instance/Powerset.v
+Instance/Powerset/BooleanAlgebra.v
 Instance/Powerset/Subobject.v
 Instance/Powerset/Quantifier.v
 Instance/Powerset/WellPowered.v
@@ -848,6 +850,9 @@ Instance/Variety/GroupComparison.v
 Structure/Monoid.v
 Structure/Ring.v
 Structure/Lattice.v
+Structure/Lattice/Order.v
+Structure/Lattice/Lift.v
+Structure/BooleanAlgebra.v
 Structure/Monoidal.v
 Structure/Monoidal/Balanced.v
 Structure/Monoidal/Braided.v
@@ -1133,6 +1138,7 @@ Test/ProbeCatPullback337.v
 Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
 Test/ProbeRingLattice340.v
+Test/ProbeBoolean653.v
 Test/ProbeGroupRepr341.v
 Test/ProbeFreeRing400.v
 Test/ProbeUniversalArrows312.v
