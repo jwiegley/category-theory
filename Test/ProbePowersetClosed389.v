@@ -143,4 +143,12 @@ Proof.
   split; [apply (proj1 (two_product_exists q q O)); reflexivity|].
   intro h; discriminate (proj2 (two_product_exists q r O) h).
 Qed.
+
+(** Fix the comprehension at [q], which holds at zero, but restrict the
+    empty predicate [r]. Restricting [q] instead would contain zero. *)
+Example p389_quantified_product_operand :
+  ~ subset_exists_restrict (two_truth_set q) (two_truth_set r) O.
+Proof.
+  intro h; refine (h False _). intros [[x qx] [rx _]]. discriminate rx.
+Qed.
 End InfiniteFamily.

@@ -10,7 +10,6 @@ Require Import Category.Instance.Proset.Closure.
 Require Import Category.Instance.Two.
 Require Import Category.Instance.Two.Monoidal.
 Require Import Category.Instance.Two.Closed.
-Require Import Category.Structure.Terminal.
 Require Import Category.Structure.Cartesian.
 Require Import Category.Structure.Terminal.
 Require Import Category.Structure.Cartesian.Closed.
