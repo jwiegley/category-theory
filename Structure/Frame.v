@@ -167,10 +167,14 @@ Definition complete_heyting_of_frame : HeytingAlgebra :=
      hey_transposition := frame_transposition |}.
 End Implication.
 
-Lemma hey_frame_implication (H : HeytingAlgebra) (J : LatticeJoins H) (a b : carrier H) :
-  frame_implication (frame_of_complete_heyting H J) a b ≈ hey_impl H a b.
+(** The two implications act on the same bounded lattice. The join index
+    [i] must contain the admissible factors, but need not dominate [q]. *)
+Lemma hey_frame_implication@{o p q i s t +} (H : HeytingAlgebra@{o p q})
+  (J : LatticeJoins@{s i t o p q} H) (a b : carrier H) :
+  hey_impl (complete_heyting_of_frame (frame_of_complete_heyting H J)) a b ≈ hey_impl H a b.
 Proof.
-  apply lattice_le_antisym.
-  - apply hey_curry, frame_implication_eval.
-  - apply (fst (frame_transposition _ _ _ _)), hey_eval.
+  pose (K := complete_heyting_of_frame (frame_of_complete_heyting H J)).
+  apply (lattice_le_antisym H).
+  - apply (hey_curry H). exact (hey_eval K a b).
+  - apply (hey_curry K). exact (hey_eval H a b).
 Qed.

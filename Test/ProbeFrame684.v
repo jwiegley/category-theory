@@ -137,3 +137,10 @@ Definition p684_converse_levels@{o p q i s t | o <= q, p <= q, o <= i, p <= i,
                                                i < s, i <= t, t <= s}
   {L : SetoidLattice@{o p q}} (F : Frame@{i s t o p q} L) : HeytingAlgebra@{o p q} :=
   complete_heyting_of_frame F.
+
+(** Joins indexed in [Set] suffice here even when the third lattice
+    universe is strictly larger. Use the comparison at the original formula. *)
+Example p684_comparison_levels@{q + | Set < q +} (H : HeytingAlgebra@{Set Set q})
+  (J : LatticeJoins@{q Set Set Set Set q} H) (a b : carrier H) :
+  frame_implication (frame_of_complete_heyting H J) a b ≈ hey_impl H a b :=
+  hey_frame_implication H J a b.
