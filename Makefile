@@ -4033,6 +4033,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions lattice_bot_meet.'; \
 	  echo 'Print Assumptions lattice_top_join.'; \
 	  echo 'Print Assumptions Sets_InternalLattice.'; \
+	  echo 'Require Category.Instance.Bool.'; \
+	  echo 'Require Category.Instance.Powerset.BooleanAlgebra.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.BooleanAlgebra.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.ba_disjoint_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Bool.Bool.'; \
+	  echo 'Print Assumptions Category.Instance.Bool.boolean_map_compl.'; \
+	  echo 'Print Assumptions Category.Instance.Bool.Two_Boolean.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.BooleanAlgebra.Powerset_Boolean.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.BooleanAlgebra.subset_complement_cover_em.'; \
 	  echo 'Print Assumptions nat_plus_not_distributive.'; \
 	  echo 'Print Assumptions bool_or_not_annihilating.'; \
 	  echo 'Print Assumptions bool_join_not_absorbing.'; \

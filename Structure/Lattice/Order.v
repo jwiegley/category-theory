@@ -1,0 +1,83 @@
+Require Import Category.Lib.
+Require Import Category.Instance.Sets.
+Require Import Category.Structure.Lattice.
+
+(** The order of a bounded setoid lattice.  Both descriptions of [x ≤ y]
+    below are equations in the given setoid: neither needs Leibniz equality
+    of elements, nor a second, independently specified order. *)
+Section LatticeOrder.
+Context (L : SetoidLattice).
+Local Infix "⊓" := (sl_meet L) (at level 40).
+Local Infix "⊔" := (sl_join L) (at level 50).
+
+Definition lattice_le (x y : carrier L) := x ⊓ y ≈ x.
+
+#[export] Instance lattice_le_respects : Proper (equiv ==> equiv ==> iffT) lattice_le.
+Proof.
+  intros x x' hx y y' hy; unfold lattice_le; split; intro h.
+  - rewrite <- hx, <- hy; exact h.
+  - rewrite hx, hy; exact h.
+Qed.
+
+Lemma lattice_le_join (x y : carrier L) : lattice_le x y ↔ x ⊔ y ≈ y.
+Proof.
+  unfold lattice_le; split; intro h.
+  - transitivity (y ⊔ (y ⊓ x)).
+    + rewrite (sl_meet_comm L y x), h; apply sl_join_comm.
+    + apply sl_absorb_join.
+  - transitivity (x ⊓ (x ⊔ y)).
+    + rewrite h; reflexivity.
+    + apply sl_absorb_meet.
+Qed.
+
+Lemma lattice_le_refl (x : carrier L) : lattice_le x x.
+Proof. apply sl_meet_idem. Qed.
+
+Lemma lattice_le_trans (x y z : carrier L) :
+  lattice_le x y → lattice_le y z → lattice_le x z.
+Proof.
+  unfold lattice_le; intros h k. transitivity ((x ⊓ y) ⊓ z).
+  - rewrite h; reflexivity.
+  - now rewrite sl_meet_assoc, k.
+Qed.
+
+Lemma lattice_le_antisym (x y : carrier L) :
+  lattice_le x y → lattice_le y x → x ≈ y.
+Proof.
+  intros h k; transitivity (x ⊓ y); [symmetry; exact h|].
+  rewrite sl_meet_comm; exact k.
+Qed.
+
+Lemma lattice_bot_le (x : carrier L) : lattice_le (sl_bot L) x.
+Proof. apply (snd (lattice_le_join _ _)), sl_join_bot_l. Qed.
+
+Lemma lattice_le_top (x : carrier L) : lattice_le x (sl_top L).
+Proof. apply sl_meet_top_r. Qed.
+
+Lemma lattice_le_meet (x y z : carrier L) :
+  lattice_le x (y ⊓ z) ↔ (lattice_le x y ∧ lattice_le x z).
+Proof.
+  split.
+  - intro h; split.
+    + eapply lattice_le_trans; [exact h|].
+      unfold lattice_le; rewrite (sl_meet_comm L (y ⊓ z) y), <- sl_meet_assoc,
+        sl_meet_idem; reflexivity.
+    + eapply lattice_le_trans; [exact h|].
+      unfold lattice_le; rewrite sl_meet_assoc, sl_meet_idem; reflexivity.
+  - intros [h k]; unfold lattice_le in *. now rewrite <- sl_meet_assoc, h.
+Qed.
+
+Lemma lattice_join_le (x y z : carrier L) :
+  lattice_le (x ⊔ y) z ↔ (lattice_le x z ∧ lattice_le y z).
+Proof.
+  split.
+  - intro h; split.
+    + eapply lattice_le_trans; [|exact h]; apply sl_absorb_meet.
+    + eapply lattice_le_trans; [|exact h].
+      unfold lattice_le; rewrite (sl_join_comm L x y); apply sl_absorb_meet.
+  - intros [h k]. apply (snd (lattice_le_join _ _)).
+    rewrite sl_join_assoc, (fst (lattice_le_join _ _) k).
+    exact (fst (lattice_le_join _ _) h).
+Qed.
+
+End LatticeOrder.
