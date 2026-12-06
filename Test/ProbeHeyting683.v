@@ -9,7 +9,6 @@ Require Import Category.Structure.Cartesian.
 Require Import Category.Structure.Cocartesian.
 Require Import Category.Structure.Cartesian.Closed.
 Require Import Category.Structure.Thin.
-Require Import Category.Structure.Thin.Closed.
 Require Import Category.Structure.Lattice.
 Require Import Category.Structure.BooleanAlgebra.
 Require Import Category.Structure.HeytingAlgebra.
@@ -130,3 +129,16 @@ Definition p683_discrete_at@{o p |} (A : Type@{o}) : Setoid@{o p} A :=
 
 Example p683_discrete_diagonal@{o |} (A : Type@{o}) :
   eq_Setoid_at@{o o} A = eq_Setoid@{o} A := eq_refl.
+
+(** Where the stdlib equality laws form, keep their computation on variable
+    proofs. Matching on the first equality instead of the second in
+    transitivity would preserve the diagonal above but break this conversion. *)
+Local Definition legacy_equality_laws@{o p} (A : Type@{o}) : @Equivalence@{o p} A (@eq A) :=
+  @Build_Equivalence@{o p} A (@eq A)
+    (@eq_Reflexive A) (@eq_Symmetric A) (@eq_Transitive A).
+
+Example p683_eq_laws_compatible@{o p} (A : Type@{o}) :
+  @Category.Lib.Setoid.eq_equivalence@{o p} A = legacy_equality_laws@{o p} A := eq_refl.
+
+Example p683_eq_setoid_compatible@{o} (A : Type@{o}) :
+  eq_Setoid@{o} A = Build_Setoid@{o o} A (@eq A) (legacy_equality_laws@{o o} A) := eq_refl.
