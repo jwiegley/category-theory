@@ -2589,6 +2589,14 @@ excluded middle as an explicit argument to compare implication with
 complement followed by union; neither the powerset exponential nor the
 two-valued predicate example requires that argument.
 
+For the powerset adjunctions of Mac Lane §IV.5, the same gate checks
+`powerset_join_adjunction`, `powerset_meet_adjunction`,
+`powerset_relative_adjunction` and `powerset_one_connectives` without any
+membership decision. `subset_impl_complement_union`, `powerset_material_iso`
+and `powerset_implication_adjunction` take only `∀ x, Q x ∨ ¬Q x` for the
+fixed subset `Q`; `powerset_implication_decides` derives this disjunction
+from the stated material adjunction. No global excluded middle is used.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not
