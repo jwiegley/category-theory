@@ -98,3 +98,16 @@ Proof.
   - apply (fst (powerset_lattice_le _ _)), (snd (ba_disjoint_iff P S T)); exact h.
 Qed.
 End Flip.
+
+(** Category composition and units must also work when the three object
+    universes are strictly different. *)
+Section SeparateLevels.
+Universes o p q.
+Constraint o < p.
+Constraint p < q.
+Context (A B C : BooleanAlgebra@{o p q}).
+
+Example p653_separate_universes (f : BooleanHom A B) (g : BooleanHom B C) :
+  (g ∘[Bool] f) ∘[Bool] id{Bool} ≈ boolean_compose g f.
+Proof. exact (@id_right Bool A C (g ∘[Bool] f)). Qed.
+End SeparateLevels.

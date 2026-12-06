@@ -41,22 +41,26 @@ Qed.
 
 #[local] Obligation Tactic := idtac.
 
-#[export] Program Instance BooleanHom_Setoid {A B} : Setoid (BooleanHom A B) := {|
-  equiv := fun f g => boolean_map f ≈ boolean_map g
+(** Compare the maps pointwise, as for monotone maps in [Pos].  The
+    hom-setoid of [Sets] identifies the carrier and equivalence universes;
+    the pointwise relation itself needs no such identification. *)
+#[export] Program Instance BooleanHom_Setoid@{o p q +}
+  {A B : BooleanAlgebra@{o p q}} : Setoid@{p p} (BooleanHom A B) := {|
+  equiv := fun f g => ∀ x, boolean_map f x ≈ boolean_map g x
 |}.
 Next Obligation.
   intros A B; constructor.
-  - intro f; reflexivity.
-  - intros f g h; symmetry; exact h.
-  - intros f g k h j; transitivity (boolean_map g); assumption.
+  - intros f x; reflexivity.
+  - intros f g h x; symmetry; apply h.
+  - intros f g k h j x; transitivity (g x); [apply h|apply j].
 Qed.
 
-Definition boolean_id (A : BooleanAlgebra) : BooleanHom A A.
+Definition boolean_id@{o p q +} (A : BooleanAlgebra@{o p q}) : BooleanHom A A.
 Proof.
   unshelve refine {| boolean_map := setoid_morphism_id |}; intros; reflexivity.
 Defined.
 
-Definition boolean_compose {A B C : BooleanAlgebra} (g : BooleanHom B C)
+Definition boolean_compose@{o p q +} {A B C : BooleanAlgebra@{o p q}} (g : BooleanHom B C)
   (f : BooleanHom A B) : BooleanHom A C.
 Proof.
   unshelve refine {| boolean_map := setoid_morphism_compose (boolean_map g) (boolean_map f) |};
@@ -67,13 +71,15 @@ Proof.
   - rewrite (boolean_map_meet f); apply boolean_map_meet.
 Defined.
 
-Program Definition Bool : Category := {|
-  obj := BooleanAlgebra; hom := BooleanHom; homset := @BooleanHom_Setoid;
+(** Objects retain the carrier, equivalence and auxiliary lattice universes
+    of [BooleanAlgebra]; none of the three needs to equal another. *)
+Program Definition Bool@{o p q s +} : Category@{s p p} := {|
+  obj := BooleanAlgebra@{o p q}; hom := BooleanHom@{o p q}; homset := @BooleanHom_Setoid;
   id := @boolean_id; compose := @boolean_compose
 |}.
 Next Obligation.
-  intros A B C g g' hg f f' hf.
-  exact (setoid_morphism_compose_respects _ _ hg _ _ hf).
+  intros A B C g g' hg f f' hf x.
+  transitivity (g (f' x)); [apply (proper_morphism (boolean_map g)), hf|apply hg].
 Qed.
 Next Obligation. intros A B f x; reflexivity. Qed.
 Next Obligation. intros A B f x; reflexivity. Qed.
