@@ -61,14 +61,16 @@ Defined.
 
 Notation "f ≈ g" := (equiv f g) (at level 79) : category_theory_scope.
 
-(* Coq's [eq] is an equivalence relation; this is a universe-polymorphic
-   repackaging of the standard-library proofs so that the setoids below can be
-   built at an arbitrary universe level. *)
-Definition eq_equivalence@{t u} {A : Type@{t}} : @Equivalence@{t u} A (@eq A) :=
-  @Build_Equivalence@{t u} A
-    (@eq A) (@eq_Reflexive A)
-    (@eq_Symmetric A)
-    (@eq_Transitive A).
+(* Eliminate equality directly: the stdlib [eq_sym] and [eq_trans]
+   constrain the carrier to their global universes. Matching the second
+   proof in transitivity preserves conversion with [eq_trans]. *)
+Definition eq_equivalence@{t u |} {A : Type@{t}} : @Equivalence@{t u} A (@eq A).
+Proof.
+  constructor.
+  - intro x; reflexivity.
+  - intros x y []; reflexivity.
+  - intros x y z e []; exact e.
+Defined.
 
 (* A universe-polymorphic unit type. Used as the carrier of the terminal
    setoid (see Instance/One.v) where the polymorphism of the standard [unit]
@@ -80,10 +82,13 @@ Definition unit_setoid@{t u} : Setoid@{t u} poly_unit@{t} :=
   {| equiv := @eq poly_unit@{t}
    ; setoid_equiv := @eq_equivalence@{t u} poly_unit@{t} |}.
 
-(* The discrete setoid on [A]: equivalence is just Coq's `=`. This is the
-   tightest equivalence on a type and recovers ordinary (extensional) sets. *)
+(* The discrete setoid on [A]. Its carrier and relation levels are
+   independent; [eq_Setoid] retains the usual one-universe interface. *)
+Definition eq_Setoid_at@{t u |} (A : Type@{t}) : Setoid@{t u} A :=
+  {| equiv := @eq A; setoid_equiv := @eq_equivalence@{t u} A |}.
+
 Definition eq_Setoid@{u} (A : Type@{u}) : Setoid@{u u} A :=
-  Build_Setoid@{u _} A (λ f g, eq f g) eq_equivalence@{u u}.
+  eq_Setoid_at@{u u} A.
 
 (* The function setoid: two functions are equivalent when they agree
    pointwise up to the codomain's equivalence. This is extensional equality of

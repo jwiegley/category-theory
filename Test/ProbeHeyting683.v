@@ -122,3 +122,11 @@ Definition p683_skeletal_at@{o h e t | o <= t, h <= t, h < e}
 
 Definition p683_subtraction_at@{o p q e | o <= p, p <= q, p < e}
   (B : BooleanAlgebra@{o p q}) : CoHeytingSubtraction B := Boolean_subtraction@{o p q e} B.
+
+(** The skeletal converse uses the discrete object setoid without imposing
+    a carrier ceiling. The old one-universe spelling is its diagonal. *)
+Definition p683_discrete_at@{o p |} (A : Type@{o}) : Setoid@{o p} A :=
+  eq_Setoid_at A.
+
+Example p683_discrete_diagonal@{o |} (A : Type@{o}) :
+  eq_Setoid_at@{o o} A = eq_Setoid@{o} A := eq_refl.

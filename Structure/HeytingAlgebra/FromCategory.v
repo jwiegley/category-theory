@@ -81,13 +81,6 @@ Proof. split; [intros []; apply iso_id|apply anti]. Defined.
 
 Definition BiCCC_thin_HeytingAlgebra {C : Category} {T : @Terminal C}
   {I : @Initial C} {P : @Cartesian C} {J : @Cocartesian C} {E : @Closed C P}
-  (thin : Thin C) (anti : Skeletal C) : HeytingAlgebra.
-Proof.
-  (* Use identity elimination for the discrete object setoid.  The stdlib
-     symmetry and transitivity proofs in [eq_Setoid] cap the object level
-     at their global universes; [Skeletal C] has no such bound. *)
-  assert (laws : Equivalence (@eq (obj[C]))).
-  { constructor; [intro x; reflexivity|intros x y []; reflexivity|intros x y z [] f; exact f]. }
-  exact (@BiCCC_setoid_HeytingAlgebra C T I P J thin
-    {| equiv := @eq (obj[C]); setoid_equiv := laws |} (skeletal_object_equiv anti) E).
-Defined.
+  (thin : Thin C) (anti : Skeletal C) : HeytingAlgebra :=
+  @BiCCC_setoid_HeytingAlgebra C T I P J thin (eq_Setoid_at (obj[C]))
+    (skeletal_object_equiv anti) E.
