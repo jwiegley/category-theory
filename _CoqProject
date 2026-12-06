@@ -582,6 +582,7 @@ Instance/Powerset.v
 Instance/Powerset/BooleanAlgebra.v
 Instance/Powerset/Subobject.v
 Instance/Powerset/Quantifier.v
+Instance/Powerset/Closed.v
 Instance/Powerset/WellPowered.v
 Instance/InnerProduct/Galois.v
 Instance/Sets/Pointed.v
@@ -645,6 +646,8 @@ Instance/Top/Monadicity.v
 Instance/Top/Monadicity/TypeValued.v
 Instance/Two.v
 Instance/Two/Monoidal.v
+Instance/Two/Closed.v
+Instance/Two/Predicates.v
 Instance/Two/Discrete.v
 Instance/Vect/Free.v
 Instance/Vect/Tensor.v
@@ -856,6 +859,7 @@ Structure/Lattice/Order.v
 Structure/Lattice/Category.v
 Structure/Lattice/Lift.v
 Structure/BooleanAlgebra.v
+Structure/BooleanAlgebra/Closed.v
 Structure/HeytingAlgebra.v
 Structure/HeytingAlgebra/Category.v
 Structure/HeytingAlgebra/FromCategory.v
@@ -1147,6 +1151,7 @@ Test/ProbeFunTerminal339.v
 Test/ProbeRingLattice340.v
 Test/ProbeBoolean653.v
 Test/ProbeHeyting683.v
+Test/ProbePowersetClosed389.v
 Test/ProbeGroupRepr341.v
 Test/ProbeFreeRing400.v
 Test/ProbeUniversalArrows312.v

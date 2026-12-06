@@ -2581,6 +2581,14 @@ The converse bridge uses object antisymmetry; `hey_not_involutive`
 takes double-negation elimination as an argument. Neither that principle
 nor propositional extensionality is assumed for `Props_Heyting`.
 
+For Mac Lane §IV.6 Exercise 1, `make print-assumptions` checks
+`Boolean_Closed`, `Powerset_Closed`, `Two_Closed`, `Two_predicates_Closed`,
+the Boolean evaluation and transposes, and the quantifier derivation and
+truth-set comparisons. `powerset_boolean_impl` takes propositional
+excluded middle as an explicit argument to compare implication with
+complement followed by union; neither the powerset exponential nor the
+two-valued predicate example requires that argument.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

@@ -4069,6 +4069,26 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_join_adj.'; \
 	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_impl_adj.'; \
 	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_modus_ponens_at.'; \
+	  echo 'Require Category.Instance.Two.Predicates.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.boolean_eval.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.boolean_curry.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.boolean_uncurry.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.Boolean_Heyting.'; \
+	  echo 'Print Assumptions Category.Structure.BooleanAlgebra.Closed.Boolean_Closed.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.subset_quantifier_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.subset_meet_exists.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.subset_impl_at.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.subset_impl_curry.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.subset_impl_uncurry.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.Powerset_Closed.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.powerset_boolean_impl.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Closed.two_transposition.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Closed.Two_Closed.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Predicates.Two_predicates_Closed.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_truth_set_order.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_truth_top.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_product_exists.'; \
+	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_exponent_forall.'; \
 	  echo 'Print Assumptions nat_plus_not_distributive.'; \
 	  echo 'Print Assumptions bool_or_not_annihilating.'; \
 	  echo 'Print Assumptions bool_join_not_absorbing.'; \
