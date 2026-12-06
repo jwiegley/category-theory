@@ -329,6 +329,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Instance.FinSet.Skeleton.'; \
 	  echo 'Require Import Category.Structure.Cartesian.Closed.Adjunction.'; \
 	  echo 'Require Import Category.Instance.Sets.Cartesian.Closed.Adjunction.'; \
+	  echo 'Require Category.Structure.Cartesian.Closed.Points.'; \
 	  echo 'Require Import Category.Instance.Proset.Transform.'; \
 	  echo 'Require Import Category.Instance.Sets.Pointed.'; \
 	  echo 'Require Import Category.Instance.Sets.Pointed.Part.'; \
@@ -2159,6 +2160,16 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions eval_natural.'; \
 	  echo 'Print Assumptions Curry_Adjunction.'; \
 	  echo 'Print Assumptions Curry_Representable.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.exp_unit.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Adjunction.curry_eval_fmap.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Adjunction.curry_via_unit.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Points.exp_global_points.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Points.exp_global_points_to.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Points.exp_global_points_from.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Points.exp_global_points_apply.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Points.exp_global_points_square.'; \
+	  echo 'Print Assumptions Category.Structure.Cartesian.Closed.Points.exp_global_points_natural.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Cartesian.Closed.Adjunction.Sets_exp_unit_apply.'; \
 	  echo 'Print Assumptions Sets_prod_preserves_colimits.'; \
 	  echo 'Print Assumptions proset_transform_iff.'; \
 	  echo 'Print Assumptions proset_transform_unique.'; \

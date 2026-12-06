@@ -770,6 +770,7 @@ Structure/Cartesian/Closed.v
 Structure/Cartesian/Closed/Adjunction.v
 Structure/Cartesian/Closed/Composition.v
 Structure/Cartesian/Closed/Natural.v
+Structure/Cartesian/Closed/Points.v
 Structure/Cartesian/Closed/Product.v
 Structure/Cartesian/Product.v
 Structure/Closed.v
@@ -1151,6 +1152,7 @@ Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
 Test/ProbeRingLattice340.v
 Test/ProbeBoolean653.v
+Test/ProbeExponentialUnit682.v
 Test/ProbeHeyting683.v
 Test/ProbePowersetClosed389.v
 Test/ProbePowersetBoolean383.v
