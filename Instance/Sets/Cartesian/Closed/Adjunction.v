@@ -116,6 +116,12 @@ Lemma Sets_uncurry_apply
   g (fst p) (snd p) ≈ uncurry g p.
 Proof. reflexivity. Qed.
 
+(* Awodey's computation of the unit: fixing a leaves the pairing map
+   b ↦ (a,b). The comparison uses the product setoid of the given objects. *)
+Lemma Sets_exp_unit_apply (x y : Sets) (a : carrier x) (b : carrier y) :
+  @equiv _ (is_setoid (x × y)) (@exp_unit Sets _ _ x y a b) (a, b).
+Proof. reflexivity. Qed.
+
 (** ** A concrete witness: addition on the natural numbers *)
 
 (* The natural numbers as a setoid, with ≈ taken to be Leibniz equality on

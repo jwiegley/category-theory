@@ -31,23 +31,23 @@ Context `{@Cartesian C}.
 
        Hom(x × y, z) ≅ Hom(x, z^y)         ([exp_iso])
 
-   natural in x, y and z, expressing (- × y) ⊣ (- ^ y). Currying is the
-   left-to-right direction, uncurrying its inverse, and eval is the image of
-   the identity on z^y (the counit of the adjunction). CCCs are the
+   natural in x and z for fixed y. The class below does not assume that
+   naturality: it gives the pointwise isomorphisms and a separate beta law,
+   from which the substitution laws and the adjunction follow. Currying is
+   the left-to-right direction, uncurrying its inverse, and eval is the
+   uncurrying of the identity on z^y (the counit). CCCs are the
    categorical semantics of the simply-typed lambda calculus.
 
    Note on argument order: [exponent_obj x y] is displayed as y ^ x, so the
-   exponential z^y is [exponent_obj y z] and z^y × y ~> z is the hom of the
-   left adjoint applied to z. *)
+   exponential z^y is [exponent_obj y z]. *)
 
 Class Closed := {
   exponent_obj : obj → obj → obj    (* internal hom; y ^ x = exponent_obj x y *)
     where "y ^ x" := (exponent_obj x y);
 
-  (* The product-exponential adjunction (- × y) ⊣ (- ^ y), as the natural
-     isomorphism Hom(x × y, z) ≅ Hom(x, z^y).  This is the exponential UMP
-     in packaged form: the iso bundles existence and uniqueness of the
-     transpose, and naturality recovers the substitution laws below. *)
+  (* Pointwise isomorphism of hom-setoids. Its inverse laws make currying
+     and uncurrying mutually inverse; [ump_exponents'] separately relates
+     them to evaluation and the action of product on arrows. *)
   exp_iso {x y z} : x × y ~> z ≊ x ~> z^y;
 
   curry'   {x y z} : x × y ~> z → x ~> z^y := to (@exp_iso x y z);    (* transpose: x×y~>z to x~>z^y *)
@@ -74,6 +74,10 @@ Arguments uncurry' {_ _ _ _} /.
 
 Definition eval {x y} : y^x × x ~> y := uncurry id.
 Arguments eval' {_ _ _} /.
+
+(* Awodey §6.2: the dual of evaluation is the transpose of the identity
+   on the product, the unit at x of (- × y) ⊣ (-)^y. *)
+Definition exp_unit {x y : C} : x ~> (x × y)^y := curry id.
 
 Definition ump_exponents {x y z} (f : x × y ~> z) :
   eval ∘ first (curry f) ≈ f := @ump_exponents' _ x y z f.

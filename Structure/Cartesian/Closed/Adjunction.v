@@ -251,6 +251,17 @@ Corollary curry_adj_unit {x : C} :
   @unit _ _ _ _ Curry_Adjunction x ≈ curry id.
 Proof. reflexivity. Qed.
 
+(* The direct definition of [Exp_Functor] makes this rewrite convertible;
+   callers need only the equation of arrows. *)
+Lemma curry_eval_fmap {x y : C} (f : x ~> y) :
+  curry (f ∘ eval) ≈ fmap[Exp_Functor] f.
+Proof. reflexivity. Qed.
+
+(* Awodey §6.2, pp. 135–136: every transpose factors through the unit. *)
+Corollary curry_via_unit {x y : C} (f : x × S ~> y) :
+  curry f ≈ fmap[Exp_Functor] f ∘ exp_unit.
+Proof. exact (@to_adj_unit _ _ _ _ Curry_Adjunction x y f). Qed.
+
 (* The transposes of the adjunction are [curry] and [uncurry] on the nose:
    ⌊-⌋ = to adj is currying and ⌈-⌉ = from adj is uncurrying. Stated with ≈
    between arrows of C, as required; both hold by [reflexivity] because

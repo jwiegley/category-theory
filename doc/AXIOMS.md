@@ -644,6 +644,15 @@ either file:
   `Curry_Representable` (`Structure/Cartesian/Closed/Adjunction.v`) —
   the currying adjunction `(− × S) ⊣ (−)^S` with `eval` as counit, and
   the representation of `C(− × S, B)` by `B^S`
+- `exp_unit` (`Structure/Cartesian/Closed.v`), `curry_eval_fmap` and
+  `curry_via_unit` (`Structure/Cartesian/Closed/Adjunction.v`), and
+  `Sets_exp_unit_apply` (`Instance/Sets/Cartesian/Closed/Adjunction.v`) —
+  the transpose of the identity on a product, the factorization of any
+  transpose through it, and its value as an ordered pair in `Sets`
+- `exp_global_points`, `exp_global_points_to`, `exp_global_points_from`,
+  `exp_global_points_apply`, `exp_global_points_square` and
+  `exp_global_points_natural` (`Structure/Cartesian/Closed/Points.v`) —
+  arrows as global points of an exponential, naturally in both objects
 - `Conjugate`, `conjugate_characterizations` and `conjugate_bijection`
   (`Adjunction/Conjugate.v`) — Mac Lane §IV.7 conjugate natural
   transformations: the hom-set square, its four equivalent
