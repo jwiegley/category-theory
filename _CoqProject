@@ -583,6 +583,7 @@ Instance/Powerset/BooleanAlgebra.v
 Instance/Powerset/Subobject.v
 Instance/Powerset/Quantifier.v
 Instance/Powerset/Closed.v
+Instance/Powerset/Boolean.v
 Instance/Powerset/WellPowered.v
 Instance/InnerProduct/Galois.v
 Instance/Sets/Pointed.v
@@ -1152,6 +1153,7 @@ Test/ProbeRingLattice340.v
 Test/ProbeBoolean653.v
 Test/ProbeHeyting683.v
 Test/ProbePowersetClosed389.v
+Test/ProbePowersetBoolean383.v
 Test/ProbeGroupRepr341.v
 Test/ProbeFreeRing400.v
 Test/ProbeUniversalArrows312.v

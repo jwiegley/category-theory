@@ -78,14 +78,18 @@ Definition Powerset_Closed : @Closed (Subsets X) (@Subsets_Cartesian X) :=
   thin_closed_of_transposition (P := @Subsets_Cartesian X) (Subsets_thin X) subset_impl
     (fun p q r => subset_impl_curry q p r) (fun p q r => subset_impl_uncurry q p r).
 
-(** The Boolean expression is available for a full powerset under the same
-    explicit excluded-middle hypothesis as its Boolean-algebra structure.
-    The exponential above does not need it. *)
-Lemma powerset_boolean_impl (em : ∀ p : Prop, p \/ ~ p) (Q R : Subset) :
-  subset_impl Q R ≈ boolean_impl (@Powerset_Boolean X em) Q R.
+(** Only membership in the antecedent [Q] needs to be decided to
+    express implication as a union. The full Boolean algebra supplies
+    this decision for every [Q] from propositional excluded middle. *)
+Lemma subset_impl_complement_union (Q : Subset) (decQ : ∀ x, Q x \/ ~ Q x)
+  (R : Subset) : subset_impl Q R ≈ subset_join (subset_complement Q) R.
 Proof.
   intro x; change (subset_impl Q R x <-> subset_join (subset_complement Q) R x).
   rewrite subset_impl_at, subset_join_at. change ((Q x -> R x) <-> ~ Q x \/ R x).
-  destruct (em (Q x)); tauto.
+  destruct (decQ x); tauto.
 Qed.
+
+Lemma powerset_boolean_impl (em : ∀ p : Prop, p \/ ~ p) (Q R : Subset) :
+  subset_impl Q R ≈ boolean_impl (@Powerset_Boolean X em) Q R.
+Proof. exact (subset_impl_complement_union Q (fun x => em (Q x)) R). Qed.
 End PowersetClosure.

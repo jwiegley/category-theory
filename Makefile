@@ -4089,6 +4089,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_truth_top.'; \
 	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_product_exists.'; \
 	  echo 'Print Assumptions Category.Instance.Two.Predicates.two_exponent_forall.'; \
+	  echo 'Require Category.Instance.Powerset.Boolean.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Closed.subset_impl_complement_union.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_join_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_meet_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_relative_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_material_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_decides.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
 	  echo 'Print Assumptions nat_plus_not_distributive.'; \
 	  echo 'Print Assumptions bool_or_not_annihilating.'; \
 	  echo 'Print Assumptions bool_join_not_absorbing.'; \
