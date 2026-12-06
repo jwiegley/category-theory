@@ -2572,6 +2572,15 @@ assumption report does not make excluded middle a theorem; the converse
 extracts excluded middle from the complement-cover law at an inhabited
 carrier.
 
+For Awodey's Heyting algebras (§6.3, §9.4 and Chapter 9 Exercise 7),
+`make print-assumptions` checks the algebra, its negation and
+distributivity laws, `thin_closed_of_transposition`, the two directions
+of the categorical correspondence, the propositional model and its
+adjunctions, `left_adjoint_to_meet_iff_top` and `Boolean_subtraction`.
+The converse bridge uses object antisymmetry; `hey_not_involutive`
+takes double-negation elimination as an argument. Neither that principle
+nor propositional extensionality is assumed for `Props_Heyting`.
+
 Expected output: "Closed under the global context" for each, except
 `ZX_Cat`, which lists the 3 `Phase` parameters above.  This is the
 assumption set of these specific headline definitions only — it is not

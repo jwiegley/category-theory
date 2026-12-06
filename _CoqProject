@@ -491,6 +491,7 @@ Instance/Poset.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
+Instance/Props/Heyting.v
 Instance/Props/Modal.v
 Instance/Proset.v
 Instance/Proset/Monotone.v
@@ -784,6 +785,7 @@ Structure/Cone/Natural/Transformation.v
 Structure/Constant.v
 Structure/Discrete.v
 Structure/Thin.v
+Structure/Thin/Closed.v
 Structure/Thin/Monad.v
 Structure/Distributive.v
 Structure/End.v
@@ -851,8 +853,13 @@ Structure/Monoid.v
 Structure/Ring.v
 Structure/Lattice.v
 Structure/Lattice/Order.v
+Structure/Lattice/Category.v
 Structure/Lattice/Lift.v
 Structure/BooleanAlgebra.v
+Structure/HeytingAlgebra.v
+Structure/HeytingAlgebra/Category.v
+Structure/HeytingAlgebra/FromCategory.v
+Structure/HeytingAlgebra/Subtraction.v
 Structure/Monoidal.v
 Structure/Monoidal/Balanced.v
 Structure/Monoidal/Braided.v
@@ -1139,6 +1146,7 @@ Test/ProbeCatCoproduct338.v
 Test/ProbeFunTerminal339.v
 Test/ProbeRingLattice340.v
 Test/ProbeBoolean653.v
+Test/ProbeHeyting683.v
 Test/ProbeGroupRepr341.v
 Test/ProbeFreeRing400.v
 Test/ProbeUniversalArrows312.v
