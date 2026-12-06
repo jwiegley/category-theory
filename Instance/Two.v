@@ -85,7 +85,9 @@ Generalizable All Variables.
    canonical interval object of Cat, the 1-simplex, the 1-globe, and the
    first oriental, so that a natural transformation between two functors
    from C to D is a functor from C ∏ [_2] to D, a directed homotopy (nLab,
-   "walking morphism").  And it underlies a decategorified logic: thin
+   "walking morphism").  Its cartesian closure is [Two_Closed] in
+   Instance/Two/Closed.v: the exponential of [b] by [a] is [¬a ∨ b],
+   with evaluation and currying for the existing meet. More generally, thin
    categories are exactly those enriched over the Boolean algebra [_2] as a
    cartesian monoidal category, a Heyting algebra is a skeletal thin
    finitely-cocomplete cartesian-closed category, and a Boolean algebra a

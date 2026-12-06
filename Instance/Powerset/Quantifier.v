@@ -419,14 +419,14 @@ Generalizable All Variables.
          [∃] is the library's Type-valued [sigT] and each sigma binds the
          functor once.
 
-    (E)  RIEHL 4.1.9 AND EXERCISE 4.1.ii.  In this tree a predicate on X
-         IS an element of [Powerset_Prop_obj X]: [predicates_are_subsets]
-         and [pointwise_is_subset_le] record both readings at [eq_refl],
-         so Riehl's [Omega^X] under the pointwise order is [Subsets X] on
-         the nose and her Exercise 4.1.ii is DEFINITIONAL here.  No
-         functor category [[X, Omega]] is formed and none could be: X is
-         a setoid, not a category, and a discrete category on its carrier
-         would discard [≈].  That is the honest reading, not a shortcut.
+    (E)  RIEHL 4.1.9 AND EXERCISE 4.1.ii.  For respectful Prop-valued
+         predicates, the objects and pointwise order are definitionally
+         those of [Subsets X]: see [predicates_are_subsets] and
+         [pointwise_is_subset_le].  An earlier description identified
+         these with Riehl's two-valued predicates on the nose.  That is
+         not what the equalities say: [Powerset_Prop_truth] has carrier
+         [Prop], not [TwoObj].  For a discrete index type, see
+         Instance/Two/Predicates.v for the comparison by truth sets.
 
          The triple over the unique map [X -> 1] is
          [Delta_X := InverseImage (quant_bang X)], [exists_X], [forall_X]
@@ -1199,8 +1199,9 @@ End BeckChevalley.
 (* ------------------------------------------------------------------------ *)
 (** ** (E) Riehl 4.1.9, and Exercise 4.1.ii *)
 
-(* A predicate on X in Riehl's sense IS an element of the power set here.
-   Both readings are equalities of TYPES and of [Prop]s. *)
+(* A subset is a respectful Prop-valued predicate and inclusion is
+   pointwise implication.  Neither equality assigns a characteristic
+   function into the walking arrow to an arbitrary subset. *)
 Example predicates_are_subsets@{o} (X : SetoidObject@{o o}) :
   carrier (Powerset_Prop_obj@{o} X)
     = SetoidMorphism@{o o} X Powerset_Prop_truth@{o} := eq_refl.
