@@ -18,10 +18,14 @@ Generalizable All Variables.
 
    Objects are propositions (`Prop`) and a morphism P ~> Q is an implication,
    i.e. a proof of `P → Q` (`Basics.impl`). Since every hom-setoid is made
-   trivial (`equiv f g := True`), this is a thin / posetal category: at most
+   trivial (`equiv f g := True`), this category is thin: at most
    one arrow between any two objects, so P ~> Q is inhabited exactly when
    P entails Q. That makes Props the preorder of propositions ordered by
-   implication.
+   implication.  Thinness identifies parallel proofs, not objects.  Mutual
+   entailment gives [P <-> Q], not [P = Q] without propositional
+   extensionality.  Instance/Props/Heyting.v uses the former as object
+   equivalence: [Props_Heyting] is then a [HeytingAlgebra] with the same
+   connectives.  With Leibniz equality no such antisymmetry is assumed.
 
    Equipped with the logical connectives below it is a bicartesian closed
    thin category — a Heyting prealgebra — modelling intuitionistic

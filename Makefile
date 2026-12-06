@@ -4042,6 +4042,33 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Bool.Two_Boolean.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.BooleanAlgebra.Powerset_Boolean.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.BooleanAlgebra.subset_complement_cover_em.'; \
+	  echo 'Require Category.Structure.HeytingAlgebra.Category.'; \
+	  echo 'Require Category.Structure.HeytingAlgebra.Subtraction.'; \
+	  echo 'Require Category.Instance.Props.Heyting.'; \
+	  echo 'Print Assumptions Category.Structure.Thin.Closed.thin_closed_of_transposition.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Category.LatticeCategory.'; \
+	  echo 'Print Assumptions Category.Structure.Lattice.Category.lattice_object_equiv_iso.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.HeytingAlgebra.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.hey_distrib.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.hey_not_not.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.hey_meet_not.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.hey_not_antitone.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.hey_contrapose.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.hey_not_involutive.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.Category.HeytingAlgebra_BiCCC.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.FromCategory.thin_lattice_order_hom.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.FromCategory.BiCCC_setoid_HeytingAlgebra.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.FromCategory.BiCCC_thin_HeytingAlgebra.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.Subtraction.left_adjoint_to_meet_iff_top.'; \
+	  echo 'Print Assumptions Category.Structure.HeytingAlgebra.Subtraction.Boolean_subtraction.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.Props_Heyting.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_skeletal_iff_propext.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_top_adj.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_bottom_adj.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_meet_adj.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_join_adj.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_impl_adj.'; \
+	  echo 'Print Assumptions Category.Instance.Props.Heyting.props_modus_ponens_at.'; \
 	  echo 'Print Assumptions nat_plus_not_distributive.'; \
 	  echo 'Print Assumptions bool_or_not_annihilating.'; \
 	  echo 'Print Assumptions bool_join_not_absorbing.'; \

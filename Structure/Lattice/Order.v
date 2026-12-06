@@ -85,4 +85,38 @@ Proof.
     apply le_of_join. now rewrite sl_join_assoc, (join_y k), (join_x h).
 Qed.
 
+(** The arrows of the binary product and coproduct in the order. *)
+Lemma lattice_meet_l (x y : carrier L) : lattice_le (x ⊓ y) x.
+Proof.
+  destruct (lattice_le_meet (x ⊓ y) x y) as [bounds _].
+  now destruct (bounds (lattice_le_refl _)).
+Qed.
+
+Lemma lattice_meet_r (x y : carrier L) : lattice_le (x ⊓ y) y.
+Proof.
+  destruct (lattice_le_meet (x ⊓ y) x y) as [bounds _].
+  now destruct (bounds (lattice_le_refl _)).
+Qed.
+
+Lemma lattice_pair (x y z : carrier L) :
+  lattice_le x y → lattice_le x z → lattice_le x (y ⊓ z).
+Proof.
+  intros h k; destruct (lattice_le_meet x y z) as [_ pair]; exact (pair (h,k)).
+Qed.
+
+Lemma lattice_join_l (x y : carrier L) : lattice_le x (x ⊔ y).
+Proof. apply sl_absorb_meet. Qed.
+
+Lemma lattice_join_r (x y : carrier L) : lattice_le y (x ⊔ y).
+Proof. unfold lattice_le; rewrite sl_join_comm; apply sl_absorb_meet. Qed.
+
+Lemma lattice_merge (x y z : carrier L) :
+  lattice_le x z → lattice_le y z → lattice_le (x ⊔ y) z.
+Proof.
+  intros h k; destruct (lattice_join_le x y z) as [_ merge]; exact (merge (h,k)).
+Qed.
+
+Lemma lattice_le_of_equiv (x y : carrier L) : x ≈ y → lattice_le x y.
+Proof. intro e; unfold lattice_le; rewrite e; apply sl_meet_idem. Qed.
+
 End LatticeOrder.
