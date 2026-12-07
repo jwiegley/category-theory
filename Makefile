@@ -4132,6 +4132,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
 	  echo 'Require Category.Instance.Powerset.Heyting.'; \
 	  echo 'Require Category.Instance.Top.Opens.'; \
+	  echo 'Require Category.Instance.Top.Opens.Adjunction.'; \
 	  echo 'Require Category.Instance.Top.Opens.RealLine.'; \
 	  echo 'Require Category.Instance.Top.Opens.Counterexamples.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_joins.'; \
@@ -4151,6 +4152,17 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_impl_eq.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_neg_is_interior_complement.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_bounds.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.Opens_Subcategory.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.POpens.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.Opens_Inclusion.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.interior.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.opens_interior_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.Opens_Interior_Adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.Opens_Coreflective.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.interior_counit.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.opens_interior_comonad.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.opens_interior_idempotent.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.interior_twice.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_neg_lower.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_neg_interval.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_meet_ray_interval.'; \
