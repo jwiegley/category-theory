@@ -70,7 +70,8 @@ Example p727_strict_counit :
 Proof.
   split; [reflexivity|intro h].
   pose proof (open_is_open (interior PTwoIndisc true_sub) true false h) as hf.
-  discriminate (interior_counit PTwoIndisc true_sub false hf).
+  pose proof (interior_counit PTwoIndisc true_sub false hf) as H.
+  change (false = true :> bool) in H. discriminate H.
 Qed.
 
 Example p727_no_reverse_adjunction :
