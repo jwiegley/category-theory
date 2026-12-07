@@ -645,6 +645,7 @@ Instance/Top/Components.v
 Instance/Top/Components/Paths.v
 Instance/Top/Interior.v
 Instance/Top/Opens.v
+Instance/Top/Opens/Adjunction.v
 Instance/Top/Opens/RealLine.v
 Instance/Top/Opens/Counterexamples.v
 Instance/Top/Opens/Classical.v
@@ -1163,6 +1164,7 @@ Test/ProbeExponentialUnit682.v
 Test/ProbeHeyting683.v
 Test/ProbeFrame684.v
 Test/ProbeOpens685.v
+Test/ProbeInterior727.v
 Test/ProbePowersetClosed389.v
 Test/ProbePowersetBoolean383.v
 Test/ProbeGroupRepr341.v

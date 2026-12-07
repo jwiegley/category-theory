@@ -2615,6 +2615,11 @@ on these reals. `Print Assumptions` on that lemma reports exactly
 `ClassicalDedekindReals.sig_forall_dec`; it is **not** in the closed
 gate and is not used by the counterexamples.
 
+For Awodey §9.4, Example 9.11 (#727), the gate checks the inclusion
+of opens, its right adjoint `interior`, their adjunction and coreflection,
+and the induced comonad with its counit and idempotence. These use
+the union of open subsets, without decidability of membership.
+
 For Mac Lane §IV.6 Exercise 1, `make print-assumptions` checks
 `Boolean_Closed`, `Powerset_Closed`, `Two_Closed`, `Two_predicates_Closed`,
 the Boolean evaluation and transposes, and the quantifier derivation and
