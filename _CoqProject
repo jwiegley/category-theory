@@ -584,6 +584,7 @@ Instance/Powerset/Subobject.v
 Instance/Powerset/Quantifier.v
 Instance/Powerset/Closed.v
 Instance/Powerset/Boolean.v
+Instance/Powerset/Heyting.v
 Instance/Powerset/WellPowered.v
 Instance/InnerProduct/Galois.v
 Instance/Sets/Pointed.v
@@ -643,6 +644,10 @@ Instance/Top/Solenoid/Presentations.v
 Instance/Top/Components.v
 Instance/Top/Components/Paths.v
 Instance/Top/Interior.v
+Instance/Top/Opens.v
+Instance/Top/Opens/RealLine.v
+Instance/Top/Opens/Counterexamples.v
+Instance/Top/Opens/Classical.v
 Instance/Top/Monadicity.v
 Instance/Top/Monadicity/TypeValued.v
 Instance/Two.v
@@ -1157,6 +1162,7 @@ Test/ProbeBoolean653.v
 Test/ProbeExponentialUnit682.v
 Test/ProbeHeyting683.v
 Test/ProbeFrame684.v
+Test/ProbeOpens685.v
 Test/ProbePowersetClosed389.v
 Test/ProbePowersetBoolean383.v
 Test/ProbeGroupRepr341.v

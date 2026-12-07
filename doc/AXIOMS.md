@@ -1344,7 +1344,8 @@ classical `R` (`Print Libraries`); so the ten development files of the
 stdlib-axioms section below that import the classical `R` stay ten,
 and three import the constructive reals only (that section's
 CORRECTION (#410); CORRECTION (#462): four, with
-`Instance/Top/Components/Paths.v`, the #462 paragraph below). Among the 336:
+`Instance/Top/Components/Paths.v`, the #462 paragraph below; for the subsequent
+#685 examples see the stdlib-axioms section). Among the 336:
 
 - `solenoid_limit` (the issue's pinned name: the limit in the
   Type-valued `Top`), `PTop_solenoid_limit` (the same limit over
@@ -1406,7 +1407,7 @@ Reals/Cauchy and the eighth Reals/Abstract/ConstructiveReals, none of
 the classical `R` (`Print Libraries`); so the ten development files of the
 stdlib-axioms section below that import the classical `R` stay ten,
 and four import the constructive reals only (that section's
-CORRECTION (#462)). Among the 256:
+CORRECTION (#462); six with #685, as recorded below). Among the 256:
 
 - `components_functor`, `components_left_adjoint_discrete` and
   `components_no_left_adjoint` (the issue's three names), with
@@ -2600,6 +2601,20 @@ constructed implication with its evaluation, transposition and comparison
 to the original implication. The computations use the supplied universal
 properties, not a choice principle.
 
+For the powerset and open-set frames (#685), `make print-assumptions`
+checks `Powerset_CompleteHeyting`, its comparison with `Powerset_Closed`,
+`Opens_Frame`, `Opens_Heyting`, the infimum and implication formulas,
+negation as interior of complement, and `opens_bounds`. The gate also
+checks the real-line calculations of Seven Sketches Example 7.58, the
+punctured-line failures of both Boolean laws, the absence of any lattice
+complement for that open, and Awodey's relative interval example.
+These results use the constructive Cauchy reals, not excluded middle.
+The separate `Instance/Top/Opens/Classical.v` lemma
+`punctured_is_complement` identifies `x < 0 ∨ 0 < x` with `¬ (x ≈ 0)`
+on these reals. `Print Assumptions` on that lemma reports exactly
+`ClassicalDedekindReals.sig_forall_dec`; it is **not** in the closed
+gate and is not used by the counterexamples.
+
 For Mac Lane §IV.6 Exercise 1, `make print-assumptions` checks
 `Boolean_Closed`, `Powerset_Closed`, `Two_Closed`, `Two_predicates_Closed`,
 the Boolean evaluation and transposes, and the quantifier derivation and
@@ -2767,7 +2782,13 @@ the global context".  Known live uses:
   (the #410 paragraph of [How to audit](#how-to-audit) above).
   CORRECTION (#462): that `rg` now returns fourteen, and the
   unrestricted form eighteen, `Test/ProbeComponents462.v` being the
-  fourth probe.
+  fourth probe. CORRECTION (#685): the old pattern misses the `Stdlib`
+  spelling. Counting registered files with a `Require` naming either
+  `Coq.Reals.` or `Stdlib.Reals.` gives seventeen development files
+  and five probes. `Instance/Top/Opens/RealLine.v` and `Counterexamples.v`
+  bring the constructive-only total to six; `Instance/Top/Opens/Classical.v`
+  also requires `ClassicalDedekindReals`, but not `Rdefinitions`.
+  The fifth probe is `Test/ProbeOpens685.v`.
   #462's `Instance/Top/Components/Paths.v` is the fourth file over the
   constructive Cauchy reals only, adding ConstructiveRcomplete, whose
   constants are closed as well (the #462 paragraph of
