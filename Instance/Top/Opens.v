@@ -38,7 +38,6 @@ Section OpenSubsets.
 Universe o.
 Context {X : PTop@{o}}.
 Local Abbreviation Subset := (carrier (Powerset_Prop_obj (pt_carrier X))).
-Local Abbreviation L := (@powerset_lattice (pt_carrier X)).
 
 Definition is_open_subset : carrier (Powerset_Prop_obj (Powerset_Prop_obj (pt_carrier X))).
 Proof.
@@ -108,6 +107,7 @@ Proof. apply subset_top_at. Qed.
 
 Definition opens_lattice : SetoidLattice.
 Proof using X.
+  pose (L := @powerset_lattice (pt_carrier X)).
   refine {| sl_setoid := POpenSets; sl_bot := open_bot; sl_join := open_join;
             sl_top := open_top; sl_meet := open_meet |}.
   - intros U U' h V V' k. exact (sl_join_respects L _ _ h _ _ k).
