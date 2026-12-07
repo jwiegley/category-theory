@@ -4130,6 +4130,46 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_decides.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
+	  echo 'Require Category.Instance.Powerset.Heyting.'; \
+	  echo 'Require Category.Instance.Top.Opens.'; \
+	  echo 'Require Category.Instance.Top.Opens.RealLine.'; \
+	  echo 'Require Category.Instance.Top.Opens.Counterexamples.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_joins.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.subset_meet_union.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.Powerset_Frame.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.Powerset_CompleteHeyting.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_inf_inter.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_frame_exponent.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_space_lift.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.POpenSets.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_lattice.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_order.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Opens_Frame.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Opens_Heyting.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_inf_interior.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_impl_at.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_impl_eq.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_neg_is_interior_complement.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_bounds.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_neg_lower.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_neg_interval.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_meet_ray_interval.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_join_ray_interval.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_ray_implies_interval.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_interval_implies_ray.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.example758_values.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.example758_five.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.example758_printed_value_false.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.punctured_neg.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.punctured_double_neg.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.punctured_in_double_neg.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.punctured_double_neg_not_le.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.punctured_join_neg_not_top.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.punctured_no_complement.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.opens_not_boolean.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.unit_interval_neg.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.unit_interval_double_neg.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Opens.Counterexamples.unit_interval_missing_endpoints.'; \
 	  echo 'Print Assumptions nat_plus_not_distributive.'; \
 	  echo 'Print Assumptions bool_or_not_annihilating.'; \
 	  echo 'Print Assumptions bool_join_not_absorbing.'; \
