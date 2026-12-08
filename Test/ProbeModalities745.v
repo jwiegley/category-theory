@@ -103,6 +103,18 @@ Check @particular_closed_point@{o h a}.
 Check @particular_separate@{o h a}.
 End ClosureHelperSizes.
 
+(** Complement and the two sample opens need only the universes of
+    [PInteriorCoalgebras]; classifying an open adds none. *)
+Section CoalgebraSizes.
+Universes o h a k.
+Check @pint_complement_obj@{o h a k}.
+Check @pcl_complement_obj@{o h a k}.
+Check @pint_complement@{o h a k}.
+Check @pcl_complement@{o h a k}.
+Check @particular_open_zero@{o h a k}.
+Check @particular_open_empty@{o h a k}.
+End CoalgebraSizes.
+
 Example p745_small_homs@{o a k + | Set < o +} (X : PTop@{o}) (em : ∀ P : Prop, P \/ ~ P) :
   PInteriorCoalgebras@{o Set a k} X ≅[Cat] (PClosureAlgebras@{o Set a} X)^op :=
   interior_closure_iso X em.

@@ -69,12 +69,13 @@ Universe k.
 Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a k} X).
 
 Definition particular_open_zero : Coalg :=
-  (singleton zero; snd (pint_coalgebra_iff_open X (singleton zero))
+  (singleton zero; snd (pint_coalgebra_iff_open@{o h h} X (singleton zero))
      (fun _ _ => proj2 (particular_singleton_at zero zero) eq_refl)).
 
 Definition particular_open_empty : Coalg :=
-  (subset_bot; snd (pint_coalgebra_iff_open X subset_bot)
-    (fun x b => False_ind _ (proj1 (@subset_bot_at (pt_carrier X) x) b))).
+  let empty := @subset_bot@{o h h} (pt_carrier X) in
+  (empty; snd (pint_coalgebra_iff_open@{o h h} X empty)
+    (fun x b => False_ind _ (proj1 (@subset_bot_at@{o h h} (pt_carrier X) x) b))).
 
 (** If U does not lie below V, it cannot omit 0: that would make it
     empty. Keeping this doubly negated avoids an appeal to excluded middle. *)
@@ -82,7 +83,7 @@ Lemma particular_noninclusion (U V : Coalg) (n : (U ~{Coalg}~> V) → False) :
   ~ ~ (`1 U zero).
 Proof.
   intro z. apply n. apply (pint_hom X). intros x hx. exfalso. apply z.
-  exact (fst (pint_coalgebra_iff_open X _) (`2 U) x hx).
+  exact (fst (pint_coalgebra_iff_open@{o h h} X _) (`2 U) x hx).
 Qed.
 
 Lemma particular_least (U : Coalg) (z : `1 U zero) : particular_open_zero ~{Coalg}~> U.
