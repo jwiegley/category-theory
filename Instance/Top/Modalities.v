@@ -15,11 +15,13 @@ Require Import Category.Instance.Top.Interior.
 
 (** * Complement exchanges interior coalgebras and closure algebras
 
-    Awodey, §10.4 and Exercise 10.6.8. Both structured categories use
-    inclusions in the same direction: a coalgebra arrow [U ⊆ V] induces
-    the algebra arrow [¬V ⊆ ¬U]. Thus the complement comparison is with
-    the *opposite* category of algebras, not a covariant isomorphism as
-    printed. [Modalities/Asymmetry.v] gives a space on which no covariant
+    Awodey §10.4 presents interior as a comonad and closure as a monad.
+    Exercise 10.6.8 asks for an isomorphism between their categories of
+    coalgebras and algebras. Both use inclusions in the same direction:
+    a coalgebra arrow [U ⊆ V] induces the algebra arrow [¬V ⊆ ¬U].
+    Thus the complement comparison is with the *opposite* category of
+    algebras, not a covariant isomorphism as printed in the exercise.
+    [Modalities/Asymmetry.v] gives a space on which no covariant
     isomorphism exists at all.
 
     We use the intersection-of-closed-supersets monad [pclosure_monad]
@@ -57,19 +59,21 @@ Qed.
 End SubsetComplement.
 
 Section Complement.
-Universes o h a k.
+Universes o h a.
 Context (X : PTop@{o}).
 Local Abbreviation PX := (Subsets@{o h} (pt_carrier X)).
-Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a k} X).
 Local Abbreviation Alg := (PClosureAlgebras@{o h a} X).
 
 (** Every inclusion between structured carriers is a homomorphism:
     the square commutes because parallel inclusions are equivalent. *)
-Definition pint_hom {U V : Coalg} (i : subset_le (`1 U) (`1 V)) :
-  U ~{Coalg}~> V := @Build_WCoalgebraHom PX _ (pinterior_comonad X) _ _ (`2 U) (`2 V) i I.
-
 Definition pcl_hom {C D : Alg} (i : subset_le (`1 C) (`1 D)) :
   C ~{Alg}~> D := @Build_TAlgebraHom PX _ (pclosure_monad X) _ _ (`2 C) (`2 D) i I.
+
+Universe k.
+Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a k} X).
+
+Definition pint_hom {U V : Coalg} (i : subset_le (`1 U) (`1 V)) :
+  U ~{Coalg}~> V := @Build_WCoalgebraHom PX _ (pinterior_comonad X) _ _ (`2 U) (`2 V) i I.
 
 Context (em : ∀ P : Prop, P \/ ~ P).
 

@@ -43,9 +43,8 @@ Proof.
 Qed.
 
 Section ThreePoints.
-Universes o h a k.
+Universes o h a.
 Local Abbreviation X := ParticularPoint3@{o}.
-Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a k} X).
 Local Abbreviation Alg := (PClosureAlgebras@{o h a} X).
 Local Abbreviation zero := (Fin.F1 : Fin.t 3).
 Local Abbreviation one := (Fin.FS Fin.F1 : Fin.t 3).
@@ -65,6 +64,9 @@ Proof.
   intro f. apply ne. symmetry. apply (proj1 (particular_singleton_at v u)).
   apply (t_alg_hom[f] u). apply particular_singleton_at; reflexivity.
 Qed.
+
+Universe k.
+Local Abbreviation Coalg := (PInteriorCoalgebras@{o h a k} X).
 
 Definition particular_open_zero : Coalg :=
   (singleton zero; snd (pint_coalgebra_iff_open X (singleton zero))

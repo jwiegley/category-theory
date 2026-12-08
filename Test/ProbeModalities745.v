@@ -95,6 +95,14 @@ Example p745_alg_roundtrip (C : Alg) (x : X) : ~ ~ `1 C x <-> `1 C x :=
   conj (t_alg_hom[from (`1 (iso_to_from e) C)] x) (t_alg_hom[to (`1 (iso_to_from e) C)] x).
 End Comparison.
 
+(** Closure-algebra helpers need only the three universes of [PClosureAlgebras]. *)
+Section ClosureHelperSizes.
+Universes o h a.
+Check @pcl_hom@{o h a}.
+Check @particular_closed_point@{o h a}.
+Check @particular_separate@{o h a}.
+End ClosureHelperSizes.
+
 Example p745_small_homs@{o a k + | Set < o +} (X : PTop@{o}) (em : ∀ P : Prop, P \/ ~ P) :
   PInteriorCoalgebras@{o Set a k} X ≅[Cat] (PClosureAlgebras@{o Set a} X)^op :=
   interior_closure_iso X em.
