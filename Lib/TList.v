@@ -52,7 +52,7 @@ Definition tlist {A : Type} (B : A → A → Type) (i j : A) := @tlist' A B j i.
 
 Derive Signature NoConfusion Subterm for tlist'.
 Next Obligation.
-  apply Transitive_Closure.wf_clos_trans.
+  apply WellFounded_trans_clos.
   intros a.
   destruct a as [? pr0].
   (* destruct a as [[] pr0]. *)
