@@ -4130,6 +4130,32 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_decides.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
+	  echo 'Require Category.Theory.Dinatural.MultiVariable.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.Dummy.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.DummyFirst.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.DummySecond.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.DummyBoth.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dummy_both_iff.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dummy_both_separate.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dummy_separate_both.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.Extranatural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.MultiNatural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.Extranatural_Setoid.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_slice.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_natural_product.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.transform_extra.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_transform.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.transform_extra_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_transform_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.transform_extra_roundtrip.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_transform_roundtrip.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dinatural_hom.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dinatural_extra.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_dinatural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dinatural_extra_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_dinatural_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.dinatural_extra_roundtrip.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.extra_dinatural_roundtrip.'; \
 	  echo 'Require Category.Structure.Wedge.Examples.'; \
 	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_integrand.'; \
 	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_cowedge.'; \

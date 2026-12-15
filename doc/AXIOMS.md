@@ -2620,6 +2620,14 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For dummy variables and extranatural transformations (#572), the gate
+checks the strict factorization predicates and their comparisons, the
+`Extranatural` class and `MultiNatural` alias, the component setoid and
+natural slices, `extra_natural_product`, and the specializations to
+ordinary and dinatural transformations with their respectfulness and
+round trips. The dinatural case uses `dinatural_hom` and needs no
+function extensionality.
+
 For the canonical wedges (#570), the gate checks `eval_integrand`,
 `eval_cowedge`, `eval_leg`, `eval_post`, `eval_post_respects`,
 `eval_natural`, `identity_wedge` and both dinatural transformations
