@@ -66,9 +66,9 @@ Example p745_closure_structure (A : PX) (x : X) :
        (conj (@join _ _ (pclosure_monad X) A x) (proj2 (pclosure_twice X A x))).
 
 Example p745_open_obj (U : POpens X) : PInteriorCoalgebras X :=
-  (`1 U; snd (pint_coalgebra_iff_open X (`1 U)) (`2 U)).
+  let (_, of_open) := pint_coalgebra_iff_open X (`1 U) in (`1 U; of_open (`2 U)).
 Example p745_open_carrier (U : PInteriorCoalgebras X) : POpen X (`1 U) :=
-  fst (pint_coalgebra_iff_open X _) (`2 U).
+  let (is_open, _) := pint_coalgebra_iff_open X (`1 U) in is_open (`2 U).
 Example p745_closed_obj (A : PX) (closed : PClosedSub X A) : PClosureAlgebras X :=
   (A; pcl_talgebra_of_closed X A closed).
 Example p745_closed_carrier (em : ∀ P : Prop, P \/ ~ P) (C : PClosureAlgebras X) :
@@ -111,10 +111,13 @@ Check @particular_closed_point@{o h a}.
 Check @particular_separate@{o h a}.
 End ClosureHelperSizes.
 
-(** Complement and the two sample opens need only the universes of
-    [PInteriorCoalgebras]; classifying an open adds none. *)
+(** The classifier must work above the universe of [fst] and [snd]
+    whenever both structured categories do. *)
 Section CoalgebraSizes.
 Universes o h a k.
+Constraint projections.u1 < h.
+Check @PInteriorCoalgebras@{o h a k}.
+Check @PClosureAlgebras@{o h a}.
 Check @pint_complement_obj@{o h a k}.
 Check @pcl_complement_obj@{o h a k}.
 Check @pint_complement@{o h a k}.

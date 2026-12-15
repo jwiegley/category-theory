@@ -82,12 +82,13 @@ Proof using X em.
   refine (pcomp X (`1 U); pcl_talgebra_of_closed X _ _).
   apply (popen_respects X (`1 U)).
   - intro x; exact (iff_sym (pcomp_twice X em (`1 U) x)).
-  - exact (fst (pint_coalgebra_iff_open@{o h h} X _) (`2 U)).
+  - destruct (pint_coalgebra_iff_open@{o h h} X (`1 U)) as [is_open _].
+    exact (is_open (`2 U)).
 Defined.
 
 Definition pcl_complement_obj (C : Alg) : Coalg :=
-  (pcomp X (`1 C); snd (pint_coalgebra_iff_open@{o h h} X (pcomp X (`1 C)))
-                       (pcl_closed_of_talgebra em X _ (`2 C))).
+  let (_, of_open) := pint_coalgebra_iff_open@{o h h} X (pcomp X (`1 C)) in
+  (pcomp X (`1 C); of_open (pcl_closed_of_talgebra em X _ (`2 C))).
 
 Program Definition pint_complement : Coalg ⟶ Alg^op := {|
   fobj := pint_complement_obj;
