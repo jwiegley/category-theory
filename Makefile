@@ -4130,6 +4130,16 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_decides.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
+	  echo 'Require Category.Theory.Dinatural.Natural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.Transform_Dinatural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.Transform_Dinatural_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.dinat_id.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.dinat_id_component.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.Transform_Dinatural_compose.'; \
+	  echo 'Require Category.Theory.Dinatural.Examples.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Examples.Hom_dinat_id.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Examples.prof_unit_left_dinatural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Examples.prof_unit_left_dinatural_inj.'; \
 	  echo 'Require Category.Instance.Powerset.Heyting.'; \
 	  echo 'Require Category.Instance.Top.Opens.'; \
 	  echo 'Require Category.Instance.Top.Opens.Adjunction.'; \

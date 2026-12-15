@@ -45,9 +45,10 @@ Infix "⋆⋆⋆" := prod_split (at level 100) : category_scope.
    The hexagon is weaker than naturality: it only constrains the diagonal
    components, and applies to functors contravariant in their first argument
    and covariant in their second. Dinatural transformations do NOT compose in
-   general (the composite of two dinaturals need not be dinatural), which is
-   why no identity/composition structure is provided here — only the data and
-   its setoid of components. *)
+   general, so this file provides just the data and its componentwise
+   setoid. Theory/Dinatural/Natural.v restricts ordinary natural
+   transformations to their diagonals, giving the identity dinatural and
+   a component law for composites of natural transformations. *)
 Class Dinatural := {
   ditransform {x} : F (x, x) ~> G (x, x);  (* component α_x on the diagonal *)
 
