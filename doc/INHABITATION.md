@@ -204,6 +204,7 @@ result about something the library actually contains.
 | `Cowedge`, `Wedge` and `Dinatural` (`Structure/Wedge/Examples.v`, #570) | no extra hypothesis | `eval_cowedge` evaluates at each setoid, with constant target `A`; `identity_wedge` selects each identity in `Hom C` from the terminal setoid. `eval_dinatural` and `identity_dinatural` reuse the respective wedge laws. |
 | `Extranatural` (`Theory/Dinatural/MultiVariable.v`, #572) | three squares for a family with a shared parameter and two mixed pairs | `evaluation_identity` in `Test/ProbeMultiVariable572.v` sends `(h,x)` to `(h x,id)` in `Sets`, varying all three arguments. `empty_separate` and `empty_not_constant` show why separate dummy variables alone do not supply a constant value. |
 | `odd_composite` (`Theory/Dinatural/Composition/Odd.v`, #573) | naturality in a free slot and separate (co)wedge equations for the adjacent pairs | In `Test/ProbeDinatural573.v`, `insert_identities` and `evaluate_twice` inhabit `PathIn` and `PathOut` for `A × (Hom(B,C) × Hom(D,E))` in `Sets`. `five_diagonal` computes the composite pointwise. |
+| `orthogonal_riesz_dinatural` (`Instance/Euclid/Coordinates.v`, #574) | a field and linear maps preserving the coordinate pairing | `euclid_riesz_dinatural` specializes to `real_field`. `second_axis` in `Test/ProbeEuclid574.v` embeds the line into the plane, `misses_first_axis` shows it is not onto, and `axis_hexagon` applies the law to this map. |
 
 ## Conditional results (no in-tree witness of the distinctive premise)
 

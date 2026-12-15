@@ -2620,6 +2620,13 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For Euclidean self-duality (#574), `make print-assumptions` checks the
+field-parametric pairing, its laws, the form-preserving subcategory,
+the forgetful and dual functors, and `orthogonal_riesz_iso` and
+`orthogonal_riesz_dinatural` in `Instance/Euclid/Coordinates.v`. The
+real specialization is accounted for under the standard-library reals
+below, not in the closed gate.
+
 For dinatural composition (#573), the gate checks the whiskering maps
 and their `Proper` instances, the separation lemmas and their dual,
 the alternating slots and path conditions, `odd_slide`, `odd_composite`,
@@ -2831,11 +2838,22 @@ the global context".  Known live uses:
   bring the constructive-only total to six; `Instance/Top/Opens/Classical.v`
   also requires `ClassicalDedekindReals`, but not `Rdefinitions`.
   The fifth probe is `Test/ProbeOpens685.v`.
+  CORRECTION (#574): the same count is now eighteen development files
+  and six probes. `Instance/Euclid.v` and `Test/ProbeEuclid574.v` import
+  `Stdlib.Reals.Rdefinitions` directly; `Instance/Euclid/Dinatural.v`
+  uses the former. `Print Assumptions` on the named definitions, instances,
+  lemmas, theorems and examples of these three files, including `real_field`,
+  `euclidean_positive` and `euclid_riesz_dinatural`, reports exactly
+  `ClassicalDedekindReals.sig_forall_dec` and
+  `FunctionalExtensionality.functional_extensionality_dep` for each.
+  The statements about ten classical imports below refer to the `Coq.Reals`
+  spelling; counting both spellings gives eleven development files directly
+  importing `Rdefinitions`.
   #462's `Instance/Top/Components/Paths.v` is the fourth file over the
   constructive Cauchy reals only, adding ConstructiveRcomplete, whose
   constants are closed as well (the #462 paragraph of
   [How to audit](#how-to-audit) above).  The ten
-  above are exactly the development files importing the classical `R`
+  above import the classical `R` under the `Coq.Reals` spelling
   (verify:
   `rg -l 'Coq.Reals.Rdefinitions' --glob '*.v' --glob '!Test/**' .`
   returns those ten, and the same command with `Coq.Reals.Cauchy` the
