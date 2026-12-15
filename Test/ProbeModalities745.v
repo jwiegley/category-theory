@@ -95,6 +95,14 @@ Example p745_alg_roundtrip (C : Alg) (x : X) : ~ ~ `1 C x <-> `1 C x :=
   conj (t_alg_hom[from (`1 (iso_to_from e) C)] x) (t_alg_hom[to (`1 (iso_to_from e) C)] x).
 End Comparison.
 
+(** The whole-space law needs no projection from a packaged open. *)
+Section AboveProjections.
+Universe o.
+Constraint Projections.u0 < o.
+Context (X : PTop@{o}).
+Check (pinterior_top X).
+End AboveProjections.
+
 (** Closure-algebra helpers need only the three universes of [PClosureAlgebras]. *)
 Section ClosureHelperSizes.
 Universes o h a.

@@ -29,7 +29,9 @@ Local Abbreviation Subset := (carrier (Powerset_Prop_obj (pt_carrier X))).
 Lemma pinterior_top : pinterior X subset_top ≈ subset_top.
 Proof.
   intro x; split; [apply pint_defl|].
-  exact (sub_pint_of_open X _ (open_is_open (@open_top X)) x).
+  refine (sub_pint_of_open X _ _ x).
+  apply (popen_respects X (fun _ => True)); [|apply popen_whole].
+  intro y; symmetry; apply subset_top_at.
 Qed.
 
 Lemma pinterior_meet (S T : Subset) :
