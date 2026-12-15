@@ -4166,6 +4166,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.triple_in.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.triple_out.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.diagonal_composite_natural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.diagonal_composite_respects.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.many_source.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.many_target.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.many_composite.'; \

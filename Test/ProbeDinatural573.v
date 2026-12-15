@@ -18,6 +18,25 @@ Require Import Category.Instance.One.
 Require Import Category.Instance.Two.
 Require Import Category.Theory.Dinatural.Composition.
 
+Section LargerTarget.
+Universes o h d k.
+Constraint h < k.
+Context {C : Category@{o h h}} {B : Category@{d k k}} {R S T U : C^op ∏ C ⟶ B}.
+
+Example larger_whisker (τ : T ⟹ U) (α : @Dinatural C B S T) (σ : R ⟹ S) (x : C) :
+  ditransform[dinatural_whisker_natural τ α σ] (x:=x) ≈
+  τ (x,x) ∘ (ditransform[α] (x:=x) ∘ σ (x,x)).
+Proof. reflexivity. Qed.
+
+Example larger_whisker_proper : Proper (equiv ==> equiv ==> equiv ==> equiv)
+  (@dinatural_whisker_natural C B R S T U).
+Proof. typeclasses eauto. Qed.
+End LargerTarget.
+
+Example triple_proper {C B : Category} {R T : C ⟶ B} (F : C ∏ (C^op ∏ C) ⟶ B) :
+  Proper (equiv ==> equiv ==> equiv) (@diagonal_composite_natural C B R T F).
+Proof. typeclasses eauto. Qed.
+
 (** Whiskering changes both the function being evaluated and the result. *)
 Example whisker_evaluation {X A B D : Sets} (h : X ~> A) (k : A ~> B) (l : B ~> D)
   (x : X) :

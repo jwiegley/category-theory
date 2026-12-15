@@ -22,7 +22,8 @@ Require Export Category.Theory.Dinatural.Composition.Counterexample.
     second dinatural, whose components live only on the diagonal,
     cannot supply either step. *)
 Section Whiskering.
-Context {C B : Category} {R S T U : C^op ∏ C ⟶ B}.
+Universes o h d k.
+Context {C : Category@{o h h}} {B : Category@{d k k}} {R S T U : C^op ∏ C ⟶ B}.
 
 Definition dinatural_pre (α : @Dinatural C B S T) (σ : R ⟹ S) :
   @Dinatural C B R T.
@@ -62,7 +63,8 @@ Proof. intros σ τ h α β e c; apply compose_respects; [apply h|apply e]. Qed.
 End Whiskering.
 
 Section Both.
-Context {C B : Category} {R S T U : C^op ∏ C ⟶ B}.
+Universes o h d k.
+Context {C : Category@{o h h}} {B : Category@{d k k}} {R S T U : C^op ∏ C ⟶ B}.
 
 Definition dinatural_whisker_natural (τ : T ⟹ U) (α : @Dinatural C B S T)
   (σ : R ⟹ S) : @Dinatural C B R U := dinatural_post τ (dinatural_pre α σ).
@@ -120,6 +122,15 @@ Proof using Type ρ σ.
   simpl in e; rewrite !fmap_id, !id_right in e; exact e.
 Defined.
 End Triple.
+
+#[export] Instance diagonal_composite_respects {C B : Category} {R T : C ⟶ B}
+  (F : C ∏ (C^op ∏ C) ⟶ B) :
+  Proper (equiv ==> equiv ==> equiv) (@diagonal_composite_natural C B R T F).
+Proof.
+  intros ρ ρ' e σ σ' h x; apply compose_respects.
+  - exact (h x x ttt).
+  - exact (e ttt x x).
+Qed.
 
 (** * A many-variable composition rule (Mac Lane §IX.4, Exercise 6)
 

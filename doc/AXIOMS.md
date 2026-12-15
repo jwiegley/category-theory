@@ -2623,8 +2623,9 @@ the union of open subsets, without decidability of membership.
 For dinatural composition (#573), the gate checks the whiskering maps
 and their `Proper` instances, the separation lemmas and their dual,
 the alternating slots and path conditions, `odd_slide`, `odd_composite`,
-the three-slot comparison and `diagonal_composite_natural`, the outside
-squares and many-variable composites, and the walking-arrow counterexample
+the three-slot comparison, `diagonal_composite_natural` and its `Proper`
+instance, the outside squares and many-variable composites, and the
+walking-arrow counterexample
 `endomorphism_colour` and `no_dinatural_composite`.
 
 For dummy variables and extranatural transformations (#572), the gate
