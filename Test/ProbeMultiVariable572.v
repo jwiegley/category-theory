@@ -90,6 +90,12 @@ Example product_square (p q : A ∏ A') (f : p ~> q) :
 Proof.
   pose (both := extra_natural_product (S:=S) (T:=T) c d
     (fun r => extra_component γ c r d)).
-  exact (snd both (fst both (extra_natural γ c d)) p q f).
+  assert (separate :
+    @NaturalIn1 A A' B (Partial_r S (c,c)) (Partial_l T (d,d))
+      (fun a b => extra_component γ c (a,b) d) *
+    @NaturalIn2 A A' B (Partial_r S (c,c)) (Partial_l T (d,d))
+      (fun a b => extra_component γ c (a,b) d)).
+  { exact (fst both (extra_natural γ c d)). }
+  exact (snd both separate p q f).
 Qed.
 End ProductSlot.
