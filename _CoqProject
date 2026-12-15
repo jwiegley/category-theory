@@ -1004,6 +1004,8 @@ Theory/Coq/Tuple/Proofs.v
 Theory/Diagram.v
 Theory/Diagram/Examples.v
 Theory/Dinatural.v
+Theory/Dinatural/Natural.v
+Theory/Dinatural/Examples.v
 Theory/Displayed.v
 Theory/DoubleCategory.v
 Theory/DoubleCategory/Companion.v
@@ -1312,3 +1314,4 @@ Test/ProbeQuotient479.v
 Test/ProbeContractible480.v
 Test/ProbeReflection481.v
 Test/ProbeResolution482.v
+Test/ProbeDinatural2243.v

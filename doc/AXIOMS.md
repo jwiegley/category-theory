@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the diagonal of a natural transformation (#2243), the gate checks
+`Transform_Dinatural`, its `Proper` instance, `dinat_id`, the identity
+and composition component laws, and the hom and left-unitor witnesses
+including the action on coend injections. The hexagon uses naturality
+and bifunctoriality, without function extensionality.
+
 For the topological modalities of Awodey §10.4 (#745), the gate checks
 `interior_closure_iso` and both complement functors on the structured
 categories of `pinterior_comonad` and `pclosure_monad`. Excluded middle
