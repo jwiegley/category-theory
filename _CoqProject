@@ -1007,6 +1007,7 @@ Theory/Diagram/Examples.v
 Theory/Dinatural.v
 Theory/Dinatural/Natural.v
 Theory/Dinatural/Examples.v
+Theory/Dinatural/MultiVariable.v
 Theory/Displayed.v
 Theory/DoubleCategory.v
 Theory/DoubleCategory/Companion.v
@@ -1317,3 +1318,4 @@ Test/ProbeReflection481.v
 Test/ProbeResolution482.v
 Test/ProbeDinatural2243.v
 Test/ProbeWedge570.v
+Test/ProbeMultiVariable572.v
