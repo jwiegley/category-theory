@@ -2620,6 +2620,14 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For dinatural composition (#573), the gate checks the whiskering maps
+and their `Proper` instances, the separation lemmas and their dual,
+the alternating slots and path conditions, `odd_slide`, `odd_composite`,
+the three-slot comparison, `diagonal_composite_natural` and its `Proper`
+instance, the outside squares and many-variable composites, and the
+walking-arrow counterexample
+`endomorphism_colour` and `no_dinatural_composite`.
+
 For dummy variables and extranatural transformations (#572), the gate
 checks the strict factorization predicates and their comparisons, the
 `Extranatural` class and `MultiNatural` alias, the component setoid and

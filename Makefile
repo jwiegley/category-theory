@@ -4130,6 +4130,47 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_decides.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
+	  echo 'Require Category.Theory.Dinatural.Composition.Odd.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.Odd.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_copies.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_incoming.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_outgoing.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_enter.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_leave.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.join_slots.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_fix_pair.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_wedges.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_cowedges.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_slide.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.PathIn.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.PathOut.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Odd.odd_composite.'; \
+	  echo 'Require Category.Theory.Dinatural.Composition.Separation.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Separation.cowedge_square.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Separation.cowedge_square_comp.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Separation.cowedge_square_transport.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Separation.cowedge_separate.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Separation.wedge_square.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Separation.wedge_separate.'; \
+	  echo 'Require Category.Theory.Dinatural.Composition.Counterexample.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Counterexample.endomorphism_colour.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.Counterexample.no_dinatural_composite.'; \
+	  echo 'Require Category.Theory.Dinatural.Composition.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_pre.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_post.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_pre_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_post_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_whisker_natural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_whisker_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.dinatural_pair_first.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.triple_in.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.triple_out.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.diagonal_composite_natural.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.diagonal_composite_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.many_source.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.many_target.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.many_composite.'; \
+	  echo 'Print Assumptions Category.Theory.Dinatural.Composition.separated_composite.'; \
 	  echo 'Require Category.Theory.Dinatural.MultiVariable.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.Dummy.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.MultiVariable.DummyFirst.'; \

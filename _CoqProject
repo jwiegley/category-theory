@@ -1008,6 +1008,10 @@ Theory/Dinatural.v
 Theory/Dinatural/Natural.v
 Theory/Dinatural/Examples.v
 Theory/Dinatural/MultiVariable.v
+Theory/Dinatural/Composition/Odd.v
+Theory/Dinatural/Composition/Separation.v
+Theory/Dinatural/Composition/Counterexample.v
+Theory/Dinatural/Composition.v
 Theory/Displayed.v
 Theory/DoubleCategory.v
 Theory/DoubleCategory/Companion.v
@@ -1319,3 +1323,4 @@ Test/ProbeResolution482.v
 Test/ProbeDinatural2243.v
 Test/ProbeWedge570.v
 Test/ProbeMultiVariable572.v
+Test/ProbeDinatural573.v
