@@ -942,6 +942,7 @@ Structure/UniversalProperty/Limit.v
 Structure/UniversalProperty/Universal/Arrow.v
 Structure/UniversalProperty/Terminal.v
 Structure/Wedge.v
+Structure/Wedge/Examples.v
 Structure/ZeroObject.v
 Theory.v
 Theory/Adamek.v
@@ -1315,3 +1316,4 @@ Test/ProbeContractible480.v
 Test/ProbeReflection481.v
 Test/ProbeResolution482.v
 Test/ProbeDinatural2243.v
+Test/ProbeWedge570.v
