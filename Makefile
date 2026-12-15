@@ -4133,6 +4133,9 @@ print-assumptions: category-theory
 	  echo 'Require Category.Instance.Powerset.Heyting.'; \
 	  echo 'Require Category.Instance.Top.Opens.'; \
 	  echo 'Require Category.Instance.Top.Opens.Adjunction.'; \
+	  echo 'Require Category.Instance.Top.Kuratowski.'; \
+	  echo 'Require Category.Instance.Top.Modalities.'; \
+	  echo 'Require Category.Instance.Top.Modalities.Asymmetry.'; \
 	  echo 'Require Category.Instance.Top.Opens.RealLine.'; \
 	  echo 'Require Category.Instance.Top.Opens.Counterexamples.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_joins.'; \
@@ -4163,6 +4166,21 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.opens_interior_comonad.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.opens_interior_idempotent.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.Adjunction.interior_twice.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Kuratowski.pinterior_top.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Kuratowski.pinterior_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Kuratowski.pclosure_twice.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Kuratowski.pclosure_bot.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Kuratowski.pclosed_join.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Kuratowski.pclosure_join.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.PInteriorCoalgebras.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.PClosureAlgebras.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.pcomp_antitone.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.pcomp_twice.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.pint_complement.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.pcl_complement.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.interior_closure_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.Asymmetry.ParticularPoint3.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Modalities.Asymmetry.particular_no_covariant_iso.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_neg_lower.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_neg_interval.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.RealLine.real_meet_ray_interval.'; \

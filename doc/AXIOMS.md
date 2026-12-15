@@ -2620,6 +2620,15 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the topological modalities of Awodey §10.4 (#745), the gate checks
+`interior_closure_iso` and both complement functors on the structured
+categories of `pinterior_comonad` and `pclosure_monad`. Excluded middle
+is a propositional **argument**, not a global axiom: it identifies each
+predicate with its double complement and gives the open complement of
+an algebra carrier. The binary union law `pclosure_join` uses the same
+hypothesis. The interior laws, `pclosure_bot`, `pclosure_twice` and the
+three-point obstruction `particular_no_covariant_iso` need none.
+
 For Mac Lane §IV.6 Exercise 1, `make print-assumptions` checks
 `Boolean_Closed`, `Powerset_Closed`, `Two_Closed`, `Two_predicates_Closed`,
 the Boolean evaluation and transposes, and the quantifier derivation and
