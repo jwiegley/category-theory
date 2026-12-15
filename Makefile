@@ -4130,6 +4130,16 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_implication_decides.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Boolean.powerset_one_connectives.'; \
+	  echo 'Require Category.Structure.Wedge.Examples.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_integrand.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_cowedge.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_leg.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_post.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_post_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_natural.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.eval_dinatural.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.identity_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.Wedge.Examples.identity_dinatural.'; \
 	  echo 'Require Category.Theory.Dinatural.Natural.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.Transform_Dinatural.'; \
 	  echo 'Print Assumptions Category.Theory.Dinatural.Natural.Transform_Dinatural_respects.'; \

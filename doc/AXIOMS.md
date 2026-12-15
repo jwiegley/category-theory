@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the canonical wedges (#570), the gate checks `eval_integrand`,
+`eval_cowedge`, `eval_leg`, `eval_post`, `eval_post_respects`,
+`eval_natural`, `identity_wedge` and both dinatural transformations
+(`eval_dinatural` and `identity_dinatural`). The evaluation law uses
+`coy_cowedge` at the identity functor on `Sets`.
+
 For the diagonal of a natural transformation (#2243), the gate checks
 `Transform_Dinatural`, its `Proper` instance, `dinat_id`, the identity
 and composition component laws, and the hom and left-unitor witnesses
