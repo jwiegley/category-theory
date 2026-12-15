@@ -2183,6 +2183,20 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Transform_to_Arrows_to_Transform.'; \
 	  echo 'Print Assumptions Arrows_to_Transform_to_Arrows.'; \
 	  echo 'Print Assumptions FdVect_Matr_Equivalence.'; \
+	  echo 'Require Category.Instance.Euclid.Coordinates.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.coordinate_pairing.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.coordinate_pairing_sym.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.coordinate_riesz.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.coordinate_pairing_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.coordinate_pairing_plus.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.coordinate_pairing_smul.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.PreservesPairing.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_subcategory.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.OrthogonalSpaces.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_forget.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_dual.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_riesz_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_riesz_dinatural.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \

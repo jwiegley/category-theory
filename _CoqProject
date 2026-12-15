@@ -348,6 +348,9 @@ Instance/FdVect/DoubleDual.v
 Instance/FdVect/NoRightAdjoint.v
 Instance/FdVect/NonNatural.v
 Instance/FdVect/Tensor.v
+Instance/Euclid/Coordinates.v
+Instance/Euclid.v
+Instance/Euclid/Dinatural.v
 Instance/FinSet.v
 Instance/FinSet/Lawvere.v
 Instance/FinSet/Product.v
@@ -1324,3 +1327,4 @@ Test/ProbeDinatural2243.v
 Test/ProbeWedge570.v
 Test/ProbeMultiVariable572.v
 Test/ProbeDinatural573.v
+Test/ProbeEuclid574.v
