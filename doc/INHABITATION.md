@@ -203,6 +203,7 @@ result about something the library actually contains.
 | `Dinatural` (`Theory/Dinatural.v`) | a natural transformation on `C^op ∏ C` | `Transform_Dinatural` gives `Hom_dinat_id` and the diagonal of the profunctor left unitor, `prof_unit_left_dinatural` (`Theory/Dinatural/Examples.v`), computed at `Deloop Bool_Xor` in `Test/ProbeDinatural2243.v`. Both witnesses are diagonals; no example outside the image of this comparison is claimed. |
 | `Cowedge`, `Wedge` and `Dinatural` (`Structure/Wedge/Examples.v`, #570) | no extra hypothesis | `eval_cowedge` evaluates at each setoid, with constant target `A`; `identity_wedge` selects each identity in `Hom C` from the terminal setoid. `eval_dinatural` and `identity_dinatural` reuse the respective wedge laws. |
 | `Extranatural` (`Theory/Dinatural/MultiVariable.v`, #572) | three squares for a family with a shared parameter and two mixed pairs | `evaluation_identity` in `Test/ProbeMultiVariable572.v` sends `(h,x)` to `(h x,id)` in `Sets`, varying all three arguments. `empty_separate` and `empty_not_constant` show why separate dummy variables alone do not supply a constant value. |
+| `odd_composite` (`Theory/Dinatural/Composition/Odd.v`, #573) | naturality in a free slot and separate (co)wedge equations for the adjacent pairs | In `Test/ProbeDinatural573.v`, `insert_identities` and `evaluate_twice` inhabit `PathIn` and `PathOut` for `A × (Hom(B,C) × Hom(D,E))` in `Sets`. `five_diagonal` computes the composite pointwise. |
 
 ## Conditional results (no in-tree witness of the distinctive premise)
 
