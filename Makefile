@@ -2287,6 +2287,33 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_preserves_end_at.'; \
 	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_coend_to_end.'; \
 	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_coend_to_end_at.'; \
+	  echo 'Require Category.Structure.Limit.Power.SetoidCopower.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.setoid_copower.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.setoid_inj.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.setoid_inj_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.copower_cofork.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.setoid_copower_ump.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.setoid_copower_map.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.setoid_copower_map_inj.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Power.SetoidCopower.SetoidCopower.'; \
+	  echo 'Require Category.Construction.FunctorTensor.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.tensor_integrand.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.functor_tensor.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.functor_tensor_inj.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.functor_tensor_balance.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.cocomplete_has_coends.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_diagram.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_component.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_natural.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_cowedge.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_map.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_map_inj.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.CoendPairing.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_coend.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.CopowerTensor.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_tensor_leg.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_tensor_action.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_tensor_balance.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \

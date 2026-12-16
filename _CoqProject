@@ -63,6 +63,7 @@ Construction/Cylinder/Arrow.v
 Construction/Coproduct.v
 Construction/Coproduct/Indexed.v
 Construction/Day.v
+Construction/FunctorTensor.v
 Construction/Deloop.v
 Construction/Deloop/Functors.v
 Construction/Deloop/Opposite.v
@@ -854,6 +855,7 @@ Structure/Limit/Indexed/Hom.v
 Structure/Limit/Power.v
 Structure/Limit/Power/Hom.v
 Structure/Limit/Power/Adjunction.v
+Structure/Limit/Power/SetoidCopower.v
 Structure/Limit/Weighted.v
 Structure/Limit/Kan/Extension.v
 Structure/Limit/Kan/Pointwise.v
@@ -1341,3 +1343,4 @@ Test/ProbeEndLimit575.v
 Test/ProbeEndExistence576.v
 Test/ProbeNatEnd577.v
 Test/ProbeEndPreservation578.v
+Test/ProbeFunctorTensor579.v

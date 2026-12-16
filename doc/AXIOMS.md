@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the tensor product of functors (#579), `make print-assumptions`
+checks the definitions and lemmas in `Structure/Limit/Power/SetoidCopower.v`
+and `Construction/FunctorTensor.v`, including `functor_tensor`,
+`SetoidCopower`, `CoendPairing` and `CopowerTensor`. They are closed under
+the global context.
+
 For preservation and creation of ends (#578), `make print-assumptions`
 checks the records, definitions and lemmas in `Structure/End/Preservation.v`,
 including `hom_PreservesEnd`, `hom_preserves_end` and `hom_coend_to_end`.
