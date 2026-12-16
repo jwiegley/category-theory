@@ -2268,6 +2268,25 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_YoE.'; \
 	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_yoneda.'; \
 	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_yoneda_eval.'; \
+	  echo 'Require Category.Structure.End.Preservation.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.IsEnd.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.FWedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.PreservesEnd.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.preserved_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.WedgeLift.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.CreatesEnd.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.PreservesCoend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.CreatesCoend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.end_leg_ext.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.end_comparison.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.preserved_end_iso.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.preserved_end_iso_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_fibre_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_PreservesEnd.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_preserves_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_preserves_end_at.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_coend_to_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Preservation.hom_coend_to_end_at.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \
