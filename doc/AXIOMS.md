@@ -2620,6 +2620,11 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For existence of small ends (#576), `make print-assumptions` checks the
+lemmas and definitions in `Structure/End/Existence.v`, including
+`complete_has_ends`, `end_equalizes_iff` and `products_equalizers_has_ends`.
+They are closed under the global context.
+
 For ends and limits (#575), `make print-assumptions` checks the subdivision
 and twisted-arrow constructions, the cone/wedge round trips and transport
 of universal properties in `Structure/End/Presentation.v`, the three
