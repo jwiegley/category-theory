@@ -480,6 +480,10 @@ Instance/Mod/TensorAFT.v
 Instance/Mod/WellPowered.v
 Instance/Mod/Colimit.v
 Instance/Mod/Colimit/Creation.v
+Instance/Module/Coend/BalancedCoend.v
+Instance/Module/Coend/FiniteRank.v
+Instance/Module/Coend/FreeCoend.v
+Instance/Module/Coend.v
 Instance/Mod/HomTensor.v
 Instance/Mod/Cogenerator.v
 Instance/Mod/Watts.v
@@ -1344,3 +1348,4 @@ Test/ProbeEndExistence576.v
 Test/ProbeNatEnd577.v
 Test/ProbeEndPreservation578.v
 Test/ProbeFunctorTensor579.v
+Test/ProbeModuleCoend580.v
