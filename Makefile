@@ -2247,6 +2247,27 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Existence.wedge_descent_leg.'; \
 	  echo 'Print Assumptions Category.Structure.End.Existence.wedge_descent_unique.'; \
 	  echo 'Print Assumptions Category.Structure.End.Existence.products_equalizers_has_ends.'; \
+	  echo 'Require Category.Structure.End.Nat.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.NatHom.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.family_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.family_roundtrip.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.family_wedge_roundtrip.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_is_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_is_end_to.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_is_end_from.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_objects.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_arrows.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_post.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_pre.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_post_at.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_pre_at.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_components.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_components_at.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_equalizer.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.representable_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_YoE.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_yoneda.'; \
+	  echo 'Print Assumptions Category.Structure.End.Nat.Nat_yoneda_eval.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \

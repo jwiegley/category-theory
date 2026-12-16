@@ -2620,6 +2620,11 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For natural transformations as an end (#577), `make print-assumptions`
+checks the definitions and lemmas in `Structure/End/Nat.v`, including
+`Nat_is_end`, `Nat_equalizer`, `Nat_YoE` and `Nat_yoneda`. These are
+closed under the global context.
+
 For existence of small ends (#576), `make print-assumptions` checks the
 lemmas and definitions in `Structure/End/Existence.v`, including
 `complete_has_ends`, `end_equalizes_iff` and `products_equalizers_has_ends`.
