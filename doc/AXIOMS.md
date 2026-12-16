@@ -2620,6 +2620,11 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For preservation and creation of ends (#578), `make print-assumptions`
+checks the records, definitions and lemmas in `Structure/End/Preservation.v`,
+including `hom_PreservesEnd`, `hom_preserves_end` and `hom_coend_to_end`.
+They are closed under the global context.
+
 For natural transformations as an end (#577), `make print-assumptions`
 checks the definitions and lemmas in `Structure/End/Nat.v`, including
 `Nat_is_end`, `Nat_equalizer`, `Nat_YoE` and `Nat_yoneda`. These are
