@@ -39,6 +39,7 @@ Adjunction/Right.v
 Construction/Arrow.v
 Construction/Arrow/Functor.v
 Construction/Arrow/Limit.v
+Construction/Arrow/Squares.v
 Construction/Ses/Ladder.v
 Construction/Ses.v
 Comonad/Core.v
@@ -69,6 +70,8 @@ Construction/Deloop/Transform.v
 Construction/Displayed/Codomain.v
 Construction/Displayed/Total.v
 Construction/Elements.v
+Construction/Subdivision.v
+Construction/TwistedArrow.v
 Construction/Elements/Kan.v
 Construction/Elements/Slice.v
 Construction/Enriched.v
@@ -371,6 +374,7 @@ Instance/Fun.v
 Instance/Fun/Eval.v
 Instance/Fun/Eval/Cat.v
 Instance/Fun/Limit.v
+Instance/Fun/TransformLimit.v
 Instance/Fun/Colimit.v
 Instance/Fun/Creation.v
 Instance/Fun/Cartesian.v
@@ -806,6 +810,8 @@ Structure/Thin/Closed.v
 Structure/Thin/Monad.v
 Structure/Distributive.v
 Structure/End.v
+Structure/End/Presentation.v
+Structure/End/Limit.v
 Structure/Equalizer.v
 Structure/Equalizer/Fork.v
 Structure/Equalizer/Difference.v
@@ -1328,3 +1334,4 @@ Test/ProbeWedge570.v
 Test/ProbeMultiVariable572.v
 Test/ProbeDinatural573.v
 Test/ProbeEuclid574.v
+Test/ProbeEndLimit575.v
