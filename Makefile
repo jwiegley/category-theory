@@ -2197,6 +2197,39 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_dual.'; \
 	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_riesz_iso.'; \
 	  echo 'Print Assumptions Category.Instance.Euclid.Coordinates.orthogonal_riesz_dinatural.'; \
+	  echo 'Require Category.Construction.Subdivision.'; \
+	  echo 'Print Assumptions Category.Construction.Subdivision.Subdivision.'; \
+	  echo 'Print Assumptions Category.Construction.Subdivision.SubdivisionFunctor.'; \
+	  echo 'Print Assumptions Category.Construction.Subdivision.section_incidence.'; \
+	  echo 'Require Category.Construction.TwistedArrow.'; \
+	  echo 'Print Assumptions Category.Construction.TwistedArrow.TwistedArrow.'; \
+	  echo 'Print Assumptions Category.Construction.TwistedArrow.twisted_projection.'; \
+	  echo 'Print Assumptions Category.Construction.TwistedArrow.twisted_object_eta.'; \
+	  echo 'Print Assumptions Category.Construction.TwistedArrow.twisted_commutes.'; \
+	  echo 'Print Assumptions Category.Construction.TwistedArrow.twisted_square_eta.'; \
+	  echo 'Require Category.Structure.End.Presentation.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.cone_to_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.wedge_to_cone.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.wedge_roundtrip.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.cone_roundtrip.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.end_diagram_limit.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.limit_diagram_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Presentation.end_limit_iso_legs.'; \
+	  echo 'Require Category.Structure.End.Limit.'; \
+	  echo 'Print Assumptions Category.Structure.End.Limit.subdivision_end_diagram.'; \
+	  echo 'Print Assumptions Category.Structure.End.Limit.end_is_limit.'; \
+	  echo 'Print Assumptions Category.Structure.End.Limit.projection_end_diagram.'; \
+	  echo 'Print Assumptions Category.Structure.End.Limit.limit_is_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Limit.twisted_end_diagram.'; \
+	  echo 'Print Assumptions Category.Structure.End.Limit.end_is_twisted_limit.'; \
+	  echo 'Require Category.Construction.Arrow.Squares.'; \
+	  echo 'Print Assumptions Category.Construction.Arrow.Squares.square_is_pullback.'; \
+	  echo 'Print Assumptions Category.Construction.Arrow.Squares.square_pullback.'; \
+	  echo 'Require Category.Instance.Fun.TransformLimit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_end.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_limit_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_limit_component.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \

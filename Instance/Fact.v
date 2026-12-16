@@ -7,7 +7,9 @@ Generalizable All Variables.
 (** The factorization category Fact(f) of a morphism. *)
 
 (* nLab:      https://ncatlab.org/nlab/show/factorization+category
-   Wikipedia: https://en.wikipedia.org/wiki/Twisted_arrow_category
+
+   For the twisted arrow category, whose objects range over *all* arrows
+   of C rather than factorizations of one f, see Construction/TwistedArrow.v.
 
    The factorization category (also called the interval category) Fact(f) of a
    morphism f : x ~> y in a category C organizes the binary factorizations of f

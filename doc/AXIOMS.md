@@ -2620,6 +2620,16 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For ends and limits (#575), `make print-assumptions` checks the subdivision
+and twisted-arrow constructions, the cone/wedge round trips and transport
+of universal properties in `Structure/End/Presentation.v`, the three
+presentations and `end_is_limit`, `end_is_twisted_limit`, `limit_is_end`
+in `Structure/End/Limit.v`, `square_is_pullback` and `square_pullback`
+in `Construction/Arrow/Squares.v`, and `transformation_end`,
+`transformation_limit`, `transformation_limit_iso` and
+`transformation_limit_component` in `Instance/Fun/TransformLimit.v`.
+These are closed under the global context.
+
 For Euclidean self-duality (#574), `make print-assumptions` checks the
 field-parametric pairing, its laws, the form-preserving subcategory,
 the forgetful and dual functors, and `orthogonal_riesz_iso` and
