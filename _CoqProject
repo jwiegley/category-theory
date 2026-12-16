@@ -813,6 +813,7 @@ Structure/End.v
 Structure/End/Presentation.v
 Structure/End/Limit.v
 Structure/End/Existence.v
+Structure/End/Nat.v
 Structure/Equalizer.v
 Structure/Equalizer/Fork.v
 Structure/Equalizer/Difference.v
@@ -1337,3 +1338,4 @@ Test/ProbeDinatural573.v
 Test/ProbeEuclid574.v
 Test/ProbeEndLimit575.v
 Test/ProbeEndExistence576.v
+Test/ProbeNatEnd577.v
