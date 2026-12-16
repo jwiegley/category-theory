@@ -2230,6 +2230,23 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_limit.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_limit_iso.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.TransformLimit.transformation_limit_component.'; \
+	  echo 'Require Category.Structure.End.Existence.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.complete_has_ends.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_source.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_target.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_pair_left.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_pair_right.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_pair_left_proj.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_pair_right_proj.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_equalizes_iff.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_equalizer.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.end_inclusion.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.equalizer_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.wedge_tuple_equalizes.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.wedge_descent.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.wedge_descent_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.wedge_descent_unique.'; \
+	  echo 'Print Assumptions Category.Structure.End.Existence.products_equalizers_has_ends.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \
