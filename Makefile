@@ -2387,6 +2387,67 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_comp.'; \
 	  echo 'Print Assumptions Category.Structure.End.Functorial.EndFunctor.'; \
 	  echo 'Print Assumptions Category.Structure.End.Functorial.CoendFunctor.'; \
+	  echo 'Require Category.Structure.End.Pointwise.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.eval_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.eval_change.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_wedge_is_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_end_functor.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_end_projection.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_end_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.eval_cowedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.cowedge_as_pointwise_op.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_op_as_cowedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_cowedge_is_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_dual_fibre.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_coend_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Pointwise.pointwise_coend.'; \
+	  echo 'Require Category.Structure.End.Parameter.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.fibre.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.fibre_change.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.parameter_transpose_map.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.parameter_transpose.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.end_parameter_functor.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.end_parameter_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.end_parameter_unique.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.end_parameter_projection.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.end_parameter_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.end_in_functor_category.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.coend_parameter_fibre.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.coend_in_functor_category.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.coend_parameter_functor.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.coend_parameter_injection.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.coend_parameter_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Parameter.coend_parameter_unique.'; \
+	  echo 'Require Category.Structure.End.Creation.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.WedgeIso.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.end_wedge_iso.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.wedge_iso_transport.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.CreatesUniversalEnd.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.created_universal_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.end_lift_unique.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.CreatesUniversalCoend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.created_universal_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.Res_preserves_pointwise_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.Res_reflects_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_inclusion_creates_ends.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.Res_preserves_pointwise_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.Res_reflects_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_inclusion_creates_coends.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.family_end_property.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.patch_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.patch_arrow.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.patch_arrow_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.patch_choice_at.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.family_end_at.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_end_fibres.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_cowedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_coend_fibres.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.extract_res_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_inclusion_creates_ends_dec.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.extract_res_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_inclusion_creates_coends_dec.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \

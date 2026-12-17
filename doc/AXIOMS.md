@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the parameter theorem (#582), `make print-assumptions` checks the
+named declarations in `Structure/End/Parameter.v`, `Structure/End/Pointwise.v`
+and `Structure/End/Creation.v`. All are closed under the global context.
+The decidable-object form of creation takes `ObjDecEq` as an explicit
+input; it does not import classical logic.
+
 For end and coend functoriality (#581), `make print-assumptions` checks
 all named declarations in `Structure/End/Functorial.v`, the refactored
 cowedge, map, leg and tensor declarations from `Construction/Day.v`, and
