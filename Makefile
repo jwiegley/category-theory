@@ -2475,6 +2475,42 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.above_n_and_s.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.source_coproduct_absent.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.riehl_non_pointwise_colimit.'; \
+	  echo 'Require Category.Structure.End.Fubini.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_reindex.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_outer.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.restrict_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.iterated_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.iterated_leg_eq.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.iterated_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.double_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_double_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_iterated_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.end_fubini.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.end_fubini_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_swap.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.swap_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.unswap_wedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.unswap_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.end_interchange.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.end_interchange_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_fibre.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_swapped.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_outer.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_double_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.fubini_iterated_coend.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_abstract.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_inj.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_interchange.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_interchange_inj.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.complete_inner_ends.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.complete_end_fubini.'; \
+	  echo 'Require Category.Theory.Coend.Fubini.Recovery.'; \
+	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_fibres.'; \
+	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_outer_fmap.'; \
+	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_outer_coend.'; \
+	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_recovered.'; \
+	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_recovers_to.'; \
+	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_recovers.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \

@@ -824,6 +824,7 @@ Structure/End/Preservation.v
 Structure/End/Functorial.v
 Structure/End/Pointwise.v
 Structure/End/Parameter.v
+Structure/End/Fubini.v
 Structure/End/Creation.v
 Structure/Equalizer.v
 Structure/Equalizer/Fork.v
@@ -1000,6 +1001,7 @@ Theory/Category/Raw.v
 Theory/Category/Semi.v
 Theory/Centre.v
 Theory/Coend/Fubini.v
+Theory/Coend/Fubini/Recovery.v
 Theory/Concrete.v
 Theory/Concrete/Morphisms.v
 Theory/Coend/Yoneda.v
@@ -1357,3 +1359,4 @@ Test/ProbeModuleCoend580.v
 Test/ProbeEndFunctorial581.v
 Test/ProbeEndParameter582.v
 Test/ProbeNonPointwiseLimit583.v
+Test/ProbeEndFubini584.v
