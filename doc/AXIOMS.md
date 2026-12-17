@@ -2620,6 +2620,14 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For Fubini and interchange of (co)ends (#584), `make print-assumptions`
+checks the public declarations of `Structure/End/Fubini.v` and
+`Theory/Coend/Fubini/Recovery.v`. These include the arbitrary-target
+comparison and its completeness specialization, interchange (including
+existence in both directions) for ends and coends, and agreement with
+the earlier `Sets` isomorphism. All
+are closed under the global context.
+
 For non-pointwise limits (#583), `make print-assumptions` checks every
 named definition and lemma of `Instance/Fun/NonPointwiseLimit.v`, among
 them `dubuc_non_pointwise_limit` and `riehl_non_pointwise_colimit`. All

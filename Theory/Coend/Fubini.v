@@ -19,10 +19,9 @@ Generalizable All Variables.
     [∫^{(c,d)} H ≅ ∫^c ∫^d H] for a [Sets]-valued integrand
     [H : (C ∏ D)^op ∏ (C ∏ D) ⟶ Sets], built on the concrete [Sets] coend
     [SetsCoend] of [Instance/Sets/Coend] (the funext-free inductive quotient).
-    The abstract interchange theorem for coends valued in an arbitrary
-    cocomplete category — which needs a supply of coends and their universal
-    property at the target, rather than the by-hand [Sets] construction used
-    here — is deferred (ledger 6). *)
+    The arbitrary-target theorem is in [Structure/End/Fubini];
+    [Theory/Coend/Fubini/Recovery] compares its specialization with the
+    concrete isomorphism below, on the same setoids. *)
 
 (** Element-level readings of the functor laws for a [Sets]-valued functor. *)
 Local Lemma fmap_id_app {K : Category} (G : K ⟶ Sets) {x : K} (z : G x) :
