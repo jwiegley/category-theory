@@ -2370,6 +2370,30 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend_all.'; \
 	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend_sum.'; \
 	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend_normal_form.'; \
+	  echo 'Require Category.Structure.End.Functorial.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.wedge_along.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.end_fmap.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.end_fmap_leg.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.end_fmap_unique.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.end_fmap_respects.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.end_fmap_id.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.end_fmap_comp.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_inj.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_cowedge.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_unique.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_respects.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_id.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.coend_fmap_comp.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.EndFunctor.'; \
+	  echo 'Print Assumptions Category.Structure.End.Functorial.CoendFunctor.'; \
+	  echo 'Require Category.Construction.Day.'; \
+	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
+	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \
+	  echo 'Print Assumptions Category.Construction.Day.DFG_c_inj.'; \
+	  echo 'Print Assumptions Category.Construction.Day.day_theta_leg_cowedge.'; \
+	  echo 'Print Assumptions Category.Construction.Day.Day_Tensor.'; \
+	  echo 'Print Assumptions Category.Construction.FunctorTensor.paired_transform.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \

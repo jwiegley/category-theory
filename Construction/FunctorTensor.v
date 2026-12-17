@@ -15,6 +15,7 @@ Require Import Category.Structure.Complete.
 Require Import Category.Structure.End.
 Require Import Category.Structure.End.Existence.
 Require Import Category.Structure.Coend.
+Require Import Category.Structure.End.Functorial.
 Require Import Category.Structure.Limit.Power.SetoidCopower.
 
 (** * The tensor product of functors (Mac Lane §IX.6)
@@ -76,16 +77,20 @@ Proof.
   apply (@bimap_respects _ _ _ K); apply naturality_sym.
 Qed.
 
+Definition paired_transform : paired_diagram p ⟹ paired_diagram q.
+Proof using Type a.
+  refine (Build_Transform' (F := paired_diagram p) (G := paired_diagram q)
+    (fun xy => paired_component (fst xy) (snd xy)) _).
+  intros [x y] [u v] [f g]; exact (symmetry (paired_natural f g)).
+Defined.
+
 Lemma paired_cowedge : Cowedge_cond (paired_diagram p) (coend_obj (E q))
   (fun c => inj q c ∘ paired_component c c).
-Proof.
-  intros x y f; rewrite <- !comp_assoc, !paired_natural, !comp_assoc.
-  now rewrite (coend_cowedge (E q) f).
-Qed.
+Proof. exact (coend_fmap_cowedge paired_transform (E q)). Qed.
 Definition paired_map : coend_obj (E p) ~> coend_obj (E q) :=
-  coend_med (E p) _ _ paired_cowedge.
+  coend_fmap paired_transform (E p) (E q).
 Lemma paired_map_inj (c : C) : paired_map ∘ inj p c ≈ inj q c ∘ paired_component c c.
-Proof. exact (coend_med_inj (E p) _ _ paired_cowedge c). Qed.
+Proof. exact (coend_fmap_inj paired_transform (E p) (E q) c). Qed.
 End Arrow.
 
 Local Obligation Tactic := idtac.
@@ -94,21 +99,24 @@ Program Definition CoendPairing : Inputs ⟶ D := {|
   fmap := fun _ _ a => paired_map a
 |}.
 Next Obligation.
-  intros p q a b [ef eg]; apply (coend_med_unique (E p) _ _ (paired_cowedge a)).
-  intro c; rewrite paired_map_inj; apply compose_respects; [reflexivity|].
-  symmetry; apply (@bimap_respects _ _ _ K); [exact (ef c)|exact (eg c)].
+  intros p q a b [ef eg]; unfold paired_map.
+  apply (coend_fmap_respects (E p) (E q)); intros [x y].
+  apply (@bimap_respects _ _ _ K); [exact (ef x)|exact (eg y)].
 Qed.
 Next Obligation.
-  intro p; apply (coend_med_unique (E p) _ _ (paired_cowedge id)).
-  intro c; rewrite id_left; unfold paired_component.
-  change (inj p c ≈ inj p c ∘ bimap[K] (fmap[fst p] id) (fmap[snd p] id)).
-  now rewrite !fmap_id, bimap_id_id, id_right.
+  intro p; unfold paired_map.
+  transitivity (coend_fmap nat_id (E p) (E p)); [|exact (coend_fmap_id (E p))].
+  apply (coend_fmap_respects (E p) (E p)); intros [x y].
+  reflexivity.
 Qed.
 Next Obligation.
-  intros p q r a b; apply (coend_med_unique (E p) _ _ (paired_cowedge (a ∘ b))).
-  intro c; rewrite <- comp_assoc, paired_map_inj, comp_assoc, paired_map_inj, <- comp_assoc.
-  apply compose_respects; [reflexivity|].
-  symmetry; apply (@bimap_comp _ _ _ K).
+  intros p q r a b; unfold paired_map.
+  transitivity (coend_fmap (nat_compose (paired_transform a) (paired_transform b)) (E p) (E r)).
+  - apply (coend_fmap_respects (E p) (E r)); intros [x y].
+    change (paired_component (a ∘ b) x y ≈ paired_component a x y ∘ paired_component b x y).
+    exact (@bimap_comp _ _ _ K _ _ _ _ _ _
+      (transform[fst a] x) (transform[fst b] x) (transform[snd a] y) (transform[snd b] y)).
+  - exact (coend_fmap_comp (E p) (E q) (E r) (paired_transform b) (paired_transform a)).
 Qed.
 End Pairing.
 

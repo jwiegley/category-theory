@@ -10,6 +10,7 @@ Require Import Category.Construction.Product.
 Require Import Category.Construction.Opposite.
 Require Import Category.Structure.Monoidal.
 Require Import Category.Structure.Coend.
+Require Import Category.Structure.End.Functorial.
 Require Import Category.Instance.Sets.
 Require Import Category.Instance.Fun.
 Require Import Category.Instance.Sets.Coend.
@@ -817,18 +818,7 @@ Lemma DFG_leg_cowedge (F F' G G' : C ⟶ Sets)
     (fun ab => coend_inj (SetsCoend (DayI F' G' c))
                ∘ transform[DFG_theta F F' G G' α β c] (ab, ab)).
 Proof.
-  intros x y g.
-  pose proof (coend_cowedge (SetsCoend (DayI F' G' c)) g) as Hcw.
-  unfold bimap in *.
-  rewrite <- comp_assoc.
-  rewrite (naturality_sym (DFG_theta F F' G G' α β c) (y, x) (x, x) (op g, id)).
-  rewrite comp_assoc.
-  rewrite Hcw.
-  symmetry.
-  rewrite <- comp_assoc.
-  rewrite (naturality_sym (DFG_theta F F' G G' α β c) (y, x) (y, y) (id, g)).
-  rewrite comp_assoc.
-  reflexivity.
+  exact (coend_fmap_cowedge (DFG_theta F F' G G' α β c) (SetsCoend (DayI F' G' c))).
 Qed.
 
 (* The action of the Day tensor on a pair of transformations, at target [c]. *)
@@ -836,11 +826,8 @@ Definition DFG_c (F F' G G' : C ⟶ Sets)
   (α : F ⟹ F') (β : G ⟹ G') (c : C) :
   coend_obj (SetsCoend (DayI F G c))
     ~{Sets}~> coend_obj (SetsCoend (DayI F' G' c)) :=
-  coend_med (SetsCoend (DayI F G c))
-            (coend_obj (SetsCoend (DayI F' G' c)))
-            (fun ab => coend_inj (SetsCoend (DayI F' G' c))
-                       ∘ transform[DFG_theta F F' G G' α β c] (ab, ab))
-            (DFG_leg_cowedge F F' G G' α β c).
+  coend_fmap (DFG_theta F F' G G' α β c)
+    (SetsCoend (DayI F G c)) (SetsCoend (DayI F' G' c)).
 
 Lemma DFG_c_inj (F F' G G' : C ⟶ Sets)
   (α : F ⟹ F') (β : G ⟹ G') (c : C) (ab : C ∏ C) :
@@ -848,11 +835,8 @@ Lemma DFG_c_inj (F F' G G' : C ⟶ Sets)
     ≈ coend_inj (SetsCoend (DayI F' G' c))
       ∘ transform[DFG_theta F F' G G' α β c] (ab, ab).
 Proof.
-  exact (coend_med_inj (SetsCoend (DayI F G c))
-           (coend_obj (SetsCoend (DayI F' G' c)))
-           (fun ab => coend_inj (SetsCoend (DayI F' G' c))
-                      ∘ transform[DFG_theta F F' G G' α β c] (ab, ab))
-           (DFG_leg_cowedge F F' G G' α β c) ab).
+  exact (coend_fmap_inj (DFG_theta F F' G G' α β c)
+    (SetsCoend (DayI F G c)) (SetsCoend (DayI F' G' c)) ab).
 Qed.
 
 (* Any transform of Day-integrands post-composed with the injections is a
@@ -864,17 +848,7 @@ Lemma day_theta_leg_cowedge (A A' B B' : C ⟶ Sets) (c1 c2 : C)
     (coend_obj (SetsCoend (DayI A' B' c2)))
     (fun ab => coend_inj (SetsCoend (DayI A' B' c2)) ∘ transform[T] (ab, ab)).
 Proof.
-  intros x y g.
-  pose proof (coend_cowedge (SetsCoend (DayI A' B' c2)) g) as Hcw.
-  unfold bimap in *.
-  rewrite <- comp_assoc.
-  rewrite (naturality_sym T (y, x) (x, x) (op g, id)).
-  rewrite comp_assoc, Hcw.
-  symmetry.
-  rewrite <- comp_assoc.
-  rewrite (naturality_sym T (y, x) (y, y) (id, g)).
-  rewrite comp_assoc.
-  reflexivity.
+  exact (coend_fmap_cowedge T (SetsCoend (DayI A' B' c2))).
 Qed.
 
 (* Naturality of the functor-change action in the target [c]. *)
@@ -924,61 +898,35 @@ Program Definition Day_Tensor : ([C, Sets] ∏ [C, Sets]) ⟶ [C, Sets] := {|
                            (fst αβ) (snd αβ)
 |}.
 Next Obligation.
-  intros [F G] [F' G'] [α β] [α' β'] [Hα Hβ] c; simpl in *.
-  apply (coend_med_eq (SetsCoend (DayI F G c))
-           (coend_obj (SetsCoend (DayI F' G' c)))
-           (fun ab => coend_inj (SetsCoend (DayI F' G' c))
-                      ∘ transform[DFG_theta F F' G G' α' β' c] (ab, ab))
-           (DFG_leg_cowedge F F' G G' α' β' c)).
-  - intro ab.
-    rewrite (DFG_c_inj F F' G G' α β c ab).
-    apply compose_respects; [ reflexivity | ].
-    exact (DFG_theta_respects F F' G G' α α' β β' c ab Hα Hβ).
-  - intro ab.
-    exact (DFG_c_inj F F' G G' α' β' c ab).
+  intros [F G] [F' G'] [α β] [α' β'] [Hα Hβ] c.
+  change (DFG_c F F' G G' α β c ≈ DFG_c F F' G G' α' β' c).
+  unfold DFG_c; apply (coend_fmap_respects (SetsCoend (DayI F G c))
+    (SetsCoend (DayI F' G' c))); intros [ab ab'] [h [a b]].
+  split; simpl; [reflexivity|split; [exact (Hα (fst ab') a)|exact (Hβ (snd ab') b)]].
 Qed.
 Next Obligation.
-  intros [F G] c; simpl.
-  apply (coend_med_eq (SetsCoend (DayI F G c))
-           (coend_obj (SetsCoend (DayI F G c)))
-           (fun ab => coend_inj (SetsCoend (DayI F G c)) (x := ab))
-           (fun ab ab' g => coend_cowedge (SetsCoend (DayI F G c)) g)).
-  - intro ab.
-    rewrite (DFG_c_inj F F G G (@nat_id C Sets F) (@nat_id C Sets G) c ab).
-    rewrite (DFG_theta_id F G c ab).
-    apply id_right.
-  - intro ab.
-    rewrite (Day_map_inj F G c c id ab).
-    rewrite (Day_theta_id F G c ab).
-    apply id_right.
+  intros [F G] c.
+  change (DFG_c F F G G nat_id nat_id c ≈ fmap[Day F G] id).
+  rewrite fmap_id; symmetry.
+  apply (coend_fmap_unique (DFG_theta F F G G nat_id nat_id c)
+    (SetsCoend (DayI F G c)) (SetsCoend (DayI F G c)) id).
+  intro ab; rewrite (DFG_theta_id F G c ab), id_left, id_right.
+  reflexivity.
 Qed.
 Next Obligation.
   intros [F G] [F' G'] [F'' G''] [α β] [α' β'] c.
-  apply (coend_med_eq (SetsCoend (DayI F G c))
-           (coend_obj (SetsCoend (DayI F'' G'' c)))
-           (fun ab => coend_inj (SetsCoend (DayI F'' G'' c))
-                      ∘ transform[DFG_theta F F'' G G''
-                                    (nat_compose α α') (nat_compose β β') c]
-                          (ab, ab))
-           (DFG_leg_cowedge F F'' G G'' (nat_compose α α') (nat_compose β β') c)).
-  - intro ab.
-    exact (DFG_c_inj F F'' G G'' (nat_compose α α') (nat_compose β β') c ab).
-  - intro ab.
-    change (transform[Day_tensor_nat F' F'' G' G'' α β] c
-              ∘ transform[Day_tensor_nat F F' G G' α' β'] c
-              ∘ coend_inj (SetsCoend (DayI F G c))
-            ≈ coend_inj (SetsCoend (DayI F'' G'' c))
-                ∘ transform[DFG_theta F F'' G G''
-                              (nat_compose α α') (nat_compose β β') c] (ab, ab)).
-    rewrite <- comp_assoc.
-    rewrite (DFG_c_inj F F' G G' α' β' c ab).
-    rewrite comp_assoc.
-    rewrite (DFG_c_inj F' F'' G' G'' α β c ab).
-    rewrite <- comp_assoc.
-    rewrite (DFG_theta_comp F F' F'' G G' G'' α' α β' β c ab).
-    reflexivity.
+  change (DFG_c F F'' G G'' (nat_compose α α') (nat_compose β β') c ≈
+    DFG_c F' F'' G' G'' α β c ∘ DFG_c F F' G G' α' β' c).
+  unfold DFG_c.
+  transitivity (coend_fmap
+    (nat_compose (DFG_theta F' F'' G' G'' α β c) (DFG_theta F F' G G' α' β' c))
+    (SetsCoend (DayI F G c)) (SetsCoend (DayI F'' G'' c))).
+  - apply (coend_fmap_respects (SetsCoend (DayI F G c))
+      (SetsCoend (DayI F'' G'' c))); intros [ab ab'] [h [a b]]; reflexivity.
+  - exact (coend_fmap_comp (SetsCoend (DayI F G c)) (SetsCoend (DayI F' G' c))
+      (SetsCoend (DayI F'' G'' c)) (DFG_theta F F' G G' α' β' c)
+      (DFG_theta F' F'' G' G'' α β c)).
 Qed.
-
 
 Section Associator.
 Context (F G H : C ⟶ Sets).
