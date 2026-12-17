@@ -385,12 +385,95 @@ Definition comma_strict_legs {C D : Category} {U : C ⟶ D} {d : D}
 
      [PreservesLimitCone (Gdiag K) U]
 
-   for the one base diagram of the one [K] at hand.  Nothing in
-   Construction/Comma/Limit.v is changed or re-proved: [base_cone], [wmed],
-   [qcone], [comma_square] and [image_acone] are reused verbatim and the
-   tactic scripts are the originals.  The only edit is at the one place the
-   all-shapes hypothesis was consumed, [image_is_alimit HU L], which becomes
-   [comma_at_image]. *)
+   for the one base diagram of the one [K] at hand. [comma_at_image]
+   applies preservation to the chosen cone. The lift itself uses only
+   the unique factorization of [base_cone K], and reuses [wmed], [qcone],
+   and [comma_square] from Construction/Comma/Limit.v. *)
+
+(** The lift only needs the image cone's universal property tested against
+    the cone of arrows from [d]. A limiting image cone supplies that test,
+    but the test does not quantify over all competing cones. *)
+Section CommaCreateAtPoint.
+
+Context {C D : Category}.
+Context {U : C ⟶ D}.
+Context {d : D}.
+Context {J : Category}.
+Context (K : J ⟶ (=(d) ↓ U)).
+Context (L : Limit (Gdiag K)).
+
+Context (point : ∃! u : d ~{D}~> U L,
+  ∀ j : J, fmap[U] (limit_leg (limit_is_alimit L) j) ∘ u ≈ `2 (K j)).
+
+Definition comma_point_phi : d ~{D}~> U L :=
+  unique_obj point.
+
+Lemma comma_point_phi_commutes (j : J) :
+  fmap[U] (limit_leg (limit_is_alimit L) j) ∘ comma_point_phi ≈ `2 (K j).
+Proof. exact (unique_property point j). Qed.
+
+Definition comma_point_apex_obj : (=(d) ↓ U) := ((ttt, vertex_obj[L]); comma_point_phi).
+
+Definition comma_point_apex_leg (j : J) : comma_point_apex_obj ~{=(d) ↓ U}~> K j.
+Proof.
+  unshelve refine ((ttt, limit_leg (limit_is_alimit L) j); _).
+  change (`2 (K j) ∘ id[d]
+          ≈ fmap[U] (limit_leg (limit_is_alimit L) j) ∘ comma_point_phi).
+  rewrite id_right.
+  symmetry.
+  exact (comma_point_phi_commutes j).
+Defined.
+
+Lemma comma_point_apex_coherence {x y : J} (f : x ~{J}~> y) :
+  fmap[K] f ∘ comma_point_apex_leg x ≈ comma_point_apex_leg y.
+Proof.
+  split.
+  - reflexivity.
+  - exact (limit_leg_coherence (limit_is_alimit L) f).
+Qed.
+
+Definition comma_point_apex_cone : Cone K :=
+  @Build_Cone J (=(d) ↓ U) K comma_point_apex_obj
+    (@Build_ACone J (=(d) ↓ U) comma_point_apex_obj K comma_point_apex_leg
+       (@comma_point_apex_coherence)).
+
+Definition comma_point_med (N : Cone K) :
+  vertex_obj[N] ~{=(d) ↓ U}~> comma_point_apex_obj.
+Proof.
+  unshelve refine ((ttt, wmed K L N); _).
+  change (comma_point_phi ∘ id[d] ≈ fmap[U] (wmed K L N) ∘ `2 vertex_obj[N]).
+  rewrite id_right.
+  apply (uniqueness point).
+  intro j.
+  change (fmap[U] (limit_leg (limit_is_alimit L) j)
+              ∘ (fmap[U] (wmed K L N) ∘ `2 vertex_obj[N]) ≈ `2 (K j)).
+  unfold wmed.
+  rewrite comp_assoc, <- fmap_comp.
+  rewrite (limit_med_commutes (limit_is_alimit L) (qcone K N) j).
+  symmetry.
+  exact (comma_square (cone_leg N j)).
+Defined.
+
+Definition comma_point_ump (N : Cone K) :
+  ∃! u : vertex_obj[N] ~{=(d) ↓ U}~> comma_point_apex_obj,
+    ∀ j : J, comma_point_apex_leg j ∘ u ≈ cone_leg N j.
+Proof.
+  unshelve refine {| unique_obj := comma_point_med N |}.
+  - intro j; split.
+    + now destruct (fst (`1 (cone_leg N j))).
+    + exact (limit_med_commutes (limit_is_alimit L) (qcone K N) j).
+  - intros v Hv; split.
+    + now destruct (fst (`1 v)).
+    + unfold wmed.
+      apply (limit_med_unique (limit_is_alimit L) (qcone K N)).
+      intro j.
+      exact (snd (Hv j)).
+Defined.
+
+Definition comma_limit_at_point : Limit K :=
+  @Build_Limit J (=(d) ↓ U) K comma_point_apex_cone comma_point_ump.
+
+End CommaCreateAtPoint.
 
 Section CommaCreateAt.
 
@@ -406,74 +489,17 @@ Definition comma_at_image : IsALimit (U ◯ Gdiag K) (U L) :=
   @Build_IsALimit J D (U ◯ Gdiag K) (U L) (image_acone L)
     (HK (@limit_cone _ _ _ L) (limit_limitcone L)).
 
-Definition comma_at_phi : d ~{D}~> U L :=
-  limit_med comma_at_image (base_cone K).
+Local Abbreviation point := (@ump_limit _ _ _ _ comma_at_image (base_cone K)).
 
-Lemma comma_at_phi_commutes (j : J) :
-  fmap[U] (limit_leg (limit_is_alimit L) j) ∘ comma_at_phi ≈ `2 (K j).
-Proof. exact (limit_med_commutes comma_at_image (base_cone K) j). Qed.
-
-Definition comma_at_apex_obj : (=(d) ↓ U) := ((ttt, vertex_obj[L]); comma_at_phi).
-
-Definition comma_at_apex_leg (j : J) : comma_at_apex_obj ~{=(d) ↓ U}~> K j.
-Proof.
-  unshelve refine ((ttt, limit_leg (limit_is_alimit L) j); _).
-  change (`2 (K j) ∘ id[d]
-          ≈ fmap[U] (limit_leg (limit_is_alimit L) j) ∘ comma_at_phi).
-  rewrite id_right.
-  symmetry.
-  exact (comma_at_phi_commutes j).
-Defined.
-
-Lemma comma_at_apex_coherence {x y : J} (f : x ~{J}~> y) :
-  fmap[K] f ∘ comma_at_apex_leg x ≈ comma_at_apex_leg y.
-Proof.
-  split.
-  - reflexivity.
-  - exact (limit_leg_coherence (limit_is_alimit L) f).
-Qed.
-
-Definition comma_at_apex_cone : Cone K :=
-  @Build_Cone J (=(d) ↓ U) K comma_at_apex_obj
-    (@Build_ACone J (=(d) ↓ U) comma_at_apex_obj K comma_at_apex_leg
-       (@comma_at_apex_coherence)).
-
-Definition comma_at_med (N : Cone K) :
-  vertex_obj[N] ~{=(d) ↓ U}~> comma_at_apex_obj.
-Proof.
-  unshelve refine ((ttt, wmed K L N); _).
-  change (comma_at_phi ∘ id[d] ≈ fmap[U] (wmed K L N) ∘ `2 vertex_obj[N]).
-  rewrite id_right.
-  apply (limit_med_eq comma_at_image (base_cone K)).
-  - exact (limit_med_commutes comma_at_image (base_cone K)).
-  - intro j.
-    change (fmap[U] (limit_leg (limit_is_alimit L) j)
-              ∘ (fmap[U] (wmed K L N) ∘ `2 vertex_obj[N]) ≈ `2 (K j)).
-    unfold wmed.
-    rewrite comp_assoc, <- fmap_comp.
-    rewrite (limit_med_commutes (limit_is_alimit L) (qcone K N) j).
-    symmetry.
-    exact (comma_square (cone_leg N j)).
-Defined.
-
-Definition comma_at_ump (N : Cone K) :
-  ∃! u : vertex_obj[N] ~{=(d) ↓ U}~> comma_at_apex_obj,
-    ∀ j : J, comma_at_apex_leg j ∘ u ≈ cone_leg N j.
-Proof.
-  unshelve refine {| unique_obj := comma_at_med N |}.
-  - intro j; split.
-    + now destruct (fst (`1 (cone_leg N j))).
-    + exact (limit_med_commutes (limit_is_alimit L) (qcone K N) j).
-  - intros v Hv; split.
-    + now destruct (fst (`1 v)).
-    + unfold wmed.
-      apply (limit_med_unique (limit_is_alimit L) (qcone K N)).
-      intro j.
-      exact (snd (Hv j)).
-Defined.
-
-Definition comma_limit_at : Limit K :=
-  @Build_Limit J (=(d) ↓ U) K comma_at_apex_cone comma_at_ump.
+Definition comma_at_phi := comma_point_phi K L point.
+Definition comma_at_phi_commutes := comma_point_phi_commutes K L point.
+Definition comma_at_apex_obj := comma_point_apex_obj K L point.
+Definition comma_at_apex_leg := comma_point_apex_leg K L point.
+Definition comma_at_apex_coherence := @comma_point_apex_coherence _ _ _ _ _ K L point.
+Definition comma_at_apex_cone := comma_point_apex_cone K L point.
+Definition comma_at_med := comma_point_med K L point.
+Definition comma_at_ump := comma_point_ump K L point.
+Definition comma_limit_at := comma_limit_at_point K L point.
 
 (* The projection lands on [L] on the nose, exactly as [comma_strict_apex]
    and [comma_strict_legs] do for the all-shapes construction. *)
