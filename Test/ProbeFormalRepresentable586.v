@@ -7,6 +7,8 @@ Require Import Category.Theory.Isomorphism.
 Require Import Category.Construction.Comma.
 Require Import Category.Construction.Comma.Limit.
 Require Import Category.Construction.Elements.
+Require Import Category.Functor.Diagonal.
+Require Import Category.Instance.One.
 Require Import Category.Functor.Hom.Limit.
 Require Import Category.Functor.Representable.
 Require Import Category.Instance.Sets.
@@ -21,6 +23,16 @@ Require Import Category.Adjunction.Continuity.
 Require Import Category.Adjunction.Formal.
 Require Import Category.Construction.Comma.Creation.
 Require Import Category.Adjunction.Representability.Formal.
+
+(* The shared lift preserves the ordinary call with inferred endpoints. *)
+Section CommaCompatibility.
+Context {A X J : Category} {G : A ⟶ X} {x : X}.
+Context (K : J ⟶ (=(x) ↓ G)) (P : PreservesLimitCone (Gdiag K) G)
+  (L : Limit (Gdiag K)).
+Example comma_coherence_implicit_endpoints {i j : J} (f : i ~{J}~> j) :
+  fmap[K] f ∘ comma_at_apex_leg K P L i ≈ comma_at_apex_leg K P L j :=
+  comma_at_apex_coherence K P L f.
+End CommaCompatibility.
 
 Section Sizes.
 Universes h a x.

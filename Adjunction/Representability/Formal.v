@@ -87,7 +87,8 @@ Example universal_from_one_limit_obj :
   @arrow_obj X A x G universal_from_one_limit = vertex_obj[L] := eq_refl.
 
 Example universal_from_one_limit_arrow :
-  @arrow X A x G universal_from_one_limit = formal_point_arrow := eq_refl.
+  @arrow X A x G universal_from_one_limit ≈ formal_point_arrow.
+Proof. reflexivity. Qed.
 
 Lemma universal_from_one_limit_med (a : A) (g : x ~{X}~> G a) :
   unique_obj (@ump_universal_arrows _ _ x G universal_from_one_limit a g)

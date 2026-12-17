@@ -495,7 +495,9 @@ Definition comma_at_phi := comma_point_phi K L point.
 Definition comma_at_phi_commutes := comma_point_phi_commutes K L point.
 Definition comma_at_apex_obj := comma_point_apex_obj K L point.
 Definition comma_at_apex_leg := comma_point_apex_leg K L point.
-Definition comma_at_apex_coherence := @comma_point_apex_coherence _ _ _ _ _ K L point.
+Lemma comma_at_apex_coherence {x y : J} (f : x ~{J}~> y) :
+  fmap[K] f ∘ comma_at_apex_leg x ≈ comma_at_apex_leg y.
+Proof. exact (comma_point_apex_coherence K L point f). Qed.
 Definition comma_at_apex_cone := comma_point_apex_cone K L point.
 Definition comma_at_med := comma_point_med K L point.
 Definition comma_at_ump := comma_point_ump K L point.
