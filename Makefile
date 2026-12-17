@@ -2314,6 +2314,62 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_tensor_leg.'; \
 	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_tensor_action.'; \
 	  echo 'Print Assumptions Category.Construction.FunctorTensor.copower_tensor_balance.'; \
+	  echo 'Require Category.Instance.Module.Coend.BalancedCoend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.right_module_functor.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.right_ring_enrichment.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.right_module_additive.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.module_integrand.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.balances.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.balance_cowedge.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.cowedge_balance.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.balanced_map.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.balance_projection.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.balance_projection_cond.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.balanced_coend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.module_tensor_coend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.BalancedCoend.module_tensor_coend_gen.'; \
+	  echo 'Require Category.Instance.Module.Coend.FiniteRank.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.ordinal_set.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.ordinal_dec.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.ordinal_map.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.OrdinalSets.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.ordinal_indices.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.ordinal_indices_full.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.finite_rank.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.coordinates.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.assemble.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.finite_rank_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.coordinate_list.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.assemble_list.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FiniteRank.finite_rank_fibre.'; \
+	  echo 'Require Category.Instance.Module.Coend.FreeCoend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.setoid_copower_ext.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.labelled_input.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.labelled_coend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.labelled_leg.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_arity.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_arity_at.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_component.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_cowedge.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_labels.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_leg.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.evaluate_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.repeat_label.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.labelled_leg_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.insert_label.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.insert_labels.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.move_label.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.free_generators_ext.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FreeCoend.labelled_iso.'; \
+	  echo 'Require Category.Instance.Module.Coend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.nonempty_ordinals.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.FinPositive.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.positive_sets.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.singleton_ordinal.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend_all.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Module.Coend.free_module_coend_normal_form.'; \
 	  echo 'Print Assumptions double_dual_natural.'; \
 	  echo 'Print Assumptions double_dual_iso.'; \
 	  echo 'Print Assumptions sigma_not_natural.'; \

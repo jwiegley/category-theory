@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For modules as coends (#580), `make print-assumptions` checks the
+named definitions, lemmas and theorem in `Instance/Module/Coend.v` and
+its satellites `BalancedCoend.v`, `FiniteRank.v` and `FreeCoend.v`.
+They are closed under the global context, including `balanced_coend`,
+`module_tensor_coend`, `finite_rank_fibre` and `free_module_coend`.
+
 For the tensor product of functors (#579), `make print-assumptions`
 checks the definitions and lemmas in `Structure/Limit/Power/SetoidCopower.v`
 and `Construction/FunctorTensor.v`, including `functor_tensor`,
