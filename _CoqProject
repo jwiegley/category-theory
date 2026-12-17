@@ -17,6 +17,7 @@ Adjunction/Continuity.v
 Adjunction/Continuity/Finite.v
 Adjunction/Continuity/Equalizer.v
 Adjunction/GAFT.v
+Adjunction/Formal.v
 Adjunction/GAFT/Examples.v
 Adjunction/GAFT/Sets.v
 Adjunction/GAFT/Necessity.v
@@ -1360,3 +1361,4 @@ Test/ProbeEndFunctorial581.v
 Test/ProbeEndParameter582.v
 Test/ProbeNonPointwiseLimit583.v
 Test/ProbeEndFubini584.v
+Test/ProbeFormalAdjoint585.v

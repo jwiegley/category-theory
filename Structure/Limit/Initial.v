@@ -169,10 +169,10 @@ Generalizable All Variables.
 
    THE HONEST BICONDITIONAL.  Structure/Limit/Terminal.v states its result
    as an iff, and the pattern is worth matching where it can be matched.
-   Here it cannot be matched in the obvious place: nothing in the converse
-   direction holds, since a diagram may have a limit for reasons having
-   nothing to do with its shape, and NO biconditional of the form
-   `Limit F ↔ Initial J` is stated or proved below.  What IS delivered as
+   For arbitrary diagrams the converse does not hold: a diagram may have
+   a limit for reasons having nothing to do with its shape. The special
+   case of the identity diagram is [identity_limit_iff_initial] below
+   (#585); no biconditional for arbitrary `F` is claimed.  What IS delivered as
    an iff is [limiting_iff_initial_leg_iso]: a cone N over F is limiting
    exactly when its leg at the initial object is invertible.  Both
    directions are proved, the forward one from the two mediators' round
@@ -204,9 +204,8 @@ Generalizable All Variables.
      cofinal sense, no restriction theorem, no proof that the inclusion of
      the initial object is an initial functor.  The essay above explains
      the result by that theory; the file does not formalize any of it.
-   - No converse, in any form.  It is not shown that a shape all of whose
-     diagrams have limits computed by evaluation must have an initial
-     object, and no `Limit F ↔ Initial J` is claimed.
+   - No converse for arbitrary diagrams. The identity diagram is a
+     special case: see [identity_limit_iff_initial] below (#585).
    - No shape-indexed completeness statement.  Structure/Complete.v's
      [Complete] quantifies over ALL shapes, so it is not inhabited by a
      result about one shape, and no "has all limits of shape J" class
@@ -688,3 +687,54 @@ Proof.
   intro T.
   exact (le_t_no_desc (@one Omega T (S (@terminal_obj Omega T)))).
 Qed.
+
+(** * Initiality from a cone over the identity (Mac Lane §X.1, Lemma 1)
+
+    Naturality at a leg of the cone shows that its component at its own
+    apex fixes the restricted cone. Limiting uniqueness forces that
+    component to be the identity, so naturality at any arrow out of the
+    apex determines the arrow itself. *)
+Section Initiality.
+Context {J C : Category} (F : J ⟶ C) (N : Cone (@Id C)).
+
+Definition identity_cone_restrict : Cone F.
+Proof using Type N.
+  refine (@Build_Cone J C F vertex_obj[N]
+    (@Build_ACone J C vertex_obj[N] F (fun j => cone_leg N (F j)) _)).
+  intros i j f; exact (cone_leg_coh N (fmap[F] f)).
+Defined.
+
+Context (HN : IsLimitCone identity_cone_restrict).
+
+Lemma identity_cone_apex_leg : cone_leg N vertex_obj[N] ≈ id.
+Proof using Type HN.
+  pose (m := HN identity_cone_restrict).
+  transitivity (unique_obj m).
+  - symmetry; apply (uniqueness m); intro j.
+    exact (cone_leg_coh N (cone_leg N (F j))).
+  - apply (uniqueness m); intro j; apply id_right.
+Qed.
+
+Definition initial_of_restricted_identity_cone : IsInitialObj vertex_obj[N].
+Proof using Type HN.
+  intro x. refine (Build_Unique _ _ _ (cone_leg N x) I _).
+  intros f _. transitivity (f ∘ cone_leg N vertex_obj[N]).
+  - symmetry; exact (cone_leg_coh N f).
+  - rewrite identity_cone_apex_leg; exact (id_right f).
+Defined.
+End Initiality.
+
+Definition initial_of_identity_limit {C : Category} (L : Limit (@Id C)) :
+  IsInitialObj vertex_obj[@limit_cone _ _ _ L] :=
+  initial_of_restricted_identity_cone (@Id C) (@limit_cone _ _ _ L) (@ump_limits _ _ _ L).
+
+Definition initial_identity_limit_iso {C : Category} (I : @Initial C)
+  (L : Limit (@Id C)) : @initial_obj C I ≅[C] vertex_obj[@limit_cone _ _ _ L] :=
+  initial_unique I (Initial_from_IsInitialObj (initial_of_identity_limit L)).
+
+(* The converse to evaluation holds for the identity diagram, not for
+   an arbitrary diagram with the same index category. *)
+Definition identity_limit_iff_initial (C : Category) :
+  Limit Id[C] ↔ @Initial C :=
+  (fun L => Initial_from_IsInitialObj (initial_of_identity_limit L),
+   fun I => initial_Limit I Id[C]).

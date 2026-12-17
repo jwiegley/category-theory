@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the formal adjoint criteria (#585), `make print-assumptions` checks
+`initial_of_restricted_identity_cone` and its supporting results and
+specializations in `Structure/Limit/Initial.v`, and the constructions in
+`Adjunction/Formal.v`, including `formal_left_iff`, `formal_right_iff`
+and both transpose laws. All are closed under the global context.
+
 For Fubini and interchange of (co)ends (#584), `make print-assumptions`
 checks the public declarations of `Structure/End/Fubini.v` and
 `Theory/Coend/Fubini/Recovery.v`. These include the arbitrary-target
