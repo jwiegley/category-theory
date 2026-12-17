@@ -2580,6 +2580,27 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_one_limit_iff.'; \
 	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_one_limit_obj.'; \
 	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_one_limit_leg.'; \
+	  echo 'Require Category.Construction.Collage.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_id.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_comp.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.Collage.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_point.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_incl.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_incl_full.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_incl_faithful.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_action.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_old_universal.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_point_universal.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_universal.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_left.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_left_adjunction.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_left_point.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_left_old.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_element_of_adjunction.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_representation_of_adjunction.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_representation_obj.'; \
+	  echo 'Print Assumptions Category.Construction.Collage.collage_representable_iff.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \
