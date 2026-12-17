@@ -2620,6 +2620,14 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the formal representability criteria (#586), `make print-assumptions`
+checks the factorization-based comma limit lift in
+`Construction/Comma/Creation.v`, and the results in
+`Adjunction/Representability/Formal.v`. These include the continuity of
+`HomAfter` given a universal arrow, both forms of the universal-arrow
+and representability criteria, and the single-limit adjoint criterion.
+All are closed under the global context.
+
 For the formal adjoint criteria (#585), `make print-assumptions` checks
 `initial_of_restricted_identity_cone` and its supporting results and
 specializations in `Structure/Limit/Initial.v`, and the constructions in

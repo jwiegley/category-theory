@@ -2547,6 +2547,39 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_obj.'; \
 	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_transpose.'; \
 	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_iff.'; \
+	  echo 'Require Category.Construction.Comma.Creation.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_phi.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_phi_commutes.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_apex_obj.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_apex_leg.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_apex_coherence.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_apex_cone.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_med.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_point_ump.'; \
+	  echo 'Print Assumptions Category.Construction.Comma.Creation.comma_limit_at_point.'; \
+	  echo 'Require Category.Adjunction.Representability.Formal.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.arrow_leg.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.arrow_coherence.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.arrow_cone.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.formal_point_arrow.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.formal_point_commutes.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.comma_point_test.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.projection_identity_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_from_one_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_from_one_limit_obj.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_from_one_limit_arrow.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_from_one_limit_med.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.homafter_of_universal_arrow.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.homafter_continuous_of_universal_arrow.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_arrow_projection_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_arrow_limit_iff.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.universal_arrow_one_limit_iff.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.formal_left_one_limit_iff.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.singleton_arrow_iff_representable.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_limit_iff.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_one_limit_iff.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_one_limit_obj.'; \
+	  echo 'Print Assumptions Category.Adjunction.Representability.Formal.representability_one_limit_leg.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \

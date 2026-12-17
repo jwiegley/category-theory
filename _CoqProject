@@ -10,6 +10,7 @@ Adjunction/FunctorCategory.v
 Adjunction/Determination.v
 Adjunction/Representability.v
 Adjunction/Representability/Sets.v
+Adjunction/Representability/Formal.v
 Adjunction/Additive.v
 Adjunction/Pare.v
 Adjunction/Conjugate.v
@@ -1362,3 +1363,4 @@ Test/ProbeEndParameter582.v
 Test/ProbeNonPointwiseLimit583.v
 Test/ProbeEndFubini584.v
 Test/ProbeFormalAdjoint585.v
+Test/ProbeFormalRepresentable586.v
