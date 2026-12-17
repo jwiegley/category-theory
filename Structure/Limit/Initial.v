@@ -169,10 +169,10 @@ Generalizable All Variables.
 
    THE HONEST BICONDITIONAL.  Structure/Limit/Terminal.v states its result
    as an iff, and the pattern is worth matching where it can be matched.
-   Here it cannot be matched in the obvious place: nothing in the converse
-   direction holds, since a diagram may have a limit for reasons having
-   nothing to do with its shape, and NO biconditional of the form
-   `Limit F ↔ Initial J` is stated or proved below.  What IS delivered as
+   For arbitrary diagrams the converse does not hold: a diagram may have
+   a limit for reasons having nothing to do with its shape. The special
+   case of the identity diagram is [identity_limit_iff_initial] below
+   (#585); no biconditional for arbitrary `F` is claimed.  What IS delivered as
    an iff is [limiting_iff_initial_leg_iso]: a cone N over F is limiting
    exactly when its leg at the initial object is invertible.  Both
    directions are proved, the forward one from the two mediators' round
