@@ -29,27 +29,39 @@ Local Abbreviation F := (fun z => Sets_End (fibre (fubini_reindex K) z)).
 Local Abbreviation U := (fubini_outer H E).
 Local Abbreviation V := (fubini_outer K F).
 
-Definition constant_end_family (b : bool) : end_family H :=
-  ((fun _ => b); fun _ _ _ => eq_refl).
+Definition two_values (d : D) : bool := match d with TwoDX => true | TwoDY => false end.
 
-Example end_interchange_keeps_coordinate (b : bool) :
-  end_projection (fibre (fubini_reindex K) (TwoDY,TwoDY)) ParX
-    (end_projection V TwoDY
-      (to (end_interchange H E F (Sets_End U) (Sets_End V))
-        (to (end_fubini H E (Sets_End H) (Sets_End U)) (constant_end_family b)))) = b.
+Definition distinct_end_family : end_family H.
 Proof.
-  transitivity (end_projection (fibre (fubini_reindex H) (ParX,ParX)) TwoDY
+  refine ((fun cd => two_values (snd cd)); _).
+  intros [a d] [b e] [f g].
+  change (TwoDHom d e) in g; destruct g; reflexivity.
+Defined.
+
+Example end_interchange_keeps_coordinate (d : D) :
+  end_projection (fibre (fubini_reindex K) (d,d)) ParX
+    (end_projection V d
+      (to (end_interchange H E F (Sets_End U) (Sets_End V))
+        (to (end_fubini H E (Sets_End H) (Sets_End U)) distinct_end_family))) = two_values d.
+Proof.
+  transitivity (end_projection (fibre (fubini_reindex H) (ParX,ParX)) d
     (end_projection U ParX
-      (to (end_fubini H E (Sets_End H) (Sets_End U)) (constant_end_family b)))).
-  - exact (end_interchange_leg H E F (Sets_End U) (Sets_End V) ParX TwoDY _).
-  - exact (end_fubini_leg H E (Sets_End H) (Sets_End U) ParX TwoDY _).
+      (to (end_fubini H E (Sets_End H) (Sets_End U)) distinct_end_family))).
+  - exact (end_interchange_leg H E F (Sets_End U) (Sets_End V) ParX d _).
+  - exact (end_fubini_leg H E (Sets_End H) (Sets_End U) ParX d _).
 Qed.
+
+Example end_order_to (u : End U) : End V := end_interchange_to H E F u.
+Example end_order_from (v : End V) : End U := end_interchange_from H E F v.
 
 Local Abbreviation J := (coend_fubini_swapped H).
 Local Abbreviation CE := (fun z => SetsCoend (coend_fubini_fibre H z)).
 Local Abbreviation CF := (fun z => SetsCoend (coend_fubini_fibre J z)).
 Local Abbreviation CU := (@coend_outer C D Sets H CE).
 Local Abbreviation CV := (@coend_outer D C Sets J CF).
+
+Example coend_order_to (u : Coend CU) : Coend CV := @coend_interchange_to C D Sets H CE CF u.
+Example coend_order_from (v : Coend CV) : Coend CU := @coend_interchange_from C D Sets H CE CF v.
 
 Example coend_interchange_keeps_generator (b : bool) :
   to (@coend_interchange C D Sets H CE CF (SetsCoend CU) (SetsCoend CV))

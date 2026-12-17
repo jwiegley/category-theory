@@ -2623,8 +2623,9 @@ the union of open subsets, without decidability of membership.
 For Fubini and interchange of (co)ends (#584), `make print-assumptions`
 checks the public declarations of `Structure/End/Fubini.v` and
 `Theory/Coend/Fubini/Recovery.v`. These include the arbitrary-target
-comparison and its completeness specialization, interchange in both
-variances, and the agreement with the earlier `Sets` isomorphism. All
+comparison and its completeness specialization, interchange (including
+existence in both directions) for ends and coends, and agreement with
+the earlier `Sets` isomorphism. All
 are closed under the global context.
 
 For non-pointwise limits (#583), `make print-assumptions` checks every

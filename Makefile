@@ -2491,7 +2491,10 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Fubini.swap_wedge.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.unswap_wedge.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.unswap_end.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.swap_end.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.end_interchange.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.end_interchange_from.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.end_interchange_to.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.end_interchange_leg.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_fibre.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_swapped.'; \
@@ -2501,6 +2504,8 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_abstract.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_fubini_inj.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_interchange.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_interchange_from.'; \
+	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_interchange_to.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.coend_interchange_inj.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.complete_inner_ends.'; \
 	  echo 'Print Assumptions Category.Structure.End.Fubini.complete_end_fubini.'; \

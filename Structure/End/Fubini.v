@@ -201,8 +201,24 @@ Proof.
   - intros u hu; apply (uniqueness m); intros [d c]; exact (hu (c,d)).
 Defined.
 
+Definition swap_end (W : End H) : End K.
+Proof.
+  refine (@Build_End _ _ _ (swap_wedge (@end_wedge _ _ _ W)) _).
+  intro V; pose (m := @ump_ends _ _ _ W (unswap_wedge V)).
+  refine (Build_Unique _ _ _ (unique_obj m) _ _).
+  - intros [d c]; exact (unique_property m (c,d)).
+  - intros u hu; apply (uniqueness m); intros [c d]; exact (hu (d,c)).
+Defined.
+
 Context (E : ∀ z, End (fibre (fubini_reindex H) z))
         (E' : ∀ z, End (fibre (fubini_reindex K) z)).
+
+(** With both families of inner ends, either outer end supplies the other. *)
+Definition end_interchange_to (V : End (fubini_outer H E)) : End (fubini_outer K E') :=
+  fubini_iterated_end K E' (swap_end (fubini_double_end H E V)).
+
+Definition end_interchange_from (V' : End (fubini_outer K E')) : End (fubini_outer H E) :=
+  fubini_iterated_end H E (unswap_end (fubini_double_end K E' V')).
 
 Definition end_interchange (V : End (fubini_outer H E)) (V' : End (fubini_outer K E')) :
   V ≅[X] V' :=
@@ -254,6 +270,12 @@ Qed.
 
 Context (E' : ∀ z, @Coend C X ((fibre (@fubini_reindex (D^op) (C^op) (X^op) S) z)^op)).
 Local Abbreviation swapped_outer := ((@fubini_outer (D^op) (C^op) (X^op) S E')^op).
+Definition coend_interchange_to (V : Coend coend_outer) : @Coend D X swapped_outer :=
+  @end_interchange_to (C^op) (D^op) (X^op) O E E' V.
+
+Definition coend_interchange_from (V' : @Coend D X swapped_outer) : Coend coend_outer :=
+  @end_interchange_from (C^op) (D^op) (X^op) O E E' V'.
+
 Definition coend_interchange
   (V : Coend coend_outer) (V' : @Coend D X swapped_outer) :
   coend_obj V ≅[X] coend_obj V'.
