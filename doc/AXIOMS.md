@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For end and coend functoriality (#581), `make print-assumptions` checks
+all named declarations in `Structure/End/Functorial.v`, the refactored
+cowedge, map, leg and tensor declarations from `Construction/Day.v`, and
+`paired_transform` alongside the existing `CoendPairing` checks. All are
+closed under the global context.
+
 For modules as coends (#580), `make print-assumptions` checks the
 named definitions, lemmas and theorem in `Instance/Module/Coend.v` and
 its satellites `BalancedCoend.v`, `FiniteRank.v` and `FreeCoend.v`.

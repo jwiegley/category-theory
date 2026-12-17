@@ -820,6 +820,7 @@ Structure/End/Limit.v
 Structure/End/Existence.v
 Structure/End/Nat.v
 Structure/End/Preservation.v
+Structure/End/Functorial.v
 Structure/Equalizer.v
 Structure/Equalizer/Fork.v
 Structure/Equalizer/Difference.v
@@ -1349,3 +1350,4 @@ Test/ProbeNatEnd577.v
 Test/ProbeEndPreservation578.v
 Test/ProbeFunctorTensor579.v
 Test/ProbeModuleCoend580.v
+Test/ProbeEndFunctorial581.v
