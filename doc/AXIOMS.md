@@ -2620,6 +2620,11 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For non-pointwise limits (#583), `make print-assumptions` checks every
+named definition and lemma of `Instance/Fun/NonPointwiseLimit.v`, among
+them `dubuc_non_pointwise_limit` and `riehl_non_pointwise_colimit`. All
+are closed under the global context.
+
 For the parameter theorem (#582), `make print-assumptions` checks the
 named declarations in `Structure/End/Parameter.v`, `Structure/End/Pointwise.v`
 and `Structure/End/Creation.v`. All are closed under the global context.

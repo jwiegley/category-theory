@@ -2448,6 +2448,33 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_inclusion_creates_ends_dec.'; \
 	  echo 'Print Assumptions Category.Structure.End.Creation.extract_res_coend.'; \
 	  echo 'Print Assumptions Category.Structure.End.Creation.discrete_inclusion_creates_coends_dec.'; \
+	  echo 'Require Category.Instance.Fun.NonPointwiseLimit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.diamond_le.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.diamond_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.DiamondCat.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.diamond_arrow.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.arrow_nw.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.arrow_ne.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.arrow_se.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.arrow_nn.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.arrow_ee.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.thin_transform.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.product_diagram.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.coproduct_diagram.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.lower_bounds_meet_n.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.upper_bounds_join_e.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.product_cone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.product_mediator.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.product_is_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.below_w_and_e.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.target_product_absent.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.dubuc_non_pointwise_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.coproduct_cocone.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.coproduct_mediator.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.coproduct_is_colimit.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.above_n_and_s.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.source_coproduct_absent.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.NonPointwiseLimit.riehl_non_pointwise_colimit.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \
