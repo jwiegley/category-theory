@@ -2516,6 +2516,37 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_recovered.'; \
 	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_recovers_to.'; \
 	  echo 'Print Assumptions Category.Theory.Coend.Fubini.Recovery.sets_fubini_recovers.'; \
+	  echo 'Require Category.Structure.Limit.Initial.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Initial.identity_cone_restrict.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Initial.identity_cone_apex_leg.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Initial.initial_of_restricted_identity_cone.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Initial.initial_of_identity_limit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Initial.initial_identity_limit_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Initial.identity_limit_iff_initial.'; \
+	  echo 'Require Category.Adjunction.Formal.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.under_projection.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.under_limits_of_adjunction.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_preserves_image.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.projected_identity_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.under_identity_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_universal_arrow.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_left.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_left_adjunction.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_left_obj.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_left_transpose.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_left_iff.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.over_projection.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.over_colimits_of_adjunction.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.over_as_under.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.under_as_over.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.over_colimit_as_under_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_op_continuous.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_couniversal_arrow.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_adjunction.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_obj.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_transpose.'; \
+	  echo 'Print Assumptions Category.Adjunction.Formal.formal_right_iff.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \
