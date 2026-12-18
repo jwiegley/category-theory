@@ -2660,6 +2660,25 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda_natural.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.sets_lan_yoneda.'; \
+	  echo 'Require Category.Instance.Sets.Kan.SubsetKan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.SubsetKan.two_powerset_equivalence.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.SubsetKan.two_direct_image_lan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.SubsetKan.two_lan_is_direct_image.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.SubsetKan.two_dual_image_ran.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.SubsetKan.two_ran_is_dual_image.'; \
+	  echo 'Require Category.Instance.Sets.Kan.RepresentableLan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.covariant_representable_lan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.covariant_representable_lan_unit_id.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.lan_covariant_representables.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.point_kan_triangles.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.point_kan_fillers.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.point_kan_filler_pasting.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.point_lan_mediator_is_yoneda.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.RepresentableLan.point_lan_mediator_at_element.'; \
+	  echo 'Require Category.Instance.Sets.Kan.DiscreteObstruction.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.DiscreteObstruction.discrete_left_kan_missing_point.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.DiscreteObstruction.discrete_right_kan_missing_point.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.DiscreteObstruction.discrete_kan_not_surjective.'; \
 	  echo 'Require Category.Structure.Limit.Kan.FullyFaithful.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.AsFaithfulAs.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.ulmer_cone.'; \

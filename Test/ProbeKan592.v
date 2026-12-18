@@ -5,6 +5,12 @@ Require Import Category.Theory.Functor.
 Require Import Category.Theory.Natural.Transformation.
 Require Import Category.Theory.Kan.Extension.
 Require Import Category.Functor.Hom.
+Require Import Category.Functor.Opposite.
+Require Import Category.Functor.Diagonal.
+Require Import Category.Construction.Deloop.
+Require Import Category.Construction.Opposite.
+Require Import Category.Instance.One.
+Require Import Category.Instance.Fun.
 Require Import Category.Instance.Discrete.
 Require Import Category.Instance.Two.
 Require Import Category.Instance.Two.Predicates.
@@ -78,8 +84,37 @@ Local Abbreviation P := (@Curried_Hom C TwoX : C ⟶ Sets).
 Example filler_on_arrow :
   transform[from (@point_kan_fillers C TwoX P) (@id C TwoX)] TwoY TwoXY ≈ (TwoXY : TwoX ~{C}~> TwoY).
 Proof. change ((TwoXY : TwoX ~{C}~> TwoY) ≈ (TwoXY : TwoX ~{C}~> TwoY)); reflexivity. Qed.
-Check (lan_covariant_representables Id[C] (sets_left_kan Id[C])).
-Check (@point_lan_mediator_is_yoneda C TwoX P).
-Check (@point_lan_mediator_at_element C TwoX P (@id C TwoX)).
-Check (two_table_roundtrip bool table (two_truth_set_decidable bool table)).
-Check (two_powerset_equivalence bool).
+
+(** A non-thin target prevents a constant-arrow implementation from
+    satisfying both equations. Test the actual universal mediator. *)
+Local Abbreviation BG := (Deloop Bool_Xor).
+Local Abbreviation Q := (@Curried_Hom BG ttt : BG ⟶ Sets).
+Local Abbreviation KB := (@Diagonal BG _1 ttt).
+Local Abbreviation OH := (@Curried_Hom _1 ttt : _1 ⟶ Sets).
+Local Abbreviation PL := (@point_representable_lan BG ttt).
+Local Abbreviation alpha := (from (@point_kan_triangles BG ttt Q) (@id BG ttt)).
+Local Abbreviation mediator := (unique_obj (@ump_lan _ _ KB Sets OH PL Q alpha)).
+Example mediator_false : transform[mediator] ttt false ≈ false.
+Proof.
+  etransitivity; [exact (@point_lan_mediator_at_element BG ttt Q (@id BG ttt) ttt false)|].
+  reflexivity.
+Qed.
+Example mediator_true : transform[mediator] ttt true ≈ true.
+Proof.
+  etransitivity; [exact (@point_lan_mediator_at_element BG ttt Q (@id BG ttt) ttt true)|].
+  reflexivity.
+Qed.
+Example xor_arrows_distinct : ((false : ttt ~{BG}~> ttt) ≈ true) → False.
+Proof. discriminate. Qed.
+Local Abbreviation HA := (Curried_Hom BG : (BG^op)%category ⟶ [BG,Sets]).
+Example global_comparison_type :
+  @Isomorphism [ (BG^op)%category, [BG,Sets]]
+    (@Lan _ _ _ _ (sets_left_kan Id[BG]) ◯ HA) (HA ◯ Id[BG]^op) :=
+  lan_covariant_representables Id[BG] (sets_left_kan Id[BG]).
+
+Example unit_false :
+  transform[@lan_transform _ _ Id[BG] Sets _ (covariant_representable_lan Id[BG] ttt)] ttt false ≈ false.
+Proof. reflexivity. Qed.
+Example unit_true :
+  transform[@lan_transform _ _ Id[BG] Sets _ (covariant_representable_lan Id[BG] ttt)] ttt true ≈ true.
+Proof. reflexivity. Qed.

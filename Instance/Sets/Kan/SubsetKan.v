@@ -10,8 +10,6 @@ Require Import Category.Functor.Opposite.
 Require Import Category.Functor.Diagonal.
 Require Import Category.Instance.Discrete.
 Require Import Category.Instance.Fun.
-Require Import Category.Instance.Proset.Closure.
-Require Import Category.Instance.One.
 Require Import Category.Instance.Two.
 Require Import Category.Instance.Proset.Closure.
 Require Import Category.Instance.One.
@@ -118,6 +116,9 @@ End TruthTables.
     reverse). A cocone must take every true entry to truth, hence the
     existential. A cone with true vertex requires every entry to be true,
     hence the universal. Thinness supplies coherence and uniqueness. *)
+(** [Powerset_Prop_obj] stores Prop-valued predicates and requires its
+    carrier level strictly above Set. Even a Set-sized carrier such as
+    bool is used cumulatively at this higher level. *)
 Section Fibres.
 Universe o.
 Constraint Set < o.

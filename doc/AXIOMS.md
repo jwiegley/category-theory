@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For the subset, representable and discrete Kan examples (#592),
+`make print-assumptions` checks the image comparisons, both pointwise
+extensions, the representable and Yoneda filler constructions, and both
+missing-point and negated-surjectivity obstructions. All are closed under
+the global context; decision hypotheses remain explicit parameters.
+
 For pointwise Kan extensions along fully faithful functors (#591),
 `make print-assumptions` checks `Structure/Limit/Kan/FullyFaithful.v`'s
 Ulmer criterion, the comma endpoint and evaluation constructions, the
