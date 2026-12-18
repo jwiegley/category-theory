@@ -73,7 +73,8 @@ Example no_ran : LocalRightKan K K → False :=
   discrete_right_kan_missing_point collapse K true miss at_true false true distinct.
 End Missing.
 
-(** Preserve a nonidentity arrow under the unit, and evaluate the
+(** Definitional smoke tests in a thin category: preserve a nonidentity
+    arrow under the unit, and evaluate the
     Yoneda filler on an arrow other than the identity. *)
 Local Abbreviation C := (_2@{Set Set}).
 Example representable_unit :
@@ -118,3 +119,51 @@ Proof. reflexivity. Qed.
 Example unit_true :
   transform[@lan_transform _ _ Id[BG] Sets _ (covariant_representable_lan Id[BG] ttt)] ttt true ≈ true.
 Proof. reflexivity. Qed.
+
+Local Abbreviation alpha_true := (from (@point_kan_triangles BG ttt Q) true).
+Local Abbreviation mediator_true_element := (unique_obj (@ump_lan _ _ KB Sets OH PL Q alpha_true)).
+Example mediator_true_element_false : transform[mediator_true_element] ttt false ≈ true.
+Proof.
+  etransitivity; [exact (@point_lan_mediator_at_element BG ttt Q true ttt false)|].
+  reflexivity.
+Qed.
+Example mediator_true_element_true : transform[mediator_true_element] ttt true ≈ false.
+Proof.
+  etransitivity; [exact (@point_lan_mediator_at_element BG ttt Q true ttt true)|].
+  reflexivity.
+Qed.
+
+Section UniformImages.
+Universe o.
+Constraint Set < o.
+Local Abbreviation B := (DiscreteCat@{o Set Set} bool).
+Local Abbreviation K := (@DiscreteCat_Functor bool B collapse).
+Definition uniform (v : bool) : B ⟶ _2 :=
+  @DiscreteCat_Functor bool _2 (fun _ => if v then TwoY else TwoX).
+Local Abbreviation im v := (Powerset_Prop_image (kan_set_map collapse) (two_truth_set (uniform v))).
+Local Abbreviation coim v := (Powerset_Prop_dual (kan_set_map collapse) (two_truth_set (uniform v))).
+Definition uniform_image_dec (v b : bool) : {im v b} + {~ im v b}.
+Proof.
+  destruct v, b.
+  - right; intro h; apply h; intros [x [_ e]]; discriminate e.
+  - left; apply Powerset_squash_intro; exists true; split; reflexivity.
+  - right; intro h; apply h; intros [x [hx _]]; discriminate hx.
+  - right; intro h; apply h; intros [x [hx _]]; discriminate hx.
+Defined.
+Definition uniform_dual_dec (v b : bool) : {coim v b} + {~ coim v b}.
+Proof.
+  destruct v, b.
+  - left; intros x e; discriminate e.
+  - left; intros x e; reflexivity.
+  - left; intros x e; discriminate e.
+  - right; intro h; discriminate (h false eq_refl).
+Defined.
+Local Abbreviation Lan v := (@LocalLan _ _ K _2 (uniform v)
+  (two_direct_image_lan collapse (uniform v) (uniform_image_dec v))).
+Local Abbreviation Ran v := (@LocalRan _ _ K _2 (uniform v)
+  (two_dual_image_ran collapse (uniform v) (uniform_dual_dec v))).
+Example uniform_false_fibre : Lan false false = TwoX /\ Ran false false = TwoX.
+Proof. split; reflexivity. Qed.
+Example uniform_true_fibre : Lan true false = TwoY /\ Ran true false = TwoY.
+Proof. split; reflexivity. Qed.
+End UniformImages.
