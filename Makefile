@@ -2631,6 +2631,35 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_family_cocone.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_product_factor.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_coproduct_factor.'; \
+	  echo 'Require Category.Theory.Kan.Assembly.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.local_lan_arrow.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.local_ran_arrow.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.local_lan_of_arrow.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.local_ran_of_arrow.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.left_kan_from_local.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.right_kan_from_local.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.left_kan_from_local_unit.'; \
+	  echo 'Print Assumptions Category.Theory.Kan.Assembly.right_kan_from_local_counit.'; \
+	  echo 'Require Category.Structure.Limit.Kan.Existence.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.PointwiseRightKan.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.PointwiseLeftKan.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.complete_local_ran.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.complete_right_kan.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.complete_right_kan_pointwise.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.cocomplete_local_lan.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.cocomplete_left_kan.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.Existence.cocomplete_left_kan_pointwise.'; \
+	  echo 'Require Category.Instance.Sets.Kan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.sets_left_kan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.sets_right_kan.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.sets_adjoint_triple.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.yoneda_restriction.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.yoneda_restriction_universal.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda_at.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda_transpose.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda_natural.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Kan.sets_lan_yoneda.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \

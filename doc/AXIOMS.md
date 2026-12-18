@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For Kan extensions (#590), `make print-assumptions` checks the public
+constructions and proofs in `Theory/Kan/Assembly.v`,
+`Structure/Limit/Kan/Existence.v` and `Instance/Sets/Kan.v`, including
+both global adjunctions, their pointwiseness, `sets_adjoint_triple`
+and `sets_lan_yoneda`. All are closed under the global context.
+
 For weak universality (#588), `make print-assumptions` checks the
 weak arrow and family constructions in `Theory/Universal/Weak.v`, and
 weak (co)limits and their discrete instances in `Structure/Limit/Weak.v`.
