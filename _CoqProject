@@ -555,6 +555,12 @@ Instance/Smgrp/Word.v
 Instance/Roster.v
 Instance/Roof.v
 Instance/Simplex.v
+Instance/SimplicialComplex/FiniteSubsets.v
+Instance/SimplicialComplex.v
+Instance/SimplicialComplex/Closure.v
+Instance/SimplicialComplex/Image.v
+Instance/SimplicialComplex/Order.v
+Instance/SimplicialComplex/Examples.v
 Instance/Square.v
 Instance/Presented/Cyclic.v
 Instance/WalkingIso.v
@@ -1379,3 +1385,4 @@ Test/ProbeWeak588.v
 Test/ProbeKan590.v
 Test/ProbeKan591.v
 Test/ProbeKan592.v
+Test/ProbeSimplicial2057.v
