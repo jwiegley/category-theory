@@ -61,7 +61,7 @@ Local Definition alternate_collapse : Edge ~{SCpx}~> Point :=
   @Build_SimplicialMap Edge Point (sc_map sc_simplex_collapse) alternate_collapse_faces.
 
 Example scpx_maps_ignore_face_proofs :
-  (sc_simplex_collapse : Edge ~{SCpx}~> Point) ≈ alternate_collapse.
+  (sc_simplex_collapse : Edge ~{SCpx}~> Point) ≈[SCpx] alternate_collapse.
 Proof. intro x; reflexivity. Qed.
 
 Local Definition edge_constant : Edge ~{SCpx}~> Edge.
@@ -73,11 +73,11 @@ Proof.
     exact (sc_face_inhabited Edge S h).
 Defined.
 
-Example scpx_maps_distinguish_vertex_actions : (@id SCpx Edge ≈ edge_constant) -> False.
+Example scpx_maps_distinguish_vertex_actions : (@id SCpx Edge ≈[SCpx] edge_constant) -> False.
 Proof. intro e; specialize (e (Fin.FS Fin.F1)); discriminate e. Qed.
 
 Example scpx_composition_preserves_collapse :
-  (@id SCpx Point ∘[SCpx] sc_simplex_collapse) ≈ alternate_collapse.
+  (@id SCpx Point ∘[SCpx] sc_simplex_collapse) ≈[SCpx] alternate_collapse.
 Proof. intro x; reflexivity. Qed.
 End FixedFibre.
 
