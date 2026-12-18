@@ -55,7 +55,11 @@ Local Abbreviation AR := (@ran_adjoint _ _ _ _ R).
 Definition xor_ulmer : U X ◯ E ≅[[BG, Sets]] X :=
   ulmer_ran_iso E X xor_erase_full xor_erase_as_faithful (@counit _ _ _ _ AR X)
     (complete_right_kan_pointwise E Sets_Complete X).
-Example xor_ulmer_forward : to xor_ulmer = @counit _ _ _ _ AR X := eq_refl.
+Example xor_ulmer_forward : to xor_ulmer ≈ @counit _ _ _ _ AR X.
+Proof.
+  change (@counit _ _ _ _ AR X ≈ @counit _ _ _ _ AR X).
+  reflexivity.
+Qed.
 
 (* The full inclusion of the terminal vertex in the walking arrow.
    Test both global FF consequences and the local counit normalization. *)
@@ -88,4 +92,16 @@ Definition terminal_vertex_extension (T : Sub _2 terminal_vertex ⟶ Sets) :
     (@counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T)
     (complete_right_kan_pointwise K Sets_Complete T).
 Example terminal_vertex_actual_counit (T : Sub _2 terminal_vertex ⟶ Sets) :
-  to (terminal_vertex_extension T) = @counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T := eq_refl.
+  to (terminal_vertex_extension T) ≈ @counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T.
+Proof.
+  change (@counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T ≈
+    @counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T).
+  reflexivity.
+Qed.
+
+Example terminal_vertex_counit_normalized (T : Sub _2 terminal_vertex ⟶ Sets) :
+  @counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T ∘[Psh] from (terminal_vertex_extension T)
+    ≈ @id Psh T :=
+  full_inclusion_ran_identity_counit terminal_vertex terminal_vertex_full
+    (@counit _ _ _ _ (@ran_adjoint _ _ _ _ KR) T)
+    (complete_right_kan_pointwise K Sets_Complete T).
