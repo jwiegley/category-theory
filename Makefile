@@ -2679,6 +2679,49 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.DiscreteObstruction.discrete_left_kan_missing_point.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.DiscreteObstruction.discrete_right_kan_missing_point.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.DiscreteObstruction.discrete_kan_not_surjective.'; \
+	  echo 'Require Category.Instance.SimplicialComplex.FiniteSubsets.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_inhabited.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_finitely_bounded.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_finitely_bounded_down.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_finitely_bounded_singleton.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_finitely_bounded_join.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_finitely_bounded_image.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.subset_inhabited_image.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.FiniteSubsets.finite_bound_iff_nodup_exact.'; \
+	  echo 'Require Category.Instance.SimplicialComplex.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.PreSimplicialComplex.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.SimplicialComplex.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.SimplicialMap.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.SCpx.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.SCpx_Forget.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.SCpx_Forget_Faithful.'; \
+	  echo 'Require Category.Instance.SimplicialComplex.Closure.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Closure.sc_closure.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Closure.sc_closure_least.'; \
+	  echo 'Require Category.Instance.SimplicialComplex.Image.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Image.sc_image.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Image.sc_image_preserves_face.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Image.sc_image_least.'; \
+	  echo 'Require Category.Instance.SimplicialComplex.Order.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.PreComplexOrder.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.ComplexOrder.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.faces_has_all_meets.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.faces_has_all_joins.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.complex_has_all_meets.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.complex_has_all_joins.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.precomplex_SupLat.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.sc_image_proper.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.sc_closure_proper.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.sc_image_le_iff.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Order.sc_closure_le_iff.'; \
+	  echo 'Require Category.Instance.SimplicialComplex.Examples.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.sc_simplex.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.sc_boundary.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.sc_boundary_inclusion.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.sc_simplex3_no_boundary_identity.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.sc_simplex_collapse.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.sc_collapse_image_singleton.'; \
+	  echo 'Print Assumptions Category.Instance.SimplicialComplex.Examples.SCpx_OrderComplex.'; \
 	  echo 'Require Category.Structure.Limit.Kan.FullyFaithful.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.AsFaithfulAs.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.ulmer_cone.'; \

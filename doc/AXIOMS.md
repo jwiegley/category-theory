@@ -2620,6 +2620,13 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For abstract simplicial complexes (#2057), `make print-assumptions`
+checks the category and faithful forgetful functor, finite-bound and exact
+enumeration results, leastness of image and singleton closure, the fixed-vertex
+inclusion orders and their indexed bounds, the pre-complex `SupLatObject`,
+and the finite and order-complex examples. All are closed under the global
+context. The exact enumeration comparison takes decidability hypotheses.
+
 For the subset, representable and discrete Kan examples (#592),
 `make print-assumptions` checks the image comparisons, both pointwise
 extensions, the representable and Yoneda filler constructions, and both
