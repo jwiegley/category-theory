@@ -4,9 +4,8 @@
     send a point to literally the same object. The constant paths between
     equivalent points are the components of a natural isomorphism, precisely
     the equality required by [Grpd] as a full subcategory of [Cat].
-    [Pi1_point] computes the point; [Pi1_bool_not_equivalence] distinguishes
-    two topologies on the same underlying setoid. See doc/AXIOMS.md for the
-    extra classical assumption in this last test of connectedness. *)
+    [Pi1_point] computes the point. Test/ProbePi12058.v distinguishes
+    the discrete and indiscrete topologies on the same underlying setoid. *)
 
 Require Import Stdlib.Reals.Rdefinitions.
 Require Import Stdlib.Reals.Raxioms.
@@ -29,9 +28,6 @@ Require Import Category.Structure.Terminal.
 Require Import Category.Instance.One.
 Require Import Category.Functor.Diagonal.
 Require Import Category.Theory.Equivalence.
-Require Import Category.Theory.Equivalence.FullFaithful.
-Require Import Category.Structure.Groupoid.Connected.
-Require Import Category.Instance.Top.Monadicity.TypeValued.
 
 Open Scope R_scope.
 
@@ -192,14 +188,3 @@ Proof.
       (fun x => equal_points_path (e x)) _).
     intros a b p; apply pointwise_homotopic; intro t; apply top_one_unique.
 Defined.
-
-(** The set map underlying [top_bool_to_indisc] is the identity,
-    but the image has a path between the two distinct points. *)
-Theorem Pi1_bool_not_equivalence : EquivalenceOfCategories (Pi1_map top_bool_to_indisc) → False.
-Proof.
-  intro E.
-  apply no_path_true_false.
-  exact (@prefmap _ _ (Pi1_map top_bool_to_indisc) (Equivalence_Full E) true false
-    (connected_arrow (fundamental_groupoid_is_groupoid TwoPoint_Indiscrete)
-      TwoPoint_Indiscrete_pi_connected true false)).
-Qed.

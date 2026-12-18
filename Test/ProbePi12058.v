@@ -4,6 +4,8 @@ Require Import Category.Theory.Functor.
 Require Import Category.Theory.Isomorphism.
 Require Import Category.Theory.Natural.Transformation.
 Require Import Category.Theory.Equivalence.
+Require Import Category.Theory.Equivalence.FullFaithful.
+Require Import Category.Structure.Groupoid.Connected.
 Require Import Category.Structure.Cartesian.
 Require Import Category.Structure.Limit.Product.
 Require Import Category.Construction.Product.
@@ -32,11 +34,30 @@ Example track_component (t : Ipt) :
     I_straight (sq_pt I_one t).
 Proof. reflexivity. Qed.
 
+Example track_respects_points {X Y : TopSpace} {f g : X ~{Top}~> Y}
+  (H : Homotopy f g) (x y : X) (e : x ≈ y) :
+  htpy_track_map H x ≈[Top] htpy_track_map H y.
+Proof.
+  assert (P : Proper (equiv ==> equiv) (htpy_track_map H)) by typeclasses eauto.
+  exact (P x y e).
+Qed.
+
 Example contraction_naturality :
   PathHomotopy
     (path_concat (path_push (@id Top I_Top) segment) (htpy_track interval_contraction I_one))
     (path_concat (htpy_track interval_contraction I_zero) (path_push I_const_zero segment)).
 Proof. exact (htpy_track_natural interval_contraction segment). Qed.
+
+(** The set map underlying [top_bool_to_indisc] is the identity,
+    but the image has a path between the two distinct points. *)
+Theorem Pi1_bool_not_equivalence : EquivalenceOfCategories (Pi1_map top_bool_to_indisc) → False.
+Proof.
+  intro E.
+  apply no_path_true_false.
+  exact (@prefmap _ _ (Pi1_map top_bool_to_indisc) (Equivalence_Full E) true false
+    (connected_arrow (fundamental_groupoid_is_groupoid TwoPoint_Indiscrete)
+      TwoPoint_Indiscrete_pi_connected true false)).
+Qed.
 
 Example separates_topologies : EquivalenceOfCategories (Pi1_map top_bool_to_indisc) → False.
 Proof. exact Pi1_bool_not_equivalence. Qed.

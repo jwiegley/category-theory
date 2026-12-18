@@ -42,6 +42,11 @@ Proof using H.
     exists r; split; [exact rpos|intros s hs; exact (hball x s hx hs)].
 Defined.
 
+#[export] Instance htpy_track_map_respects : Proper (equiv ==> equiv) htpy_track_map.
+Proof using H.
+  intros x y e t; exact (htpy_proper H x y t t e eq_refl).
+Qed.
+
 Definition htpy_track (x : X) : Path Y (f x) (g x) :=
   {| path_map := htpy_track_map x; path_src := htpy_zero H x; path_tgt := htpy_one H x |}.
 

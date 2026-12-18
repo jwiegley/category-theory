@@ -75,13 +75,12 @@ Set Default Proof Using "All".
        interval_not_iso_point_in_Top
                               ... and is not, in [Top]
 
-   THE CYLINDER, AND WHY THERE IS NOT ONE.  A homotopy is classically a
-   continuous map out of the cylinder `X × [0,1]`, and this tree has no
-   such object to map out of: [Top] carries no products here (only
-   [Top_Terminal] and [Top_Initial] are instantiated, and Instance/Top.v's
-   own header scopes the remark that the product topology is the
-   categorical product to the mathematics at large, "none of it formalized
-   here").  Supplying the cylinder directly does not rescue the plan
+   THE CYLINDER, AND WHY THERE IS NO GENERAL ONE HERE.  A homotopy is
+   classically a continuous map out of the cylinder `X × [0,1]`; this tree
+   supplies no such product for arbitrary X. CORRECTION (#2058): the earlier
+   blanket claim that [Top] has no products omitted the designated products
+   of ball spaces in Instance/Top/FundamentalGroupoid/Product.v, including
+   the square. Supplying the general cylinder directly does not rescue the plan
    either, and the obstruction is a universe obstruction rather than a
    matter of labour.  Writing the product topology out -- W is open when
    every `(x, t)` in it carries an open `U ∋ x` of X and a radius `r > 0`
