@@ -22,11 +22,14 @@ Require Import Category.Structure.Limit.Kan.Existence.
 
     Fong and Spivak §3.4.3: left and right pushforward share the same
     restriction functor. The two witnesses are the existing constructions
-    of limits and colimits of setoids, at small shapes. *)
+    of limits and colimits of setoids, at small shapes. Source and target
+    object levels can independently lie below the hom level. *)
 Section Migration.
-Universes u v.
+Universes u v ao bo.
 Constraint u < v.
-Context {A B : Category@{u u u}} (F : A ⟶ B).
+Constraint ao <= u.
+Constraint bo <= u.
+Context {A : Category@{ao u u}} {B : Category@{bo u u}} (F : A ⟶ B).
 Local Abbreviation S := Sets@{u v}.
 
 Definition sets_left_kan : @LeftKan A B F S :=
@@ -45,7 +48,9 @@ End Migration.
 (** Awodey §9.6 Corollary 9.17. The action of F on homs exhibits
     Y_B(F a) as universal from Y_A(a) to restriction along F^op:
     by Yoneda both factorizations are determined at the identity.
-    Compare this universal arrow with the unit of any left adjoint. *)
+    Compare this universal arrow with the unit of any left adjoint.
+    This comparison inherits [Yoneda_Lemma]'s pin: both object levels
+    equal the hom level; the triple above has no such restriction. *)
 Section YonedaComparison.
 Universes u v.
 Constraint u < v.
