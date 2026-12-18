@@ -106,7 +106,10 @@ Generalizable All Variables.
    Prop-valued [PTopCat] Instance/Top/Cocomplete.v builds its coproducts
    ([PTop_HasIndexedCoproducts]) and Instance/Top/Complete.v its products
    ([PTop_HasIndexedProducts]) and a [Cartesian PTopCat]
-   ([PTop_Cartesian]); [Top] itself still has no products built. *)
+   ([PTop_Cartesian]). CORRECTION (#2058): the earlier statement that
+   [Top] itself has no products built referred to general products.
+   Instance/Top/FundamentalGroupoid/Product.v now gives designated
+   products of ball spaces in [Top], including the unit square. *)
 
 (** ** The disjoint union of two spaces *)
 

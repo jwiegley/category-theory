@@ -168,7 +168,9 @@ Set Default Proof Using "All".
    fundamental groupoid of Instance/Top/FundamentalGroupoid.v (whose
    [ArrowHomotopy] is homotopy REL ENDPOINTS of maps out of the interval,
    a different and finer relation than the free homotopy of this file),
-   and the homotopy-extension property.
+   and the homotopy-extension property. The comparison now appears in
+   Instance/Top/FundamentalGroupoid/Homotopy.v (#2058): [Pi1_Toph]
+   descends the fundamental groupoid functor to this quotient.
 
    THE AXIOM FOOTPRINT.  No axiom is declared here, and no classical
    principle is invoked beyond what the standard library's reals already
