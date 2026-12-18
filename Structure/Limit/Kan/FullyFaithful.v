@@ -146,7 +146,8 @@ Proof.
 Defined.
 
 (* One evaluation argument in both variances. In the left case D is
-   the opposite comma diagram and N is the cocone read as a cone. *)
+   the opposite target category, T is the opposite comma diagram,
+   and N is the cocone read as a cone. *)
 Local Definition kan_limit_identity_iso {J D : Category} (I : @Initial J)
   {T : J ⟶ D} (N : Cone T) (P : IsLimitCone N)
   (h : vertex_obj[N] ~{D}~> T (@initial_obj J I))
