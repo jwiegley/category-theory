@@ -47,15 +47,43 @@ Example top_bottom_meet_lacks_edge :
   fixed_face V (complex_meet V (complex_top V) (complex_bottom V)) Full -> False.
 Proof. intros [_ [_ h]]; exact (empty_join_lacks_edge (h false)). Qed.
 
-Example composition_uses_vertex_equality :
-  fmap[SCpx_Forget] (simplicial_compose simplicial_id sc_simplex_collapse)
-    ≈ fmap[SCpx_Forget] sc_simplex_collapse.
+Local Abbreviation Edge := (sc_simplex 2).
+Local Abbreviation Point := (sc_simplex 1).
+
+(* Give the same vertex map a separately proved face-preservation field. *)
+Local Lemma alternate_collapse_faces S :
+  sc_face Edge S -> sc_face Point (Powerset_Prop_image (sc_map sc_simplex_collapse) S).
+Proof.
+  intro h; apply (proj2 (sc_simplex_faces 1 _)), subset_inhabited_image.
+  exact (sc_face_inhabited Edge S h).
+Qed.
+Local Definition alternate_collapse : Edge ~{SCpx}~> Point :=
+  @Build_SimplicialMap Edge Point (sc_map sc_simplex_collapse) alternate_collapse_faces.
+
+Example scpx_maps_ignore_face_proofs :
+  (sc_simplex_collapse : Edge ~{SCpx}~> Point) ≈ alternate_collapse.
+Proof. intro x; reflexivity. Qed.
+
+Local Definition edge_constant : Edge ~{SCpx}~> Edge.
+Proof.
+  unshelve refine (@Build_SimplicialMap Edge Edge
+    (@Build_SetoidMorphism V (is_setoid V) V (is_setoid V) (fun _ => Fin.F1) _) _).
+  - intros x y e; reflexivity.
+  - intro S; intro h; apply (proj2 (sc_simplex_faces 2 _)), subset_inhabited_image.
+    exact (sc_face_inhabited Edge S h).
+Defined.
+
+Example scpx_maps_distinguish_vertex_actions : (@id SCpx Edge ≈ edge_constant) -> False.
+Proof. intro e; specialize (e (Fin.FS Fin.F1)); discriminate e. Qed.
+
+Example scpx_composition_preserves_collapse :
+  (@id SCpx Point ∘[SCpx] sc_simplex_collapse) ≈ alternate_collapse.
 Proof. intro x; reflexivity. Qed.
 End FixedFibre.
 
 (** The very same pair of vertices is a face in the Boolean chain,
     but not in the discrete Boolean poset. *)
-Example chain_has_edge : sc_face (sc_order_complex BoolChainPos) (@subset_top (pos_setoid BoolChainPos)).
+Example chain_has_edge : sc_face (fobj[SCpx_OrderComplex] BoolChainPos) (@subset_top (pos_setoid BoolChainPos)).
 Proof.
   repeat split.
   - exists false; apply subset_top_at; exact I.
@@ -66,7 +94,7 @@ Proof.
     + left; intro e; exact eq_refl.
 Qed.
 
-Example discrete_lacks_edge : sc_face (sc_order_complex BoolDiscPos) (@subset_top (pos_setoid BoolDiscPos)) -> False.
+Example discrete_lacks_edge : sc_face (fobj[SCpx_OrderComplex] BoolDiscPos) (@subset_top (pos_setoid BoolDiscPos)) -> False.
 Proof.
   intros [_ [_ c]].
   assert (h : ∀ b : pos_setoid BoolDiscPos, @subset_top (pos_setoid BoolDiscPos) b)
@@ -74,7 +102,6 @@ Proof.
   destruct (c false true (h false) (h true)); discriminate.
 Qed.
 
-Example order_complex_map_on_vertices :
-  fmap[SCpx_Forget] (fmap[SCpx_OrderComplex] bool_disc_to_chain)
-    ≈ fmap[Pos_Forget] bool_disc_to_chain.
+Example order_complex_map_on_vertices {P Q : Pos} (f : P ~{Pos}~> Q) :
+  fmap[SCpx_Forget] (fmap[SCpx_OrderComplex] f) ≈ fmap[Pos_Forget] f.
 Proof. intro x; reflexivity. Qed.

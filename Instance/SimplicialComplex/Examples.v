@@ -29,6 +29,9 @@ Proof.
   intro hs; repeat split; [exact hs|apply finite_vertices_cover|intros []].
 Qed.
 
+(** A face of the boundary has a witnessed omitted vertex. Mere negation
+    of full membership does not construct such a witness for an arbitrary
+    predicate, even on these finite vertex sets. *)
 Definition finite_boundary_faces (n : nat) : FacesOn (V n).
 Proof.
   unshelve refine {| fixed_face := fun S => subset_inhabited S /\ ex (fun x : V n => ~ S x) |}.
