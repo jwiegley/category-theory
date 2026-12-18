@@ -573,6 +573,7 @@ Instance/Sets/Propositional.v
 Instance/Sets/Propositional/Full.v
 Instance/Sets/Cone.v
 Instance/Sets/InverseLimit.v
+Instance/Sets/Kan.v
 Instance/Sets/Cocomplete.v
 Instance/Sets/Chain.v
 Instance/Sets/Coend.v
@@ -872,6 +873,7 @@ Structure/Limit/Power/Adjunction.v
 Structure/Limit/Power/SetoidCopower.v
 Structure/Limit/Weighted.v
 Structure/Limit/Kan/Extension.v
+Structure/Limit/Kan/Existence.v
 Structure/Limit/Kan/Pointwise.v
 Structure/Limit/Terminal.v
 Structure/Limit/Unique.v
@@ -1063,6 +1065,7 @@ Theory/Fibration.v
 Theory/Functor.v
 Theory/Isomorphism.v
 Theory/Kan/Extension.v
+Theory/Kan/Assembly.v
 Theory/Lawvere.v
 Theory/Lawvere/Model.v
 Theory/Lawvere/Model/Closure.v
@@ -1369,3 +1372,4 @@ Test/ProbeFormalAdjoint585.v
 Test/ProbeFormalRepresentable586.v
 Test/ProbeCollage587.v
 Test/ProbeWeak588.v
+Test/ProbeKan590.v
