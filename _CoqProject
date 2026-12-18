@@ -574,6 +574,9 @@ Instance/Sets/Propositional/Full.v
 Instance/Sets/Cone.v
 Instance/Sets/InverseLimit.v
 Instance/Sets/Kan.v
+Instance/Sets/Kan/SubsetKan.v
+Instance/Sets/Kan/RepresentableLan.v
+Instance/Sets/Kan/DiscreteObstruction.v
 Instance/Sets/Cocomplete.v
 Instance/Sets/Chain.v
 Instance/Sets/Coend.v
@@ -1375,3 +1378,4 @@ Test/ProbeCollage587.v
 Test/ProbeWeak588.v
 Test/ProbeKan590.v
 Test/ProbeKan591.v
+Test/ProbeKan592.v
