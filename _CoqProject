@@ -63,6 +63,7 @@ Construction/Comma/Functorial.v
 Construction/Cylinder.v
 Construction/Cylinder/Arrow.v
 Construction/Coproduct.v
+Construction/Collage.v
 Construction/Coproduct/Indexed.v
 Construction/Day.v
 Construction/FunctorTensor.v
@@ -1364,3 +1365,4 @@ Test/ProbeNonPointwiseLimit583.v
 Test/ProbeEndFubini584.v
 Test/ProbeFormalAdjoint585.v
 Test/ProbeFormalRepresentable586.v
+Test/ProbeCollage587.v

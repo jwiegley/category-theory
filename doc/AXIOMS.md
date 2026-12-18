@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For Bénabou’s collage (#587), `make print-assumptions` checks the
+constructions and proofs in `Construction/Collage.v`, including `Collage`,
+fullness and faithfulness of the inclusion, `collage_representable_iff`
+and the object formulas in both directions. All are closed under the
+global context.
+
 For the formal representability criteria (#586), `make print-assumptions`
 checks the factorization-based comma limit lift in
 `Construction/Comma/Creation.v`, and the results in
