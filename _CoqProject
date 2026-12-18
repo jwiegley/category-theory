@@ -857,6 +857,7 @@ Structure/Limit/Creation.v
 Structure/Limit/Preservation.v
 Structure/Limit/Preservation/Separation.v
 Structure/Limit/Product.v
+Structure/Limit/Weak.v
 Structure/Limit/Comparison.v
 Structure/Limit/Diagrams.v
 Structure/Limit/Coproduct.v
@@ -1107,6 +1108,7 @@ Theory/Skeleton/Separation.v
 Theory/Size.v
 Theory/Shapes.v
 Theory/Universal/Arrow.v
+Theory/Universal/Weak.v
 Theory/Universal/Arrow/Dual.v
 Theory/Universal/Arrow/Dual/Examples.v
 Theory/Universal/Element.v
@@ -1366,3 +1368,4 @@ Test/ProbeEndFubini584.v
 Test/ProbeFormalAdjoint585.v
 Test/ProbeFormalRepresentable586.v
 Test/ProbeCollage587.v
+Test/ProbeWeak588.v

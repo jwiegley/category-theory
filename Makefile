@@ -2601,6 +2601,36 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Collage.collage_representation_of_adjunction.'; \
 	  echo 'Print Assumptions Category.Construction.Collage.collage_representation_obj.'; \
 	  echo 'Print Assumptions Category.Construction.Collage.collage_representable_iff.'; \
+	  echo 'Require Category.Theory.Universal.Weak.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.WeakUniversalArrow.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_of_universal.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_comma_obj.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_initial.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_from_initial.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.WeakUniversalFamily.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_family.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_family_arrow.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_family_from_wif.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.wif_from_weak_family.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.wif_bridge_index.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.wif_bridge_obj.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.Build_WeakUniversalArrow.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_obj.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow.'; \
+	  echo 'Print Assumptions Category.Theory.Universal.Weak.weak_arrow_factor.'; \
+	  echo 'Require Category.Structure.Limit.Weak.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.IsWeakLimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.IsWeakColimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.WeakLimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.WeakColimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_of_islimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_limit_of_limit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_colimit_of_colimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.WeakProduct.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.WeakCoproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_family_cocone.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_product_factor.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Weak.weak_coproduct_factor.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \

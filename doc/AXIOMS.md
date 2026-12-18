@@ -2620,6 +2620,11 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For weak universality (#588), `make print-assumptions` checks the
+weak arrow and family constructions in `Theory/Universal/Weak.v`, and
+weak (co)limits and their discrete instances in `Structure/Limit/Weak.v`.
+All are closed under the global context.
+
 For Bénabou’s collage (#587), `make print-assumptions` checks the
 constructions and proofs in `Construction/Collage.v`, including `Collage`,
 fullness and faithfulness of the inclusion, `collage_representable_iff`
