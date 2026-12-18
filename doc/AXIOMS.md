@@ -2620,6 +2620,12 @@ of opens, its right adjoint `interior`, their adjunction and coreflection,
 and the induced comonad with its counit and idempotence. These use
 the union of open subsets, without decidability of membership.
 
+For pointwise Kan extensions along fully faithful functors (#591),
+`make print-assumptions` checks `Structure/Limit/Kan/FullyFaithful.v`'s
+Ulmer criterion, the comma endpoint and evaluation constructions, the
+naturally invertible counit and unit, their global adjunction consequences,
+and extension along a full inclusion. All are closed under the global context.
+
 For Kan extensions (#590), `make print-assumptions` checks the public
 constructions and proofs in `Theory/Kan/Assembly.v`,
 `Structure/Limit/Kan/Existence.v` and `Instance/Sets/Kan.v`, including
