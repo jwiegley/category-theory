@@ -2660,6 +2660,25 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda_natural.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.lan_yoneda.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Kan.sets_lan_yoneda.'; \
+	  echo 'Require Category.Structure.Limit.Kan.FullyFaithful.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.AsFaithfulAs.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.ulmer_cone.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.ulmer_counit_is_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.ulmer_ran_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.ran_id_initial.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.lan_id_terminal.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.fully_faithful_ran_component.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.fully_faithful_lan_component.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.fully_faithful_ran_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.fully_faithful_lan_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.pointwise_ran_counit_component.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.pointwise_ran_reflection.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.pointwise_ran_fully_faithful.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.pointwise_lan_unit_component.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.pointwise_lan_coreflection.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.pointwise_lan_fully_faithful.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.full_inclusion_ran.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Kan.FullyFaithful.full_inclusion_ran_identity_counit.'; \
 	  echo 'Require Category.Construction.Day.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_leg_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Day.DFG_c.'; \
