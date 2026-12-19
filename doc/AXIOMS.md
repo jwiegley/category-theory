@@ -2971,8 +2971,7 @@ the global context".  Known live uses:
   - Closed: `ipoint_ext`, `ipoint`, `ipoint_proj`, `ipoint_respects`,
     `pair_equiv`, `two_spaces`, `two_legs`, `binary_indexed`,
     `binary_comparison`, `indexed_binary`.
-  - `Test/ProbePi12058.v`'s `Pi1_bool_not_equivalence` and its test
-    `separates_topologies` use
+  - `Test/ProbePi12058.v`'s `Pi1_bool_not_equivalence` uses
     `sig_not_dec` as well as `sig_forall_dec` and
     `functional_extensionality_dep`, through `no_path_true_false`.
   - Every other entry, including `Pi1`, `Pi1_homotopy_iso`, `Pi1_Toph`,

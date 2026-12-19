@@ -65,8 +65,8 @@
         content, and the probe applies it at the one-point space with the
         identity and the whole open.
     (C) THE TRUNCATED PRODUCT TOPOLOGY, the furthest formable point of the
-        Tychonoff half.  [Top] has no products: the natural product
-        openness predicate — an existential over opens of the two factors —
+        Tychonoff half.  General products in [Top] are not supplied:
+        the natural product openness predicate — an existential over opens of the two factors —
         lives one universe above the points and is REFUSED at the space's
         level (Test/ProbeCoproduct.v N9, Instance/Top/Homotopy.v).
         Instance/Top/Coproduct.v names one escape hatch it did not
@@ -89,7 +89,10 @@
         universal property is ESTABLISHED here: the two routes tried are
         refused, and it is not shown that every encoding is refused
         (Instance/Top/Coproduct.v records the same over-read in an
-        earlier draft of its own header) — and its compactness (Tychonoff)
+        earlier draft of its own header). CORRECTION (#2058):
+        Instance/Top/FundamentalGroupoid/Product.v supplies particular
+        products of ball spaces, but not a universal property for
+        this [Top_sq_product]. Its compactness (Tychonoff)
         is NOT attempted: its finite subcovers would be [Type]-level data
         extracted from squashed boxes, so it is expected behind the same
         wall by the same argument, asserted rather than compiled. This is a

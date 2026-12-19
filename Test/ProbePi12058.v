@@ -59,9 +59,6 @@ Proof.
       TwoPoint_Indiscrete_pi_connected true false)).
 Qed.
 
-Example separates_topologies : EquivalenceOfCategories (Pi1_map top_bool_to_indisc) → False.
-Proof. exact Pi1_bool_not_equivalence. Qed.
-
 Example interval_to_point : EquivalenceOfCategories (Pi1_map (top_one I_Top)).
 Proof. exact Pi1_interval_equivalence. Qed.
 
