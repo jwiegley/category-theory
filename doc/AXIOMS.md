@@ -2993,6 +2993,22 @@ the global context".  Known live uses:
   `fmap_MonHom_inverse`, `fmap_MonIso` and `fmap_conjugation`) are all closed under the global context. The Group.v
   declaration count is reproducible with `rg -c '^(Definition|Lemma|Example|#\[export\] Instance)' Instance/Top/FundamentalGroupoid/Group.v`.
 
+  CORRECTION (#2060): `Instance/Top/SimplyConnected.v` imports the interval
+  directly and the classical standard-library reals transitively. A `Print
+  Assumptions` sweep of each `def`, `prf`, `inst`, `rec` and `proj` entry
+  in its `.glob` gives 28 declarations: `SubsetRespects` is closed; 26 use
+  exactly `ClassicalDedekindReals.sig_forall_dec` and
+  `FunctionalExtensionality.functional_extensionality_dep`; and
+  `Bool_Discrete_not_simply_connected` also uses
+  `ClassicalDedekindReals.sig_not_dec`, inherited from the discrete-space
+  no-path result. Thus the issue's statement that every constant carries
+  exactly the first two axioms was too broad. The same sweep of
+  `Structure/Groupoid/SimplyConnected.v` gives 16 declarations, all closed;
+  its three `point_functor_obligation_*` constants, not listed by `.glob`,
+  are also closed. Its imports contain no topology. The 13 swept declarations of
+  `Test/ProbeSimplyConnected2060.v` split into four closed, eight with the
+  two axioms, and `bool_loops_do_not_imply_connected` with all three.
+
   #462's `Instance/Top/Components/Paths.v` is the fourth file over the
   constructive Cauchy reals only, adding ConstructiveRcomplete, whose
   constants are closed as well (the #462 paragraph of
