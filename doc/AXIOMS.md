@@ -2980,6 +2980,19 @@ the global context".  Known live uses:
     `Pi1_homotopy_equivalence`, the product comparisons and `Pi1_point`,
     uses exactly `sig_forall_dec` and `functional_extensionality_dep`.
 
+  CORRECTION (#2059): `Instance/Top/FundamentalGroupoid/Group.v` imports
+  the interval directly, and the classical standard-library reals transitively,
+  without another direct real-number import. `Print Assumptions` on each of its 34 top-level `Definition`,
+  `Lemma`, `Example`, and exported `Instance` declarations reports exactly
+  `ClassicalDedekindReals.sig_forall_dec` and
+  `FunctionalExtensionality.functional_extensionality_dep`, including
+  `pi1_map`, `pi1_pmap`, `pi1_map_equivalence`, `pi1_Grp`, `Pi1_pointed`,
+  `Pi1_hpointed`, the comparison, path isomorphism and inclusion naturality.
+  The eight #2059 declarations appended to `Construction/Deloop/Functors.v`
+  (`fmap_MonHom`, its four identity/composition/naturality lemmas,
+  `fmap_MonHom_inverse`, `fmap_MonIso` and `fmap_conjugation`) are all closed under the global context. The Group.v
+  declaration count is reproducible with `rg -c '^(Definition|Lemma|Example|#\[export\] Instance)' Instance/Top/FundamentalGroupoid/Group.v`.
+
   #462's `Instance/Top/Components/Paths.v` is the fourth file over the
   constructive Cauchy reals only, adding ConstructiveRcomplete, whose
   constants are closed as well (the #462 paragraph of

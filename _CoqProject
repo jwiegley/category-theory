@@ -645,6 +645,7 @@ Instance/Top/FundamentalGroupoid/Functor.v
 Instance/Top/FundamentalGroupoid/Product.v
 Instance/Top/FundamentalGroupoid/Product/Large.v
 Instance/Top/FundamentalGroupoid/Homotopy.v
+Instance/Top/FundamentalGroupoid/Group.v
 Instance/Top/Wedge.v
 Instance/Top/Presheaf.v
 Instance/Top/ContinuousRing.v
@@ -1391,3 +1392,4 @@ Test/ProbeKan591.v
 Test/ProbeKan592.v
 Test/ProbeSimplicial2057.v
 Test/ProbePi12058.v
+Test/ProbePi12059.v
