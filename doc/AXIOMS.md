@@ -2963,14 +2963,16 @@ the global context".  Known live uses:
   importing `Rdefinitions`.
   CORRECTION (#2058): the same `Require` count is now twenty-one
   development files (fourteen importing `Rdefinitions`) and six probes.
-  The additions are `Functor.v`, `Product.v` and `Homotopy.v` under
-  `Instance/Top/FundamentalGroupoid/`. `Print Assumptions` on each
-  `def`, `prf` and `inst` entry of their `.glob` files and that of
-  `Test/ProbePi12058.v` gives this partition, including local helpers:
+  The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
+  `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
+  inherits the same reals through them. `Print Assumptions` on each
+  `def`, `prf` and `inst` entry of all four `.glob` files and that of
+  `Test/ProbePi12058.v` gives 116 reports: 11 closed, 104 with the
+  two-axiom ceiling, and one with three, including local helpers:
 
   - Closed: `ipoint_ext`, `ipoint`, `ipoint_proj`, `ipoint_respects`,
     `pair_equiv`, `two_spaces`, `two_legs`, `binary_indexed`,
-    `binary_comparison`, `indexed_binary`.
+    `binary_comparison`, `indexed_binary`, `pi1_large_point_product`.
   - `Test/ProbePi12058.v`'s `Pi1_bool_not_equivalence` uses
     `sig_not_dec` as well as `sig_forall_dec` and
     `functional_extensionality_dep`, through `no_path_true_false`.

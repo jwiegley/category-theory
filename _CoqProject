@@ -643,6 +643,7 @@ Instance/Top/FundamentalGroupoid.v
 Instance/Top/Homotopy.v
 Instance/Top/FundamentalGroupoid/Functor.v
 Instance/Top/FundamentalGroupoid/Product.v
+Instance/Top/FundamentalGroupoid/Product/Large.v
 Instance/Top/FundamentalGroupoid/Homotopy.v
 Instance/Top/Wedge.v
 Instance/Top/Presheaf.v

@@ -18,6 +18,7 @@ Require Import Category.Instance.Top.Homotopy.
 Require Import Category.Instance.Top.Monadicity.TypeValued.
 Require Import Category.Instance.Top.FundamentalGroupoid.Functor.
 Require Import Category.Instance.Top.FundamentalGroupoid.Product.
+Require Import Category.Instance.Top.FundamentalGroupoid.Product.Large.
 Require Import Category.Instance.Top.FundamentalGroupoid.Homotopy.
 
 (** #2058. Evaluate representatives, not just homotopy classes: all paths
@@ -88,3 +89,43 @@ Example indexed_image :
   @IsIndexedProduct Grpd I (fun i => Pi1 (X i)) (Pi1 Z) (fun i => fmap[Pi1] (pr i)) :=
   Pi1_indexed_product P.
 End Indexed.
+
+(** The index is strictly above the point and hom universes. The first
+    two tests work for every designated product; the point product makes
+    the hypothesis inhabited at exactly those universe levels. *)
+Section LargerIndex.
+Universes o h i.
+Constraint o < h.
+Constraint h < i.
+Context {I : Type@{i}} {X : I → TopSpace@{o}} {Z : TopSpace@{o}}
+  {pr : ∀ i, Z ~{Top@{h o}}~> X i} (P : @IsIndexedProduct Top I X Z pr).
+
+Definition pi1_large_point_product : @IsIndexedProduct Top@{h o} I (fun _ => Point_Top@{o}) Point_Top@{o}
+  (fun _ => @id Top@{h o} Point_Top@{o}).
+Proof.
+  constructor; intros W R.
+  exists (top_one W).
+  - intro j; apply top_one_unique.
+  - intros f _; apply top_one_unique.
+Defined.
+
+Example pi1_large_forward {a b : Z} (p : Path Z a b) (j : I) (t : Ipt) :
+  path_map (fmap[to (Pi1_lifted_indexed_iso P)] p j) t ≈ pr j (path_map p t).
+Proof. reflexivity. Qed.
+
+Example pi1_large_forward_respects (f g : ∀ j, Z ~{Top@{h o}}~> X j)
+  (e : ∀ j, f j ≈[Top] g j) : Pi1_lifted_forward f ≈ Pi1_lifted_forward g.
+Proof. apply Pi1_lifted_forward_Proper; exact e. Qed.
+
+Example pi1_large_pair_projection (x y : ∀ j, X j)
+  (p : ∀ j, Path (X j) (x j) (y j)) (j : I) (t : Ipt) :
+  pr j (path_map (Pi1_family_path P x y p) t) ≈ path_map (p j) t.
+Proof. exact (Pi1_family_path_proj P x y p j t). Qed.
+
+Definition pi1_strict_large_product := Pi1_indexed_product P.
+Definition pi1_strict_large_product_cat := Pi1_indexed_product_cat P.
+Definition pi1_strict_large_iso := Pi1_lifted_indexed_iso P.
+Definition pi1_large_inhabited := Pi1_indexed_product pi1_large_point_product.
+Definition pi1_large_inhabited_cat := Pi1_indexed_product_cat pi1_large_point_product.
+Definition pi1_large_inhabited_iso := Pi1_lifted_indexed_iso pi1_large_point_product.
+End LargerIndex.

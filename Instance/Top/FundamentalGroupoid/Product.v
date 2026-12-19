@@ -128,54 +128,82 @@ Proof using P.
   transitivity (y i); [exact (e i)|symmetry; apply ipoint_proj].
 Qed.
 
-Local Abbreviation F := (fun i => FundamentalGroupoid (X i)).
-Local Abbreviation C := (PiCat F).
-Local Abbreviation D := (FundamentalGroupoid Z).
+End Indexed.
 
-Definition ipath {x y : C} (p : x ~{C}~> y) : Path Z (ipoint x) (ipoint y).
+Section Families.
+Context {I : Type} {X : I → TopSpace} {Z : TopSpace}
+  {pr : ∀ i, Z ~{Top}~> X i} (P : @IsIndexedProduct Top I X Z pr).
+
+(** Pair a family of paths directly in Top. No size bound on the family
+    is imposed by the designated product. *)
+Definition Pi1_family_path (x y : ∀ i, X i) (p : ∀ i, Path (X i) (x i) (y i)) :
+  Path Z (ipoint P x) (ipoint P y).
 Proof using P.
   pose (d := iprod_desc P (c:=I_Top) (fun i => path_map (p i))).
   refine (@Build_Path Z _ _ (unique_obj d) _ _).
-  - apply ipoint_ext; intro i.
+  - apply (ipoint_ext P); intro i.
     transitivity (path_map (p i) I_zero); [exact (unique_property d i I_zero)|].
     transitivity (x i); [apply path_src|symmetry; apply ipoint_proj].
-  - apply ipoint_ext; intro i.
+  - apply (ipoint_ext P); intro i.
     transitivity (path_map (p i) I_one); [exact (unique_property d i I_one)|].
     transitivity (y i); [apply path_tgt|symmetry; apply ipoint_proj].
 Defined.
 
-Lemma ipath_proj {x y : C} (p : x ~{C}~> y) (i : I) (t : Ipt) :
-  pr i (path_map (ipath p) t) ≈ path_map (p i) t.
+Lemma Pi1_family_path_proj (x y : ∀ i, X i) (p : ∀ i, Path (X i) (x i) (y i)) (i : I) (t : Ipt) :
+  pr i (path_map (Pi1_family_path x y p) t) ≈ path_map (p i) t.
 Proof using P.
   exact (unique_property (iprod_desc P (c:=I_Top) (fun j => path_map (p j))) i t).
 Qed.
 
-#[export] Instance ipath_respects {x y : C} :
-  Proper (equiv ==> @equiv _ (Path_Setoid (ipoint x) (ipoint y))) (@ipath x y).
+Lemma Pi1_family_path_respects (x y : ∀ i, X i) (p q : ∀ i, Path (X i) (x i) (y i))
+  (e : ∀ i, PathHomotopy (p i) (q i)) : PathHomotopy (Pi1_family_path x y p) (Pi1_family_path x y q).
 Proof using P.
-  intros p q e.
   pose (d := iprod_desc P (c:=Sq_Top) (fun i => ah_map (e i))).
   refine (@Build_ArrowHomotopy Z _ _ _ _ (unique_obj d) _ _ _ _).
-  - intro t; apply ipoint_ext; intro i.
+  - intro t; apply (ipoint_ext P); intro i.
     transitivity (ah_map (e i) (sq_pt t I_zero)); [exact (unique_property d i _)|].
-    transitivity (path_map (p i) t); [apply ah_bot|symmetry; apply ipath_proj].
-  - intro t; apply ipoint_ext; intro i.
+    transitivity (path_map (p i) t); [apply ah_bot|symmetry; apply Pi1_family_path_proj].
+  - intro t; apply (ipoint_ext P); intro i.
     transitivity (ah_map (e i) (sq_pt t I_one)); [exact (unique_property d i _)|].
-    transitivity (path_map (q i) t); [apply ah_top|symmetry; apply ipath_proj].
-  - intro s; apply ipoint_ext; intro i.
+    transitivity (path_map (q i) t); [apply ah_top|symmetry; apply Pi1_family_path_proj].
+  - intro s; apply (ipoint_ext P); intro i.
     transitivity (ah_map (e i) (sq_pt I_zero s)); [exact (unique_property d i _)|].
     transitivity (x i); [apply ah_left|symmetry; apply ipoint_proj].
-  - intro s; apply ipoint_ext; intro i.
+  - intro s; apply (ipoint_ext P); intro i.
     transitivity (ah_map (e i) (sq_pt I_one s)); [exact (unique_property d i _)|].
     transitivity (y i); [apply ah_right|symmetry; apply ipoint_proj].
 Qed.
 
+#[export] Instance Pi1_family_path_Proper (x y : ∀ i, X i) :
+  Proper (forall_relation (fun i => @equiv _ (Path_Setoid (x i) (y i))) ==>
+    @equiv _ (Path_Setoid (ipoint P x) (ipoint P y))) (Pi1_family_path x y) :=
+  Pi1_family_path_respects x y.
+End Families.
+
+Section IndexedPair.
+Context {I : Type} {X : I → TopSpace} {Z : TopSpace}
+  {pr : ∀ i, Z ~{Top}~> X i} (P : @IsIndexedProduct Top I X Z pr).
+
+Local Abbreviation F := (fun i => FundamentalGroupoid (X i)).
+Local Abbreviation C := (PiCat F).
+Local Abbreviation D := (FundamentalGroupoid Z).
+
+Definition ipath {x y : C} (p : x ~{C}~> y) : Path Z (ipoint P x) (ipoint P y) :=
+  Pi1_family_path P x y p.
+
+Definition ipath_proj {x y : C} (p : x ~{C}~> y) (i : I) (t : Ipt) :
+  pr i (path_map (ipath p) t) ≈ path_map (p i) t := Pi1_family_path_proj P x y p i t.
+
+#[export] Instance ipath_respects {x y : C} :
+  Proper (equiv ==> @equiv _ (Path_Setoid (ipoint P x) (ipoint P y))) (@ipath x y) :=
+  fun p q e => Pi1_family_path_respects P x y p q e.
+
 Definition Pi1_indexed_pair : C ⟶ D.
 Proof using P.
-  refine (@Build_Functor C D ipoint (@ipath) (fun x y => @ipath_respects x y) _ _).
-  - intro x; apply pointwise_homotopic; intro t; apply ipoint_ext; intro i.
-    transitivity (x i); [exact (ipath_proj (@id C x) i t)|symmetry; apply ipoint_proj].
-  - intros x y z q p; apply pointwise_homotopic; intro t; apply ipoint_ext; intro i.
+  refine (@Build_Functor C D (ipoint P) (@ipath) (fun x y => @ipath_respects x y) _ _).
+  - intro x; apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
+    transitivity (x i); [exact (ipath_proj (@id C x) i t)|symmetry; apply (ipoint_proj P)].
+  - intros x y z q p; apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
     transitivity (path_map (path_concat (p i) (q i)) t); [exact (ipath_proj (q ∘[C] p) i t)|].
     symmetry; exact (concat_compare_pt (pr i) (ipath p) (ipath q) (p i) (q i)
       (ipath_proj p i) (ipath_proj q i) t).
@@ -189,13 +217,13 @@ Proof using P.
   - change (Pi1_indexed_comparison ◯ Pi1_indexed_pair ≈ Id[C]).
     unshelve eexists.
     + intro x; refine (@Build_Isomorphism C _ _
-        (fun i => to (equal_points_iso (ipoint_proj x i)))
-        (fun i => from (equal_points_iso (ipoint_proj x i))) _ _).
-      * intro i; exact (iso_to_from (equal_points_iso (ipoint_proj x i))).
-      * intro i; exact (iso_from_to (equal_points_iso (ipoint_proj x i))).
+        (fun i => to (equal_points_iso (ipoint_proj P x i)))
+        (fun i => from (equal_points_iso (ipoint_proj P x i))) _ _).
+      * intro i; exact (iso_to_from (equal_points_iso (ipoint_proj P x i))).
+      * intro i; exact (iso_from_to (equal_points_iso (ipoint_proj P x i))).
     + intros x y p i.
-      pose (j := equal_points_iso (ipoint_proj y i)).
-      pose (k := equal_points_iso (ipoint_proj x i)).
+      pose (j := equal_points_iso (ipoint_proj P y i)).
+      pose (k := equal_points_iso (ipoint_proj P x i)).
       pose (u := path_push (pr i) (ipath p)).
       assert (nat : to j ∘[F i] u ≈[F i] p i ∘[F i] to k).
       { exact (point_tracks_natural u (p i) _ _ (ipath_proj p i)). }
@@ -204,14 +232,139 @@ Proof using P.
       etransitivity; [apply compose_respects; [reflexivity|symmetry; exact nat]|].
       etransitivity; [apply comp_assoc|].
       etransitivity; [apply compose_respects; [apply iso_from_to|reflexivity]|apply id_left].
-  - assert (e : ∀ x : Z, ipoint (fun i => pr i x) ≈ x).
-    { intro x; apply ipoint_ext; intro i; apply ipoint_proj. }
+  - assert (e : ∀ x : Z, ipoint P (fun i => pr i x) ≈ x).
+    { intro x; apply (ipoint_ext P); intro i; apply (ipoint_proj P). }
     refine (path_natural_equiv (Pi1_indexed_pair ◯ Pi1_indexed_comparison) Id[D]
       (fun x => equal_points_path (e x)) _).
-    intros a b p; apply point_tracks_natural; intro t; apply ipoint_ext; intro i.
+    intros a b p; apply point_tracks_natural; intro t; apply (ipoint_ext P); intro i.
     exact (ipath_proj (fmap[Pi1_indexed_comparison] p) i t).
 Defined.
-End Indexed.
+End IndexedPair.
+
+Section Unbounded.
+Context {I : Type} {X : I → TopSpace} {Z : TopSpace}
+  {pr : ∀ i, Z ~{Top}~> X i} (P : @IsIndexedProduct Top I X Z pr).
+
+Definition Pi1_family_pair {W : Category} (R : ∀ i, W ⟶ FundamentalGroupoid (X i)) :
+  W ⟶ FundamentalGroupoid Z.
+Proof using P.
+  refine (@Build_Functor W (FundamentalGroupoid Z)
+    (fun w => ipoint P (fun i => R i w))
+    (fun a b p => Pi1_family_path P (fun i => R i a) (fun i => R i b) (fun i => fmap[R i] p)) _ _ _).
+  - intros a b p q e; apply (Pi1_family_path_respects P); intro i; exact (@fmap_respects W _ (R i) a b p q e).
+  - intro x.
+    change (@equiv _ (Path_Setoid (ipoint P (fun i => R i x)) (ipoint P (fun i => R i x)))
+      (Pi1_family_path P _ _ (fun i => fmap[R i] (@id W x))) (const_path (ipoint P (fun i => R i x)))).
+    transitivity (Pi1_family_path P (fun i => R i x) (fun i => R i x) (fun i => const_path (R i x))).
+    + apply (Pi1_family_path_respects P); intro i; exact (@fmap_id W _ (R i) x).
+    + apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
+      transitivity (R i x); [exact (Pi1_family_path_proj P _ _ _ i t)|symmetry; exact (ipoint_proj P (fun j => R j x) i)].
+  - intros x y z q p.
+    change (@equiv _ (Path_Setoid (ipoint P (fun i => R i x)) (ipoint P (fun i => R i z)))
+      (Pi1_family_path P _ _ (fun i => fmap[R i] (q ∘[W] p)))
+      (path_concat (Pi1_family_path P _ _ (fun i => fmap[R i] p)) (Pi1_family_path P _ _ (fun i => fmap[R i] q)))).
+    transitivity (Pi1_family_path P (fun i => R i x) (fun i => R i z)
+      (fun i => path_concat (fmap[R i] p) (fmap[R i] q))).
+    + apply (Pi1_family_path_respects P); intro i; exact (@fmap_comp W _ (R i) _ _ _ q p).
+    + apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
+      transitivity (path_map (path_concat (fmap[R i] p) (fmap[R i] q)) t);
+        [exact (Pi1_family_path_proj P _ _ _ i t)|].
+      symmetry; exact (concat_compare_pt (pr i) _ _ _ _
+        (Pi1_family_path_proj P _ _ _ i) (Pi1_family_path_proj P _ _ _ i) t).
+Defined.
+
+Lemma Pi1_path_detect {a b : Z} (p q : Path Z a b)
+  (e : ∀ i, PathHomotopy (path_push (pr i) p) (path_push (pr i) q)) :
+  PathHomotopy p q.
+Proof using P.
+  pose (d := iprod_desc P (c:=Sq_Top) (fun i => ah_map (e i))).
+  refine (@Build_ArrowHomotopy Z a b _ _ (unique_obj d) _ _ _ _).
+  - intro t; apply (ipoint_ext P); intro i.
+    transitivity (ah_map (e i) (sq_pt t I_zero)); [exact (unique_property d i _)|exact (ah_bot (e i) t)].
+  - intro t; apply (ipoint_ext P); intro i.
+    transitivity (ah_map (e i) (sq_pt t I_one)); [exact (unique_property d i _)|exact (ah_top (e i) t)].
+  - intro t; apply (ipoint_ext P); intro i.
+    transitivity (ah_map (e i) (sq_pt I_zero t)); [exact (unique_property d i _)|exact (ah_left (e i) t)].
+  - intro t; apply (ipoint_ext P); intro i.
+    transitivity (ah_map (e i) (sq_pt I_one t)); [exact (unique_property d i _)|exact (ah_right (e i) t)].
+Qed.
+
+Lemma Pi1_family_pair_proj {W : Category} (R : ∀ i, W ⟶ FundamentalGroupoid (X i)) (i : I) :
+  Pi1_map (pr i) ◯ Pi1_family_pair R ≈ R i.
+Proof using P.
+  refine (path_natural_equiv (Pi1_map (pr i) ◯ Pi1_family_pair R) (R i) (fun w => equal_points_path (ipoint_proj P (fun j => R j w) i)) _).
+  intros x y f; apply point_tracks_natural.
+  exact (Pi1_family_path_proj P _ _ _ i).
+Qed.
+
+
+Section Unique.
+Context {W : Category} (R : ∀ i, W ⟶ FundamentalGroupoid (X i))
+  (H : W ⟶ FundamentalGroupoid Z)
+  (e : ∀ i, Pi1_map (pr i) ◯ H ≈ R i).
+
+Local Definition comp_iso (i : I) (w : W) : pr i (H w) ≅[FundamentalGroupoid (X i)] R i w := `1 (e i) w.
+
+Local Definition compare_component (w : W) : Path Z (H w) (ipoint P (fun i => R i w)).
+Proof using P e.
+  pose (q := Pi1_family_path P (fun i => pr i (H w)) (fun i => R i w) (fun i => to (comp_iso i w))).
+  refine (@Build_Path Z _ _ (path_map q) _ (path_tgt q)).
+  transitivity (ipoint P (fun i => pr i (H w))); [apply path_src|].
+  apply (ipoint_ext P); intro i; exact (ipoint_proj P (fun j => pr j (H w)) i).
+Defined.
+
+Local Lemma compare_component_proj (w : W) (i : I) (t : Ipt) :
+  pr i (path_map (compare_component w) t) ≈ path_map (to (comp_iso i w)) t.
+Proof using P e. apply (Pi1_family_path_proj P). Qed.
+
+Local Lemma compare_component_natural {x y : W} (f : x ~{W}~> y) :
+  PathHomotopy (path_concat (fmap[H] f) (compare_component y))
+    (path_concat (compare_component x) (fmap[Pi1_family_pair R] f)).
+Proof using P e.
+  apply Pi1_path_detect; intro i.
+  pose (a := path_push (pr i) (fmap[H] f)).
+  pose (b := to (comp_iso i y)).
+  pose (c := to (comp_iso i x)).
+  pose (d := fmap[R i] f).
+  pose (S := fun_equiv_to_fmap (e i) x y f).
+  refine (@Build_ArrowHomotopy (X i) _ _ _ _ (ah_map S) _ _ _ _).
+  - intro t; transitivity (path_map (path_concat a b) t); [exact (ah_bot S t)|].
+    symmetry; apply (concat_compare_pt (pr i) (fmap[H] f) (compare_component y) a b).
+    + intro z; reflexivity.
+    + apply compare_component_proj.
+  - intro t; transitivity (path_map (path_concat c d) t); [exact (ah_top S t)|].
+    symmetry; apply (concat_compare_pt (pr i) (compare_component x) (fmap[Pi1_family_pair R] f) c d).
+    + apply compare_component_proj.
+    + apply (Pi1_family_path_proj P).
+  - exact (ah_left S).
+  - intro t; transitivity (R i y); [exact (ah_right S t)|symmetry; exact (ipoint_proj P (fun j => R j y) i)].
+Qed.
+
+Definition Pi1_family_pair_unique : H ≈ Pi1_family_pair R :=
+  path_natural_equiv H (Pi1_family_pair R) compare_component (fun _ _ f => compare_component_natural f).
+End Unique.
+
+#[export] Instance Pi1_family_pair_Proper {W : Category} :
+  Proper (forall_relation (fun i => @equiv _ (@Functor_Setoid W (FundamentalGroupoid (X i)))) ==> equiv)
+    (@Pi1_family_pair W).
+Proof.
+  intros R S e; apply (Pi1_family_pair_unique S (Pi1_family_pair R)); intro i.
+  transitivity (R i); [apply Pi1_family_pair_proj|apply e].
+Qed.
+
+(** Unlike the PiCat-based comparison below, this universal property does
+    not constrain the index universe: pair each family of points, paths and
+    endpoint-relative homotopies directly through the Top product. *)
+Definition Pi1_indexed_product :
+  @IsIndexedProduct Grpd I (fun i => Pi1 (X i)) (Pi1 Z) (fun i => fmap[Pi1] (pr i)).
+Proof using P.
+  constructor; intros W R.
+  exists (Pi1_family_pair (fun i => `1 (R i)); Logic.I).
+  - intro i; exact (Pi1_family_pair_proj (fun j => `1 (R j)) i).
+  - intros H e.
+    symmetry; exact (Pi1_family_pair_unique (fun i => `1 (R i)) (`1 H) e).
+Defined.
+End Unbounded.
 
 (** [PiCat_Proj] identifies the index and hom levels. Here the index
     fits among points, strictly below the path level, so work with
@@ -239,32 +392,15 @@ Local Abbreviation F := (fun i => FundamentalGroupoid (X i)).
 Local Abbreviation C := (PiCat F).
 Local Abbreviation D := (FundamentalGroupoid Z).
 
+(** The same direct construction gives the indexed universal property in
+    Cat without requiring the family to fit in the object universe of PiCat. *)
 Definition Pi1_indexed_product_cat :
   @IsIndexedProduct Cat I F D (fun i => Pi1_map (pr i)).
 Proof using P.
   constructor; intros W R.
-  pose (J := Pi1_indexed_iso P).
-  exists (from J ∘[Cat] PiCat_Pair R).
-  - intro i.
-    refine (path_natural_equiv (Pi1_map (pr i) ◯ (Pi1_indexed_pair P ◯ PiCat_Pair R)) (R i)
-      (fun x => equal_points_path (ipoint_proj P (fun j => R j x) i)) _).
-    intros x y f; apply point_tracks_natural.
-    exact (ipath_proj P (fmap[PiCat_Pair R] f) i).
-  - intros H e.
-    transitivity (from J ∘[Cat] (to J ∘[Cat] H)).
-    + apply compose_respects; [reflexivity|].
-      exact (pair_equiv R (fun i => Pi1_map (pr i) ◯ H) (fun i => symmetry (e i))).
-    + rewrite comp_assoc, iso_from_to, id_left; reflexivity.
-Defined.
-
-Definition Pi1_indexed_product :
-  @IsIndexedProduct Grpd I (fun i => Pi1 (X i)) (Pi1 Z) (fun i => fmap[Pi1] (pr i)).
-Proof using P.
-  constructor; intros W R.
-  pose (d := iprod_desc Pi1_indexed_product_cat (c:=grpd_cat W) (fun i => `1 (R i))).
-  exists (unique_obj d; Logic.I).
-  - exact (unique_property d).
-  - intros H e; exact (uniqueness d (`1 H) e).
+  exists (Pi1_family_pair P R).
+  - intro i; exact (Pi1_family_pair_proj P R i).
+  - intros H e; symmetry; exact (Pi1_family_pair_unique P R H e).
 Defined.
 End Universal.
 
