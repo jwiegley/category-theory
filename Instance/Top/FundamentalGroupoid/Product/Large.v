@@ -61,8 +61,7 @@ Proof using P.
       (Pi1_family_path P _ _ (fun i => fmap[R i] (@id W x))) (const_path (ipoint P (fun i => R i x)))).
     transitivity (Pi1_family_path P (fun i => R i x) (fun i => R i x) (fun i => const_path (R i x))).
     + apply Pi1_family_path_respects; intro i; exact (@fmap_id W _ (R i) x).
-    + apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
-      transitivity (R i x); [exact (Pi1_family_path_proj P _ _ _ i t)|symmetry; exact (ipoint_proj P (fun j => R j x) i)].
+    + apply Pi1_family_path_id.
   - intros x y z q p.
     change (@equiv _ (Path_Setoid (ipoint P (fun i => R i x)) (ipoint P (fun i => R i z)))
       (Pi1_family_path P _ _ (fun i => fmap[R i] (q ∘[W] p)))
@@ -70,11 +69,7 @@ Proof using P.
     transitivity (Pi1_family_path P (fun i => R i x) (fun i => R i z)
       (fun i => path_concat (fmap[R i] p) (fmap[R i] q))).
     + apply Pi1_family_path_respects; intro i; exact (@fmap_comp W _ (R i) _ _ _ q p).
-    + apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
-      transitivity (path_map (path_concat (fmap[R i] p) (fmap[R i] q)) t);
-        [exact (Pi1_family_path_proj P _ _ _ i t)|].
-      symmetry; exact (concat_compare_pt (pr i) _ _ _ _
-        (Pi1_family_path_proj P _ _ _ i) (Pi1_family_path_proj P _ _ _ i) t).
+    + apply Pi1_family_path_comp.
 Defined.
 
 Definition Pi1_lifted_forward (q : ∀ i, Z ~{Top@{h o}}~> X i) : D ⟶ C :=
@@ -170,23 +165,15 @@ Local Lemma compare_component_natural {x y : W} (f : x ~{W}~> y) :
   PathHomotopy (path_concat (fmap[H] f) (compare_component y))
     (path_concat (compare_component x) (fmap[Pi1_lifted_pair R] f)).
 Proof using P e.
-  apply (Pi1_path_detect P); intro i.
-  pose (a := path_push (pr i) (fmap[H] f)).
-  pose (b := to (comp_iso i y)).
-  pose (c := to (comp_iso i x)).
-  pose (d := fmap[R i] f).
-  pose (S := fun_equiv_to_fmap (e i) x y f).
-  refine (@Build_ArrowHomotopy (X i) _ _ _ _ (ah_map S) _ _ _ _).
-  - intro t; transitivity (path_map (path_concat a b) t); [exact (ah_bot S t)|].
-    symmetry; apply (concat_compare_pt (pr i) (fmap[H] f) (compare_component y) a b).
-    + intro z; reflexivity.
-    + apply compare_component_proj.
-  - intro t; transitivity (path_map (path_concat c d) t); [exact (ah_top S t)|].
-    symmetry; apply (concat_compare_pt (pr i) (compare_component x) (fmap[Pi1_lifted_pair R] f) c d).
-    + apply compare_component_proj.
-    + apply (Pi1_family_path_proj P).
-  - exact (ah_left S).
-  - intro t; transitivity (R i y); [exact (ah_right S t)|symmetry; exact (ipoint_proj P (fun j => R j y) i)].
+  refine (Pi1_path_natural P (fmap[H] f) (fmap[Pi1_lifted_pair R] f)
+    (compare_component x) (compare_component y) (fun i => R i x) (fun i => R i y)
+    (fun i => to (comp_iso i x)) (fun i => to (comp_iso i y))
+    (fun i => fmap[R i] f) _ _ _ _ _).
+  - exact (fun i => compare_component_proj x i).
+  - exact (fun i => compare_component_proj y i).
+  - exact (fun i => Pi1_family_path_proj P _ _ _ i).
+  - intro i; exact (ipoint_proj P (fun j => R j y) i).
+  - intro i; exact (fun_equiv_to_fmap (e i) x y f).
 Qed.
 
 Definition Pi1_lifted_pair_unique : H ≈ Pi1_lifted_pair R :=

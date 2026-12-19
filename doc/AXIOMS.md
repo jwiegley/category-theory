@@ -2967,7 +2967,7 @@ the global context".  Known live uses:
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
   `def`, `prf` and `inst` entry of all four `.glob` files and that of
-  `Test/ProbePi12058.v` gives 116 reports: 11 closed, 104 with the
+  `Test/ProbePi12058.v` gives 120 reports: 11 closed, 108 with the
   two-axiom ceiling, and one with three, including local helpers:
 
   - Closed: `ipoint_ext`, `ipoint`, `ipoint_proj`, `ipoint_respects`,

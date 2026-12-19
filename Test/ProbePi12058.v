@@ -10,6 +10,7 @@ Require Import Category.Structure.Cartesian.
 Require Import Category.Structure.Limit.Product.
 Require Import Category.Construction.Product.
 Require Import Category.Instance.Grpd.
+Require Import Category.Instance.Cat.
 Require Import Category.Instance.Sets.
 Require Import Category.Instance.Top.
 Require Import Category.Instance.Top.Interval.
@@ -17,9 +18,9 @@ Require Import Category.Instance.Top.FundamentalGroupoid.
 Require Import Category.Instance.Top.Homotopy.
 Require Import Category.Instance.Top.Monadicity.TypeValued.
 Require Import Category.Instance.Top.FundamentalGroupoid.Functor.
+Require Import Category.Instance.Top.FundamentalGroupoid.Homotopy.
 Require Import Category.Instance.Top.FundamentalGroupoid.Product.
 Require Import Category.Instance.Top.FundamentalGroupoid.Product.Large.
-Require Import Category.Instance.Top.FundamentalGroupoid.Homotopy.
 
 (** #2058. Evaluate representatives, not just homotopy classes: all paths
     between fixed points in the interval give the same class. *)
@@ -90,13 +91,14 @@ Example indexed_image :
   Pi1_indexed_product P.
 End Indexed.
 
-(** The index is strictly above the point and hom universes. The first
-    two tests work for every designated product; the point product makes
-    the hypothesis inhabited at exactly those universe levels. *)
+(** The index is strictly above the point, hom and ambient category object
+    universes. The generic tests work for every designated product; the
+    point product makes the hypothesis inhabited at those universe levels. *)
 Section LargerIndex.
-Universes o h i.
+Universes o h c i.
 Constraint o < h.
-Constraint h < i.
+Constraint h < c.
+Constraint c < i.
 Context {I : Type@{i}} {X : I → TopSpace@{o}} {Z : TopSpace@{o}}
   {pr : ∀ i, Z ~{Top@{h o}}~> X i} (P : @IsIndexedProduct Top I X Z pr).
 
@@ -117,15 +119,34 @@ Example pi1_large_forward_respects (f g : ∀ j, Z ~{Top@{h o}}~> X j)
   (e : ∀ j, f j ≈[Top] g j) : Pi1_lifted_forward f ≈ Pi1_lifted_forward g.
 Proof. apply Pi1_lifted_forward_Proper; exact e. Qed.
 
+Example pi1_large_inverse (x y : ∀ j, X j)
+  (p : ∀ j, Path (X j) (x j) (y j)) (j : I) (t : Ipt) :
+  pr j (path_map (@fmap _ _ (from (Pi1_lifted_indexed_iso P)) x y p) t) ≈ path_map (p j) t.
+Proof. apply Pi1_family_path_proj. Qed.
+
 Example pi1_large_pair_projection (x y : ∀ j, X j)
   (p : ∀ j, Path (X j) (x j) (y j)) (j : I) (t : Ipt) :
   pr j (path_map (Pi1_family_path P x y p) t) ≈ path_map (p j) t.
 Proof. exact (Pi1_family_path_proj P x y p j t). Qed.
 
-Definition pi1_strict_large_product := Pi1_indexed_product P.
-Definition pi1_strict_large_product_cat := Pi1_indexed_product_cat P.
+Definition pi1_strict_large_product :
+  @IsIndexedProduct Grpd@{c h c h h c c o h} I
+    (fun j => Pi1@{h c h o h} (X j)) (Pi1@{h c h o h} Z)
+    (fun j => fmap[Pi1@{h c h o h}] (pr j)) := Pi1_indexed_product P.
+Definition pi1_strict_large_product_cat :
+  @IsIndexedProduct Cat@{c h c o h} I
+    (fun j => FundamentalGroupoid@{h o} (X j)) (FundamentalGroupoid@{h o} Z)
+    (fun j => Pi1_map@{h o} (pr j)) := Pi1_indexed_product_cat P.
 Definition pi1_strict_large_iso := Pi1_lifted_indexed_iso P.
-Definition pi1_large_inhabited := Pi1_indexed_product pi1_large_point_product.
-Definition pi1_large_inhabited_cat := Pi1_indexed_product_cat pi1_large_point_product.
+Definition pi1_large_inhabited :
+  @IsIndexedProduct Grpd@{c h c h h c c o h} I
+    (fun _ => Pi1@{h c h o h} Point_Top@{o}) (Pi1@{h c h o h} Point_Top@{o})
+    (fun _ => fmap[Pi1@{h c h o h}] (@id Top@{h o} Point_Top@{o})) :=
+  Pi1_indexed_product pi1_large_point_product.
+Definition pi1_large_inhabited_cat :
+  @IsIndexedProduct Cat@{c h c o h} I
+    (fun _ => FundamentalGroupoid@{h o} Point_Top@{o}) (FundamentalGroupoid@{h o} Point_Top@{o})
+    (fun _ => Pi1_map@{h o} (@id Top@{h o} Point_Top@{o})) :=
+  Pi1_indexed_product_cat pi1_large_point_product.
 Definition pi1_large_inhabited_iso := Pi1_lifted_indexed_iso pi1_large_point_product.
 End LargerIndex.
