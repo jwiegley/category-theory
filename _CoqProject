@@ -646,6 +646,7 @@ Instance/Top/FundamentalGroupoid/Product.v
 Instance/Top/FundamentalGroupoid/Product/Large.v
 Instance/Top/FundamentalGroupoid/Homotopy.v
 Instance/Top/FundamentalGroupoid/Group.v
+Instance/Top/SimplyConnected.v
 Instance/Top/Wedge.v
 Instance/Top/Presheaf.v
 Instance/Top/ContinuousRing.v
@@ -861,6 +862,7 @@ Structure/Group/Representable.v
 Structure/Groupoid.v
 Structure/Groupoid/Basepoint.v
 Structure/Groupoid/Connected.v
+Structure/Groupoid/SimplyConnected.v
 Structure/Groupoid/Inversion.v
 Structure/Initial.v
 Structure/Kernel.v
@@ -1393,3 +1395,4 @@ Test/ProbeKan592.v
 Test/ProbeSimplicial2057.v
 Test/ProbePi12058.v
 Test/ProbePi12059.v
+Test/ProbeSimplyConnected2060.v
