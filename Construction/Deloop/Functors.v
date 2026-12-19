@@ -10,6 +10,7 @@ Require Import Category.Construction.Deloop.
 Require Import Category.Construction.Deloop.Opposite.
 Require Import Category.Structure.Groupoid.
 Require Import Category.Construction.Deloop.Transform.
+Require Import Category.Construction.Groupoid.Core.
 Require Import Category.Instance.Sets.
 Require Import Category.Instance.Fun.
 Require Import Category.Instance.Proset.
@@ -505,10 +506,18 @@ Proof.
   rewrite comp_assoc_sym, ginv_right, id_right; reflexivity.
 Qed.
 
-Definition fmap_MonHom_nat_iso {C D : Category} (GD : IsGroupoid D)
+(* The components of a natural isomorphism are already invertible; the
+   target category need not itself be a groupoid. *)
+Lemma fmap_MonHom_nat_iso {C D : Category}
   (F G : C ⟶ D) (e : F ≅[Fun] G) (x : C) (a : x ~{C}~> x) :
-  conjugation GD (to (`1 (iso_equiv e) x)) (fmap_MonHom F x a) ≈ fmap_MonHom G x a :=
-  fmap_MonHom_natural GD F G (iso_equiv e) x a.
+  (to (`1 (iso_equiv e) x) ∘ fmap_MonHom F x a) ∘
+    from (`1 (iso_equiv e) x) ≈ fmap_MonHom G x a.
+Proof.
+  change ((to (`1 (iso_equiv e) x) ∘ fmap[F] a) ∘
+    from (`1 (iso_equiv e) x) ≈ fmap[G] a).
+  rewrite (fun_equiv_to_fmap (iso_equiv e) x x a).
+  rewrite comp_assoc_sym, iso_to_from, id_right; reflexivity.
+Qed.
 
 Section FullFaithful.
 Context {C D : Category} (F : C ⟶ D) (FF : Full F) (FA : Faithful F) (x : C).
@@ -537,14 +546,6 @@ Proof using C D F FF FA x.
 Defined.
 End FullFaithful.
 
-Lemma fmap_groupoid_inverse {C D : Category} (F : C ⟶ D)
-  (GC : IsGroupoid C) (GD : IsGroupoid D) {x y : C} (f : x ~{C}~> y) :
-  fmap[F] (ginv GC f) ≈ ginv GD (fmap[F] f).
-Proof.
-  symmetry; apply ginv_unique_r.
-  rewrite <- fmap_comp, ginv_right, fmap_id; reflexivity.
-Qed.
-
 Lemma fmap_conjugation {C D : Category} (F : C ⟶ D)
   (GC : IsGroupoid C) (GD : IsGroupoid D) {x y : C} (f : x ~{C}~> y)
   (a : x ~{C}~> x) :
@@ -553,5 +554,5 @@ Lemma fmap_conjugation {C D : Category} (F : C ⟶ D)
 Proof.
   change (fmap[F] ((f ∘[C] a) ∘[C] ginv GC f) ≈
     ((fmap[F] f ∘[D] fmap[F] a) ∘[D] ginv GD (fmap[F] f))).
-  rewrite !fmap_comp, (fmap_groupoid_inverse F GC GD f); reflexivity.
+  rewrite !fmap_comp, (functor_ginv GC GD F f); reflexivity.
 Qed.
