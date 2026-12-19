@@ -457,12 +457,12 @@
     Nothing here inhabits the premises of the completeness conditionals,
     of [p455_cogen_dne] or of [p455_point_sep_dne].
 
-    NOT PINNED HERE.  (a) That the tree builds no unconditional binary
-    product in [Top]: the two walls in front of the pairing's continuity
-    are Test/ProbeCompHaus413.v's N1 and N2.  A draft of this item said
-    that [Top] has no binary products without a hypothesis, and that that
-    probe pins it; #455's review found that this is not a theorem
-    (classically [Top] has them).  (b) The
+    NOT PINNED HERE.  (a) Absence of binary products in [Top]: the two
+    walls in Test/ProbeCompHaus413.v's N1 and N2 concern proposed proofs of
+    continuity of the pairing into [Top_sq_product], not all products.
+    CORRECTION (#2058): [Sq_Top_product] supplies an unconditional product
+    of the interval with itself, and ball spaces provide further examples.
+    General binary products in [Top] are not supplied.  (b) The
     report of #455's scouts that [Section] [Context] binders over
     [CompHaus] are refused: it did not reproduce for #455's builder, and
     neither target rests on it.  (c) [About] readbacks as such, the
