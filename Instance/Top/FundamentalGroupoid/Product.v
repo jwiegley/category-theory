@@ -429,9 +429,9 @@ Proof using P.
 Defined.
 End Unbounded.
 
-(** [PiCat_Proj] identifies the index and hom levels; this helper needs
-    only the bound [i <= h]. The unlifted caller uses the path hom level,
-    while the large-index caller uses the raised hom level. *)
+(** The index must fit the product's object and hom universes. For this
+    helper the factor hom-level bound is [i <= h]. The unlifted caller
+    uses the path hom level; the large-index caller uses the raised one. *)
 Lemma Pi1_pair_equiv@{i o h +} {I : Type@{i}} {F : I → Category@{o h h}} {W : Category@{o h h}}
   (R S : ∀ i, W ⟶ F i) (e : ∀ i, R i ≈ S i) : PiCat_Pair R ≈ PiCat_Pair S.
 Proof.

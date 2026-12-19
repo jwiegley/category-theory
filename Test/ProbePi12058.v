@@ -117,7 +117,11 @@ Proof. reflexivity. Qed.
 
 Example pi1_large_forward_respects (f g : ∀ j, Z ~{Top@{h o}}~> X j)
   (e : ∀ j, f j ≈[Top] g j) : Pi1_lifted_forward f ≈ Pi1_lifted_forward g.
-Proof. apply Pi1_lifted_forward_Proper; exact e. Qed.
+Proof.
+  assert (Q : Proper (forall_relation (fun j => @equiv _ (@homset Top@{h o} Z (X j))) ==> equiv)
+    (@Pi1_lifted_forward I X Z)) by typeclasses eauto.
+  exact (Q f g e).
+Qed.
 
 Example pi1_large_inverse (x y : ∀ j, X j)
   (p : ∀ j, Path (X j) (x j) (y j)) (j : I) (t : Ipt) :
@@ -137,7 +141,11 @@ Proof. exact (Pi1_family_extend_proj P a y u j t). Qed.
 Example pi1_large_extend_respects (a : Z) (y : ∀ j, X j)
   (u v : ∀ j, Path (X j) (pr j a) (y j)) (e : ∀ j, PathHomotopy (u j) (v j)) :
   PathHomotopy (Pi1_family_extend P a y u) (Pi1_family_extend P a y v).
-Proof. apply Pi1_family_extend_Proper; exact e. Qed.
+Proof.
+  assert (Q : Proper (forall_relation (fun j => @equiv _ (Path_Setoid (pr j a) (y j))) ==>
+    @equiv _ (Path_Setoid a (ipoint P y))) (Pi1_family_extend P a y)) by typeclasses eauto.
+  exact (Q u v e).
+Qed.
 
 Definition pi1_strict_large_product :
   @IsIndexedProduct Grpd@{c h c h h c c o h} I
