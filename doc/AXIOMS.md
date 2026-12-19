@@ -2961,6 +2961,25 @@ the global context".  Known live uses:
   The statements about ten classical imports below refer to the `Coq.Reals`
   spelling; counting both spellings gives eleven development files directly
   importing `Rdefinitions`.
+  CORRECTION (#2058): the same `Require` count is now twenty-one
+  development files (fourteen importing `Rdefinitions`) and six probes.
+  The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
+  `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
+  inherits the same reals through them. `Print Assumptions` on each
+  `def`, `prf` and `inst` entry of all four `.glob` files and that of
+  `Test/ProbePi12058.v` gives 124 reports: 11 closed, 112 with the
+  two-axiom ceiling, and one with three, including local helpers:
+
+  - Closed: `ipoint_ext`, `ipoint`, `ipoint_proj`, `ipoint_respects`,
+    `Pi1_pair_equiv`, `two_spaces`, `two_legs`, `binary_indexed`,
+    `binary_comparison`, `indexed_binary`, `pi1_large_point_product`.
+  - `Test/ProbePi12058.v`'s `Pi1_bool_not_equivalence` uses
+    `sig_not_dec` as well as `sig_forall_dec` and
+    `functional_extensionality_dep`, through `no_path_true_false`.
+  - Every other entry, including `Pi1`, `Pi1_homotopy_iso`, `Pi1_Toph`,
+    `Pi1_homotopy_equivalence`, the product comparisons and `Pi1_point`,
+    uses exactly `sig_forall_dec` and `functional_extensionality_dep`.
+
   #462's `Instance/Top/Components/Paths.v` is the fourth file over the
   constructive Cauchy reals only, adding ConstructiveRcomplete, whose
   constants are closed as well (the #462 paragraph of

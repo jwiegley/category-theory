@@ -80,8 +80,8 @@ Generalizable All Variables.
    algebraic half of the roster (Instance/Ab/Coproduct.v records why its
    own instances are pinned).
 
-   WHAT IS NOT DELIVERED.  No indexed coproducts of spaces.  No products
-   in Top, and in particular no [Cartesian Top].  Scope that negative
+   WHAT IS NOT DELIVERED. No indexed coproducts here. No general products
+   in Top, in particular no [Cartesian Top]; ball-space products arrived in #2058. Scope that negative
    precisely, because an earlier draft of this header over-read it: what
    is COMPILED is that ONE natural proof-relevant encoding — a
    [sigT]-of-[sigT] existential over opens of the two factors — does not
@@ -106,7 +106,10 @@ Generalizable All Variables.
    Prop-valued [PTopCat] Instance/Top/Cocomplete.v builds its coproducts
    ([PTop_HasIndexedCoproducts]) and Instance/Top/Complete.v its products
    ([PTop_HasIndexedProducts]) and a [Cartesian PTopCat]
-   ([PTop_Cartesian]); [Top] itself still has no products built. *)
+   ([PTop_Cartesian]). CORRECTION (#2058): the earlier statement that
+   [Top] itself has no products built referred to general products.
+   Instance/Top/FundamentalGroupoid/Product.v now gives designated
+   products of ball spaces in [Top], including the unit square. *)
 
 (** ** The disjoint union of two spaces *)
 

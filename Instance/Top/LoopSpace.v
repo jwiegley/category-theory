@@ -136,8 +136,10 @@ Set Default Proof Using "All".
    chosen representatives rather than about π₁, which is why none is built.
 
    WHY THE CONTINUITY OF THE MULTIPLICATION IS A CERTIFICATE.  Instance/Top.v
-   builds no products, so there is no space G × G whose opens could be
-   quantified over and no arrow G × G ⟶ G to be called continuous.  Joint
+   supplies no general products, so no space G × G is available here for
+   arbitrary G whose opens could be quantified over. CORRECTION (#2058):
+   particular products of ball spaces are now available in
+   Instance/Top/FundamentalGroupoid/Product.v, but no general [Cartesian Top].  Joint
    continuity is therefore carried in the two-open form directly -- for every
    open V containing m(x, y), opens U ∋ x and W ∋ y with m(U × W) ⊆ V --
    which is the same accommodation Instance/Top/Homotopy.v makes for the
@@ -168,7 +170,7 @@ Set Default Proof Using "All".
 
 (* An H-space with a strict unit, in the exact strength the exercises
    consume.  [htm_mult_cont] is joint continuity in the two-open form
-   forced by the absence of products (header). *)
+   used because general products are not supplied (header). *)
 Record HTopMonoid := {
   htm_space :> TopSpace;
 

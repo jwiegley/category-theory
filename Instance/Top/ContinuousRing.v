@@ -80,15 +80,15 @@ Ltac RlinH := RcasesH; lra.
       appears.
 
    2. C(X) IS THE HOM-CARRIER, BUT THE RING STRUCTURE IS NOT
-      TRANSFERRED FROM A RING OBJECT ℝ — THAT PREMISE IS NOT YET
-      STATABLE HERE.  Awodey's §7.2 reads C(X) as Hom_Top(X, ℝ) with
+      TRANSFERRED FROM A RING OBJECT ℝ.  Awodey's §7.2 reads C(X) as Hom_Top(X, ℝ) with
       the operations inherited from ℝ as a ring object INTERNAL to
       Top, functoriality then falling out of representability rather
-      than being checked by hand.  This tree cannot state that
-      premise: an internal ring object needs continuous operations
-      ℝ × ℝ ⟶ ℝ, and Top has no categorical products yet
-      (Instance/Top.v names the product topology as future work);
-      the library's [RingObject] is Sets-level element-wise
+      than being checked by hand. CORRECTION (#2058): the earlier
+      claim that the premise cannot be stated because Top has no
+      products is too broad. Instance/Top/FundamentalGroupoid/Product.v
+      supplies products of ball spaces, including ℝ × ℝ. This file
+      does not construct an internal ring on that product; the
+      library's [RingObject] is Sets-level element-wise
       structure, which is what [CRingOb] below inhabits.  So the
       carrier is literally the hom-setoid — [rig_setoid] IS
       Instance/Top/Presheaf.v's [Maps_to_R], not a copy — but the

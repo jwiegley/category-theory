@@ -75,13 +75,12 @@ Set Default Proof Using "All".
        interval_not_iso_point_in_Top
                               ... and is not, in [Top]
 
-   THE CYLINDER, AND WHY THERE IS NOT ONE.  A homotopy is classically a
-   continuous map out of the cylinder `X × [0,1]`, and this tree has no
-   such object to map out of: [Top] carries no products here (only
-   [Top_Terminal] and [Top_Initial] are instantiated, and Instance/Top.v's
-   own header scopes the remark that the product topology is the
-   categorical product to the mathematics at large, "none of it formalized
-   here").  Supplying the cylinder directly does not rescue the plan
+   THE CYLINDER, AND WHY THERE IS NO GENERAL ONE HERE.  A homotopy is
+   classically a continuous map out of the cylinder `X × [0,1]`; this tree
+   supplies no such product for arbitrary X. CORRECTION (#2058): the earlier
+   blanket claim that [Top] has no products omitted the designated products
+   of ball spaces in Instance/Top/FundamentalGroupoid/Product.v, including
+   the square. Supplying the general cylinder directly does not rescue the plan
    either, and the obstruction is a universe obstruction rather than a
    matter of labour.  Writing the product topology out -- W is open when
    every `(x, t)` in it carries an open `U ∋ x` of X and a radius `r > 0`
@@ -168,7 +167,9 @@ Set Default Proof Using "All".
    fundamental groupoid of Instance/Top/FundamentalGroupoid.v (whose
    [ArrowHomotopy] is homotopy REL ENDPOINTS of maps out of the interval,
    a different and finer relation than the free homotopy of this file),
-   and the homotopy-extension property.
+   and the homotopy-extension property. The comparison now appears in
+   Instance/Top/FundamentalGroupoid/Homotopy.v (#2058): [Pi1_Toph]
+   descends the fundamental groupoid functor to this quotient.
 
    THE AXIOM FOOTPRINT.  No axiom is declared here, and no classical
    principle is invoked beyond what the standard library's reals already

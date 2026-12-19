@@ -44,8 +44,8 @@ Generalizable All Variables.
    one universe above the points (the open case is
    Instance/Top/Presheaf.v's [OpenSub]), and particular quotient
    topologies build Instance/Top/Pushout.v's pushouts and
-   Instance/Top/Wedge.v's wedges.  No products of [Top] are built
-   (Instance/Top/Coproduct.v's header scopes that negative), nor the
+   Instance/Top/Wedge.v's wedges.  No general products of [Top] are
+   built (Instance/Top/Coproduct.v's header scopes that negative), nor the
    initial and final topologies of FAMILIES of maps.  CORRECTION (#458):
    the second holds of [Top] only, and there of GENERAL families: no
    general initial or final topology of a family is built over [Top],
@@ -56,7 +56,9 @@ Generalizable All Variables.
    Instance/Top/Prop.v's Prop-valued spaces, and the products, limits
    and colimits of [PTopCat] are built from them; over [Top] itself
    Instance/Top/Cocomplete/TypeValued.v builds the coproducts indexed at
-   or below the points and the coequalizers, and still no products.
+   or below the points and the coequalizers. CORRECTION (#2058):
+   Instance/Top/FundamentalGroupoid/Product.v builds particular products
+   of ball spaces, including the unit square, but not general products.
 
       objects: topological spaces  (a setoid of points + a family of opens)
        arrows: continuous maps     (preimages of opens are open)

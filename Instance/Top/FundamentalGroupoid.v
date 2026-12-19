@@ -206,12 +206,11 @@ Set Default Proof Using "All".
    not preserved by based maps — so the inverses do NOT assemble into a
    natural transformation.  Only the COMPONENT is formalized here, as
    [fundamental_group_inclusion_equivalence]: at a single path-connected
-   space, the inclusion of the vertex group at a is an equivalence.  Neither
-   functor on based spaces is constructed, the naturality of the inclusion is
-   not stated, and the negative statement about the inverses is not proved.
-   Recording that asymmetry as a theorem would need a category of based
-   spaces and a space where the choices genuinely differ; nothing below
-   asserts it, in either direction.
+   space, the inclusion of the vertex group at a is an equivalence.
+   Correction (#2058): Instance/Top/FundamentalGroupoid/Functor.v now
+   constructs [Pi1] on ALL spaces and continuous maps, forgetting any
+   base point. The functor on vertex groups, naturality of the inclusion
+   and the negative statement about the inverses are not proved here.
 
    NON-VACUITY, AND ITS LIMIT.  Degenerate spaces make the whole construction
    trivially true, so a witness is supplied that separates two topologies on
@@ -1394,8 +1393,8 @@ Qed.
    natural while the inverse equivalences, which depend on a choice of path
    from each point to the base point, are not.  What is proved here is only the
    statement at a single space: the inclusion of the vertex group at a is an
-   equivalence of categories.  The functoriality in based maps, the naturality
-   of the inclusion, and the negative statement about the inverses are NOT
+   equivalence of categories.  Functoriality of the vertex group in based
+   maps, naturality of the inclusion and the claim about the inverses are NOT
    formalized here; see the header for the scope. *)
 Definition fundamental_group_inclusion {X : TopSpace} (a : X) :
   Deloop (fundamental_group X a) ⟶ FundamentalGroupoid X :=
