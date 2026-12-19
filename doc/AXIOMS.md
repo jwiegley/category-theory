@@ -2800,6 +2800,15 @@ the [Caveats](#caveats-what-closed-under-the-global-context-does-and-does-not-es
 above: several of these definitions are class types or conditional
 constructions that are axiom-free without yet being inhabited.
 
+Issue #961 adds 70 explicit gate entries for the `Cat` pushout obstruction,
+the restricted `StrictCat` mediator, augmented cone shapes and their
+category isomorphisms. The exact names are the `Print Assumptions` lines
+for `Category.Instance.Cat.Pushout`, `Category.Instance.StrictCat.Pushout`,
+`Category.Construction.Cone.Shape`, and
+`Category.Construction.Cone.Shape.Equivalence` in `Makefile`. All 70 report
+“Closed under the global context”; this is an enumerated audit, not a claim
+about every constant in those files.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)

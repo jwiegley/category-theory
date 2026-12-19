@@ -261,6 +261,10 @@ print-assumptions: category-theory
 	@rm -rf .pa-tmp && mkdir -p .pa-tmp
 	@{ \
 	  echo 'Require Import Category.Lib.'; \
+	  echo 'Require Import Category.Instance.Cat.Pushout.'; \
+	  echo 'Require Import Category.Instance.StrictCat.Pushout.'; \
+	  echo 'Require Import Category.Construction.Cone.Shape.'; \
+	  echo 'Require Import Category.Construction.Cone.Shape.Equivalence.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.'; \
 	  echo 'Require Import Category.Structure.Monoidal.CompactClosed.'; \
 	  echo 'Require Import Category.Construction.PROP.'; \
@@ -396,6 +400,76 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Instance.Rg.'; \
 	  echo 'Require Import Category.Adjunction.Unitalization.'; \
 	  echo 'Require Import Category.Instance.Monoid.Translation.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BN_zero.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.bn_cocone_commutes.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BN_parity.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BN_zero_not_parity.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BZ_zero.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BZ_parity.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BZ_zero_not_parity.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.one_bool_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.two_bool_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.wi_bool_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BN_not_Cat_pushout.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.BZ_not_WI_Cat_pushout.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.endpoint_span_not_Cat_pushout.'; \
+	  echo 'Print Assumptions Category.Instance.Cat.Pushout.Cat_not_HasPushouts.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_generator_unique.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_generator_exists.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bn_cocone_commutes_strict.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_mediator.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_mediator_left.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_mediator_right.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_ump_dec.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.BN_strict_mediator_unique_dec.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.WithInitial.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.WithTerminal.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.with_initial_include.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.with_initial_apex.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.with_terminal_include.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.with_terminal_apex.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cone_extension.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cone_extract.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cone_extend_extract_strict.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cone_extract_extend_legs.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cocone_extension.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cocone_extract.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cocone_extend_extract_strict.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cocone_extract_extend_legs.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cone_extension_natural_component.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.cone_extension_natural.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.LimitDiagram.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.ColimitDiagram.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.IsLimitDiagram.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.IsColimitDiagram.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.DiagramCones.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.augmented_to_comma.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.augmented_restrict.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.comma_to_augmented.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.augmented_comma_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.FunctorCategoryOpposite_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.FunctorCategoryOpposite.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.DiagramCocones.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.Equivalence.augmented_cocones_iso.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.wi_endpoint_include.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bz_point.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bz_generator_iso.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bz_walking_iso.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bz_walking_generator.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bz_walking_inverse.'; \
+	  echo 'Print Assumptions Category.Instance.StrictCat.Pushout.bz_cocone_commutes_strict.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_shape_transform.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_shape_transform.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_shape_cylinder.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_shape_cylinder.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_cylinder_at0.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_cylinder_at1.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_cylinder_at0.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_cylinder_at1.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_cylinder_cross.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_cylinder_cross.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_shape_cylinder_cocone.'; \
+	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_shape_cylinder_cocone.'; \
 	  echo 'Print Assumptions Category.Instance.Monoid.Translation.MonDiscrete.'; \
 	  echo 'Print Assumptions Category.Instance.Monoid.Translation.MonDiscreteStrict.'; \
 	  echo 'Print Assumptions Category.Instance.Monoid.Translation.MonMult.'; \
