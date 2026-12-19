@@ -2967,11 +2967,11 @@ the global context".  Known live uses:
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
   `def`, `prf` and `inst` entry of all four `.glob` files and that of
-  `Test/ProbePi12058.v` gives 120 reports: 11 closed, 108 with the
+  `Test/ProbePi12058.v` gives 119 reports: 11 closed, 107 with the
   two-axiom ceiling, and one with three, including local helpers:
 
   - Closed: `ipoint_ext`, `ipoint`, `ipoint_proj`, `ipoint_respects`,
-    `pair_equiv`, `two_spaces`, `two_legs`, `binary_indexed`,
+    `Pi1_pair_equiv`, `two_spaces`, `two_legs`, `binary_indexed`,
     `binary_comparison`, `indexed_binary`, `pi1_large_point_product`.
   - `Test/ProbePi12058.v`'s `Pi1_bool_not_equivalence` uses
     `sig_not_dec` as well as `sig_forall_dec` and

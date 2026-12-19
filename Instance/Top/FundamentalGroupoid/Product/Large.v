@@ -105,22 +105,11 @@ Proof.
   etransitivity; [apply compose_respects; [apply iso_from_to|reflexivity]|apply id_left].
 Qed.
 
-Local Lemma lifted_family_equiv {W : Category@{lo lh lh}}
-  (R S : ∀ i, W ⟶ F i) (e : ∀ i, R i ≈ S i) : PiCat_Pair R ≈ PiCat_Pair S.
-Proof.
-  unshelve eexists.
-  - intro x; refine (@Build_Isomorphism C _ _
-      (fun i => to (`1 (e i) x)) (fun i => from (`1 (e i) x)) _ _).
-    + intro i; exact (iso_to_from (`1 (e i) x)).
-    + intro i; exact (iso_from_to (`1 (e i) x)).
-  - intros x y p i; exact (`2 (e i) x y p).
-Qed.
-
 #[export] Instance Pi1_lifted_forward_Proper :
   Proper (forall_relation (fun i => @equiv _ (@homset Top@{h o} Z (X i))) ==> equiv)
     Pi1_lifted_forward.
 Proof.
-  intros f g e; apply lifted_family_equiv; intro i; apply projection_map_respects, e.
+  intros f g e; apply Pi1_pair_equiv; intro i; apply projection_map_respects, e.
 Qed.
 
 Local Definition path_iso {a b : Z} (p : Path Z a b) : a ≅[D] b :=

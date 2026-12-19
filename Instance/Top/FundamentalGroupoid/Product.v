@@ -223,12 +223,8 @@ Definition ipath_proj {x y : C} (p : x ~{C}~> y) (i : I) (t : Ipt) :
 Definition Pi1_indexed_pair : C ⟶ D.
 Proof using P.
   refine (@Build_Functor C D (ipoint P) (@ipath) (fun x y => @ipath_respects x y) _ _).
-  - intro x; apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
-    transitivity (x i); [exact (ipath_proj (@id C x) i t)|symmetry; apply (ipoint_proj P)].
-  - intros x y z q p; apply pointwise_homotopic; intro t; apply (ipoint_ext P); intro i.
-    transitivity (path_map (path_concat (p i) (q i)) t); [exact (ipath_proj (q ∘[C] p) i t)|].
-    symmetry; exact (concat_compare_pt (pr i) (ipath p) (ipath q) (p i) (q i)
-      (ipath_proj p i) (ipath_proj q i) t).
+  - intro x; exact (Pi1_family_path_id P x).
+  - intros x y z q p; exact (Pi1_family_path_comp P x y z p q).
 Defined.
 
 Definition Pi1_indexed_comparison : D ⟶ C := PiCat_Pair (fun i => Pi1_map (pr i)).
@@ -410,7 +406,7 @@ End Unbounded.
 (** [PiCat_Proj] identifies the index and hom levels. Here the index
     fits among points, strictly below the path level, so work with
     [PiCat_Pair] and compare two families directly. *)
-Local Lemma pair_equiv@{i o h +} {I : Type@{i}} {F : I → Category@{o h h}} {W : Category@{o h h}}
+Lemma Pi1_pair_equiv@{i o h +} {I : Type@{i}} {F : I → Category@{o h h}} {W : Category@{o h h}}
   (R S : ∀ i, W ⟶ F i) (e : ∀ i, R i ≈ S i) : PiCat_Pair R ≈ PiCat_Pair S.
 Proof.
   unshelve eexists.
@@ -424,7 +420,7 @@ Qed.
 #[export] Instance Pi1_indexed_comparison_respects {I : Type} {X : I → TopSpace} {Z : TopSpace} :
   Proper (forall_relation (fun i => @equiv _ (@homset Top Z (X i))) ==> equiv)
     (@Pi1_indexed_comparison I X Z).
-Proof. intros f g e; apply pair_equiv; intro i; exact (Pi1_map_respects _ _ (e i)). Qed.
+Proof. intros f g e; apply Pi1_pair_equiv; intro i; exact (Pi1_map_respects _ _ (e i)). Qed.
 
 Section Universal.
 Context {I : Type} {X : I → TopSpace} {Z : TopSpace}
