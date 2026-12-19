@@ -252,26 +252,14 @@ Proof.
   exact (unique_property U).
 Defined.
 
-(* Both reductions sketched below are now PROVED, in
-   [Structure/Pullback/Reduction.v]; the two dated TODO markers that stood
-   here since 2017 are retired accordingly.  The terminal-object
-   trivialization is [product_of_pullback] (apex-pinned, landing in
-   [IsCartesianProduct]) and
-   [Cartesian_of_HasPullbacks_Terminal]; the wide generalization -- an
-   [I]-indexed product as the wide pullback over the terminal object, Riehl
-   2nd ed. Lemma 3.5.15 -- is [wide_pullback_product] in
-   [Structure/Pullback/Wide.v]. *)
-(* Wikipedia: "The pullback is similar to the product, but not the same. One
-   may obtain the product by "forgetting" that the morphisms f and g exist,
-   and forgetting that the object Z exists. One is then left with a discrete
-   category containing only the two objects X and Y, and no arrows between
-   them. This discrete category may be used as the index set to construct the
-   ordinary binary product. Thus, the pullback can be thought of as the
-   ordinary (Cartesian) product, but with additional structure. Instead of
-   "forgetting" Z, f, and g, one can also "trivialize" them by specializing Z
-   to be the terminal object (assuming it exists). f and g are then uniquely
-   determined and thus carry no information, and the pullback of this cospan
-   can be seen to be the product of X and Y." *)
+(* The terminal-object specialization is proved in
+   [Structure/Pullback/Reduction.v] as [product_of_pullback], at the
+   apex-pinned [IsCartesianProduct] strength.  Both directions, the
+   existence equivalence, and the comparison isomorphism with its two
+   projection equations are in [Structure/Pushout/Coproduct.v]; its dual
+   proves that a pushout over an initial object is a coproduct.  The wide
+   generalization is [wide_pullback_product] in
+   [Structure/Pullback/Wide.v] (Riehl, 2nd ed., Lemma 3.5.15). *)
 
 (* Also PROVED in [Structure/Pullback/Reduction.v]: [pullback_of_equalizer]
    with [HasPullbacks_of_Cartesian_HasEqualizers] for the direction quoted

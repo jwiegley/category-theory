@@ -261,6 +261,7 @@ print-assumptions: category-theory
 	@rm -rf .pa-tmp && mkdir -p .pa-tmp
 	@{ \
 	  echo 'Require Import Category.Lib.'; \
+	  echo 'Require Import Category.Structure.Pushout.Coproduct.'; \
 	  echo 'Require Import Category.Instance.Cat.Pushout.'; \
 	  echo 'Require Import Category.Instance.StrictCat.Pushout.'; \
 	  echo 'Require Import Category.Construction.Cone.Shape.'; \
@@ -470,6 +471,38 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_cylinder_cross.'; \
 	  echo 'Print Assumptions Category.Construction.Cone.Shape.initial_shape_cylinder_cocone.'; \
 	  echo 'Print Assumptions Category.Construction.Cone.Shape.terminal_shape_cylinder_cocone.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.coproduct_initial_square.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.coproduct_initial_mediator.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.coproduct_is_pushout_over_initial.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_over_initial_is_coproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_transport_any.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_iso_any.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_iso_any_in1.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_iso_any_in2.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.chosen_coproduct_data.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.chosen_coproduct_is_pushout.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_transport.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_iso_in1.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_iso_in2.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.product_is_pullback_over_terminal.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_over_terminal_is_product.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.initial_pushout_iff_coproduct.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.terminal_pullback_iff_product.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_transport_any.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_iso_any.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_iso_any_fst.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_iso_any_snd.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_transport.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_iso_fst.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pullback_product_iso_snd.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.coproduct_pushout_in1.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.coproduct_pushout_in2.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_in1.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.pushout_coproduct_in2.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.coproduct_pushout_roundtrip.'; \
+	  echo 'Print Assumptions Category.Structure.Pushout.Coproduct.product_pullback_roundtrip.'; \
 	  echo 'Print Assumptions Category.Instance.Monoid.Translation.MonDiscrete.'; \
 	  echo 'Print Assumptions Category.Instance.Monoid.Translation.MonDiscreteStrict.'; \
 	  echo 'Print Assumptions Category.Instance.Monoid.Translation.MonMult.'; \

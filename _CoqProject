@@ -1402,3 +1402,6 @@ Instance/StrictCat/Pushout.v
 Construction/Cone/Shape.v
 Construction/Cone/Shape/Equivalence.v
 Test/ProbeCatPushout961.v
+
+Structure/Pushout/Coproduct.v
+Test/ProbePushoutCoproduct862.v

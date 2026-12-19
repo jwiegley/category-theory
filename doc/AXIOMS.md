@@ -2809,6 +2809,12 @@ for `Category.Instance.Cat.Pushout`, `Category.Instance.StrictCat.Pushout`,
 “Closed under the global context”; this is an enumerated audit, not a claim
 about every constant in those files.
 
+Issue #862 adds 32 explicit assumption-gate entries from
+`Structure/Pushout/Coproduct.v`: all source-declared definitions and lemmas,
+including its local selected-coproduct field repackaging. The exact names
+are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
+“Closed under the global context”.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
