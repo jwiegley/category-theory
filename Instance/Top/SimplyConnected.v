@@ -10,9 +10,10 @@
 
     [IsSimplyConnected] takes a setoid-respecting predicate and requires a
     member, paths wholly in it, and endpoint-relative homotopies whose entire
-    square lies in it. This is the elementary subset formulation, not an
-    induced-subspace construction: Type-valued [Top] has no such subspace
-    object in tree, and no comparison to one is claimed. The probe constructs
+    square lies in it. This is the elementary subset formulation, not a
+    general induced-subspace construction for arbitrary predicates. The
+    existing [OpenSub] in Instance/Top/Presheaf.v handles open subsets; no
+    comparison to an induced subspace is claimed here. The probe constructs
     the proper singleton subset of the indiscrete two-point space, including
     the square-containment witness.
 
