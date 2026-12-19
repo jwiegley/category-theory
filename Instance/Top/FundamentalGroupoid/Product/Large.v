@@ -138,17 +138,12 @@ Context {W : Category@{lo lh lh}} (R : ∀ i, W ⟶ F i)
 
 Local Definition comp_iso (i : I) (w : W) : pr i (H w) ≅[F i] R i w := `1 (e i) w.
 
-Local Definition compare_component (w : W) : Path Z (H w) (ipoint P (fun i => R i w)).
-Proof using P e.
-  pose (q := Pi1_family_path P (fun i => pr i (H w)) (fun i => R i w) (fun i => to (comp_iso i w))).
-  refine (@Build_Path Z _ _ (path_map q) _ (path_tgt q)).
-  transitivity (ipoint P (fun i => pr i (H w))); [apply path_src|].
-  apply (ipoint_ext P); intro i; exact (ipoint_proj P (fun j => pr j (H w)) i).
-Defined.
+Local Definition compare_component (w : W) : Path Z (H w) (ipoint P (fun i => R i w)) :=
+  Pi1_family_extend P (H w) (fun i => R i w) (fun i => to (comp_iso i w)).
 
 Local Lemma compare_component_proj (w : W) (i : I) (t : Ipt) :
   pr i (path_map (compare_component w) t) ≈ path_map (to (comp_iso i w)) t.
-Proof using P e. apply (Pi1_family_path_proj P). Qed.
+Proof using P e. apply (Pi1_family_extend_proj P). Qed.
 
 Local Lemma compare_component_natural {x y : W} (f : x ~{W}~> y) :
   PathHomotopy (path_concat (fmap[H] f) (compare_component y))

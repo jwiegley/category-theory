@@ -91,9 +91,9 @@ Example indexed_image :
   Pi1_indexed_product P.
 End Indexed.
 
-(** The index is strictly above the point, hom and ambient category object
-    universes. The generic tests work for every designated product; the
-    point product makes the hypothesis inhabited at those universe levels. *)
+(** The direct product tests pin the index above the point, hom and ambient
+    category object universes. The lifted comparison uses a larger Cat, with
+    lifted levels at least the index. The point product makes both inhabited. *)
 Section LargerIndex.
 Universes o h c i.
 Constraint o < h.
@@ -128,6 +128,16 @@ Example pi1_large_pair_projection (x y : ∀ j, X j)
   (p : ∀ j, Path (X j) (x j) (y j)) (j : I) (t : Ipt) :
   pr j (path_map (Pi1_family_path P x y p) t) ≈ path_map (p j) t.
 Proof. exact (Pi1_family_path_proj P x y p j t). Qed.
+
+Example pi1_large_extend_projection (a : Z) (y : ∀ j, X j)
+  (u : ∀ j, Path (X j) (pr j a) (y j)) (j : I) (t : Ipt) :
+  pr j (path_map (Pi1_family_extend P a y u) t) ≈ path_map (u j) t.
+Proof. exact (Pi1_family_extend_proj P a y u j t). Qed.
+
+Example pi1_large_extend_respects (a : Z) (y : ∀ j, X j)
+  (u v : ∀ j, Path (X j) (pr j a) (y j)) (e : ∀ j, PathHomotopy (u j) (v j)) :
+  PathHomotopy (Pi1_family_extend P a y u) (Pi1_family_extend P a y v).
+Proof. apply Pi1_family_extend_Proper; exact e. Qed.
 
 Definition pi1_strict_large_product :
   @IsIndexedProduct Grpd@{c h c h h c c o h} I

@@ -343,6 +343,37 @@ Proof using P.
 Qed.
 
 
+(** Turn a family of paths out of the product projections into a path
+    from the original point. This shares the endpoint adjustment between
+    ordinary and universe-lifted functor uniqueness. *)
+Definition Pi1_family_extend (a : Z) (y : ∀ i, X i)
+  (u : ∀ i, Path (X i) (pr i a) (y i)) : Path Z a (ipoint P y).
+Proof using P.
+  pose (q := Pi1_family_path P (fun i => pr i a) y u).
+  refine (@Build_Path Z _ _ (path_map q) _ (path_tgt q)).
+  transitivity (ipoint P (fun i => pr i a)); [apply path_src|].
+  apply (ipoint_ext P); intro i; exact (ipoint_proj P (fun j => pr j a) i).
+Defined.
+
+Lemma Pi1_family_extend_proj (a : Z) (y : ∀ i, X i)
+  (u : ∀ i, Path (X i) (pr i a) (y i)) (i : I) (t : Ipt) :
+  pr i (path_map (Pi1_family_extend a y u) t) ≈ path_map (u i) t.
+Proof using P. apply (Pi1_family_path_proj P). Qed.
+
+#[export] Instance Pi1_family_extend_Proper (a : Z) (y : ∀ i, X i) :
+  Proper (forall_relation (fun i => @equiv _ (Path_Setoid (pr i a) (y i))) ==>
+    @equiv _ (Path_Setoid a (ipoint P y))) (Pi1_family_extend a y).
+Proof using P.
+  intros u v e.
+  pose (H := Pi1_family_path_respects P (fun i => pr i a) y u v e).
+  refine (@Build_ArrowHomotopy Z a (ipoint P y) _ _ (ah_map H) _ _ _ _).
+  - exact (ah_bot H).
+  - exact (ah_top H).
+  - intro t; transitivity (ipoint P (fun i => pr i a)); [exact (ah_left H t)|].
+    apply (ipoint_ext P); intro i; exact (ipoint_proj P (fun j => pr j a) i).
+  - exact (ah_right H).
+Qed.
+
 Section Unique.
 Context {W : Category} (R : ∀ i, W ⟶ FundamentalGroupoid (X i))
   (H : W ⟶ FundamentalGroupoid Z)
@@ -350,17 +381,12 @@ Context {W : Category} (R : ∀ i, W ⟶ FundamentalGroupoid (X i))
 
 Local Definition comp_iso (i : I) (w : W) : pr i (H w) ≅[FundamentalGroupoid (X i)] R i w := `1 (e i) w.
 
-Local Definition compare_component (w : W) : Path Z (H w) (ipoint P (fun i => R i w)).
-Proof using P e.
-  pose (q := Pi1_family_path P (fun i => pr i (H w)) (fun i => R i w) (fun i => to (comp_iso i w))).
-  refine (@Build_Path Z _ _ (path_map q) _ (path_tgt q)).
-  transitivity (ipoint P (fun i => pr i (H w))); [apply path_src|].
-  apply (ipoint_ext P); intro i; exact (ipoint_proj P (fun j => pr j (H w)) i).
-Defined.
+Local Definition compare_component (w : W) : Path Z (H w) (ipoint P (fun i => R i w)) :=
+  Pi1_family_extend (H w) (fun i => R i w) (fun i => to (comp_iso i w)).
 
 Local Lemma compare_component_proj (w : W) (i : I) (t : Ipt) :
   pr i (path_map (compare_component w) t) ≈ path_map (to (comp_iso i w)) t.
-Proof using P e. apply (Pi1_family_path_proj P). Qed.
+Proof using P e. apply Pi1_family_extend_proj. Qed.
 
 Local Lemma compare_component_natural {x y : W} (f : x ~{W}~> y) :
   PathHomotopy (path_concat (fmap[H] f) (compare_component y))
@@ -403,9 +429,9 @@ Proof using P.
 Defined.
 End Unbounded.
 
-(** [PiCat_Proj] identifies the index and hom levels. Here the index
-    fits among points, strictly below the path level, so work with
-    [PiCat_Pair] and compare two families directly. *)
+(** [PiCat_Proj] identifies the index and hom levels; this helper needs
+    only the bound [i <= h]. The unlifted caller uses the path hom level,
+    while the large-index caller uses the raised hom level. *)
 Lemma Pi1_pair_equiv@{i o h +} {I : Type@{i}} {F : I → Category@{o h h}} {W : Category@{o h h}}
   (R S : ∀ i, W ⟶ F i) (e : ∀ i, R i ≈ S i) : PiCat_Pair R ≈ PiCat_Pair S.
 Proof.
