@@ -1396,3 +1396,9 @@ Test/ProbeSimplicial2057.v
 Test/ProbePi12058.v
 Test/ProbePi12059.v
 Test/ProbeSimplyConnected2060.v
+
+Instance/Cat/Pushout.v
+Instance/StrictCat/Pushout.v
+Construction/Cone/Shape.v
+Construction/Cone/Shape/Equivalence.v
+Test/ProbeCatPushout961.v
