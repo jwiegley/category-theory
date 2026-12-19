@@ -11,6 +11,7 @@ Require Import Category.Construction.Deloop.Opposite.
 Require Import Category.Structure.Groupoid.
 Require Import Category.Construction.Deloop.Transform.
 Require Import Category.Instance.Sets.
+Require Import Category.Instance.Fun.
 Require Import Category.Instance.Proset.
 Require Import Category.Theory.Algebra.Rig.
 Require Import Category.Instance.Matr.
@@ -472,3 +473,85 @@ Proof. lia. Qed.
 Example translation_5_12 :
   @fmap _ _ translation_functor 5%Z 12%Z five_le_twelve = 7%Z
   := eq_refl.
+
+
+(** ** A functor acts on every endomorphism monoid (#2059)
+
+    The functor laws give the map directly.  A natural isomorphism changes
+    the chosen vertex by conjugation.  Fullness and faithfulness supply an
+    inverse homomorphism, using the chosen preimages already in [Full]. *)
+
+Definition fmap_MonHom {C D : Category} (F : C ⟶ D) (x : C) :
+  MonHom (hom_monoid C x) (hom_monoid D (F x)) :=
+  @Build_MonHom (hom_monoid C x) (hom_monoid D (F x))
+    (@fmap C D F x x) (@fmap_respects C D F x x)
+    (@fmap_id C D F x) (fun a b => @fmap_comp C D F x x x a b).
+
+Lemma fmap_MonHom_id {C : Category} (x : C) (a : x ~{C}~> x) :
+  fmap_MonHom (@Id C) x a ≈ a.
+Proof. reflexivity. Qed.
+
+Lemma fmap_MonHom_comp {C D E : Category} (F : C ⟶ D) (G : D ⟶ E)
+  (x : C) (a : x ~{C}~> x) :
+  fmap_MonHom (G ◯ F) x a ≈ fmap_MonHom G (F x) (fmap_MonHom F x a).
+Proof. reflexivity. Qed.
+
+Lemma fmap_MonHom_natural {C D : Category} (GD : IsGroupoid D)
+  (F G : C ⟶ D) (e : F ≈ G) (x : C) (a : x ~{C}~> x) :
+  conjugation GD (to (`1 e x)) (fmap_MonHom F x a) ≈ fmap_MonHom G x a.
+Proof.
+  change ((to (`1 e x) ∘ fmap[F] a) ∘ ginv GD (to (`1 e x)) ≈ fmap[G] a).
+  rewrite (fun_equiv_to_fmap e x x a).
+  rewrite comp_assoc_sym, ginv_right, id_right; reflexivity.
+Qed.
+
+Definition fmap_MonHom_nat_iso {C D : Category} (GD : IsGroupoid D)
+  (F G : C ⟶ D) (e : F ≅[Fun] G) (x : C) (a : x ~{C}~> x) :
+  conjugation GD (to (`1 (iso_equiv e) x)) (fmap_MonHom F x a) ≈ fmap_MonHom G x a :=
+  fmap_MonHom_natural GD F G (iso_equiv e) x a.
+
+Section FullFaithful.
+Context {C D : Category} (F : C ⟶ D) (FF : Full F) (FA : Faithful F) (x : C).
+
+Definition fmap_MonHom_inverse : MonHom (hom_monoid D (F x)) (hom_monoid C x).
+Proof using C D F FF FA x.
+  refine (@Build_MonHom (hom_monoid D (F x)) (hom_monoid C x)
+    (@prefmap C D F FF x x) _ _ _).
+  - intros a b e; apply (@fmap_inj C D F FA x x).
+    transitivity a; [apply (@fmap_sur C D F FF)|].
+    transitivity b; [exact e|symmetry; apply (@fmap_sur C D F FF)].
+  - apply (@fmap_inj C D F FA x x).
+    transitivity (@id D (F x)); [apply (@fmap_sur C D F FF)|symmetry; apply fmap_id].
+  - intros a b; apply (@fmap_inj C D F FA x x).
+    transitivity (a ∘[D] b); [apply (@fmap_sur C D F FF)|].
+    transitivity ((fmap[F] (@prefmap C D F FF x x a)) ∘[D] (fmap[F] (@prefmap C D F FF x x b))).
+    + apply compose_respects; symmetry; apply (@fmap_sur C D F FF).
+    + symmetry; apply fmap_comp.
+Defined.
+
+Definition fmap_MonIso : MonIso (hom_monoid C x) (hom_monoid D (F x)).
+Proof using C D F FF FA x.
+  refine (@Build_MonIso (hom_monoid C x) (hom_monoid D (F x)) (fmap_MonHom F x) fmap_MonHom_inverse _ _).
+  - intro b; apply (@fmap_sur C D F FF).
+  - intro a; apply (@fmap_inj C D F FA x x); apply (@fmap_sur C D F FF).
+Defined.
+End FullFaithful.
+
+Lemma fmap_groupoid_inverse {C D : Category} (F : C ⟶ D)
+  (GC : IsGroupoid C) (GD : IsGroupoid D) {x y : C} (f : x ~{C}~> y) :
+  fmap[F] (ginv GC f) ≈ ginv GD (fmap[F] f).
+Proof.
+  symmetry; apply ginv_unique_r.
+  rewrite <- fmap_comp, ginv_right, fmap_id; reflexivity.
+Qed.
+
+Lemma fmap_conjugation {C D : Category} (F : C ⟶ D)
+  (GC : IsGroupoid C) (GD : IsGroupoid D) {x y : C} (f : x ~{C}~> y)
+  (a : x ~{C}~> x) :
+  fmap_MonHom F y (conjugation GC f a) ≈
+  conjugation GD (fmap[F] f) (fmap_MonHom F x a).
+Proof.
+  change (fmap[F] ((f ∘[C] a) ∘[C] ginv GC f) ≈
+    ((fmap[F] f ∘[D] fmap[F] a) ∘[D] ginv GD (fmap[F] f))).
+  rewrite !fmap_comp, (fmap_groupoid_inverse F GC GD f); reflexivity.
+Qed.

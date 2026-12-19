@@ -209,8 +209,10 @@ Set Default Proof Using "All".
    space, the inclusion of the vertex group at a is an equivalence.
    Correction (#2058): Instance/Top/FundamentalGroupoid/Functor.v now
    constructs [Pi1] on ALL spaces and continuous maps, forgetting any
-   base point. The functor on vertex groups, naturality of the inclusion
-   and the negative statement about the inverses are not proved here.
+   base point. Correction (#2059): Instance/Top/FundamentalGroupoid/Group.v
+   constructs the pointed vertex-group functor and proves naturality of the
+   inclusion under maps, without restricting to path-connected spaces. The
+   negative statement about inverse equivalences is not proved.
 
    NON-VACUITY, AND ITS LIMIT.  Degenerate spaces make the whole construction
    trivially true, so a witness is supplied that separates two topologies on
@@ -1393,9 +1395,9 @@ Qed.
    natural while the inverse equivalences, which depend on a choice of path
    from each point to the base point, are not.  What is proved here is only the
    statement at a single space: the inclusion of the vertex group at a is an
-   equivalence of categories.  Functoriality of the vertex group in based
-   maps, naturality of the inclusion and the claim about the inverses are NOT
-   formalized here; see the header for the scope. *)
+   equivalence of categories. Functoriality of vertex groups and naturality
+   of this inclusion are proved in Instance/Top/FundamentalGroupoid/Group.v;
+   the negative claim about the inverses remains unproved. *)
 Definition fundamental_group_inclusion {X : TopSpace} (a : X) :
   Deloop (fundamental_group X a) ⟶ FundamentalGroupoid X :=
   vertex_incl (fundamental_groupoid_is_groupoid X) a.
