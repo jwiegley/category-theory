@@ -546,7 +546,12 @@ Fixpoint denote_spider {X : C} {m n : nat}
     has no connectivity predicate; in particular, it is not sound to claim
     that every [SpiderExpr X m n] equals one connected spider.  This file
     does not state or prove that unrestricted normal-form claim.  A genuine
-    connected-diagram theorem requires a syntax and connectivity invariant. *)
+    connected-diagram theorem requires a syntax and connectivity invariant.
+    The necessity is witnessed in finite-set cospans at the singleton:
+    [spider868_wires_not_spider] refutes collapse of two parallel identity
+    wires, and [spider868_zero_glue_not_spider] refutes fusion through zero
+    wires.  Their cospan apexes have two points versus one for the proposed
+    single spiders; both proofs are in [Test/ProbeSpider868.v]. *)
 
 (** ** The k-ary specialness lemma
 

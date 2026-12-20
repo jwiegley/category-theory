@@ -555,6 +555,42 @@ small cases `canonical_spider_0_0`, `canonical_spider_0_1`,
 Each is closed under the global context; the two last examples distinguish
 the connected spider from independent branches or an identity scalar.
 
+For connected spider normal forms (#868), `make print-assumptions` checks
+all declarations below in `Structure/Monoidal/Hypergraph/Spider/NormalForm.v`:
+`spider_fold`, `spider_unfold`, `spider_fold_step`, `spider_unfold_step`, `spider_fold_add`,
+`spider_unfold_add`, `canonical_spider_as_fold_unfold`, `fold_mu_of_unfold_delta_of_id`,
+`spider_compose_canonical_of`, `spider_compose_canonical`, `spider_tensor_factor`,
+`spider_par_canonical_of`, `spider_par_canonical`, `SpiderWirePerm`, `denote_spider_perm`,
+`spider_fold_two_pre`, `spider_unfold_two_post`, `spider_fold_perm`, `spider_unfold_perm`,
+`spider_perm_absorb`, `ConnectedSpiderExpr`, `denote_connected_net`, `spider_normal_form`,
+`seven_sketches_656_left`, `seven_sketches_656`, `seven_sketches_657_four`,
+`seven_sketches_657_four_equal_one`, `spider_swap2`, `spider_rotate4`, `spider_rotate4_twice`,
+`spider_rotate3_right`, `seven_sketches_657_six_AB`, `seven_sketches_657_six_DAB`,
+`seven_sketches_657_six_layout`, `seven_sketches_657_six`, `seven_sketches_657_six_equal_one`,
+`seven_sketches_657_four_equal_six`, `seven_sketches_657_top`, `seven_sketches_657_bottom_three`,
+`seven_sketches_657_bottom_five`, `spider_tensor_net`, `seven_sketches_657_three_equal_five`.
+It also checks these declarations in `Test/ProbeSpider868.v`:
+`spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
+`spider868_wire`, `spider868_no_fin_two_one`,
+`spider868_wires_not_spider`, `spider868_zero_glue_not_spider`, `spider868_perm_reverse`,
+`spider868_route`, `Spider868Graph`, `spider868_graph`, `spider868_parallel_graph`,
+`spider868_exercise_657_three_graph`, `spider868_exercise_657_five_graph`,
+`spider868_example_656_graph`, `spider868_exercise_657_four_graph`, `spider868_mutant_DAB`,
+`spider868_mutant_layout`, `spider868_mutant_six`, `spider868_six_port_probe_detects_swap_mutation`,
+`spider868_exercise_657_six_graph`, `spider868_member`, `spider868_add`, `spider868_visit`,
+`spider868_flood`, `spider868_graph_connected`, `spider868_example_656_connected`,
+`spider868_exercise_657_four_connected`, `spider868_exercise_657_six_connected`,
+`spider868_exercise_657_three_disconnected`, `spider868_exercise_657_five_disconnected`,
+`spider868_two_identity_wires_disconnected`, `spider868_cospan_scfa`, `spider868_cospan_656`,
+`spider868_cospan_657_six`, `spider868_scalar_connected`.
+The audit also covers the permutation inverse and its two categorical
+inverse laws (`spider_perm_inverse`, `spider_perm_inverse_involutive`,
+`spider_perm_inverse_left`, `spider_perm_inverse_right`) and the probe
+agreement `spider868_perm_reverse_agrees`.
+All are closed under the global context.  The normal-form theorem is for
+`ConnectedSpiderExpr`; no general translation from every graph-connected
+`SpiderExpr` is certified by this audit.
+
 The audit target was extended to also cover the phase 5-17 flagship
 theorems, each stated parametrically over abstract structure and
 each reported "Closed under the global context":
