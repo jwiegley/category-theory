@@ -635,6 +635,22 @@ All are closed under the global context.  The normal-form theorem is for
 `ConnectedSpiderExpr`; no general translation from every graph-connected
 `SpiderExpr` is certified by this audit.
 
+For the Frobenius PROP equivalence (#869), `make print-assumptions`
+checks the general `sme_quasi_inverse`, `sme_counit_unit` and
+`sme_counit_tensor`; `FinSetCospan_PROP` and `FinSetCospan_HomEqProp`;
+`FrobSMT`, `Presented_SCFA`, `FrobInterp_Symmetric`,
+`FrobInterp_presented_spider`, `FrobInterp_Full`,
+`presented_forward_comp`, `presented_backward_comp`,
+`presented_cospan_respects`, `presented_cospan_braid`,
+`RouteInterchange.factor_span`, `presented_pushout_interchange`,
+`presented_cospan_compose`, `presented_cospan_retraction`,
+`FrobInterp_Faithful` and `frobenius_prop_equiv_cospan_finset`.
+It checks the three exercise-separation theorems, `loop_not_id`, the
+nontriangular-counit probe and its two computed inverse comparisons, and
+the symmetric inverse witness in `Test/ProbeFrob869.v` as well. The
+precise qualified list is in the target in `Makefile`. This is an audit of
+those named constants, not of every declaration in their modules.
+
 The audit target was extended to also cover the phase 5-17 flagship
 theorems, each stated parametrically over abstract structure and
 each reported "Closed under the global context":
