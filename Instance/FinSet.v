@@ -28,10 +28,10 @@ Generalizable All Variables.
 
    FinSet is the PROP for commutative monoids: its coproduct-induced monoidal
    structure (tensor on objects is [plus]) makes every object a commutative
-   monoid via the codiagonal [id ▽ id] and the empty map.  That monoidal
-   assembly, and the [PROP] instance riding on it, need the coherence
-   machinery and are not yet built; this file delivers their intended
-   inputs:
+   monoid via the codiagonal [id ▽ id] and the empty map.  The strict
+   symmetric monoidal assembly is [Instance/FinSet/Monoidal.v], and its
+   [PROP] and strict-object refinement are [Instance/FinSet/PROP.v].  This
+   file supplies their underlying inputs:
 
    - the category itself, with Initial (0), Terminal (1) and COMPUTING
      coproducts: [fin_split] is a structural fixpoint dispatching through

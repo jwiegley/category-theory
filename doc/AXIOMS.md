@@ -569,6 +569,23 @@ all declarations below in `Structure/Monoidal/Hypergraph/Spider/NormalForm.v`:
 `seven_sketches_657_six_layout`, `seven_sketches_657_six`, `seven_sketches_657_six_equal_one`,
 `seven_sketches_657_four_equal_six`, `seven_sketches_657_top`, `seven_sketches_657_bottom_three`,
 `seven_sketches_657_bottom_five`, `spider_tensor_net`, `seven_sketches_657_three_equal_five`.
+The `Instance/FinSet/Monoidal.v` declarations `FinSet_Monoidal`,
+`FinSet_BraidedMonoidal`, `FinSet_SymmetricMonoidal`, `FinSet_shared_monoidal`,
+`finset_position`, `finset_transport_position`, `finset_split_position`,
+`FinSet_StrictMonoidal`, `FinSet_tensor_is_cover` and `FinSet_braid_is_paws`
+are checked too.  From `Instance/FinSet/PROP.v` the gate checks
+`FinSet_PROP`, `FinSet_StrictPROP`, `FinSet_prop_data`, `FinSet_prop_hom`,
+`FinSet_prop_id`, `FinSet_prop_sym`, `FinSet_prop_comp`, `FinSet_prop_tensor`,
+`FinSet_prop_tensor_is_cover`, `FinSet_prop_tensor_left`,
+`FinSet_prop_tensor_right`, `FinSet_prop_sym_is_paws`, `finset_ex55_f`,
+`finset_ex55_g`, `finset_ex55_tensor`, `finset_ex55_comp`, `finset_ex55_sym`,
+`finset_ex55_f_values`, `finset_ex55_g_values`, `finset_ex55_tensor_values`,
+`finset_ex55_comp_values`, `finset_ex55_id_values` and `finset_ex55_sym_values`.
+It checks the 17 named definitions and examples in `Test/ProbeFinSetPROP827.v`
+(the `Definition` and `Example` declarations), too.  Each is closed under the
+global context; the strictness proof uses finite-position injectivity and
+transport, not functional extensionality.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,

@@ -367,6 +367,8 @@ Instance/FinSet/Classifier.v
 Instance/FinSet/Limit.v
 Instance/FinSet/Powerset.v
 Instance/FinSet/Pushout.v
+Instance/FinSet/Monoidal.v
+Instance/FinSet/PROP.v
 Instance/FinSet/Cospan/Operad.v
 Instance/FinSet/Topos.v
 Instance/FinSet/Skeleton.v
@@ -1415,3 +1417,4 @@ Test/ProbeSpider868.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
+Test/ProbeFinSetPROP827.v
