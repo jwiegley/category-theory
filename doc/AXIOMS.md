@@ -651,6 +651,18 @@ the symmetric inverse witness in `Test/ProbeFrob869.v` as well. The
 precise qualified list is in the target in `Makefile`. This is an audit of
 those named constants, not of every declaration in their modules.
 
+For the simplified signal-flow free PROP (#842), `make print-assumptions`
+checks `RigCarrierLeibniz`, `rig_equiv_eq`, the natural and boolean
+instances, `SFSig`, `SFG`, the five exported arrows and the source and
+functor-image Properness proofs, the arity classifier and its soundness,
+completeness and decision proofs, and the packed pairwise-distinctness
+statement in `Instance/SignalFlow.v`. It also checks the named witnesses
+and counterexamples in `Test/ProbeSignalFlow842.v`, including the
+nonseparated rig and the proof that free generators of the same arity
+reflect label equality. The exact qualified list is in `Makefile`. The
+separation class is a hypothesis of `SFG` and its exported arrows, not an
+axiom or a property of arbitrary `RigObject` carriers.
+
 The audit target was extended to also cover the phase 5-17 flagship
 theorems, each stated parametrically over abstract structure and
 each reported "Closed under the global context":

@@ -527,6 +527,7 @@ Instance/Poset.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
+Instance/SignalFlow.v
 Instance/Props/Heyting.v
 Instance/Props/Modal.v
 Instance/Proset.v
@@ -1431,6 +1432,7 @@ Test/ProbeSpider867.v
 Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
 Test/ProbeFrob869.v
+Test/ProbeSignalFlow842.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
