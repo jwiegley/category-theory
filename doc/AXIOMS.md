@@ -533,6 +533,28 @@ following specific definitions:
 - `Hypergraph_CompactClosed`
 - `ZX_Cat`
 
+For the single-object spider (#867), the target also checks
+`fold_mu_of`, `unfold_delta_of`, `fold_eta_of`, `fold_eps_of`,
+`canonical_spider_of`, and its small cases `canonical_spider_of_0_0`,
+`canonical_spider_of_0_1`, `canonical_spider_of_1_0`,
+`canonical_spider_of_1_1`, `canonical_spider_of_1_1_id`,
+`canonical_spider_of_2_1`, `canonical_spider_of_1_2`, and
+`canonical_spider_of_2_2`.  It checks the hypergraph wrappers `fold_mu`,
+`unfold_delta`, `fold_eta`, `fold_eps`, `canonical_spider` and their
+small cases `canonical_spider_0_0`, `canonical_spider_0_1`,
+`canonical_spider_1_0`, `canonical_spider_1_1`,
+`canonical_spider_1_1_id`, `canonical_spider_2_1`,
+`canonical_spider_1_2`, `canonical_spider_2_2`, and the conditional
+`canonical_spider_0_0_id`; and the results `fold_mu_unfold_delta_id` and
+`fold_eps_eta_I`.  From `Test/ProbeSpider867.v` it checks
+`old_fold_mu_agrees`, `old_unfold_delta_agrees`, `old_fold_eta_agrees`,
+`old_fold_eps_agrees`, `old_positive_spider_agrees`, `SpiderZFrobenius`,
+`spider_z_not_special`, `spider_z_zero_scalar`,
+`spider_z_zero_to_two_not_independent`,
+`spider_z_two_to_zero_not_independent`, and `connected_zero_not_identity`.
+Each is closed under the global context; the two last examples distinguish
+the connected spider from independent branches or an identity scalar.
+
 The audit target was extended to also cover the phase 5-17 flagship
 theorems, each stated parametrically over abstract structure and
 each reported "Closed under the global context":
