@@ -280,6 +280,9 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Test.ProbeFrob869.'; \
 	  echo 'Require Import Category.Instance.SignalFlow.'; \
 	  echo 'Require Import Category.Test.ProbeSignalFlow842.'; \
+	  echo 'Require Import Category.Structure.Monoidal.Preorder.'; \
+	  echo 'Require Import Category.Structure.Monoidal.Preorder.Thin.'; \
+	  echo 'Require Import Category.Test.ProbeMonoidalPreorder771.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2238,6 +2241,68 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.no_three_three.'; \
 	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.bool_amp_at_one.'; \
 	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.natural_pairwise.'; \
+	  echo 'Print Assumptions Category.Structure.Thin.thin_iso_iff_homs.'; \
+	  echo 'Print Assumptions Category.Structure.Thin.inhabited_iso_iff_thin_preorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Strict.StrictTensorCommutative.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Strict.strict_comm_obj.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.mutual_order.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.WeakSymmetricMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_tensor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.proset_iso_of_mutual.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_braided.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_of_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_roundtrip_unit.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_roundtrip_tensor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.proset_symmetric_roundtrip_unit.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.proset_symmetric_roundtrip_tensor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Weak.weak_preorder_symmetric_iff.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.SymmetricMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.symmetric_monoidal_preorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.strict_to_weak.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.smp_monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.smp_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.smp_strict.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.smp_commutative.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.nat_addition.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.smp_of_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.skeletal_smp_iff_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.skeletal_weak_to_strict.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.skeletal_weak_strict_iff.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.skeletal_weak_strict_unit.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.skeletal_weak_strict_tensor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.antisymmetric_smp_iff_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.hom_preorder_monotone.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.hom_preorder_tensor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.hom_preorder_monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.hom_preorder_braided.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.hom_preorder_symmetric.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.ThinTensorData.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.ThinSymTensorData.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_monoidal_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_symmetric_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_tensor_functor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_monoidal_of_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_braided_of_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_symmetric_of_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_monoidal_iff_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_symmetric_iff_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_data_roundtrip.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Thin.thin_sym_data_roundtrip.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.weak_left.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.weak_left_unit_not_equal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.weak_left_not_skeletal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.words_data.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.words_monoidal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.word_tensor_noncommutative.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.words_no_symmetric_extension.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.addition_unit_not_terminal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.skeletal_recovery_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.skeletal_recovery_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_arrows.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_inhabited.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.hom_relation_means_arrow.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \

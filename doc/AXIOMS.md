@@ -663,6 +663,16 @@ reflect label equality. The exact qualified list is in `Makefile`. The
 separation class is a hypothesis of `SFG` and its exported arrows, not an
 axiom or a property of arbitrary `RigObject` carriers.
 
+For symmetric monoidal preorders (#771), `make print-assumptions` checks
+the thin isomorphism equivalences, `StrictTensorCommutative`, the weak
+order data and its categorical constructions, the strict book data and
+its skeletal comparison, the Prop-valued hom-preorder constructions, and
+the ordinary and symmetric Type-valued thin-category characterizations.
+It checks the named natural-addition, nonskeletal and noncommutative word
+witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
+list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
+asserted, and no arbitrary quotient or skeleton existence is assumed.
+
 The audit target was extended to also cover the phase 5-17 flagship
 theorems, each stated parametrically over abstract structure and
 each reported "Closed under the global context":
