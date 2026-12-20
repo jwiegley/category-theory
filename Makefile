@@ -278,6 +278,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Construction.PROP.Frobenius.Faithfulness.'; \
 	  echo 'Require Import Category.Construction.PROP.Frobenius.Exercise.'; \
 	  echo 'Require Import Category.Test.ProbeFrob869.'; \
+	  echo 'Require Import Category.Instance.SignalFlow.'; \
+	  echo 'Require Import Category.Test.ProbeSignalFlow842.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2202,6 +2204,40 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Exercise.ex657_one_not_two.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Exercise.ex657_one_not_three.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Exercise.ex657_two_not_three.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.RigCarrierLeibniz.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.rig_equiv_eq.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Nat_RigCarrierLeibniz.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Bool_RigCarrierLeibniz.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.SFSig.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.SFG.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_add.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_zero.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_copy.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_discard.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_amp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_amp_Proper.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_amp_fmap_Proper.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_arity.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_arity_sound.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_arity_empty.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_arity_complete.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_arity_dec.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_pack.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.sf_generators_pairwise.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.tagged_related.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.tagged_not_leibniz.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.bool_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.bool_amplifier.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.raw_generator_reflects.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.raw_amp_reflects.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.tagged_raw_amp_distinct.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.raw_amp_proper_requires_leibniz.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.tagged_raw_amp_not_proper.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.natural_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.natural_literal_free.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.no_three_three.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.bool_amp_at_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSignalFlow842.natural_pairwise.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \
