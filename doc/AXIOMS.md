@@ -569,6 +569,16 @@ all declarations below in `Structure/Monoidal/Hypergraph/Spider/NormalForm.v`:
 `seven_sketches_657_six_layout`, `seven_sketches_657_six`, `seven_sketches_657_six_equal_one`,
 `seven_sketches_657_four_equal_six`, `seven_sketches_657_top`, `seven_sketches_657_bottom_three`,
 `seven_sketches_657_bottom_five`, `spider_tensor_net`, `seven_sketches_657_three_equal_five`.
+It also checks `FinSetCospan`, `CospanOperad`, `CospanOperad_types`,
+`CospanOperad_operations`, `CospanOperad_substitution`,
+`CospanOperad_identity_unitor`, `CospanOperad_identity`, `ex696_f`,
+`ex696_g`, `ex696_substitution`, `ex696_nesting`, `ex696_result_arity`,
+`ex696_pushout`, `ex696_direct`, `ex696_fold_as_mor`, `ex696_fold_h2_id`,
+`ex696_fold_identity`, `ex696_substitution_reduced`, `ex696_reduced_direct`
+and `ex696_substitution_direct` in `Instance/FinSet/Cospan/Operad.v`; each reports "Closed under the global
+context".  List UIP for `CospanOperad` follows from decidability of equality
+on naturals.
+
 It also checks these declarations in `Test/ProbeSpider868.v`:
 `spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
 `spider868_wire`, `spider868_no_fin_two_one`,

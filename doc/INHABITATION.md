@@ -271,9 +271,9 @@ and nothing proven elsewhere secretly depends on their being inhabited.
 
 `Cospan_Hypergraph` and the spider results are witnessed exactly when a
 `HasPushouts` instance exists on a base category whose object universe sits
-at or below its hom universe.  The only `HasPushouts` instance in the tree
-is `Sets_HasPushouts` (`Instance/Sets/Pushout.v`), and it cannot serve: a
-cospan's hom carries an apex *object*, so `CospanCat` requires
+at or below its hom universe.  `Sets_HasPushouts`
+(`Instance/Sets/Pushout.v`) cannot serve: a cospan's hom carries an apex
+*object*, so `CospanCat` requires
 objects ≤ homs, whereas `Sets` places its objects one universe *above* its
 homs.  The failure is structural, not an annotation defect —
 `CospanCat Sets HP` reports a universe inconsistency for any `HP`.
@@ -283,7 +283,11 @@ numbers and therefore sit below its homs.  `FinSet_HasPushouts`
 (`Instance/FinSet/Pushout.v`) supplies the instance, and
 `Cospan_Hypergraph` together with both spider results now instantiate over
 `FinSet` — each reported "Closed under the global context" — which is why
-they appear in the witnessed table above.
+they appear in the witnessed table above.  `FinSetCospan` in
+`Instance/FinSet/Cospan/Operad.v` now names the category itself, and
+`CospanOperad` instantiates `Fold_Multicategory` on it without hypotheses.
+It is a many-coloured instance, not the first inhabited multicategory:
+`Comm_Multi` in `Theory/Multicategory/Algebra.v` already has one colour.
 
 ### The skeleton choice note
 
