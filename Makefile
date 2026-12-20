@@ -276,6 +276,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.'; \
 	  echo 'Require Import Category.Test.ProbeSpider868.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
+	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
+	  echo 'Require Import Category.Test.ProbeStrictPROP826.'; \
 	  echo 'Require Import Category.Instance.ZX.'; \
 	  echo 'Require Import Category.Theory.Lambek.'; \
 	  echo 'Require Import Category.Instance.Grp.'; \
@@ -2025,6 +2027,40 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions spider_z_zero_to_two_not_independent.'; \
 	  echo 'Print Assumptions spider_z_two_to_zero_not_independent.'; \
 	  echo 'Print Assumptions connected_zero_not_identity.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.StrictPROP.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_of_nat_bijective.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_index.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_named_index.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_index_named.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.strict_prop_injective.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.strict_prop_every_object_iter.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_object_setoid.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_object_monoid.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_nat_to_obj.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_obj_to_nat.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_object_monoid_iso.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.PROPBookData.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_book_data.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.StrictPROP_of_FreePROP.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.StrictPROP_of_PresentedPROP.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.ConstantPROP.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.constant_names.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.constant_omits_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.constant_not_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.AllEquations.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.presented_all_parallel.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.strict_swap_collapses.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.RepeatStrictPROP.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.repeat_index_two.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.repeat_round_trip.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.free_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.presented_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.repeat_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.large_object_monoid_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.book_identity.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.book_composition.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.book_symmetry.'; \
+	  echo 'Print Assumptions Category.Test.ProbeStrictPROP826.book_tensor.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.FinSetCospan.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad_types.'; \

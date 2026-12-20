@@ -569,6 +569,23 @@ all declarations below in `Structure/Monoidal/Hypergraph/Spider/NormalForm.v`:
 `seven_sketches_657_six_layout`, `seven_sketches_657_six`, `seven_sketches_657_six_equal_one`,
 `seven_sketches_657_four_equal_six`, `seven_sketches_657_top`, `seven_sketches_657_bottom_three`,
 `seven_sketches_657_bottom_five`, `spider_tensor_net`, `seven_sketches_657_three_equal_five`.
+It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
+`prop_named_index`, `prop_index_named`, `strict_prop_injective`,
+`strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,
+`prop_nat_to_obj`, `prop_obj_to_nat`, `prop_object_monoid_iso`,
+`PROPBookData`, `prop_book_data`, `StrictPROP_of_FreePROP` and
+`StrictPROP_of_PresentedPROP` in `Construction/PROP/StrictPROP.v`.  Its
+bijection uses the Type-valued `Unique` witness and needs no choice axiom.
+It also checks the named definitions, counterexamples, nonliteral-object
+witness, larger-universe probe and book accessor probes in
+`Test/ProbeStrictPROP826.v`: `ConstantPROP`, `constant_names`,
+`constant_omits_one`, `constant_not_strict`, `AllEquations`,
+`presented_all_parallel`, `strict_swap_collapses`, `RepeatStrictPROP`,
+`repeat_index_two`, `repeat_round_trip`, `free_iso`, `presented_iso`,
+`repeat_iso`, `large_object_monoid_iso`, `book_identity`, `book_composition`,
+`book_symmetry` and `book_tensor`.  Each reports "Closed under the global
+context".
+
 It also checks `FinSetCospan`, `CospanOperad`, `CospanOperad_types`,
 `CospanOperad_operations`, `CospanOperad_substitution`,
 `CospanOperad_identity_unitor`, `CospanOperad_identity`, `ex696_f`,

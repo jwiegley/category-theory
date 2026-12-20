@@ -189,6 +189,7 @@ Construction/PROP/Interp.v
 Construction/PROP/Universal.v
 Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
+Construction/PROP/StrictPROP.v
 Construction/PROP/Presentation/Universal.v
 Construction/PROP/Tietze.v
 Construction/ColouredPROP.v
@@ -1413,3 +1414,4 @@ Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
 
 Test/ProbeCospanOperad879.v
+Test/ProbeStrictPROP826.v
