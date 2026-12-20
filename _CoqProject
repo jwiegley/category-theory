@@ -191,6 +191,19 @@ Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
 Construction/PROP/StrictPROP.v
 Construction/PROP/Presentation/Universal.v
+Construction/PROP/Frobenius/Presentation.v
+Construction/PROP/Frobenius/Algebra.v
+Construction/PROP/Frobenius/Interpretation.v
+Construction/PROP/Frobenius/SpiderImage.v
+Construction/PROP/Frobenius/Fullness.v
+Construction/PROP/Frobenius/RoutingLaws.v
+Construction/PROP/Frobenius/Sequential.v
+Construction/PROP/Frobenius/Relabel.v
+Construction/PROP/Frobenius/Interchange.v
+Construction/PROP/Frobenius/Faithfulness.v
+Construction/PROP/Frobenius/Braid.v
+Construction/PROP/Frobenius/Exercise.v
+Construction/PROP/Frobenius/Equivalence.v
 Construction/PROP/Tietze.v
 Construction/ColouredPROP.v
 Construction/ColouredPROP/Signature.v
@@ -262,6 +275,7 @@ Functor/Structure/Monoidal.v
 Functor/Structure/Monoidal/Braided.v
 Functor/Structure/Monoidal/Hypergraph.v
 Functor/Structure/Monoidal/Compose.v
+Functor/Structure/Monoidal/Equivalence.v
 Functor/Structure/Monoidal/Id.v
 Functor/Structure/Monoidal/Pure.v
 Functor/Structure/Monoidal/Strict.v
@@ -370,6 +384,8 @@ Instance/FinSet/Pushout.v
 Instance/FinSet/Monoidal.v
 Instance/FinSet/PROP.v
 Instance/FinSet/Cospan/Operad.v
+Instance/FinSet/Cospan/PROP.v
+Instance/FinSet/Cospan/HomEqProp.v
 Instance/FinSet/Topos.v
 Instance/FinSet/Skeleton.v
 Instance/FinSet/Regular.v
@@ -1414,6 +1430,7 @@ Test/ProbeSpider867.v
 
 Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
+Test/ProbeFrob869.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v

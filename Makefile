@@ -275,6 +275,9 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Test.ProbeSpider867.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.'; \
 	  echo 'Require Import Category.Test.ProbeSpider868.'; \
+	  echo 'Require Import Category.Construction.PROP.Frobenius.Faithfulness.'; \
+	  echo 'Require Import Category.Construction.PROP.Frobenius.Exercise.'; \
+	  echo 'Require Import Category.Test.ProbeFrob869.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2176,6 +2179,34 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_bottom_five.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_tensor_net.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_three_equal_five.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Equivalence.sme_quasi_inverse.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Equivalence.sme_counit_unit.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Equivalence.sme_counit_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.PROP.FinSetCospan_PROP.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.HomEqProp.FinSetCospan_HomEqProp.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Presentation.FrobSMT.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Algebra.Presented_SCFA.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Interpretation.FrobInterp_Symmetric.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.SpiderImage.FrobInterp_presented_spider.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Fullness.FrobInterp_Full.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Sequential.presented_forward_comp.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Sequential.presented_backward_comp.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Relabel.presented_cospan_respects.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Braid.presented_cospan_braid.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Interchange.RouteInterchange.factor_span.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Interchange.presented_pushout_interchange.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Interchange.presented_cospan_compose.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Faithfulness.presented_cospan_retraction.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Faithfulness.FrobInterp_Faithful.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Faithfulness.frobenius_prop_equiv_cospan_finset.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Exercise.ex657_one_not_two.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Exercise.ex657_one_not_three.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Frobenius.Exercise.ex657_two_not_three.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_tensor_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFrob869.check_inverse_symmetric.'; \
 	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_single_object_fusion.'; \
 	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_two_wires.'; \
 	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_full.'; \
