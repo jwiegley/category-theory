@@ -277,6 +277,9 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Test.ProbeSpider868.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
+	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
+	  echo 'Require Import Category.Instance.FinSet.PROP.'; \
+	  echo 'Require Import Category.Test.ProbeFinSetPROP827.'; \
 	  echo 'Require Import Category.Test.ProbeStrictPROP826.'; \
 	  echo 'Require Import Category.Instance.ZX.'; \
 	  echo 'Require Import Category.Theory.Lambek.'; \
@@ -2027,6 +2030,56 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions spider_z_zero_to_two_not_independent.'; \
 	  echo 'Print Assumptions spider_z_two_to_zero_not_independent.'; \
 	  echo 'Print Assumptions connected_zero_not_identity.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_BraidedMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_shared_monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.finset_position.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.finset_transport_position.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.finset_split_position.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_StrictMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_tensor_is_cover.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Monoidal.FinSet_braid_is_paws.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_PROP.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_StrictPROP.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_data.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_hom.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_id.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_sym.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_comp.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_tensor_is_cover.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_tensor_left.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_tensor_right.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.FinSet_prop_sym_is_paws.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_f.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_g.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_comp.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_sym.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_f_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_g_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_tensor_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_comp_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_id_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.PROP.finset_ex55_sym_values.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.inferred_monoidal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.inferred_braided.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.inferred_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.inferred_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.inferred_strict_prop.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.prop_coherence.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.unit_is_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.object_tensor_is_add.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.left_formula.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.right_formula.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.braid_swap.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_f.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_g.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_composite.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_identity.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_symmetry.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.StrictPROP.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_of_nat_bijective.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_index.'; \
