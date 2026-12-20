@@ -1407,3 +1407,6 @@ Structure/Pushout/Coproduct.v
 Test/ProbePushoutCoproduct862.v
 
 Test/ProbeSpider867.v
+
+Structure/Monoidal/Hypergraph/Spider/NormalForm.v
+Test/ProbeSpider868.v

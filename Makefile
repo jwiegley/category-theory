@@ -273,6 +273,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Construction.DecoratedCospan.Hypergraph.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.'; \
 	  echo 'Require Import Category.Test.ProbeSpider867.'; \
+	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.'; \
+	  echo 'Require Import Category.Test.ProbeSpider868.'; \
 	  echo 'Require Import Category.Instance.ZX.'; \
 	  echo 'Require Import Category.Theory.Lambek.'; \
 	  echo 'Require Import Category.Instance.Grp.'; \
@@ -2022,6 +2024,90 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions spider_z_zero_to_two_not_independent.'; \
 	  echo 'Print Assumptions spider_z_two_to_zero_not_independent.'; \
 	  echo 'Print Assumptions connected_zero_not_identity.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_step.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold_step.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_add.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold_add.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.canonical_spider_as_fold_unfold.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.fold_mu_of_unfold_delta_of_id.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_compose_canonical_of.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_compose_canonical.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_tensor_factor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_par_canonical_of.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_par_canonical.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.SpiderWirePerm.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.denote_spider_perm.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_two_pre.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold_two_post.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_perm.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold_perm.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_perm_absorb.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.ConnectedSpiderExpr.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.denote_connected_net.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_normal_form.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_656_left.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_656.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_four.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_four_equal_one.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_swap2.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_rotate4.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_rotate4_twice.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_rotate3_right.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_six_AB.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_six_DAB.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_six_layout.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_six.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_six_equal_one.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_four_equal_six.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_top.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_bottom_three.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_bottom_five.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_tensor_net.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.seven_sketches_657_three_equal_five.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_single_object_fusion.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_two_wires.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_full.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_zero_glue.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_wire.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_no_fin_two_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_wires_not_spider.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_zero_glue_not_spider.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_perm_reverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_route.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.Spider868Graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_parallel_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_three_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_five_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_example_656_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_four_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_mutant_DAB.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_mutant_layout.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_mutant_six.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_six_port_probe_detects_swap_mutation.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_six_graph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_member.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_add.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_visit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_flood.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_graph_connected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_example_656_connected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_four_connected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_six_connected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_three_disconnected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_exercise_657_five_disconnected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_two_identity_wires_disconnected.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_cospan_scfa.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_cospan_656.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_cospan_657_six.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_scalar_connected.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_perm_inverse.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_perm_inverse_involutive.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_perm_inverse_left.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_perm_inverse_right.'; \
+	  echo 'Print Assumptions Category.Test.ProbeSpider868.spider868_perm_reverse_agrees.'; \
 	  echo 'Print Assumptions fold_mu.'; \
 	  echo 'Print Assumptions unfold_delta.'; \
 	  echo 'Print Assumptions fold_eta.'; \
