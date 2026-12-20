@@ -275,6 +275,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Test.ProbeSpider867.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.'; \
 	  echo 'Require Import Category.Test.ProbeSpider868.'; \
+	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Instance.ZX.'; \
 	  echo 'Require Import Category.Theory.Lambek.'; \
 	  echo 'Require Import Category.Instance.Grp.'; \
@@ -2024,6 +2025,26 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions spider_z_zero_to_two_not_independent.'; \
 	  echo 'Print Assumptions spider_z_two_to_zero_not_independent.'; \
 	  echo 'Print Assumptions connected_zero_not_identity.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.FinSetCospan.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad_types.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad_operations.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad_substitution.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad_identity_unitor.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.CospanOperad_identity.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_f.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_g.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_nesting.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_result_arity.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_pushout.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_direct.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_fold_as_mor.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_fold_h2_id.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_fold_identity.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution_reduced.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_reduced_direct.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution_direct.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_step.'; \

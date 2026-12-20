@@ -42,9 +42,10 @@ Generalizable All Variables.
    associativity laws hold strictly, which is exactly the nLab/Wikipedia
    prescription of taking iso-classes of cospans to recover a 1-category.
 
-   Related: cospans of monos in [Set] present corelations, and cospan
-   composition is the prototypical Frobenius/hypergraph structure used in
-   applied category theory — neither is developed here.
+   Related: corelations are jointly-epic cospans
+   (see [Construction.Cospan.Corelation]).  Cospans also provide the
+   Frobenius/hypergraph structure used in applied category theory
+   (see [Construction.Cospan.HypergraphInstance]).
 
    User-facing API:
 

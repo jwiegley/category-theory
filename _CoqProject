@@ -366,6 +366,7 @@ Instance/FinSet/Classifier.v
 Instance/FinSet/Limit.v
 Instance/FinSet/Powerset.v
 Instance/FinSet/Pushout.v
+Instance/FinSet/Cospan/Operad.v
 Instance/FinSet/Topos.v
 Instance/FinSet/Skeleton.v
 Instance/FinSet/Regular.v
@@ -1410,3 +1411,5 @@ Test/ProbeSpider867.v
 
 Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
+
+Test/ProbeCospanOperad879.v
