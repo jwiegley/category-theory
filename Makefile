@@ -272,6 +272,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Construction.Cospan.HypergraphInstance.'; \
 	  echo 'Require Import Category.Construction.DecoratedCospan.Hypergraph.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.'; \
+	  echo 'Require Import Category.Test.ProbeSpider867.'; \
 	  echo 'Require Import Category.Instance.ZX.'; \
 	  echo 'Require Import Category.Theory.Lambek.'; \
 	  echo 'Require Import Category.Instance.Grp.'; \
@@ -2000,6 +2001,46 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions PROP.'; \
 	  echo 'Print Assumptions Cospan_Hypergraph.'; \
 	  echo 'Print Assumptions DecoratedCospan_Hypergraph.'; \
+	  echo 'Print Assumptions fold_mu_of.'; \
+	  echo 'Print Assumptions unfold_delta_of.'; \
+	  echo 'Print Assumptions fold_eta_of.'; \
+	  echo 'Print Assumptions fold_eps_of.'; \
+	  echo 'Print Assumptions canonical_spider_of.'; \
+	  echo 'Print Assumptions canonical_spider_of_0_0.'; \
+	  echo 'Print Assumptions canonical_spider_of_0_1.'; \
+	  echo 'Print Assumptions canonical_spider_of_1_0.'; \
+	  echo 'Print Assumptions canonical_spider_of_1_1.'; \
+	  echo 'Print Assumptions canonical_spider_of_1_1_id.'; \
+	  echo 'Print Assumptions canonical_spider_of_2_1.'; \
+	  echo 'Print Assumptions canonical_spider_of_1_2.'; \
+	  echo 'Print Assumptions canonical_spider_of_2_2.'; \
+	  echo 'Print Assumptions canonical_spider.'; \
+	  echo 'Print Assumptions fold_mu_unfold_delta_id.'; \
+	  echo 'Print Assumptions SpiderZFrobenius.'; \
+	  echo 'Print Assumptions spider_z_not_special.'; \
+	  echo 'Print Assumptions spider_z_zero_scalar.'; \
+	  echo 'Print Assumptions spider_z_zero_to_two_not_independent.'; \
+	  echo 'Print Assumptions spider_z_two_to_zero_not_independent.'; \
+	  echo 'Print Assumptions connected_zero_not_identity.'; \
+	  echo 'Print Assumptions fold_mu.'; \
+	  echo 'Print Assumptions unfold_delta.'; \
+	  echo 'Print Assumptions fold_eta.'; \
+	  echo 'Print Assumptions fold_eps.'; \
+	  echo 'Print Assumptions canonical_spider_0_0.'; \
+	  echo 'Print Assumptions canonical_spider_0_1.'; \
+	  echo 'Print Assumptions canonical_spider_1_0.'; \
+	  echo 'Print Assumptions canonical_spider_1_1.'; \
+	  echo 'Print Assumptions canonical_spider_1_1_id.'; \
+	  echo 'Print Assumptions canonical_spider_2_1.'; \
+	  echo 'Print Assumptions canonical_spider_1_2.'; \
+	  echo 'Print Assumptions canonical_spider_2_2.'; \
+	  echo 'Print Assumptions canonical_spider_0_0_id.'; \
+	  echo 'Print Assumptions fold_eps_eta_I.'; \
+	  echo 'Print Assumptions old_fold_mu_agrees.'; \
+	  echo 'Print Assumptions old_unfold_delta_agrees.'; \
+	  echo 'Print Assumptions old_fold_eta_agrees.'; \
+	  echo 'Print Assumptions old_fold_eps_agrees.'; \
+	  echo 'Print Assumptions old_positive_spider_agrees.'; \
 	  echo 'Print Assumptions spider_collapse.'; \
 	  echo 'Print Assumptions spider_frobenius.'; \
 	  echo 'Print Assumptions ZX_Cat.'; \
