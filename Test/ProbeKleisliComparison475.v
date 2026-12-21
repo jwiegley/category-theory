@@ -167,14 +167,14 @@
     universe censuses.  (b) The flips and copies described above, made
     in scratch copies.  (c) The closure of the targets under
     [Print Assumptions]: the Makefile's print-assumptions gate names the
-    same one hundred and twenty-nine names as the guard below.  (d) The
+    same names as the guard below.  (d) The
     absences the headers record: an absence has no command.  (e) The
     readings of the books, from the page images and the PDF.  (f) The
     negations of Examples.v, which are theorems of that file, proved
     without an axiom, and not refusals.
 
-    The guard block names the one hundred and twenty-nine names, so that
-    a rename breaks this file: one hundred and ten of
+    CORRECTION (#1361): the guard now checks 130 names rather than 129
+    (count [Check @Category.Monad.Kleisli.Comparison.] prefixes): 111 of
     Monad/Kleisli/Comparison.v and nineteen of Examples.v.  They are
     exactly the entries [Print Module] gives for each new module, the
     twenty-six [Program] obligations among them.  Each is written fully
@@ -411,6 +411,12 @@ Example p475_c25_surjective_obj (y : Sub A (@LaliImageSub X A F)) :
   `1 (Kleisli_Comparison_Image_surjective Adj y) = `1 (`2 y).
 Proof. destruct y as [a [x e]]; reflexivity. Qed.
 
+(* #1361: conversion of the entire forward functor, including law fields. *)
+Definition comparison_image_forward
+  (P : (XT ⟶ Sub A (@LaliImageSub X A F)) → Type)
+  (p : P (Kleisli_Comparison_Image Adj)) :
+  P (to (Kleisli_Comparison_Image_StrictIso Adj)) := p.
+
 End Image.
 
 (* ------------------------------------------------------------------------ *)
@@ -480,6 +486,12 @@ Example p475_c34_kleisli_compose_equiv (x y z : C)
   (f : y ~> T z) (g : x ~> T y) :
   @compose KT x y z f g ≈ @compose KI x y z f g.
 Proof. simpl. rewrite fmap_id, id_right. reflexivity. Qed.
+
+Definition em_image_forward
+  (P : (KT ⟶ Sub (EilenbergMoore T)
+    (@LaliImageSub C (EilenbergMoore T) (EM_Free T))) → Type)
+  (p : P (Kleisli_EM_Image T)) :
+  P (to (Kleisli_EM_Image_StrictIso T)) := p.
 
 End Riehl.
 
@@ -667,6 +679,7 @@ Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Full.
 Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Faithful_obligation_1.
 Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Faithful.
 Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Image.
+Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_StrictIso.
 Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_Full_obligation_1.
 Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_Full.
 Check @Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_Faithful_obligation_1.

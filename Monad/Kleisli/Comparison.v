@@ -198,17 +198,18 @@ Generalizable All Variables.
    ([Kleisli_Comparison_Image_injective]), and the corestriction is an
    ISOMORPHISM of categories for every adjunction,
    [Kleisli_Comparison_Image_StrictIso : X_T ≅[StrictCat] FX], its
-   inverse Strict.v's [ff_surjective_left] and both composites the
+   inverse now [FFImageFrom] (formerly [ff_surjective_left]) and
+   both composites the
    identity at [Functor_StrictEq_Setoid]
    ([Kleisli_Comparison_Image_inv_left],
    [Kleisli_Comparison_Image_inv_right]).  In this reading the
    conclusion of Exercise 3, that the equivalence X_T → FX need not be
    an isomorphism, would be false.  The isomorphism owes nothing to
    Kleisli categories: [ImageTo] of a full and faithful functor is an
-   isomorphism onto its [LaliImageSub], which LeftInverse.v's [ImageIso]
-   proves from the [ffi_full] and [ffi_faithful] fields alone of the
-   [LeftAdjointFFInjective] it takes, and the same holds of
-   [Kleisli_EM_Image] (not built here; NOT DELIVERED).
+   isomorphism onto its [LaliImageSub]. CORRECTION (#1361): both this
+   result and [Kleisli_EM_Image_StrictIso] now follow from [FFImageIso]
+   in Adjunction/LeftInverse.v. Neither uses a left adjoint or object
+   injectivity of the ambient functor.
    Monad/Kleisli/Comparison/Examples.v takes FX as Mac Lane's set of
    objects at an adjunction where it is all of the one-object category
    1, and there Exercise 2's equivalence, the general
@@ -329,7 +330,17 @@ Generalizable All Variables.
    [eq_refl]: L f = ε ∘ F f (R4), the arrow halves of G L = G_T and L
    F_T = F (R5, R6), and the structure map of [EM_Comparison] at the
    Kleisli adjunction against μ (R12); G_B F_B and G F are ≈ and are
-   refused as records (R1).  Fourteen proofs here end [Defined] (counted
+   refused as records (R1).
+
+   CORRECTION (#1361): the following transparency and universe measurements
+   describe the original #475 code. Counting [Defined.] and [Qed.] tokens
+   now gives thirteen and forty-one: [Kleisli_Comparison_Image_inv_right_obj]
+   is a direct definition, no longer used to prove the right inverse.
+   [About] for the left and right inverse laws now shows ten levels rather
+   than eleven and the inverse projected from [FFImageIso]. The monad
+   section gains [Kleisli_EM_Image_StrictIso].
+
+   Original measurements: fourteen proofs here end [Defined] (counted
    by token) and forty-one [Qed].  Load-bearing transparency, measured
    by closing each [Defined] of the two files alone [Qed] in a renamed
    copy of them and the probe, and naming the first command that then
@@ -404,14 +415,10 @@ Generalizable All Variables.
    they are left to issue #1359, the premise itself being witnessed at
    the one-point monad (Examples.v).  FX with membership in Prop
    (above).  An isomorphism X_T ≅ FX for Mac Lane's FX, false in general
-   (Examples.v).  The strict isomorphism of [Kleisli_EM_Image] onto its
-   [LaliImageSub]: a copy of the pattern of
-   [Kleisli_Comparison_Image_StrictIso] gives it in forty-two lines,
-   compiled and closed in a scratch file, and a second copy is not
-   added.  Both isomorphisms follow from one generalization of
-   LeftInverse.v's [ImageFrom] and [ImageIso] to a full and faithful
-   functor, out of that file's section: a refactor of that file and its
-   probe, not made here. *)
+   (Examples.v).  CORRECTION (#1361): the former omissions here, the
+   strict isomorphism onto the proof-relevant image of [Kleisli_EM]
+   and the general full and faithful image theorem, are now delivered
+   as [Kleisli_EM_Image_StrictIso] and [FFImageIso] *)
 
 (* ------------------------------------------------------------------------ *)
 (** ** Construction 1: restricting an adjunction to a full subcategory *)
@@ -986,41 +993,26 @@ Proof.
   exact (f_equal (fun y : FX => `1 (`2 y)) H).
 Qed.
 
-Notation Linv :=
-  (@ff_surjective_left XT FX Kleisli_Comparison_Image
-     (Kleisli_Comparison_Restrict_Full Adj FXS image_full _)
-     (Kleisli_Comparison_Restrict_Faithful Adj FXS image_full _)
-     Kleisli_Comparison_Image_surjective).
+(* The restricted functor has the actions of [ImageTo], but its own
+   functor-law proofs. Keep that very functor as the forward map. *)
+Local Abbreviation Liso :=
+  (FFImageIso (Kleisli_Comparison_Full Adj) (Kleisli_Comparison_Faithful Adj)).
+Local Abbreviation Linv := (from Liso).
 
 Lemma Kleisli_Comparison_Image_inv_left :
   @equiv _ (@Functor_StrictEq_Setoid XT XT)
     (Linv ◯ Kleisli_Comparison_Image) Id[XT].
-Proof.
-  refine (strict_equiv_of_id_cast_nat
-            (Linv ◯ Kleisli_Comparison_Image) Id[XT] (fun x => eq_refl) _).
-  intros x y f; cbv beta.
-  rewrite !id_cast_refl.
-  rewrite (@id_left XT), (@id_right XT).
-  simpl.
-  rewrite id_left, id_right.
-  apply (from_adj_comp_law (H:=Adj)).
-Qed.
+Proof. exact (iso_from_to Liso). Qed.
 
-Lemma Kleisli_Comparison_Image_inv_right_obj (y : FX) :
-  fobj[Kleisli_Comparison_Image ◯ Linv] y = y.
-Proof. destruct y as [a [x e]]; destruct e; reflexivity. Defined.
+Definition Kleisli_Comparison_Image_inv_right_obj (y : FX) :
+  fobj[Kleisli_Comparison_Image ◯ Linv] y = y :=
+  ff_image_to_from_obj (Kleisli_Comparison_Full Adj)
+    (Kleisli_Comparison_Faithful Adj) y.
 
 Lemma Kleisli_Comparison_Image_inv_right :
   @equiv _ (@Functor_StrictEq_Setoid FX FX)
     (Kleisli_Comparison_Image ◯ Linv) Id[FX].
-Proof.
-  refine (strict_equiv_of_id_cast_nat
-            (Kleisli_Comparison_Image ◯ Linv) Id[FX]
-            Kleisli_Comparison_Image_inv_right_obj _).
-  intros [a [x e]] [b [y e']] [f I']; destruct e, e'; simpl.
-  rewrite !id_left, !id_right.
-  apply (to_adj_comp_law (H:=Adj)).
-Qed.
+Proof. exact (iso_to_from Liso). Qed.
 
 Definition Kleisli_Comparison_Image_StrictIso :
   @Isomorphism StrictCat XT FX :=
@@ -1092,6 +1084,10 @@ Notation FreeAlgs := (@LaliImageSub C (EilenbergMoore T) (EM_Free T)).
 Definition Kleisli_EM_Image :
   @Kleisli C T H ⟶ Sub (EilenbergMoore T) FreeAlgs :=
   @ImageTo (@Kleisli C T H) (EilenbergMoore T) Kleisli_EM.
+
+Definition Kleisli_EM_Image_StrictIso :
+  @Isomorphism StrictCat (@Kleisli C T H) (Sub (EilenbergMoore T) FreeAlgs) :=
+  FFImageIso Kleisli_EM_Full Kleisli_EM_Faithful.
 
 #[export] Program Instance Kleisli_EM_Image_Full :
   Category.Theory.Functor.Full Kleisli_EM_Image := {|
