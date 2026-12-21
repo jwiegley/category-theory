@@ -283,6 +283,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Thin.'; \
 	  echo 'Require Import Category.Test.ProbeMonoidalPreorder771.'; \
+	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.'; \
+	  echo 'Require Import Category.Test.ProbeClosedPreorder797.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2303,6 +2305,36 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_arrows.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_inhabited.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.hom_relation_means_arrow.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.ClosedMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.closed_monoidal_preorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.cmp_hom.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.cmp_resid.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.tensor_left_monotone.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.preorder_tensor_left.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.hom_element_eval.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.hom_element_monotone.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.closed_preorder_SymMonClosed.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.tensor_hom_galois.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.preorder_hom_right.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.tensor_galois_left_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.tensor_hom_adjunction.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.closed_tensor_has_right_adjoint.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.closed_of_tensor_right_adjoint.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.closed_iff_tensor_has_right_adjoint.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.closed_same_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.closed_same_hom.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.cost_addition.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.cost_closed.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.cost_SymMonClosed.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.cost_residual.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.cost_truncated.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.nat_addition_not_closed.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.cost_no_diagonal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.tensor_object.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.hom_object.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.hom_round_trip.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.chosen_right_object.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.forward.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \

@@ -984,6 +984,7 @@ Structure/Monoidal/Strict.v
 Structure/Monoidal/Preorder.v
 Structure/Monoidal/Preorder/Weak.v
 Structure/Monoidal/Preorder/Thin.v
+Structure/Monoidal/Preorder/Closed.v
 Structure/Pullback.v
 Structure/SubobjectClassifier.v
 Structure/SubobjectClassifier/Natural.v
@@ -1437,6 +1438,7 @@ Test/ProbeSpider868.v
 Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeClosedPreorder797.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
