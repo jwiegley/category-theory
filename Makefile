@@ -4088,6 +4088,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.mring_gen.'; \
 	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.mring_scal_central.'; \
 	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.mring_comm_self.'; \
+	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.mring_comm_necessary.'; \
 	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.mring_extend_self.'; \
 	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.MRComm.'; \
 	  echo 'Print Assumptions Category.Instance.Rng.MonoidRing.mreval.'; \
