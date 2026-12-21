@@ -160,9 +160,9 @@ Generalizable All Variables.
    returns nothing and that no [Absolute*] identifier exists: accurate
    when written, stale since PR #1229 (merged 2026-08-31, for #356),
    whose Structure/Limit/Constant.v declares the apex-only
-   [AbsoluteLimit] and [AbsoluteColimit].  Its optional [AbsoluteColimit]
-   is delivered at cone level as [AbsoluteColimitCocone], those names
-   being taken.  Its line citations are replaced by names here.  "Beck's
+   predicates now called [AbsoluteLimitApex] and [AbsoluteColimitApex].
+   CORRECTION (#1365): [AbsoluteColimitCocone] is now a synonym for
+   the requested cone-level [AbsoluteColimit].  Its line citations are replaced by names here.  "Beck's
    condition (ii) cannot be phrased" was accurate until this change; it
    can now be phrased, and issue #484 (open) is to phrase it.
 

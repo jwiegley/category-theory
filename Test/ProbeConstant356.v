@@ -129,3 +129,32 @@ Check @Diagonal_Two_Discrete_not_Full.
 Check @Diagonal.
 Check @Opposite_Functor.
 Check @ConnectedNonempty.
+
+(** #1365: the plain names preserve the actual legs, even at a larger
+    target object level. The apex-only witnesses still choose identities. *)
+Section AbsoluteImages.
+Universes j c d h.
+Constraint c < d.
+Context {J : Category@{j h h}} {C : Category@{c h h}} {D : Category@{d h h}}.
+Context (a : C) (K : ConnectedNonempty J) (F : C ⟶ D).
+
+Definition constant_limit_image : IsLimitCone (FCone F (@const_cone J C a)) :=
+  const_AbsoluteLimit a K D F.
+Definition constant_colimit_image : IsColimitCocone (FCocone F (@const_cocone J C a)) :=
+  const_AbsoluteColimit a K D F.
+
+Definition constant_limit_bundled : AbsoluteLimit (const_Limit a K) :=
+  const_AbsoluteLimit a K.
+Definition constant_colimit_bundled : AbsoluteColimit (const_Colimit a K) :=
+  const_AbsoluteColimit a K.
+
+Definition constant_limit_forget : AbsoluteLimitApex Δ[J](a) a :=
+  AbsoluteLimitCone_apex (const_AbsoluteLimit a K).
+Definition constant_colimit_forget : AbsoluteColimitApex Δ[J](a) a :=
+  AbsoluteColimitCocone_apex (const_AbsoluteColimit a K).
+
+Example constant_apex_leg (x : J) :
+  limit_leg (const_AbsoluteLimitApex a K D F) x = id[F a] := eq_refl.
+Example constant_apex_injection (x : J) :
+  colimit_inj (const_AbsoluteColimitApex a K D F) x = id[F a] := eq_refl.
+End AbsoluteImages.

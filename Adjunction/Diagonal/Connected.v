@@ -388,7 +388,7 @@ Generalizable All Variables.
         and nothing registered as an [Instance] -- every definition
         here is a plain [Definition] or [Program Definition], since a
         chosen colimit must not become globally resolvable.
-      - No relation to Structure/Limit/Constant.v's [AbsoluteLimit],
+      - No relation to Structure/Limit/Constant.v's [AbsoluteLimitApex],
         and no cone-level preservation statement. *)
 
 (* ------------------------------------------------------------------ *)

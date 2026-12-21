@@ -73,8 +73,9 @@ Generalizable All Variables.
          one -- the SPLIT is the point, and §4 below proves both halves
          sharp;
 
-     (d) [const_AbsoluteLimit] / [const_AbsoluteColimit]: these limits
-         are ABSOLUTE, preserved by EVERY functor out of C.
+     (d) [const_AbsoluteLimit] / [const_AbsoluteColimit]: every functor
+         preserves the given identity cone and cocone. The witnesses
+         with suffix [Apex] choose identity legs at the image object.
 
    1. A PRIOR-ART CORRECTION, ON TWO COUNTS, BOTH MEASURED.  The catalog
       issue's "Current state" section is FALSE twice over.
@@ -114,8 +115,8 @@ Generalizable All Variables.
       Separately, [Full (@Diagonal ...)], [Faithful (@Diagonal ...)],
       [AbsoluteLimit], [AbsoluteColimit] and the string "absolute limit"
       each had ZERO occurrences tree-wide.  (d) is genuinely new
-      VOCABULARY -- [AbsoluteLimit] and [AbsoluteColimit] are introduced
-      here.  (c) is not: [Full] and [Faithful] are pre-existing
+      VOCABULARY -- the apex predicates introduced here have since
+      gained the suffix [Apex] (#1365).  (c) is not: [Full] and [Faithful] are pre-existing
       (Theory/Functor.v), so what the zero-occurrence
       measurement shows there is a new INSTANTIATION at [Diagonal], not
       a new notion.  Prior art on absoluteness is prose in TWO files,
@@ -296,7 +297,7 @@ Generalizable All Variables.
       nothing in the block saying so, which is the reading trap this tree
       records repeatedly.
 
-      [AbsoluteLimit] IS THIS FILE'S SHARPEST INSTANCE OF THAT TRAP: its
+      [AbsoluteLimitApex] IS THIS FILE'S SHARPEST INSTANCE OF THAT TRAP: its
       constraint block contains NO equation at all, while its binder reads
       [J : Category@{u1 u5 u5}] and [C : Category@{u3 u5 u5}] -- one level
       reused for four slots.  A reader who checks only the block reports
@@ -337,7 +338,8 @@ Generalizable All Variables.
       added [AbsoluteLimitCone_apex] and [AbsoluteColimitCocone_apex] to
       part (d), both closed under the global context and gated fully
       qualified in #477's block of the print-assumptions target; for
-      them this file requires Structure/Limit/Absolute.v.
+      them this file requires Structure/Limit/Absolute.v. The count
+      predates the cone-level constant witnesses of #1365.
 
   10. TWO ENGINEERING FINDINGS, both recorded where they bite.  First,
       the notation guard at the head of this file is REQUIRED rather than
@@ -369,7 +371,7 @@ Generalizable All Variables.
    under any hypothesis, no [FullyFaithful] record is assembled, and no
    essential-surjectivity clause is attempted.  No absolute-limit theory
    beyond the two definitions and their two witnesses: nothing relates
-   [AbsoluteLimit] to [PreservesLimit], [PreservesLimitCone],
+   [AbsoluteLimitApex] to [PreservesLimit], [PreservesLimitCone],
    [ContinuousFunctor] or [CreatesLimit], no cone-level absoluteness is
    defined, split coequalizers are not related to it although
    Structure/Coequalizer/Split.v has an absoluteness notion of its own,
@@ -377,19 +379,19 @@ Generalizable All Variables.
    CORRECTION (#477): accurate when written (#356, PR #1229); since #477
    Structure/Limit/Absolute.v defines absoluteness at cone level and
    relates it to [PreservesLimitCone] ([AbsoluteLimitCone_preserves] and
-   its converse), part (d) below maps it into [AbsoluteLimit] and
-   [AbsoluteColimit] ([AbsoluteLimitCone_apex],
+   its converse), part (d) below maps it into [AbsoluteLimitApex] and
+   [AbsoluteColimitApex] ([AbsoluteLimitCone_apex],
    [AbsoluteColimitCocone_apex]), and Structure/Coequalizer/Absolute.v
    carries split coequalizers into it
    ([split_cofork_AbsoluteColimitCocone]), an absolute colimit other
-   than the constant one, which reaches this file's [AbsoluteColimit]
+   than the constant one, which reaches this file's [AbsoluteColimitApex]
    through [AbsoluteColimitCocone_apex] (Test/ProbeAbsolute477.v, C21).
    The clause asks for an absolute LIMIT: that side is reached through
    Structure/Limit/Absolute.v's [AbsoluteColimitCocone_op], a split
    fork of C^op giving an absolute limit cone in C itself, C^op^op being
    C by conversion (the probe's C48; not declared as a constant).  This
-   file's constant witnesses are not restated at cone level, and nothing
-   relates [AbsoluteLimit] itself to [PreservesLimit],
+   file now also proves both constant witnesses at cone level (#1365).
+   No general bridge here relates [AbsoluteLimitApex] to [PreservesLimit],
    [ContinuousFunctor] or [CreatesLimit].  No
    functoriality or naturality of [const_unit] in c, so part (b) is a
    FAMILY of isomorphisms and is not packaged as a natural isomorphism
@@ -594,16 +596,21 @@ End ConstantColimit.
    [AbsoluteColimitCocone], and [AbsoluteLimitCone_apex] and
    [AbsoluteColimitCocone_apex], below the two predicates, map it into
    them, typed by their names (Test/ProbeAbsolute477.v, C8 and C9).  The
-   converse is not proved and no separation is attempted. *)
+   converse is not proved and no separation is attempted.
 
-Definition AbsoluteLimit {J C : Category} (G : J ⟶ C) (c : C) : Type :=
+   CORRECTION (#1365): the maintainer chose the plain names for cone-level
+   absoluteness. The former predicates and constant witnesses gain the
+   suffix [Apex]; the new plain witnesses transport the identity legs
+   to the actual image legs. *)
+
+Definition AbsoluteLimitApex {J C : Category} (G : J ⟶ C) (c : C) : Type :=
   ∀ (D : Category) (F : C ⟶ D), IsALimit (F ◯ G) (F c).
 
-Definition AbsoluteColimit {J C : Category} (G : J ⟶ C) (c : C) : Type :=
+Definition AbsoluteColimitApex {J C : Category} (G : J ⟶ C) (c : C) : Type :=
   ∀ (D : Category) (F : C ⟶ D), IsAColimit (F ◯ G) (F c).
 
 (* The cone-level predicates of Structure/Limit/Absolute.v (#477), read at
-   the apex: an absolute limit cone makes its apex an [AbsoluteLimit] of
+   the apex: an absolute limit cone makes its apex an [AbsoluteLimitApex] of
    the same diagram, and dually.  The legs are forgotten, so no converse
    is claimed.  Placed here, in the file that owns the apex-only notion,
    so that they are typed by its names; this file requires
@@ -611,13 +618,13 @@ Definition AbsoluteColimit {J C : Category} (G : J ⟶ C) (c : C) : Type :=
 
 Definition AbsoluteLimitCone_apex@{jo co ch +}
   {J : Category@{jo ch ch}} {C : Category@{co ch ch}} {K : J ⟶ C}
-  {N : Cone K} (A : AbsoluteLimitCone N) : AbsoluteLimit K vertex_obj[N] :=
+  {N : Cone K} (A : AbsoluteLimitCone N) : AbsoluteLimitApex K vertex_obj[N] :=
   fun D F => limitcone_isalimit (A D F).
 
 Definition AbsoluteColimitCocone_apex@{jo co ch +}
   {J : Category@{jo ch ch}} {C : Category@{co ch ch}} {K : J ⟶ C}
   {N : Cocone K} (A : AbsoluteColimitCocone N) :
-  AbsoluteColimit K vertex_obj[N] :=
+  AbsoluteColimitApex K vertex_obj[N] :=
   fun D F => colimitcocone_isacolimit (A D F).
 
 Section Absolute.
@@ -644,8 +651,8 @@ Lemma const_image_fmap_equiv {D : Category} (F : C ⟶ D)
   fmap[F ◯ Δ[J](c)] f ≈ fmap[Δ[J](F c)] f.
 Proof. simpl. apply fmap_id. Qed.
 
-Definition const_AbsoluteLimit (K : ConnectedNonempty J) :
-  AbsoluteLimit Δ[J](c) c.
+Definition const_AbsoluteLimitApex (K : ConnectedNonempty J) :
+  AbsoluteLimitApex Δ[J](c) c.
 Proof.
   intros D F.
   unshelve econstructor.
@@ -668,8 +675,8 @@ Proof.
       rewrite id_left in Hv. symmetry. exact Hv.
 Defined.
 
-Definition const_AbsoluteColimit (K : ConnectedNonempty J) :
-  AbsoluteColimit Δ[J](c) c.
+Definition const_AbsoluteColimitApex (K : ConnectedNonempty J) :
+  AbsoluteColimitApex Δ[J](c) c.
 Proof.
   intros D F.
   unshelve econstructor.
@@ -695,11 +702,33 @@ Defined.
 
 Example const_absolute_leg_strict (K : ConnectedNonempty J)
   {D : Category} (F : C ⟶ D) (x : J) :
-  limit_leg (const_AbsoluteLimit K D F) x = id[F c] := eq_refl.
+  limit_leg (const_AbsoluteLimitApex K D F) x = id[F c] := eq_refl.
 
 Example const_absolute_coinj_strict (K : ConnectedNonempty J)
   {D : Category} (F : C ⟶ D) (x : J) :
-  colimit_inj (const_AbsoluteColimit K D F) x = id[F c] := eq_refl.
+  colimit_inj (const_AbsoluteColimitApex K D F) x = id[F c] := eq_refl.
+
+(** The apex witnesses choose identity legs. The actual image legs are
+    [fmap[F] id], so transport along the identity on the apex. *)
+Definition const_AbsoluteLimit (K : ConnectedNonempty J) :
+  AbsoluteLimit (@const_cone J C c).
+Proof.
+  intros D F.
+  refine (limitcone_transport _ (isalimit_limitcone (const_AbsoluteLimitApex K D F))).
+  exists (@iso_id D (F c)). intro x.
+  change (fmap[F] id[c] ∘ id[F c] ≈ id[F c]).
+  rewrite id_right. apply fmap_id.
+Defined.
+
+Definition const_AbsoluteColimit (K : ConnectedNonempty J) :
+  AbsoluteColimit (@const_cocone J C c).
+Proof.
+  intros D F.
+  refine (limitcone_transport _ (isalimit_limitcone (const_AbsoluteColimitApex K D F))).
+  exists (@iso_id (D^op) (F c)). intro x.
+  change (id[F c] ∘ fmap[F] id[c] ≈ id[F c]).
+  rewrite id_left. apply fmap_id.
+Defined.
 
 End Absolute.
 
@@ -1112,8 +1141,12 @@ Definition two_const_IsAColimit {C : Category} (c : C) :
   IsAColimit Δ[_2](c) c := @const_IsAColimit _2 C c two_ConnectedNonempty.
 
 Definition two_const_AbsoluteLimit {C : Category} (c : C) :
-  AbsoluteLimit Δ[_2](c) c :=
+  AbsoluteLimit (@const_cone _2 C c) :=
   @const_AbsoluteLimit _2 C c two_ConnectedNonempty.
+
+Definition two_const_AbsoluteLimitApex {C : Category} (c : C) :
+  AbsoluteLimitApex Δ[_2](c) c :=
+  @const_AbsoluteLimitApex _2 C c two_ConnectedNonempty.
 
 (* The shape is not degenerate: two distinct objects, a crossing arrow, and
    provably NO arrow back -- so the zig-zag, not a single arrow, is what
