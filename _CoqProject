@@ -952,6 +952,7 @@ Structure/HeytingAlgebra/FromCategory.v
 Structure/HeytingAlgebra/Subtraction.v
 Structure/Frame.v
 Structure/Monoidal.v
+Structure/Monoidal/Independence.v
 Structure/Monoidal/Balanced.v
 Structure/Monoidal/Braided.v
 Structure/Monoidal/Braided/Proofs.v

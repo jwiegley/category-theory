@@ -8735,6 +8735,21 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeParallel1364.left_preserves_reflexive_diagrams.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Structure.Monoidal.Independence.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.MonoidalData.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.TriangleLaw.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.PentagonLaw.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.coherent_monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.xor_tensor.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.xor_data.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.pentagon_only.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.triangle_only.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.pentagon_only_holds.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.pentagon_only_not_triangle.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.triangle_only_holds.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.triangle_only_not_pentagon.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
