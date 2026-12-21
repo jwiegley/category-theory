@@ -673,6 +673,13 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For the preorder adjoint functor theorem (#737), `make print-assumptions`
+checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
+satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
+chosen bounds as Type-valued data; no choice axiom is assumed. The Boolean
+complete-target probe takes informative weak excluded middle as an explicit
+argument. The exact qualified gate is in `Makefile`.
+
 For unital commutative quantales (#799), `make print-assumptions` checks
 all named non-local declarations of `Structure/Quantale.v`, its product and
 thin-category dictionary, `Instance/Quantale/Bool.v`, and the non-real

@@ -107,6 +107,10 @@ Generalizable All Variables.
    Between small preorders, a functor that preserves all small meets
    from a complete domain has a left adjoint outright, the candidate
    value being a meet over everything (nLab, "adjoint functor theorem").
+   This is proved by [meet_preserves_iff_left_adjoint] in
+   Instance/Pos/AFT/Meet.v, with the explicit meet formula; its join dual
+   is [join_preserves_iff_right_adjoint] in Instance/Pos/AFT.v. Their
+   hypotheses supply chosen bounds as data at the comprehension's size.
    For genuine categories that computation is out of reach: by Freyd's
    observation, any complete small category is a preorder, which is
    exactly why the general theorem in Adjunction/GAFT.v must carry a
@@ -123,8 +127,11 @@ Generalizable All Variables.
    1999); and the opening chapter of Fong and Spivak's Seven Sketches
    in Compositionality (2018) — "Generative Effects: Orders and Galois
    Connections" in its 2019 Cambridge edition — takes a generative
-   effect to be an observation that does not preserve joins, detected
-   by a Galois connection.  The computational reading beneath all of
+   effect to be an observation that does not preserve binary joins.
+   A left adjoint preserves all joins, but absence of binary effects
+   alone does not imply adjointness: [Test/ProbePosetAFT737.v] gives
+   the constant-true counterexample, and Instance/Pos/AFT.v states the
+   corrected arbitrary-join criterion. The computational reading beneath all of
    these is proof irrelevance: under the [Proset] construction a
    hom-set is the mere proposition x ≤ y — identity is reflexivity,
    composition is transitivity, and the trivial setoid on each hom-set

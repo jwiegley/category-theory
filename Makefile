@@ -294,6 +294,10 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Quantale.Thin.'; \
 	  echo 'Require Import Category.Instance.Quantale.Bool.'; \
 	  echo 'Require Import Category.Test.ProbeQuantale799.'; \
+	  echo 'Require Import Category.Instance.Pos.AFT.'; \
+	  echo 'Require Import Category.Instance.Pos.AFT.Meet.'; \
+	  echo 'Require Import Category.Instance.Pos.AFT.Binary.'; \
+	  echo 'Require Import Category.Test.ProbePosetAFT737.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2429,6 +2433,81 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeQuantale799.bool_quantale_skeletal_example.'; \
 	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_cocomplete.'; \
 	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_initial_empty.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.PreservesJoins.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.left_adjoint_preserves_joins.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.adjoint_index.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.adjoint_family.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_value.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_value_lub.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_value_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_value_to.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_value_from.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_value_rule.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.join_galois.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_functor.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.comparison.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.right_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.join_preserves_iff_right_adjoint.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.CompletePoset.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.complete_poset_criterion.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.NoArbitraryJoinEffect.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.no_effect_iff_preserves.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.no_effect_iff_left_adjoint.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.PreservesMeets.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.right_adjoint_preserves_meets.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.glb_comprehension_antitone.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_index.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_family.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_value.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_value_glb.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_value_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_value_counit.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_map.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_functor.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_value_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.meet_galois.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_value_rule.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.left_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.meet_preserves_iff_left_adjoint.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Binary.preorder_right_preserves_binary_meets.'; \
+	  echo 'Print Assumptions Category.Instance.Pos.AFT.Binary.preorder_left_preserves_binary_joins.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.f.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.source_binary_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.target_binary_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.source_binary_join_lub.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.target_binary_join_lub.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.binary_no_effect.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.binary_generative_effect.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.no_binary_generative_effect.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.not_left_adjoint_order.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.constant_true_map.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.constant_true_functor.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.constant_true_no_right_adjoint.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.constant_true_has_arbitrary_join_effect.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.source_all_joins.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.target_all_joins.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.bool_identity_meet_adjunction.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.bool_identity_join_adjunction.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.bool_identity_right_value.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.bool_identity_left_value.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_cocartesian.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_shift_products.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_shift_coproducts.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_bool_rel.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_bool_preorder.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_bool_joins.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_identity_preserves.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_identity_adjunction.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_right_value_true.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.indiscrete_right_value_not_equal.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.selected_right_formula.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.selected_left_formula.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_shift_join_3_4.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_shift_meet_3_4.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_shift_join_value.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.nat_shift_meet_value.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.reversed_right_formula.'; \
+	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.reversed_left_formula.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \
