@@ -118,13 +118,14 @@ Generalizable All Variables.
 
       - [MonoidRing R M] for an arbitrary [RingObject] R and an arbitrary
         object M of [Mon Sets], with [mring_scal] and [mring_gen];
-      - [mring_extend] and [mring_extend_unique], the universal property
-        in element form, over the hypothesis [MRComm] that the images of R
-        and of M commute — which is exactly what holds in R[M] itself, and
-        that is a theorem here rather than prose: [mring_comm_self]
-        discharges the hypothesis at the two insertions, and
-        [mring_extend_self] then shows the resulting extension is the
-        identity;
+      - [MRComm] is necessary as well as sufficient for an extension:
+        [mring_comm_necessary] shows that every ring homomorphism out of
+        R[M] has commuting scalar and generator images, and [mring_extend]
+        constructs the extension from this condition. [mring_extend_unique]
+        needs no separate commutation hypothesis: it compares an existing
+        homomorphism with the fold on terms. At the two insertions,
+        [mring_comm_self] supplies commutation and [mring_extend_self]
+        identifies the resulting extension with the identity;
       - [zmring_universal_arrow : UniversalArrow M Rng_Forget_Mon] and
         [zmring_auniversal_arrow]: ℤ[M] is the free unital ring on the
         monoid M, in both of Theory/Universal/Arrow.v's encodings, with
@@ -655,6 +656,24 @@ Qed.
 Lemma mring_comm_self (R : RingObject) (M : MonSets)
   : MRComm (mring_scal R M) (mring_gen R M).
 Proof. intros a m; exact (me_scal_gen R M a m). Qed.
+
+(** Apply the proposed extension to the commuting pair in R[M]. *)
+Lemma mring_comm_necessary {R : RingObject} {M : MonSets} {S : RingObject}
+  (phi : R ~{Rng}~> S) (psi : M ~{MonSets}~> Rng_Forget_Mon S)
+  (h : MonoidRing R M ~{Rng}~> S)
+  (Hscal : h ∘ mring_scal R M ≈ phi)
+  (Hgen : fmap[Rng_Forget_Mon] h ∘ mring_gen R M ≈ psi) : MRComm phi psi.
+Proof.
+  intros a m.
+  specialize (Hscal a).
+  specialize (Hgen m).
+  change (rig_map h (mr_scal a) ≈ rig_map phi a) in Hscal.
+  change (rig_map h (mr_gen m) ≈ mmap psi m) in Hgen.
+  rewrite <- Hscal, <- Hgen.
+  rewrite <- (rig_map_mul h (mr_scal a) (mr_gen m)).
+  rewrite <- (rig_map_mul h (mr_gen m) (mr_scal a)).
+  exact (proper_morphism (rig_map h) _ _ (mring_comm_self R M a m)).
+Qed.
 
 Lemma mring_extend_self (R : RingObject) (M : MonSets) (t : MRTerm R M) :
   rig_map (mring_extend (mring_scal R M) (mring_gen R M)
