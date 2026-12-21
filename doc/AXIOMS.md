@@ -673,6 +673,17 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For closed symmetric monoidal preorders (#797), `make print-assumptions`
+checks `ClosedMonoidalPreorder`, its constructor and fields, the three
+order-theoretic exercise steps, `closed_preorder_SymMonClosed`, the
+Galois connection, the genuine tensor-hom adjunction and both directions
+of `closed_iff_tensor_has_right_adjoint`. It also checks the named finite
+natural-cost witness, the noncartesian and nonclosed examples, and the
+object and hom-operation round-trip probes in
+`Test/ProbeClosedPreorder797.v`. The exact qualified list is in `Makefile`.
+The chosen right adjoints are Type-valued data; the result does not extract
+them from Prop-level existence by a choice axiom.
+
 The audit target was extended to also cover the phase 5-17 flagship
 theorems, each stated parametrically over abstract structure and
 each reported "Closed under the global context":
