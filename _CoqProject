@@ -523,6 +523,9 @@ Instance/Ord/Poset.v
 Instance/Parallel.v
 Instance/Parallel/Wide.v
 Instance/Pos.v
+Instance/Pos/AFT.v
+Instance/Pos/AFT/Meet.v
+Instance/Pos/AFT/Binary.v
 Instance/Pos/Monadicity.v
 Instance/Poset.v
 Instance/Proset/Galois.v
@@ -1450,6 +1453,7 @@ Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
 Test/ProbeQuantaleCost799.v
+Test/ProbePosetAFT737.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
