@@ -5,6 +5,7 @@ Require Import Category.Theory.Isomorphism.
 Require Import Category.Structure.Cone.
 Require Import Category.Structure.Limit.
 Require Import Category.Structure.Limit.Preservation.
+Require Import Category.Instance.Parallel.
 Require Import Category.Structure.Limit.Product.
 Require Import Category.Structure.Limit.Coproduct.
 Require Import Category.Structure.Equalizer.Fork.
@@ -592,6 +593,30 @@ Definition PreservesEqualizers {C D : Category} (G : C ⟶ D) : Type :=
   ∀ (x y : C) (f g : x ~> y) (q : C) (e : q ~> x),
     IsEqualizer f g q e →
     IsEqualizer (fmap[G] f) (fmap[G] g) (G q) (fmap[G] e).
+
+(** The image of the actual limiting cone is limiting. No choice of
+    equalizers and no equality of diagram records is required. *)
+Definition PreservesEqualizers_PreservesLimitCones {C D : Category}
+  {F : C ⟶ D} (P : PreservesEqualizers F) :
+  PreservesLimitConesOfShape Parallel F :=
+  fun K N HN =>
+    parallel_cone_equalizer_limit (F ◯ K) (FCone F N)
+      (P _ _ _ _ _ _ (parallel_limit_equalizer K N HN)).
+
+Definition PreservesLimitCones_PreservesEqualizers_of_pairs {C D : Category}
+  {F : C ⟶ D}
+  (P : ∀ (x y : C) (f g : x ~> y), PreservesLimitCone (APair f g) F) :
+  PreservesEqualizers F :=
+  fun x y f g q e E =>
+    parallel_limit_equalizer (F ◯ APair f g)
+      (FCone F (parallel_fork_cone (APair f g) e (fork_eq E)))
+      (P x y f g (parallel_fork_cone (APair f g) e (fork_eq E))
+         (parallel_equalizer_limit (APair f g) E)).
+
+Definition PreservesLimitCones_PreservesEqualizers {C D : Category}
+  {F : C ⟶ D} (P : PreservesLimitConesOfShape Parallel F) :
+  PreservesEqualizers F :=
+  PreservesLimitCones_PreservesEqualizers_of_pairs (fun x y f g => P (APair f g)).
 
 Section Continuity.
 

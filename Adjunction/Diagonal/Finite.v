@@ -403,8 +403,8 @@
        by δ (Test/ProbeAbsolute477.v, C31), and it identifies F with no
        [APair] record: it takes the elementary coequalizer of the pair F
        names, the images of the two arrows, and reads the colimiting
-       cocone off it.  The equalizer, pullback and pushout rows still
-       have no converse.
+       cocone off it. CORRECTION (#1364): Fork.v closes the equalizer
+       row; [roof_pullback_limit] closes the pullback row and its dual.
      - No uniqueness for any of the four functors.  [left_adjoint_iso] and
        [right_adjoint_iso] are not instantiated, so nothing says
        [EqualizerFunctor] is THE right adjoint of [Δ[Parallel]] up to
@@ -416,12 +416,12 @@
        there is no comparison of the four elementary APIs as functors.
      - Nothing about preservation, reflection or creation of these four
        shapes, and no instantiation of RAPL or LAPC at these rows.
-     - The pushout row is NOT derived from the pullback row.  It could
-       have been: [fun H F => H (Opposite_Functor F)] inhabits
-       [HasLimitsOfShape (Opposite Roof) (Opposite C) →
-       HasColimitsOfShape Roof C], and that was compiled to check.  It is
-       not used, because every statement downstream would then be about
-       [C^op] and the covariance the issue asks for would be lost.
+     - The original shape-to-pushout direction is NOT derived from
+       the pullback row. Its statements stay covariant in C. By contrast,
+       the converse added in #1364 uses [fun H F => H (Opposite_Functor F)]
+       of type [HasLimitsOfShape (Opposite Roof) (Opposite C) →
+       HasColimitsOfShape Roof C] internally, with [HasPushouts C] as
+       input and no opposite category in the resulting statement.
      - [ShapeLinked] is a SUFFICIENT condition and is not claimed to be
        connectedness.  No general theory of connected shapes is developed,
        nothing relates it to Structure/Groupoid/Connected.v's [Connected],
@@ -1016,6 +1016,64 @@ Definition po_counit_iso (x : C) : colim_obj M (Δ[Roof](x)) ≅ x :=
 
 End PushoutRow.
 
+(** A cospan need not be convertible to one constructed with [ASpan].
+    Use its two arrows and verify coherence also at its three identities. *)
+Section RoofLimit.
+Context {C : Category} (K : Roof^op ⟶ C).
+Local Abbreviation left_leg := (unop (fmap[K] ZeroNeg)).
+Local Abbreviation right_leg := (unop (fmap[K] ZeroPos)).
+Context (P : Pullback left_leg right_leg).
+
+Definition roof_pullback_legs (p : RoofObj) : P ~> K p :=
+  match p return (P ~> K p) with
+  | RNeg => pullback_fst _ _ P
+  | RZero => left_leg ∘ pullback_fst _ _ P
+  | RPos => pullback_snd _ _ P
+  end.
+
+Lemma roof_pullback_coherence : ∀ (a b : RoofObj) (k : RoofHom b a),
+  fmap[K] k ∘ roof_pullback_legs a ≈ roof_pullback_legs b.
+Proof.
+  intros a b k. destruct k.
+  - rewrite (@fmap_id _ _ K RNeg). apply id_left.
+  - reflexivity.
+  - rewrite (@fmap_id _ _ K RZero). apply id_left.
+  - symmetry. exact (pullback_commutes _ _ P).
+  - rewrite (@fmap_id _ _ K RPos). apply id_left.
+Qed.
+
+Definition roof_pullback_cone : Cone K :=
+  @Build_Cone (Roof^op) C K P
+    (@Build_ACone (Roof^op) C P K roof_pullback_legs roof_pullback_coherence).
+
+Definition roof_pullback_limit : Limit K.
+Proof using C K P.
+  refine {| limit_cone := roof_pullback_cone |}.
+  intro N.
+  assert (H : left_leg ∘ cone_leg N RNeg ≈ right_leg ∘ cone_leg N RPos).
+  { unfold unop. rewrite !cone_leg_coh. reflexivity. }
+  pose (U := ump_pullbacks _ _ P _ _ _ H).
+  unshelve eapply Build_Unique.
+  - exact (unique_obj U).
+  - intros [| |].
+    + exact (fst (unique_property U)).
+    + change ((left_leg ∘ pullback_fst _ _ P) ∘ unique_obj U ≈ cone_leg N RZero).
+      rewrite <- comp_assoc, (fst (unique_property U)). exact (cone_leg_coh N ZeroNeg).
+    + exact (snd (unique_property U)).
+  - intros v Hv. apply (uniqueness U). split; [exact (Hv RNeg)|exact (Hv RPos)].
+Defined.
+End RoofLimit.
+
+Definition HasPullbacks_HasLimitsOfShape {C : Category} (H : HasPullbacks C) :
+  HasLimitsOfShape (Roof^op) C :=
+  fun K => roof_pullback_limit K (@pullback C H _ _ _
+    (unop (fmap[K] ZeroNeg)) (unop (fmap[K] ZeroPos))).
+
+Definition HasPushouts_HasColimitsOfShape {C : Category} (H : HasPushouts C) :
+  HasColimitsOfShape Roof C :=
+  fun K => HasPullbacks_HasLimitsOfShape (HasPullbacks_op_of_HasPushouts H) (K^op).
+
+
 (** * Degenerate rows of the elementary data *)
 
 (* Four small readings of the elementary predicates, used below to compute
@@ -1331,6 +1389,23 @@ End Readbacks.
 Section Biconditionals.
 
 Context (C : Category).
+
+(** Both directions for chosen data, not equations of choices. *)
+Definition equalizers_iff_parallel_limits :
+  HasEqualizers C ↔ HasLimitsOfShape Parallel C :=
+  (HasEqualizers_HasLimitsOfShape, HasLimitsOfShape_HasEqualizers).
+
+Definition coequalizers_iff_parallel_colimits :
+  HasCoequalizers C ↔ HasColimitsOfShape Parallel C :=
+  (HasCoequalizers_HasColimitsOfShape, HasColimitsOfShape_HasCoequalizers).
+
+Definition pullbacks_iff_roof_limits :
+  HasPullbacks C ↔ HasLimitsOfShape (Roof^op) C :=
+  (HasPullbacks_HasLimitsOfShape, HasLimitsOfShape_HasPullbacks).
+
+Definition pushouts_iff_roof_colimits :
+  HasPushouts C ↔ HasColimitsOfShape Roof C :=
+  (HasPushouts_HasColimitsOfShape, HasColimitsOfShape_HasPushouts).
 
 (* Riehl's Proposition 4.6.1 at the three finite shapes, by instantiation.
    Read the right-hand sides exactly: they assert the EXISTENCE of an

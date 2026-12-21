@@ -18,6 +18,7 @@ Require Import Category.Structure.Coequalizer.
 Require Import Category.Structure.Coequalizer.Split.
 Require Import Category.Structure.Coequalizer.Reflexive.
 Require Import Category.Structure.Limit.Preservation.
+Require Import Category.Instance.Parallel.
 
 Generalizable All Variables.
 
@@ -54,10 +55,10 @@ Generalizable All Variables.
     colimiting cocone over the composed diagram as an elementary
     coequalizer of [fmap[U] f] and [fmap[U] g] by conversion, and
     [parallel_coequalizer_colimit] goes back (Test/ProbeAbsolute477.v,
-    C30).  They are what such a relation would now use, against the
-    cone-level [PreservesColimitCocone] at each reflexive pair rather
-    than the apex-only [PreservesColimit]; the relation itself is not
-    stated anywhere, and the identification is still not carried.
+    C30). CORRECTION (#1364): [PreservesReflexiveColimitCocones] below
+    now gives the cone-level reading for every parallel diagram naming
+    a reflexive pair, with conversions both ways. This concerns the
+    actual image cocone, not the apex-only [PreservesColimit].
 
     The construction of the quasi-inverse G = [Crude_Inverse] : D^T ⟶ C
     is the classical Beck argument:
@@ -112,6 +113,30 @@ Definition PreservesReflexiveCoequalizers {C D : Category} (U : C ⟶ D) :
   ∀ (x y : C) (f g : x ~{C}~> y), ReflexivePair f g →
     ∀ (q : C) (e : y ~{C}~> q), IsCoequalizer f g q e →
       IsCoequalizer (fmap[U] f) (fmap[U] g) (U q) (fmap[U] e).
+
+(** Restrict cone-level preservation to the diagrams whose two arrows
+    share a common section. This says nothing about nonreflexive pairs. *)
+Definition PreservesReflexiveColimitCocones {C D : Category} (U : C ⟶ D) : Type :=
+  ∀ K : Parallel ⟶ C,
+    ReflexivePair (fmap[K] ((true; ParOne) : ParX ~{Parallel}~> ParY))
+                  (fmap[K] ((false; ParTwo) : ParX ~{Parallel}~> ParY)) →
+    PreservesColimitCocone K U.
+
+Definition PreservesReflexiveCoequalizers_PreservesColimitCocones
+  {C D : Category} {U : C ⟶ D} (P : PreservesReflexiveCoequalizers U) :
+  PreservesReflexiveColimitCocones U :=
+  fun K R N HN =>
+    parallel_cocone_coequalizer_colimit (U ◯ K) (FCocone U N)
+      (P _ _ _ _ R _ _ (parallel_colimit_coequalizer K N HN)).
+
+Definition PreservesColimitCocones_PreservesReflexiveCoequalizers
+  {C D : Category} {U : C ⟶ D} (P : PreservesReflexiveColimitCocones U) :
+  PreservesReflexiveCoequalizers U :=
+  fun x y f g R q e E =>
+    parallel_colimit_coequalizer (U ◯ APair f g)
+      (FCocone U (parallel_cofork_cocone (APair f g) e (cofork E)))
+      (P (APair f g) R (parallel_cofork_cocone (APair f g) e (cofork E))
+         (parallel_coequalizer_colimit (APair f g) E)).
 
 Section CrudeMonadicity.
 

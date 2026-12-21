@@ -8676,6 +8676,44 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Arrow.Limit.tcod_limiting.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Structure.Equalizer.Fork.'; \
+	  echo 'Require Category.Structure.Limit.FromProducts.'; \
+	  echo 'Require Category.Monad.Monadicity.Crude.'; \
+	  echo 'Require Category.Adjunction.Diagonal.Finite.'; \
+	  echo 'Require Category.Test.ProbeParallel1364.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_fork_legs.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_fork_legs_coherence.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_fork_cone.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_cone_equalizes.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_limit_equalizer.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_cone_equalizer_limit.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.parallel_equalizer_limit.'; \
+	  echo 'Print Assumptions Category.Structure.Equalizer.Fork.HasEqualizers_HasLimitsOfShape.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.PreservesEqualizers_PreservesLimitCones.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.PreservesLimitCones_PreservesEqualizers_of_pairs.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.PreservesLimitCones_PreservesEqualizers.'; \
+	  echo 'Print Assumptions Category.Monad.Monadicity.Crude.PreservesReflexiveColimitCocones.'; \
+	  echo 'Print Assumptions Category.Monad.Monadicity.Crude.PreservesReflexiveCoequalizers_PreservesColimitCocones.'; \
+	  echo 'Print Assumptions Category.Monad.Monadicity.Crude.PreservesColimitCocones_PreservesReflexiveCoequalizers.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.roof_pullback_legs.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.roof_pullback_coherence.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.roof_pullback_cone.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.roof_pullback_limit.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.HasPullbacks_HasLimitsOfShape.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.HasPushouts_HasColimitsOfShape.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.equalizers_iff_parallel_limits.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.coequalizers_iff_parallel_colimits.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.pullbacks_iff_roof_limits.'; \
+	  echo 'Print Assumptions Category.Adjunction.Diagonal.Finite.pushouts_iff_roof_colimits.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.fork_leg_readback.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.pullback_leg_readback.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.pushout_leg_readback.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.right_preserves_forks.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.right_preserves_parallel.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.left_preserves_reflexive.'; \
+	  echo 'Print Assumptions Category.Test.ProbeParallel1364.left_preserves_reflexive_diagrams.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \

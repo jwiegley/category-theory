@@ -45,8 +45,10 @@ Generalizable All Variables.
    #477 the coequalizer side needs no such reading: Structure/
    Coequalizer.v's [parallel_colimit_coequalizer] and
    [parallel_coequalizer_colimit] convert at any diagram of
-   parallel-pair shape.  Their equalizer twin, which the route above
-   would need, is not built, so for equalizers this paragraph stands.
+   parallel-pair shape. CORRECTION (#1364): Fork.v now supplies the
+   equalizer twins [parallel_limit_equalizer] and [parallel_equalizer_limit].
+   The functors remain nonconvertible, but the direct proof below is
+   no longer the only route.
 
    WHAT IS HERE.
      - [right_adjoint_PreservesEqualizers A]: for [A : F ⊣ U], [U] sends
@@ -121,7 +123,9 @@ Generalizable All Variables.
    cone-level theorem read through the bridge.  It is compiled as the
    control C21 of Test/ProbeReflection481.v and is not stated here,
    since this file requires neither of those two modules (PLACEMENT
-   above).  The equalizer side has no bridge. *)
+   above). CORRECTION (#1364): Structure/Limit/FromProducts.v now gives
+   both [PreservesEqualizers_PreservesLimitCones] and its converse
+   [PreservesLimitCones_PreservesEqualizers]. *)
 
 Definition right_adjoint_PreservesEqualizers@{co do h +}
   {C : Category@{co h h}} {D : Category@{do h h}}
