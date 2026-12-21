@@ -285,6 +285,10 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Test.ProbeMonoidalPreorder771.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.'; \
 	  echo 'Require Import Category.Test.ProbeClosedPreorder797.'; \
+	  echo 'Require Import Category.Structure.Monoidal.Closed.Composition.'; \
+	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.Calculus.'; \
+	  echo 'Require Import Category.Construction.Enriched.Self.'; \
+	  echo 'Require Import Category.Test.ProbeClosedCalculus798.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2335,6 +2339,42 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.hom_round_trip.'; \
 	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.chosen_right_object.'; \
 	  echo 'Print Assumptions Category.Test.ProbeClosedPreorder797.forward.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Closed.Composition.monoidal_internal_compose.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Closed.Composition.monoidal_internal_compose_book.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Closed.Composition.monoidal_internal_compose_beta.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.tensor_left_adjoint.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.tensor_preserves_join.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.tensor_left_preserves_join.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.tensor_join_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.residual_eval.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.unit_residual_to.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.unit_residual_from.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.unit_residual_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.Calculus.residual_compose.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.closed_preorder_self_enriched.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.preorder_monoidal_compose_agrees.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.preorder_book_compose_agrees.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.cartesian_compare_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.cartesian_compare_source.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.transport_proset_arrow.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.cartesian_compare_id.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.cartesian_compare_compose.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.sets_hom_enriched.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.sets_compare_objects.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.sets_compare_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.sets_compare_ecompose.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Self.sets_compare_id.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_pair.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_pair_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_join_transport.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_infinite_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_infinite_join_transport.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_self_comp.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_eval_3_8.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_comp_3_8_10.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_book_monoidal_comp.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_self_hom.'; \
+	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_unit_iso.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \

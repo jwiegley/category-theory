@@ -91,6 +91,7 @@ Construction/Additive/Completion.v
 Construction/Enriched/Fun.v
 Construction/Enriched/Sets.v
 Construction/Enriched/Two.v
+Construction/Enriched/Self.v
 Construction/FAlg.v
 Construction/FCoalg.v
 Construction/Free.v
@@ -954,6 +955,7 @@ Structure/Monoidal/Heunen_Vicary.v
 Structure/Monoidal/Heunen_Vicary/Cartesian.v
 Structure/Monoidal/Heunen_Vicary/Proofs.v
 Structure/Monoidal/Closed.v
+Structure/Monoidal/Closed/Composition.v
 Structure/Monoidal/Collapse.v
 Structure/Monoidal/Commutative.v
 Structure/Monoidal/Compose.v
@@ -985,6 +987,7 @@ Structure/Monoidal/Preorder.v
 Structure/Monoidal/Preorder/Weak.v
 Structure/Monoidal/Preorder/Thin.v
 Structure/Monoidal/Preorder/Closed.v
+Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Pullback.v
 Structure/SubobjectClassifier.v
 Structure/SubobjectClassifier/Natural.v
@@ -1439,6 +1442,7 @@ Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeMonoidalPreorder771.v
 Test/ProbeClosedPreorder797.v
+Test/ProbeClosedCalculus798.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
