@@ -2269,6 +2269,15 @@ the stdlib-axioms section below is unchanged.  Among the 296:
   instrument — are pinned in `Test/ProbeFreeRing474.v`,
   not constants, and so are not in the gate
 
+The image generalization (#1361) adds `FFImageFrom`, `FFImageIso` and
+both object and strict round trips in `Adjunction/LeftInverse.v`, plus
+`Kleisli_EM_Image_StrictIso` in `Monad/Kleisli/Comparison.v`. All are
+closed and gated. The original #475 census below is historical: counting
+fully qualified `Print Assumptions Category.Monad.Kleisli.Comparison.`
+entries in `Makefile` now gives 130 including the examples, up from 129.
+The two inverse laws for the comparison now use the inverse of `FFImageIso`
+rather than `ff_surjective_left`; no `About` gate was edited.
+
 The Kleisli comparison development (Mac Lane §VI.5, book pp. 147–148:
 the construction opening the section, Theorem 2 and Exercises 1 to 3;
 with Riehl's Lemma 5.2.14 and the biconditional after it; #475) adds ONE

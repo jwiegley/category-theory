@@ -1006,6 +1006,12 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Adjunction.LeftInverse.'; \
 	  echo 'Print Assumptions Category.Adjunction.LeftInverse.Id_LALI.'; \
 	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ImageFrom.'; \
+	  echo 'Print Assumptions Category.Adjunction.LeftInverse.FFImageFrom.'; \
+	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ff_image_from_to_obj.'; \
+	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ff_image_to_from_obj.'; \
+	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ff_image_from_to_strict.'; \
+	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ff_image_to_from_strict.'; \
+	  echo 'Print Assumptions Category.Adjunction.LeftInverse.FFImageIso.'; \
 	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ImageIso.'; \
 	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ImageReflective.'; \
 	  echo 'Print Assumptions Category.Adjunction.LeftInverse.ImageTo.'; \
@@ -16661,6 +16667,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Faithful_obligation_1.'; \
 	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Faithful.'; \
 	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Image.'; \
+	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_StrictIso.'; \
 	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_Full_obligation_1.'; \
 	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_Full.'; \
 	  echo 'Print Assumptions Category.Monad.Kleisli.Comparison.Kleisli_EM_Image_Faithful_obligation_1.'; \

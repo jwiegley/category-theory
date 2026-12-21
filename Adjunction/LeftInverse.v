@@ -322,10 +322,13 @@ Require Import Category.Instance.Two.
     they only PROJECT the object families out of strict equalities
     instead of building one between [A] and [X].
 
-    Exactly five of the 118 constants carry [Set] -- [TwoY_Terminal],
+    In the original #376 census, exactly five of the 118 constants carry [Set] -- [TwoY_Terminal],
     [two_LALI] and the three [two_lali_*] readbacks -- inherited from
     Instance/Two.v's [TwoHom : TwoObj -> TwoObj -> Set].  The general
-    theory, all 113 others, is [Set]-free.
+    theory, all 113 others, is [Set]-free. CORRECTION (#1361): that
+    census predates [FFImageFrom], [FFImageIso] and their round trips.
+    [ImageFrom] and [ImageIso] now specialize these constructions to
+    [ffi_full] and [ffi_faithful]; [ffi_injective] is not needed here.
 
     ** Registration
 
@@ -336,7 +339,8 @@ Require Import Category.Instance.Two.
 
     ** Engineering notes
 
-    [image_to_from_strict] and [image_incl_strict] MUST be [Defined], not
+    [image_to_from_strict] (now via [ff_image_to_from_strict]) and
+    [image_incl_strict] MUST be transparent, not
     [Qed]: [ii_counit] reads their object families back through [`1], and
     with [Qed] the projection is stuck and the transitivity step does not
     close -- which is how the need was found, and which an audit
@@ -618,7 +622,6 @@ Section Image.
 
 Context {A X : Category}.
 Context {G : A ⟶ X}.
-Context (B : LeftAdjointFFInjective G).
 
 Program Definition LaliImageSub : Subcategory X := {|
   sobj := fun x => { a : A & G a = x };
@@ -635,68 +638,86 @@ Next Obligation. intros a a' f g Hfg; simpl; now rewrite Hfg. Qed.
 Next Obligation. intros a; simpl; apply fmap_id. Qed.
 Next Obligation. intros a a' a'' f g; simpl; apply fmap_comp. Qed.
 
-Program Definition ImageFrom : Sub X LaliImageSub ⟶ A := {|
+(** The chosen preimage in each object supplies the object map of the
+    inverse. Fullness lifts arrows and faithfulness reflects their laws;
+    neither an adjunction nor injectivity on objects is needed. *)
+Section FullFaithfulImage.
+
+Context (FG : Category.Theory.Functor.Full G) (HG : Faithful G).
+
+Program Definition FFImageFrom : Sub X LaliImageSub ⟶ A := {|
   fobj := fun y => `1 (`2 y);
   fmap := fun y y' f =>
-    prefmap (Full := ffi_full B)
+    prefmap (Full := FG)
       (hom_cast (eq_sym (`2 (`2 y))) (eq_sym (`2 (`2 y'))) (`1 f))
 |}.
 Next Obligation.
   intros y y' f g Hfg.
-  apply (fmap_inj (Faithful := ffi_faithful B)).
-  rewrite !(fmap_sur (Full := ffi_full B)).
+  apply (fmap_inj (Faithful := HG)).
+  rewrite !(fmap_sur (Full := FG)).
   now apply hom_cast_respects.
 Qed.
 Next Obligation.
   intros y.
-  apply (fmap_inj (Faithful := ffi_faithful B)).
-  rewrite (fmap_sur (Full := ffi_full B)), fmap_id.
+  apply (fmap_inj (Faithful := HG)).
+  rewrite (fmap_sur (Full := FG)), fmap_id.
   now rewrite hom_cast_id.
 Qed.
 Next Obligation.
   intros y y' y'' f g.
-  apply (fmap_inj (Faithful := ffi_faithful B)).
-  rewrite fmap_comp, !(fmap_sur (Full := ffi_full B)).
+  apply (fmap_inj (Faithful := HG)).
+  rewrite fmap_comp, !(fmap_sur (Full := FG)).
   now rewrite hom_cast_comp.
 Qed.
 
 
 (** The two round trips, at strict functor equality. *)
 
-Definition image_from_to_obj (a : A) : ImageFrom (ImageTo a) = a := eq_refl.
+Definition ff_image_from_to_obj (a : A) : FFImageFrom (ImageTo a) = a := eq_refl.
 
-Definition image_to_from_obj (y : Sub X LaliImageSub) :
-  ImageTo (ImageFrom y) = y.
+Definition ff_image_to_from_obj (y : Sub X LaliImageSub) :
+  ImageTo (FFImageFrom y) = y.
 Proof. destruct y as [u [b e]]; destruct e; reflexivity. Defined.
 
-Lemma image_from_to_strict :
-  @equiv _ (@Functor_StrictEq_Setoid A A) (ImageFrom ◯ ImageTo) Id[A].
+Lemma ff_image_from_to_strict :
+  @equiv _ (@Functor_StrictEq_Setoid A A) (FFImageFrom ◯ ImageTo) Id[A].
 Proof.
-  apply (strict_equiv_of_id_cast_nat (ImageFrom ◯ ImageTo) Id[A]
-           image_from_to_obj).
-  intros a a' f; unfold image_from_to_obj; simpl.
+  apply (strict_equiv_of_id_cast_nat (FFImageFrom ◯ ImageTo) Id[A]
+           ff_image_from_to_obj).
+  intros a a' f; unfold ff_image_from_to_obj; simpl.
   rewrite id_left, id_right.
-  apply (fmap_inj (Faithful := ffi_faithful B)).
-  now rewrite (fmap_sur (Full := ffi_full B)).
+  apply (fmap_inj (Faithful := HG)).
+  now rewrite (fmap_sur (Full := FG)).
 Defined.
 
-Lemma image_to_from_strict :
+Lemma ff_image_to_from_strict :
   @equiv _ (@Functor_StrictEq_Setoid (Sub X LaliImageSub) (Sub X LaliImageSub))
-    (ImageTo ◯ ImageFrom) Id[Sub X LaliImageSub].
+    (ImageTo ◯ FFImageFrom) Id[Sub X LaliImageSub].
 Proof.
-  apply (strict_equiv_of_id_cast_nat (ImageTo ◯ ImageFrom)
-           Id[Sub X LaliImageSub] image_to_from_obj).
+  apply (strict_equiv_of_id_cast_nat (ImageTo ◯ FFImageFrom)
+           Id[Sub X LaliImageSub] ff_image_to_from_obj).
   intros y y' f.
   destruct y as [u [b e]], y' as [u' [b' e']].
   destruct e, e'; simpl.
   rewrite id_left, id_right.
-  now rewrite (fmap_sur (Full := ffi_full B)).
+  now rewrite (fmap_sur (Full := FG)).
 Defined.
 
-Definition ImageIso : @Isomorphism StrictCat A (Sub X LaliImageSub) :=
-  @Build_Isomorphism StrictCat A (Sub X LaliImageSub) ImageTo ImageFrom
-    image_to_from_strict image_from_to_strict.
+Definition FFImageIso : @Isomorphism StrictCat A (Sub X LaliImageSub) :=
+  @Build_Isomorphism StrictCat A (Sub X LaliImageSub) ImageTo FFImageFrom
+    ff_image_to_from_strict ff_image_from_to_strict.
 
+End FullFaithfulImage.
+
+(** Specialize the same inverse and strict round trips to the LALI data. *)
+Context (B : LeftAdjointFFInjective G).
+
+Definition ImageFrom := FFImageFrom (ffi_full B) (ffi_faithful B).
+Definition image_from_to_obj := ff_image_from_to_obj (ffi_full B) (ffi_faithful B).
+Definition image_to_from_obj := ff_image_to_from_obj (ffi_full B) (ffi_faithful B).
+Definition image_from_to_strict := ff_image_from_to_strict (ffi_full B) (ffi_faithful B).
+Definition image_to_from_strict := ff_image_to_from_strict (ffi_full B) (ffi_faithful B).
+Definition ImageIso := FFImageIso (ffi_full B) (ffi_faithful B).
 
 (** The image subcategory is full and reflective, and [G] factors through
     its insertion. *)
