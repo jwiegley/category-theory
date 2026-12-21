@@ -289,6 +289,11 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.Calculus.'; \
 	  echo 'Require Import Category.Construction.Enriched.Self.'; \
 	  echo 'Require Import Category.Test.ProbeClosedCalculus798.'; \
+	  echo 'Require Import Category.Structure.Quantale.'; \
+	  echo 'Require Import Category.Structure.Quantale.Product.'; \
+	  echo 'Require Import Category.Structure.Quantale.Thin.'; \
+	  echo 'Require Import Category.Instance.Quantale.Bool.'; \
+	  echo 'Require Import Category.Test.ProbeQuantale799.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
 	  echo 'Require Import Category.Instance.FinSet.Monoidal.'; \
@@ -2375,6 +2380,55 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_book_monoidal_comp.'; \
 	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_self_hom.'; \
 	  echo 'Print Assumptions Category.Test.ProbeClosedCalculus798.cost_unit_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Quantale.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.q_monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.q_closed.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.q_joins.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_join.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_join_lub.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_bottom.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_bottom_lub.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_bottom_least.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_cocomplete.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_initial.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_tensor_monotone.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_tensor_bottom.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.quantale_tensor_bottom_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.QuantaleSkeletal.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.skeletal_mutual_equal.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Product.quantale_product_monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Product.quantale_product_closed.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Product.quantale_product_joins.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Product.quantale_product.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Product.product_join_first.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Product.product_join_second.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Thin.thin_cocone.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Thin.thin_colimit_is_join.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Thin.thin_join_is_colimit.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Thin.initial_is_empty_join.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Thin.thin_empty_join_initial.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_closed.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_joins.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_quantale.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_quantale_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_joins_wlem.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_quantale_wlem.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Bool.bool_quantale_iff_wlem.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_rel.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_preorder.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_monoidal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_closed.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_quantale.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.finite_cost_no_quantale.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.finite_cost_order_skeletal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.product_of_trivial_quantales.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.product_bottom_first.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.product_join_pointwise.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.bool_quantale_example.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.bool_quantale_skeletal_example.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_cocomplete.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale799.trivial_initial_empty.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.loop_not_id.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.original_triangle_not_valid.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFrob869.AdditiveInverseProbe.inverse_pure_minus_one.'; \

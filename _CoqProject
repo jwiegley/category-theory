@@ -932,6 +932,8 @@ Instance/Variety/Limit.v
 Instance/Variety/Colimit.v
 Instance/Variety/Spanning.v
 Instance/Variety/GroupComparison.v
+Instance/Quantale/Bool.v
+Instance/Quantale/Cost.v
 Structure/Monoid.v
 Structure/Ring.v
 Structure/Lattice.v
@@ -988,6 +990,9 @@ Structure/Monoidal/Preorder/Weak.v
 Structure/Monoidal/Preorder/Thin.v
 Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
+Structure/Quantale.v
+Structure/Quantale/Product.v
+Structure/Quantale/Thin.v
 Structure/Pullback.v
 Structure/SubobjectClassifier.v
 Structure/SubobjectClassifier/Natural.v
@@ -1443,6 +1448,8 @@ Test/ProbeSignalFlow842.v
 Test/ProbeMonoidalPreorder771.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
+Test/ProbeQuantale799.v
+Test/ProbeQuantaleCost799.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
