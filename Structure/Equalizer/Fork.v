@@ -276,3 +276,98 @@ Definition is_equalizer_limit {q : C} {e : q ~> x}
    ; ump_limits := fun N => is_equalizer_cone_ump E N |}.
 
 End EqualizerLimit.
+
+(** ** Arbitrary parallel diagrams
+
+    Read the pair off K, without identifying K with an [APair] record.
+    In particular, the criterion for a given cone applies directly to
+    an image cone over a composite functor. *)
+Section ParallelFork.
+
+Universes co ch po.
+Context {C : Category@{co ch ch}} (K : Parallel@{po ch} ⟶ C).
+Local Abbreviation par1 := (fmap[K] ((true; ParOne) : ParX ~{Parallel}~> ParY)).
+Local Abbreviation par2 := (fmap[K] ((false; ParTwo) : ParX ~{Parallel}~> ParY)).
+
+Definition parallel_fork_legs {z : C} (h : z ~> K ParX) (p : ParObj) : z ~> K p :=
+  match p return (z ~> K p) with
+  | ParX => h
+  | ParY => par1 ∘ h
+  end.
+
+Lemma parallel_fork_legs_coherence {z : C} (h : z ~> K ParX)
+  (Hh : par1 ∘ h ≈ par2 ∘ h) :
+  ∀ (a b : ParObj) (k : a ~{Parallel}~> b),
+    fmap[K] k ∘ parallel_fork_legs h a ≈ parallel_fork_legs h b.
+Proof.
+  intros a b [c Hc]; destruct a, b.
+  - destruct c; [|destruct (ParHom_Id_false_absurd _ Hc)].
+    transitivity (id ∘ parallel_fork_legs h ParX); [|apply id_left].
+    apply compose_respects; [|reflexivity].
+    rewrite <- fmap_id. apply fmap_respects. reflexivity.
+  - destruct c; simpl.
+    + apply compose_respects; [|reflexivity]. apply fmap_respects. reflexivity.
+    + rewrite Hh. apply compose_respects; [|reflexivity].
+      apply fmap_respects. reflexivity.
+  - destruct (ParHom_Y_X_absurd _ Hc).
+  - destruct c; [|destruct (ParHom_Id_false_absurd _ Hc)].
+    transitivity (id ∘ parallel_fork_legs h ParY); [|apply id_left].
+    apply compose_respects; [|reflexivity].
+    rewrite <- fmap_id. apply fmap_respects. reflexivity.
+Qed.
+
+Definition parallel_fork_cone {z : C} (h : z ~> K ParX)
+  (Hh : par1 ∘ h ≈ par2 ∘ h) : Cone K :=
+  @Build_Cone Parallel C K z
+    (@Build_ACone Parallel C z K (parallel_fork_legs h)
+       (parallel_fork_legs_coherence h Hh)).
+
+Lemma parallel_cone_equalizes (N : Cone K) :
+  par1 ∘ cone_leg N ParX ≈ par2 ∘ cone_leg N ParX.
+Proof. rewrite !cone_leg_coh. reflexivity. Qed.
+
+Definition parallel_limit_equalizer (N : Cone K) (HN : IsLimitCone N) :
+  IsEqualizer par1 par2 vertex_obj[N] (cone_leg N ParX).
+Proof.
+  refine {| fork_eq := parallel_cone_equalizes N |}.
+  intros z h Hh.
+  pose (U := HN (parallel_fork_cone h Hh)).
+  unshelve eapply Build_Unique.
+  - exact (unique_obj U).
+  - exact (unique_property U ParX).
+  - intros v Hv. apply (uniqueness U). intros [|].
+    + exact Hv.
+    + change (cone_leg N ParY ∘ v ≈ par1 ∘ h).
+      rewrite <- (cone_leg_coh N ((true; ParOne) : ParX ~{Parallel}~> ParY)).
+      now rewrite <- comp_assoc, Hv.
+Defined.
+
+Definition parallel_cone_equalizer_limit (N : Cone K)
+  (E : IsEqualizer par1 par2 vertex_obj[N] (cone_leg N ParX)) : IsLimitCone N.
+Proof.
+  intro M.
+  pose (U := eq_desc E (cone_leg M ParX) (parallel_cone_equalizes M)).
+  unshelve eapply Build_Unique.
+  - exact (unique_obj U).
+  - intros [|].
+    + exact (unique_property U).
+    + rewrite <- (cone_leg_coh N ((true; ParOne) : ParX ~{Parallel}~> ParY)).
+      rewrite <- comp_assoc, (unique_property U). apply cone_leg_coh.
+  - intros v Hv. apply (uniqueness U). exact (Hv ParX).
+Defined.
+
+Definition parallel_equalizer_limit {q : C} {e : q ~> K ParX}
+  (E : IsEqualizer par1 par2 q e) :
+  IsLimitCone (parallel_fork_cone e (fork_eq E)) :=
+  parallel_cone_equalizer_limit (parallel_fork_cone e (fork_eq E)) E.
+
+End ParallelFork.
+
+Definition HasEqualizers_HasLimitsOfShape {C : Category} (H : HasEqualizers C) :
+  ∀ K : Parallel ⟶ C, Limit K :=
+  fun K =>
+    let P := @equalizer C H _ _
+      (fmap[K] ((true; ParOne) : ParX ~{Parallel}~> ParY))
+      (fmap[K] ((false; ParTwo) : ParX ~{Parallel}~> ParY)) in
+    {| limit_cone := parallel_fork_cone K (`1 (`2 P)) (fork_eq (`2 (`2 P)));
+       ump_limits := parallel_equalizer_limit K (`2 (`2 P)) |}.

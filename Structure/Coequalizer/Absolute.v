@@ -74,8 +74,8 @@ Generalizable All Variables.
        identified with [APair (fmap[T] f) (fmap[T] g)]; the general
        conversions make that identification unnecessary on the
        coequalizer side, by case analysis on the two objects of
-       [Parallel], and Continuity/Equalizer.v's equalizer side is not
-       met.
+       [Parallel]. CORRECTION (#1364): the equalizer side now uses the
+       same idea in Structure/Equalizer/Fork.v.
      - The agreement: for a cofork [H : e ∘ f ≈ e ∘ g],
        [AbsoluteCoequalizer_AbsoluteColimitCocone] and
        [AbsoluteColimitCocone_AbsoluteCoequalizer] carry the predicate
@@ -168,8 +168,9 @@ Generalizable All Variables.
 
    NOT DELIVERED.  An elementary [AbsoluteEqualizer]: the limit side is
    [AbsoluteLimitCone] at the walking parallel pair, and Mac Lane names
-   only the coequalizer.  The equalizer twin of Structure/Coequalizer.v's
-   diagram-general conversions.  Paré's converse direction (an absolute
+   only the coequalizer. CORRECTION (#1364): the previously missing
+   diagram-general equalizer conversions are now in Fork.v; this does not
+   add an elementary absoluteness predicate. Paré's converse direction (an absolute
    coequalizer is split in his generalized sense).  A concrete absolute
    coequalizer that is not split, and a concrete coequalizer that is not
    absolute (the non-vacuity witnesses of Structure/Limit/Absolute.v are
