@@ -123,14 +123,14 @@
     refutations, and C40 to C42 the annotated definitions C44 and C45
     use; C6 and C7 show the predicates applying to a bundled [Limit] and
     [Colimit] through the coercion [limit_cone]; C8 and C9 type the apex
-    bridges by Structure/Limit/Constant.v's [AbsoluteLimit] and
-    [AbsoluteColimit]; C12 keeps the target level of preservation free;
+    bridges by Structure/Limit/Constant.v's [AbsoluteLimitApex] and
+    [AbsoluteColimitApex]; C12 keeps the target level of preservation free;
     C17 and C18 accept a split fork's absoluteness, and Split.v's
     preservation, at a target with strictly larger hom-sets, which the
     two Split.v theorems refused before #477 wrote their binders out
     ("Cannot enforce xh = ch because ch < xh", measured on the earlier
     signatures); C20 is Mac Lane's Lemma, Split.v's own; C21 carries a
-    split fork to Constant.v's [AbsoluteColimit] through the cone-level
+    split fork to Constant.v's [AbsoluteColimitApex] through the cone-level
     predicate, and C48 a split fork of C^op to an absolute limit cone in
     C; C28 to C31 read Structure/Coequalizer.v's conversions at
     [APair f g] with the types of [is_coequalizer_cocone_ump] (as an
@@ -301,13 +301,13 @@ Definition p477_c7_bundled_colimit (L : Colimit K)
   AbsoluteColimitCocone_IsColimitCocone A.
 
 (* C8: the apex reading lands in Structure/Limit/Constant.v's
-   [AbsoluteLimit] ... *)
+   [AbsoluteLimitApex] ... *)
 Definition p477_c8_apex (N : Cone K) (A : AbsoluteLimitCone N) :
-  AbsoluteLimit K vertex_obj[N] := AbsoluteLimitCone_apex A.
+  AbsoluteLimitApex K vertex_obj[N] := AbsoluteLimitCone_apex A.
 
-(* C9: ... and its colimit twin in [AbsoluteColimit]. *)
+(* C9: ... and its colimit twin in [AbsoluteColimitApex]. *)
 Definition p477_c9_coapex (N : Cocone K) (A : AbsoluteColimitCocone N) :
-  AbsoluteColimit K vertex_obj[N] := AbsoluteColimitCocone_apex A.
+  AbsoluteColimitApex K vertex_obj[N] := AbsoluteColimitCocone_apex A.
 
 End Cones.
 
@@ -475,9 +475,9 @@ Definition p477_c20_lemma : IsCoequalizer f g (scoeq_obj S) (scoeq_e S) :=
   split_coequalizer_is_coequalizer f g S.
 
 (* C21: a split fork reaches Structure/Limit/Constant.v's apex-only
-   [AbsoluteColimit] through the cone-level predicate. *)
+   [AbsoluteColimitApex] through the cone-level predicate. *)
 Definition p477_c21_split_apex :
-  AbsoluteColimit (APair f g) (scoeq_obj S) :=
+  AbsoluteColimitApex (APair f g) (scoeq_obj S) :=
   AbsoluteColimitCocone_apex (split_cofork_AbsoluteColimitCocone S).
 
 End CoforkUniverse.

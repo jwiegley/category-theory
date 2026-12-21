@@ -2376,6 +2376,11 @@ Among the 65:
   `split_coequalizer_absolute` — Mac Lane's predicate, "automatically a
   coequalizer", and every split fork absolute (what the issue asks
   `Print Assumptions` of)
+- Naming update (#1365): `AbsoluteLimit` and `AbsoluteColimit` now name
+  the cone-level predicates. The `Apex` suffix marks the previous reading.
+  The original #477 census predates this change. The gate checks both
+  readings, both constant witnesses in each reading, and the conversion
+  probes in `Test/ProbeConstant356.v`.
 - `AbsoluteLimitCone` and `AbsoluteColimitCocone` — the general
   predicates at cone level (the appended box), with
   `AbsoluteLimitCone_IsLimitCone`, `AbsoluteLimitCone_preserves`,

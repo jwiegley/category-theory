@@ -47,15 +47,14 @@ Generalizable All Variables.
    coercion [limit_cone], so absoluteness is predicated of a given
    (co)limit (controls in Test/ProbeAbsolute477.v).
 
-   THE APEX-ONLY PREDICATES THIS DOES NOT REPLACE.  Structure/Limit/
-   Constant.v (#356) already declares [AbsoluteLimit G c] and
-   [AbsoluteColimit G c]: for every F, the APEX F c carries SOME
-   (co)limit structure of F ◯ G.  Those names being taken, the cone-level
-   predicates are named like [IsLimitCone] and [PreservesLimitCone].
-   The map from the cone-level reading to the apex-only one,
-   [AbsoluteLimitCone_apex] and [AbsoluteColimitCocone_apex], lives in
-   Constant.v, typed there by [AbsoluteLimit] and [AbsoluteColimit] by
-   name; Constant.v requires this file for it, which adds six [Category]
+   NAMING CORRECTION (#1365, maintainer decision). [AbsoluteLimit] and
+   [AbsoluteColimit] now mean preservation of the given cone and cocone.
+   The explicit names [AbsoluteLimitCone] and [AbsoluteColimitCocone]
+   remain transparent synonyms. Constant.v's original predicates (#356)
+   are now [AbsoluteLimitApex G c] and [AbsoluteColimitApex G c]: for
+   every F, the apex F c carries SOME (co)limit structure of F ◯ G.
+   The maps [AbsoluteLimitCone_apex] and [AbsoluteColimitCocone_apex]
+   live in Constant.v, whose dependency on this file added six [Category]
    modules to what a [Require] of Constant.v loads (103 before, 109
    after, by [Print Libraries]).  No converse is proved and no
    separation is attempted, so the apex-only reading is not shown
@@ -197,15 +196,23 @@ Generalizable All Variables.
 
 (** ** The two predicates *)
 
-Definition AbsoluteLimitCone@{jo co ch do +}
+Definition AbsoluteLimit@{jo co ch do +}
   {J : Category@{jo ch ch}} {C : Category@{co ch ch}} {K : J ⟶ C}
   (N : Cone K) : Type :=
   ∀ (D : Category@{do ch ch}) (F : C ⟶ D), IsLimitCone (FCone F N).
 
-Definition AbsoluteColimitCocone@{jo co ch do +}
+Definition AbsoluteColimit@{jo co ch do +}
   {J : Category@{jo ch ch}} {C : Category@{co ch ch}} {K : J ⟶ C}
   (N : Cocone K) : Type :=
   ∀ (D : Category@{do ch ch}) (F : C ⟶ D), IsColimitCocone (FCocone F N).
+
+(* The explicit cone names of #477 remain transparent synonyms. *)
+Definition AbsoluteLimitCone@{jo co ch do +} :=
+  @AbsoluteLimit@{jo co ch do _ _ _ _}.
+Arguments AbsoluteLimitCone {J C K} N.
+Definition AbsoluteColimitCocone@{jo co ch do +} :=
+  @AbsoluteColimit@{jo co ch do _ _ _ _}.
+Arguments AbsoluteColimitCocone {J C K} N.
 
 (** ** An absolute limit is a limit *)
 

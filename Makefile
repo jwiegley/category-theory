@@ -5889,6 +5889,27 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Diagonal_Faithful.'; \
 	  echo 'Print Assumptions Diagonal_Full.'; \
 	  echo 'Print Assumptions Diagonal_Full_via_limit.'; \
+	  echo 'Require Category.Structure.Limit.Absolute.'; \
+	  echo 'Require Category.Structure.Limit.Constant.'; \
+	  echo 'Require Category.Test.ProbeConstant356.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Absolute.AbsoluteLimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Absolute.AbsoluteColimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.AbsoluteLimitApex.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.AbsoluteColimitApex.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.const_AbsoluteLimitApex.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.const_AbsoluteColimitApex.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.two_const_AbsoluteLimit.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.two_const_AbsoluteLimitApex.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.const_absolute_leg_strict.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.Constant.const_absolute_coinj_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_limit_image.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_colimit_image.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_limit_bundled.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_colimit_bundled.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_limit_forget.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_colimit_forget.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_apex_leg.'; \
+	  echo 'Print Assumptions Category.Test.ProbeConstant356.constant_apex_injection.'; \
 	  echo 'Print Assumptions const_AbsoluteLimit.'; \
 	  echo 'Print Assumptions const_AbsoluteColimit.'; \
 	  echo 'Print Assumptions TwoX_not_terminal.'; \

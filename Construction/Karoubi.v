@@ -75,7 +75,7 @@ Generalizable All Variables.
    the content of Morita equivalence.  The tree's cone-level predicate
    for an absolute colimit is Structure/Limit/Absolute.v's
    [AbsoluteColimitCocone] (#477), beside Structure/Limit/Constant.v's
-   apex-only [AbsoluteColimit]; exhibiting the splitting of an
+   apex-only [AbsoluteColimitApex]; exhibiting the splitting of an
    idempotent as one is issue #957, and is not done here.
 
    The two names trace a route through several subjects rather than one
