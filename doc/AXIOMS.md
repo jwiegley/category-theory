@@ -673,6 +673,36 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For unital commutative quantales (#799), `make print-assumptions` checks
+all named non-local declarations of `Structure/Quantale.v`, its product and
+thin-category dictionary, `Instance/Quantale/Bool.v`, and the non-real
+`Test/ProbeQuantale799.v` examples. They are closed under the global
+context. `bool_quantale` takes informative weak excluded middle as an
+explicit argument; `bool_quantale_iff_wlem` proves it necessary for that
+Boolean quantale's chosen arbitrary joins. The exact gate is in `Makefile`.
+
+The concrete extended-real `Instance/Quantale/Cost.v` is deliberately
+outside that closed gate. A per-declaration `Print Assumptions` sweep of
+its 17 named definitions and lemmas reports:
+
+- `Cost`, `cost_order`, `cost_zero`, and `cost_infinity`: `sig_forall_dec`.
+- `cost_preorder`, `cost_plus_nonnegative`, `cost_plus`, `cost_residual`,
+  and `cost_residuation`: `sig_forall_dec` and
+  `functional_extensionality_dep`.
+- `cost_ext` and `cost_antisymmetric`: `sig_forall_dec` and
+  `proof_irrelevance`.
+- `cost_monoidal` and `cost_closed`: `sig_forall_dec`,
+  `functional_extensionality_dep`, and `proof_irrelevance`.
+- `cost_bound_dec` and `cost_joins`: `sig_forall_dec`, `sig_not_dec`,
+  and `functional_extensionality_dep`.
+- `cost_quantale` and `cost_skeletal`: all four, `sig_forall_dec`, `sig_not_dec`,
+  `functional_extensionality_dep`, and `proof_irrelevance`.
+
+The two `sig_*` names are `ClassicalDedekindReals` assumptions of the
+standard real construction and completeness; `proof_irrelevance` is
+used by `cost_ext` to identify nonnegativity proofs. These are inherited
+only by the concrete real model and its probes, not by generic quantales.
+
 For the closed-preorder calculus and self-enrichment (#798),
 `make print-assumptions` checks all five clauses, the general
 symmetric-monoidal composition and beta equation, the preorder and
@@ -3137,6 +3167,10 @@ the global context".  Known live uses:
   importing `Rdefinitions`.
   CORRECTION (#2058): the same `Require` count is now twenty-one
   development files (fourteen importing `Rdefinitions`) and six probes.
+  CORRECTION (#799): the same count is now twenty-two development files
+  and seven probes, with direct `Stdlib.Reals.Reals` imports in
+  `Instance/Quantale/Cost.v` and `Test/ProbeQuantaleCost799.v`; the
+  `Rdefinitions` count stays fourteen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
@@ -3449,14 +3483,14 @@ so does #462's `Instance/Top/Components/Paths.v`, the fourth).  None of the six
 pre-existing reals files is in the gate either, for the same reason.  The
 measurement above is what stands in its place.
 
-Two entries that earlier editions of this table listed are *not* live
-uses, and are corrected here:
+Corrections to earlier readings of two entries:
 
-- `proof_irrelevance` is invoked **nowhere** in the compiled library.
-  Its only textual occurrences are in `Instance/Rel.v` (around lines
-  137–156), and that whole region sits inside a comment block, so
-  `Print Assumptions Category.Instance.Rel.Rel` reports "Closed under
-  the global context".
+- An earlier audit said `proof_irrelevance` was invoked nowhere in the
+  compiled library. Since #799, `Instance/Quantale/Cost.v` invokes it in
+  `cost_ext` to identify nonnegativity proofs; the per-declaration audit
+  above records its propagation. The `Instance/Rel.v` occurrences remain
+  inside a comment block, and `Print Assumptions Category.Instance.Rel.Rel`
+  still reports "Closed under the global context".
 - `Instance/Sets/Par.v` uses the `extensionality` tactic only inside
   proofs that end in `Abort.`, so those uses never enter the
   environment; the file introduces no axiom on that account.
