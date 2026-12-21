@@ -114,6 +114,12 @@ Definition thin_iso {C : Category} (T : Thin C) {x y : C}
    ; iso_to_from := T y y (f ∘ g) id
    ; iso_from_to := T x x (g ∘ f) id |}.
 
+(** On a thin category an isomorphism is exactly a pair of opposing
+    arrows.  [↔] and [∧] are the Type-valued product and implication pair. *)
+Definition thin_iso_iff_homs {C : Category} (T : Thin C) (x y : C) :
+  (x ≅ y) ↔ ((x ~> y) ∧ (y ~> x)) :=
+  (fun i => (to i, from i), fun p => thin_iso T (fst p) (snd p)).
+
 (** ** The hom-preorder of a category *)
 
 (* The ∃-a-morphism preorder on objects, squashed to Prop.
@@ -134,6 +140,16 @@ Definition thin_iso {C : Category} (T : Thin C) {x y : C}
    instance. *)
 Definition thin_preorder (C : Category) : relation (obj[C]) :=
   fun x y => inhabited (x ~{C}~> y).
+
+(** The Prop-valued order formulation squashes the isomorphism as well;
+    neither direction needs to choose an arrow from [inhabited] into Type. *)
+Lemma inhabited_iso_iff_thin_preorder {C : Category} (T : Thin C) (x y : C) :
+  inhabited (x ≅ y) <-> thin_preorder C x y /\ thin_preorder C y x.
+Proof.
+  split.
+  - intros [i]; exact (conj (inhabits (to i)) (inhabits (from i))).
+  - intros [[f] [g]]; exact (inhabits (thin_iso T f g)).
+Qed.
 
 (* It is a preorder: reflexivity is the identity arrow, transitivity is
    composition.  The [inhabited] witnesses may be eliminated here because the

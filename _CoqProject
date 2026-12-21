@@ -981,6 +981,9 @@ Structure/Monoidal/Hypergraph.v
 Structure/Monoidal/Hypergraph/Spider.v
 Structure/Monoidal/HypergraphFunctor.v
 Structure/Monoidal/Strict.v
+Structure/Monoidal/Preorder.v
+Structure/Monoidal/Preorder/Weak.v
+Structure/Monoidal/Preorder/Thin.v
 Structure/Pullback.v
 Structure/SubobjectClassifier.v
 Structure/SubobjectClassifier/Natural.v
@@ -1433,6 +1436,7 @@ Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
 Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
+Test/ProbeMonoidalPreorder771.v
 
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v

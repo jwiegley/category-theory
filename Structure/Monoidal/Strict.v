@@ -191,6 +191,16 @@ Qed.
 
 End StrictMonoidal.
 
+(** Optional strictness of the tensor on objects.  In a general category
+    this equality alone does not supply a natural braiding; it is the
+    additional object law needed by strict monoidal preorders. *)
+Class StrictTensorCommutative {C : Category} (S : @StrictMonoidal C) : Prop := {
+  strict_comm_obj : ∀ x y : C,
+    (x ⨂[@strict_is_monoidal C S] y)%object =
+    (y ⨂[@strict_is_monoidal C S] x)%object
+}.
+
+
 (** ** Formulation note
 
     The library does not import the [rew] notation (Coq's [eq_rect]
