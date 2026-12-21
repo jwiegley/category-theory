@@ -673,6 +673,14 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For the closed-preorder calculus and self-enrichment (#798),
+`make print-assumptions` checks all five clauses, the general
+symmetric-monoidal composition and beta equation, the preorder and
+cartesian comparisons, the Sets comparison, and the named finite-cost
+join and enrichment probes. The exact qualified list is in `Makefile`.
+The general composition does not assert general self-enrichment or
+naturality of `exp_iso`.
+
 For closed symmetric monoidal preorders (#797), `make print-assumptions`
 checks `ClosedMonoidalPreorder`, its constructor and fields, the three
 order-theoretic exercise steps, `closed_preorder_SymMonClosed`, the
