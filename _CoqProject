@@ -937,6 +937,7 @@ Instance/Variety/Spanning.v
 Instance/Variety/GroupComparison.v
 Instance/Quantale/Bool.v
 Instance/Quantale/Cost.v
+Instance/Quantale/CostRig.v
 Structure/Monoid.v
 Structure/Ring.v
 Structure/Lattice.v
@@ -1041,6 +1042,7 @@ Theory/Algebra/Semigroup.v
 Theory/Algebra/Group/Hom.v
 Theory/Algebra/Rig.v
 Theory/Algebra/Rig/Connections.v
+Theory/Algebra/Rig/Quantale.v
 Theory/Algebra/Comonoid.v
 Theory/Algebra/Comonoid/Hom.v
 Theory/Algebra/Comonoid/Tensor.v
