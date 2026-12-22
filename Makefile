@@ -8906,6 +8906,38 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.PROP.Functor.named_strict.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.SignalFlow.Semantics.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.Mat_HomEqProp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.Mat_ObjDecEq.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_table.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.matrix_shape.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.empty_shapes_distinct.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.SFG_semantics.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.SFG_semantics_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_matrix.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_generator.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_symmetric_strict.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.extends_signal_table.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.SFG_semantics_unique.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.theorem_5_53.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_id.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_comp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Semantics.signal_braid.'; \
+	  echo 'Require Category.Instance.SignalFlow.Examples.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.lower_branch.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.diagram_5_43.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.matrix_5_43.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.exercise_5_43.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.output_5_43.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.exercise_5_43_outputs.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.copy_upper.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.copy_lower.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.copy_upper_entries.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.copy_lower_entries.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.exercise_5_55.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
