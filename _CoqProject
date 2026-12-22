@@ -1043,6 +1043,7 @@ Theory/Algebra/Group/Hom.v
 Theory/Algebra/Rig.v
 Theory/Algebra/Rig/Connections.v
 Theory/Algebra/Rig/Quantale.v
+Theory/Algebra/Rig/Matrix.v
 Theory/Algebra/Comonoid.v
 Theory/Algebra/Comonoid/Hom.v
 Theory/Algebra/Comonoid/Tensor.v
