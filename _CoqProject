@@ -535,6 +535,8 @@ Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
 Instance/SignalFlow.v
+Instance/SignalFlow/Semantics.v
+Instance/SignalFlow/Examples.v
 Instance/Props/Heyting.v
 Instance/Props/Modal.v
 Instance/Proset.v
