@@ -537,6 +537,7 @@ Instance/Props.v
 Instance/SignalFlow.v
 Instance/SignalFlow/Semantics.v
 Instance/SignalFlow/Examples.v
+Instance/SignalFlow/Full.v
 Instance/Props/Heyting.v
 Instance/Props/Modal.v
 Instance/Proset.v
