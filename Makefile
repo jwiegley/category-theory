@@ -8811,6 +8811,37 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.comparison_22.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Structure.Quantale.Matrix.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.VMatrix.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.VMatrix_Setoid.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_mult.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_id.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_id_diag.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_id_off.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_mult_Proper.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_id_left.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_id_right.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.vmatrix_assoc.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.Mat.'; \
+	  echo 'Require Category.Instance.Quantale.BoolMatrix.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.true_entries.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.bool_join_true.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.BoolComposition.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.true_entries_comp_necessity.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.true_entries_comp.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.true_entries_id.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolMatrix.Mat_Bool_is_Rel.'; \
+	  echo 'Require Category.Instance.Quantale.Identities.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.nat_no_quantale.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.identity_two.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.two_rows.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.two_index.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.nat_identity_two.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.nat_identity_entries.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.bool_identity_two.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.Identities.bool_identity_entries.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \

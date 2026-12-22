@@ -718,6 +718,14 @@ In `Instance/Quantale/CostRig.v`, `Print Assumptions` on each of `Cost_Rig`,
 `cost_rig_one`, `cost_rig_mul`, `cost_rig_zero` and `cost_rig_min` reports
 the same four assumptions as `cost_quantale` above.
 
+For quantale matrices (#789), `make print-assumptions` checks the non-local
+declarations in `Structure/Quantale/Matrix.v`, `Instance/Quantale/BoolMatrix.v`
+and `Instance/Quantale/Identities.v`. They are closed. `Mat_Bool_is_Rel`
+takes both #799's Boolean join hypothesis and ordinary excluded middle as
+arguments. In `Instance/Quantale/CostMatrix.v`, `Print Assumptions` reports
+`sig_forall_dec` for `cost_identity_two` and the four assumptions of
+`cost_quantale` for `cost_identity_entries`.
+
 For the closed-preorder calculus and self-enrichment (#798),
 `make print-assumptions` checks all five clauses, the general
 symmetric-monoidal composition and beta equation, the preorder and
