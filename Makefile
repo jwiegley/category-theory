@@ -8842,6 +8842,41 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Quantale.Identities.bool_identity_entries.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.Matr.PROP.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_compose_is_book_semicolon.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_compose_Proper.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_transpose_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.row_stack.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.row_select.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.select_row.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Matr_Cartesian.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Matr_Terminal.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_Symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_Strict.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_PROP.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_StrictPROP.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.direct_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.prop_direct_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.direct_sum_left.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.direct_sum_right.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.direct_sum_lr.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.direct_sum_rl.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_braid.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.prop_Mat_braid.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Mat_braid_permutation.'; \
+	  echo 'Require Category.Instance.Matr.PROP.Examples.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.exercise_A.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.exercise_B.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.read_entries.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.exercise_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.exercise_5_51.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.binary_row.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.binary_column.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.Mat_bi_copair_pair.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
