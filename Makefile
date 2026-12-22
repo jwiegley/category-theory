@@ -8782,6 +8782,35 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.Bool_Rig_iso_Rig_of_Bool_quantale.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Theory.Algebra.Rig.Matrix.'; \
+	  echo 'Print Assumptions Category.Instance.Matr.fin_sum_swap.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.fin_sum_Proper.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.Matr_Preadditive.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.SqMat.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.SqMat_Setoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.SqMat_Rig.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_add_proper.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_mul_proper.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_add_entry.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_mul_entry.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_zero_entry.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_one_entry.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_delta_left.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_delta_right.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.select_column.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.select_column_product.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.sqmat_noncommuting.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.pick_first.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.pick_second.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.first_second_entry.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.second_first_entry.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.SqMat_not_commutative.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.comparison_11.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.comparison_21.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.comparison_12.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.comparison_22.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
