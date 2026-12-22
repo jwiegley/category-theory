@@ -13,6 +13,8 @@ Require Import Category.Theory.Algebra.Monoid.
 Require Import Category.Theory.Algebra.Comonoid.
 Require Import Category.Theory.Algebra.Monoid.Hom.
 Require Import Category.Theory.Algebra.Comonoid.Hom.
+Require Import Category.Theory.Algebra.CommutativeMonoid.
+Require Import Category.Theory.Algebra.CommutativeComonoid.
 
 Generalizable All Variables.
 
@@ -337,3 +339,39 @@ Program Definition Comon_op_to_Mon_op `{M : @Monoidal C} :
 |}.
 
 End OppositeMonoidal.
+
+(** The opposite braiding reverses the object arguments. At (X,X)
+    the two commutativity laws thus agree by conversion. *)
+Section CommutativeDuality.
+Context {C : Category} {S : @SymmetricMonoidal C} {X : C}.
+
+Definition CommutativeComonoid_to_op_Monoid (D : @CommutativeComonoid C S X) :
+    @CommutativeMonoid (C^op) (@Symmetric_op C S) X :=
+  @Build_CommutativeMonoid (C^op) (@Symmetric_op C S) X
+    (Comonoid_to_op_Monoid (@ccomon_comonoid _ _ _ D))
+    (@delta_cocommutative_of_ccomon _ _ _ D).
+
+Definition op_CommutativeMonoid_to_Comonoid
+    (M : @CommutativeMonoid (C^op) (@Symmetric_op C S) X) :
+    @CommutativeComonoid C S X :=
+  @Build_CommutativeComonoid C S X
+    (op_Monoid_to_Comonoid (@cmon_monoid _ _ _ M))
+    (@mu_commutative_of_cmon _ _ _ M).
+
+Definition CommutativeMonoid_to_op_Comonoid (M : @CommutativeMonoid C S X) :
+    @CommutativeComonoid (C^op) (@Symmetric_op C S) X :=
+  @Build_CommutativeComonoid (C^op) (@Symmetric_op C S) X
+    (Monoid_to_op_Comonoid (@cmon_monoid _ _ _ M))
+    (@mu_commutative_of_cmon _ _ _ M).
+
+Definition op_CommutativeComonoid_to_Monoid
+    (D : @CommutativeComonoid (C^op) (@Symmetric_op C S) X) :
+    @CommutativeMonoid C S X :=
+  @Build_CommutativeMonoid C S X
+    (op_Comonoid_to_Monoid (@ccomon_comonoid _ _ _ D))
+    (@delta_cocommutative_of_ccomon _ _ _ D).
+
+Definition CommutativeMonoid_op_iff_CommutativeComonoid :
+    @CommutativeMonoid (C^op) (@Symmetric_op C S) X ↔ @CommutativeComonoid C S X :=
+  (op_CommutativeMonoid_to_Comonoid, CommutativeComonoid_to_op_Monoid).
+End CommutativeDuality.

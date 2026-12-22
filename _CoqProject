@@ -466,6 +466,7 @@ Instance/Lambda/Ty.v
 Instance/Lambda/Value.v
 Instance/Matr.v
 Instance/Matr/PROP.v
+Instance/Mat/Bimonoid.v
 Instance/Matr/PROP/Examples.v
 Instance/Matr/Determinant.v
 Instance/Matr/Elimination.v
@@ -1059,6 +1060,7 @@ Theory/Algebra/Comonoid/Hom.v
 Theory/Algebra/Comonoid/Tensor.v
 Theory/Algebra/CommutativeMonoid.v
 Theory/Algebra/CommutativeComonoid.v
+Theory/Algebra/Bimonoid.v
 Theory/Algebra/Frobenius.v
 Theory/Algebra/CommutativeFrobenius.v
 Theory/Algebra/SpecialCommutativeFrobenius.v
