@@ -191,6 +191,7 @@ Construction/PROP/Universal.v
 Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
 Construction/PROP/StrictPROP.v
+Construction/PROP/Functor.v
 Construction/PROP/Presentation/Universal.v
 Construction/PROP/Frobenius/Presentation.v
 Construction/PROP/Frobenius/Algebra.v
