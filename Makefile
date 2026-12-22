@@ -9000,6 +9000,36 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.exercise_5_58_rectangle.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Construction.Opposite.Monoidal.'; \
+	  echo 'Print Assumptions Category.Construction.Opposite.Monoidal.CommutativeComonoid_to_op_Monoid.'; \
+	  echo 'Print Assumptions Category.Construction.Opposite.Monoidal.op_CommutativeMonoid_to_Comonoid.'; \
+	  echo 'Print Assumptions Category.Construction.Opposite.Monoidal.CommutativeMonoid_to_op_Comonoid.'; \
+	  echo 'Print Assumptions Category.Construction.Opposite.Monoidal.op_CommutativeComonoid_to_Monoid.'; \
+	  echo 'Print Assumptions Category.Construction.Opposite.Monoidal.CommutativeMonoid_op_iff_CommutativeComonoid.'; \
+	  echo 'Require Category.Theory.Algebra.Bimonoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Bimonoid.Bimonoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Bimonoid.BimonoidHom.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Bimonoid.swap_inner_op.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Bimonoid.Bimonoid_to_op.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Bimonoid.op_to_Bimonoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Bimonoid.bimonoid_op_iff.'; \
+	  echo 'Require Category.Instance.Mat.Bimonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_add.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_zero.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_copy.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_discard.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_Monoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_CommutativeMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_Comonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_CommutativeComonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_op_one_Monoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_op_one_CommutativeMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_via_op.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_via_op_agrees.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_middle.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_Bimonoid.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
