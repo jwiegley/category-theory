@@ -8770,6 +8770,18 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeQuantale801.bool_reconstructed.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Theory.Algebra.Rig.Quantale.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.mutual_order_setoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.quantale_add.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.quantale_add_le.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.quantale_distr_r.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.Rig_of_Quantale.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.rig_of_quantale_idempotent.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.bool_quantale_add.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.bool_quantale_zero.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Quantale.Bool_Rig_iso_Rig_of_Bool_quantale.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \

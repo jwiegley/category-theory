@@ -710,6 +710,14 @@ standard real construction and completeness; `proof_irrelevance` is
 used by `cost_ext` to identify nonnegativity proofs. These are inherited
 only by the concrete real model and its probes, not by generic quantales.
 
+For the rig of a quantale (#840), `make print-assumptions` checks all
+non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
+including `Rig_of_Quantale` and `Bool_Rig_iso_Rig_of_Bool_quantale`.
+All are closed; the Boolean isomorphism takes #799's hypothesis explicitly.
+In `Instance/Quantale/CostRig.v`, `Print Assumptions` on each of `Cost_Rig`,
+`cost_rig_one`, `cost_rig_mul`, `cost_rig_zero` and `cost_rig_min` reports
+the same four assumptions as `cost_quantale` above.
+
 For the closed-preorder calculus and self-enrichment (#798),
 `make print-assumptions` checks all five clauses, the general
 symmetric-monoidal composition and beta equation, the preorder and
