@@ -8750,6 +8750,26 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Monoidal.Independence.triangle_only_not_pentagon.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Structure.Quantale.Closed.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.TensorDistributes.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.closed_implies_distributive.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.join_residual.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.join_residual_lub.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.join_residual_rule.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.distributive_implies_closed.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.closed_iff_distributive.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.distributive_join_complete_is_quantale.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.quantale_implies_distributive.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Closed.quantale_iff_distributive.'; \
+	  echo 'Require Category.Test.ProbeQuantale801.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale801.recovered_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale801.recovered_joins.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale801.recovered_residual.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale801.recovered_preservation.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale801.bool_distributes.'; \
+	  echo 'Print Assumptions Category.Test.ProbeQuantale801.bool_reconstructed.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \

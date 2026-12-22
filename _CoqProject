@@ -995,6 +995,7 @@ Structure/Monoidal/Preorder/Thin.v
 Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
+Structure/Quantale/Closed.v
 Structure/Quantale/Product.v
 Structure/Quantale/Thin.v
 Structure/Pullback.v
@@ -1454,6 +1455,7 @@ Test/ProbeMonoidalPreorder771.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
+Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
 
