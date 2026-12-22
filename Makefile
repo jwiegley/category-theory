@@ -9030,6 +9030,33 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Mat.Bimonoid.Mat_one_Bimonoid.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.SignalFlow.Presentation.Equations.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Equations.E_R.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Equations.SFSMT.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Equations.SFPresented.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Equations.SF_sound_table.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Equations.SF_semantics.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Equations.SF_symmetric.'; \
+	  echo 'Require Category.Instance.SignalFlow.Presentation.Copy.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Copy.SF_copy_discard.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Copy.SF_deterministic.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Copy.SF_cartesian.'; \
+	  echo 'Require Category.Instance.SignalFlow.Presentation.Linear.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Linear.all_columns.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Linear.separate_column.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Linear.separate_outputs.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Linear.SF_faithful.'; \
+	  echo 'Require Category.Instance.SignalFlow.Presentation.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.SF_presentation_sound.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.SF_presentation_complete.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.SF_normal.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.SF_normal_form.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.SF_inverse_PROP.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Mat_iso_SFPresented.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.normal_braid.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Nat_matrix_presentation.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \

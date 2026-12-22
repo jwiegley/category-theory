@@ -105,7 +105,7 @@ Proof. split; reflexivity. Qed.
 
 (** On these concrete finite ordinals reassociation does not move a
     position. Eliminate it before expanding the four-wire product. *)
-Local Lemma Mat_middle :
+Lemma Mat_middle :
   @swap_inner C S one one one one ≈[C]
     direct_sum R (@id C one) (direct_sum R (Mat_braid R 1 1) (@id C one)).
 Proof.
