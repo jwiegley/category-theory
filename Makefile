@@ -8877,6 +8877,35 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Matr.PROP.Examples.Mat_bi_copair_pair.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Construction.PROP.Functor.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.FixesNames.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.named_tensor_path.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.PROPFunctor.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_tensor_cast.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.strict_prop_dec.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.PROPFunctor_of_Strict.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_unit_path.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_ap_path.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_ap_natural.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_monoidal.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_strict.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.NamedPROP.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.named_pf_strict.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.named_pf_of_strict.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_id.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_compose.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_setoid.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.PROPCat.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.PROPFunctor_of_RelabelFunctor.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.PROPFunctor_of_PresentedProj.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.PROPFunctor_of_InterpF.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_functor.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_obj.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.pf_tensor.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.named_prop.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Functor.named_strict.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
