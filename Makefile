@@ -8938,6 +8938,68 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.SignalFlow.Examples.exercise_5_55.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.SignalFlow.Full.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feeds.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_id.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_seq.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_par.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.first.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.rest.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.split_first.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_change.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_empty.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_swap.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.slide.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.peel.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_slide.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.pull.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_pull.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.weave.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.copies.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.columns.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_weave.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.no_rows.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.shuffle.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.sum_positive.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.sum_block.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.sums.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_add.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_block.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_sums.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.rows.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_shuffle.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.arity_path.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.fork.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.fork_ones.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.balanced.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.fan.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.fans.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.gains.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.amplifiers.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.scaled.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_gains.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_fan.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.weighted.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_amplifiers.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.feed_fans.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.realize.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.realize_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.SFG_semantics_Full.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.no_inputs.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.no_outputs.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.row_012.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.column_012.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.square_zero.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.rectangle_123456.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.exercise_5_58_row.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.exercise_5_58_column.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.exercise_5_58_zero.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.blocks.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.eval_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.eval_comp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Full.exercise_5_58_rectangle.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
