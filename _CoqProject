@@ -541,6 +541,7 @@ Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
 Instance/SignalFlow.v
 Instance/SignalFlow/Semantics.v
+Instance/SignalFlow/Behavior.v
 Instance/SignalFlow/Examples.v
 Instance/SignalFlow/Full.v
 Instance/SignalFlow/Presentation/Equations.v
@@ -565,6 +566,7 @@ Instance/Rel.v
 Instance/Rel/Dagger.v
 Instance/Rel/Rig.v
 Instance/Rel/Rig/Graph.v
+Instance/Rel/Rig/Converse.v
 Instance/Rep.v
 Instance/Rng.v
 Instance/Rng/Algebras.v
