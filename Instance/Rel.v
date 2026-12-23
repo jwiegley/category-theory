@@ -33,6 +33,10 @@ Local Set Warnings "-intuition-auto-with-star".
    relational composite (note the diagrammatic order: [compose f g] applies
    `g` first, then `f`).
 
+   Instance/Rel/Rig.v constructs the strict PROP of relations on
+   powers of a rig. Instance/Rel/Rig/Graph.v relates its setoid graphs
+   to [Relation_Functor] by saturation under the diagonal.
+
    REL is a dagger category: the converse `R† = { (b, a) | (a, b) ∈ R }` is an
    involution with `(S ∘ R)† = R† ∘ S†`, and the dagger witnesses the
    self-duality `Rel ≅ Rel^op`. It is moreover locally posetal (relations

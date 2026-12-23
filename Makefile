@@ -9233,6 +9233,64 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.commutative_monoid_rig.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.Rel.Rig.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.veq.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.vin.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.vout.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.diagonal.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.rel_comp.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.left.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.right.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.left_join.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.right_join.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.rebuild.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.pair_eq.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.parallel.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.par_join.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.rel_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.matrix_graph.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.square.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.inverse_square.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.replace_pair.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.assoc_join.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.assoc_nat.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.left_nat.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.drop_empty.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.right_nat.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.swap_action.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_bimap.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_comp.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_to.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_from.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.swap_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR_Braided.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR_Symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.graph_cast.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR_Strict.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR_PROP.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.RelR_StrictPROP.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Mat_RelR.'; \
+	  echo 'Require Category.Instance.Rel.Rig.Graph.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.graph_inj.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.matrix_graph_inj.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.Mat_RelR_Faithful.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.linear.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.action_linear.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.linear_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.coefficients.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.linear_action.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.graph_image.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.underlying_relation.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.raw_graph.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.graph_square.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.graph_saturation.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
