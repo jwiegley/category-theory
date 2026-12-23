@@ -703,31 +703,27 @@ Proof.
   now rewrite bi2id_left.
 Qed.
 
-(* Uniqueness of adjoints: two right adjoints of `f` are related by an
-   invertible 2-cell, the mate of the identity. *)
-Theorem adjoint_unique {a b : bicat y x}
+Lemma matecell_inverse {a b : bicat y x}
   (Aa : BicatAdjunction f a) (Ab : BicatAdjunction f b) :
-  a ≅[bicat y x] b.
+  matecell Aa Ab ∘∘ matecell Ab Aa ≈ bi2id.
 Proof.
-  refine (@Build_Isomorphism (bicat y x) a b
-            (matecell Aa Ab) (matecell Ab Aa) _ _).
-  - (* matecell Aa Ab ∘∘ matecell Ab Aa ≈ id[b] *)
-    transitivity (matecell Ab Ab).
-    + refine (mate_charac Ab Ab (matecell Aa Ab ∘∘ matecell Ab Aa) _).
-      rewrite rwhisker_comp.
-      rewrite <- vcompose_assoc.
-      rewrite (mate_unit_compat Ab Aa).
-      now rewrite (mate_unit_compat Aa Ab).
-    + exact (matecell_id Ab).
-  - (* matecell Ab Aa ∘∘ matecell Aa Ab ≈ id[a] *)
-    transitivity (matecell Aa Aa).
-    + refine (mate_charac Aa Aa (matecell Ab Aa ∘∘ matecell Aa Ab) _).
-      rewrite rwhisker_comp.
-      rewrite <- vcompose_assoc.
-      rewrite (mate_unit_compat Aa Ab).
-      now rewrite (mate_unit_compat Ab Aa).
-    + exact (matecell_id Aa).
+  transitivity (matecell Ab Ab).
+  - refine (mate_charac Ab Ab (matecell Aa Ab ∘∘ matecell Ab Aa) _).
+    rewrite rwhisker_comp.
+    rewrite <- vcompose_assoc.
+    rewrite (mate_unit_compat Ab Aa).
+    now rewrite (mate_unit_compat Aa Ab).
+  - exact (matecell_id Ab).
 Qed.
+
+(* Keep the mate projections transparent so clients can use
+   [mate_unit_compat] on the comparison, not just its existence. *)
+Definition adjoint_unique {a b : bicat y x}
+  (Aa : BicatAdjunction f a) (Ab : BicatAdjunction f b) :
+  a ≅[bicat y x] b :=
+  @Build_Isomorphism (bicat y x) a b
+    (matecell Aa Ab) (matecell Ab Aa)
+    (matecell_inverse Aa Ab) (matecell_inverse Ab Aa).
 
 End AdjointUniqueness.
 
