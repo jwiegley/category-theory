@@ -9291,6 +9291,46 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Rel.Rig.Graph.graph_saturation.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Construction.PROP.Signature.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Signature.Op_Sig.'; \
+	  echo 'Print Assumptions Category.Construction.PROP.Signature.Op_Sig_involutive.'; \
+	  echo 'Require Category.Instance.Rel.Rig.Converse.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Converse.RelR_converse.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Converse.RelR_involution.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Converse.RelR_contravariance.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Converse.RelR_Dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Converse.RelR_Converse.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Rig.Converse.RelR_self_dual.'; \
+	  echo 'Require Category.Instance.SignalFlow.Behavior.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.forward.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.backward.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.plus_sig.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_table.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.SFGplus.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.include_simple.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.mirror.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.mirror_amp_respects.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.SFGplus_behavior.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_plus.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_functor.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.SFG_behavior.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_composite.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_comp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.mirror_behavior.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.extends_behavior.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_extends.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.SFGplus_behavior_unique.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_interp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_agrees.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.matches.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_unique_named.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.behavior_named_extends.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.reversed_add.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.reversed_copy.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Behavior.exercise_5_77.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \

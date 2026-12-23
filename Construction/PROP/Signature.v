@@ -79,6 +79,11 @@ Definition Single_Sig (m n : nat) : Signature :=
 Definition Sum_Sig (S T : Signature) : Signature :=
   fun m n => sum (S m n) (T m n).
 
+(** A mirrored generator exchanges its input and output arities. *)
+Definition Op_Sig (S : Signature) : Signature := fun m n => S n m.
+Lemma Op_Sig_involutive (S : Signature) : Op_Sig (Op_Sig S) = S.
+Proof. reflexivity. Qed.
+
 (** Sub-signature: an arity-preserving family of generator
     relabellings into another signature — despite the name, no
     injectivity is required (generator collapses are allowed).
