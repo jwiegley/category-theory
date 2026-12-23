@@ -38,17 +38,22 @@ Require Import Stdlib.Arith.PeanoNat.
     than assuming it. This does not assert strictness of arbitrary
     monoidal comparison data or the symmetry required by [interp_unique]. *)
 
-Definition FixesNames {C D : PROP} (F : C ⟶ D) :=
+(* Keep the hom levels distinct: for example, matrices over the
+   naturals have small homs but predicates on row vectors do not.
+   Without explicit levels Rocq identifies them during elaboration. *)
+Definition FixesNames@{a b c d e f +} {C : PROP@{a b c}} {D : PROP@{d e f}}
+    (F : C ⟶ D) :=
   forall n, F (@prop_of_nat C n) = @prop_of_nat D n.
 
-Definition named_tensor_path {C D : PROP} (F : C ⟶ D) (e : FixesNames F) m n :
+Definition named_tensor_path@{a b c d e f +} {C : PROP@{a b c}} {D : PROP@{d e f}}
+    (F : C ⟶ D) (e : FixesNames F) m n :
   (F (@prop_of_nat C m) ⨂[MP D] F (@prop_of_nat C n))%object =
   F (@prop_of_nat C m ⨂[MP C] @prop_of_nat C n)%object :=
   eq_trans (tensor_obj_eq D (e m) (e n))
     (eq_trans (@prop_tensor_plus D m n)
       (eq_sym (eq_trans (f_equal F (@prop_tensor_plus C m n)) (e (m+n)%nat)))).
 
-Class PROPFunctor (C D : PROP) := {
+Class PROPFunctor@{i j k l m n +} (C : PROP@{i j k}) (D : PROP@{l m n}) := {
   pf_functor :> C ⟶ D;
   pf_obj : FixesNames pf_functor;
   pf_tensor : forall a b c d (f : @prop_of_nat C a ~{C}~> @prop_of_nat C b)
