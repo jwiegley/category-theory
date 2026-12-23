@@ -1011,6 +1011,7 @@ Structure/Monoidal/Dual.v
 Structure/Monoidal/Symmetric.v
 Structure/Monoidal/Traced.v
 Structure/Monoidal/CompactClosed.v
+Structure/Monoidal/CompactClosed/Properties.v
 Structure/Monoidal/Hypergraph.v
 Structure/Monoidal/Hypergraph/Spider.v
 Structure/Monoidal/HypergraphFunctor.v
