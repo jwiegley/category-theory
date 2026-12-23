@@ -542,6 +542,7 @@ Instance/Props.v
 Instance/SignalFlow.v
 Instance/SignalFlow/Semantics.v
 Instance/SignalFlow/Behavior.v
+Instance/SignalFlow/Solutions.v
 Instance/SignalFlow/Examples.v
 Instance/SignalFlow/Full.v
 Instance/SignalFlow/Presentation/Equations.v

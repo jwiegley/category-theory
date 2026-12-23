@@ -147,23 +147,38 @@ Proof.
     (fst ext) (@pf_obj _ _ G) (snd ext) m n t).
 Qed.
 
-Lemma behavior_interp {m n} (t : Term S m n) :
-    interp P S forward t ≈[RelR R] behavior t.
+(** The underlying valuation does not need Leibniz equality of labels.
+    This form also applies to diagrams over a field with setoid equality. *)
+Definition row_matrix {m n} (g : Term S m n) : Matrix R m n :=
+  interp (Mat_PROP R) S (signal_table R) g.
+
+Lemma forward_graph {m n} (g : Term S m n) :
+  interp P S forward g ≈[RelR R] graph R (act R (row_matrix g)).
 Proof.
-  induction t; cbn [interp].
+  induction g; cbn [interp].
   - symmetry. exact (@fmap_id _ _ (matrix_graph R) _).
-  - change (id ∘[RelR R] fmap[matrix_graph R] (Mat_braid R m n) ∘[RelR R] id ≈ behavior (T_braid m n)).
+  - change (id ∘[RelR R] fmap[matrix_graph R] (Mat_braid R m n) ∘[RelR R] id ≈[RelR R]
+      graph R (act R (row_matrix (T_braid m n)))).
     rewrite id_left, id_right. symmetry.
-    exact (@fmap_respects _ _ (matrix_graph R) _ _ _ _ (signal_braid R m n)).
-  - rewrite IHt1, IHt2. symmetry. apply behavior_comp.
-  - change (id ∘[RelR R] parallel R (interp P S forward t1) (interp P S forward t2) ∘[RelR R] id ≈ behavior (T_tens t1 t2)).
+    exact (@fmap_respects _ _ (matrix_graph R) _ _ _ _ (prop_Mat_braid R m n)).
+  - rewrite IHg1, IHg2. symmetry. exact (@fmap_comp _ _ (matrix_graph R) _ _ _
+      (row_matrix g1) (row_matrix g2)).
+  - change (id ∘[RelR R] parallel R (interp (RelR_PROP R) S (forward) g1)
+      (interp (RelR_PROP R) S (forward) g2) ∘[RelR R] id ≈[RelR R]
+      graph R (act R (row_matrix (T_tens g1 g2)))).
     rewrite id_left, id_right.
     etransitivity; [exact (@fmap_respects _ _ (rel_tensor R) (m1,m2) (n1,n2)
-      (interp P S forward t1,interp P S forward t2) (behavior t1,behavior t2) (IHt1,IHt2))|].
-    symmetry. etransitivity; [exact (@fmap_respects _ _ (matrix_graph R) _ _ _ _ (signal_tensor R t1 t2))|].
-    exact (graph_tensor R (signal_matrix R t1) (signal_matrix R t2)).
+      (interp (RelR_PROP R) S (forward) g1,interp (RelR_PROP R) S (forward) g2)
+      (graph R (act R (row_matrix g1)),graph R (act R (row_matrix g2))) (IHg1,IHg2))|].
+    symmetry. etransitivity; [exact (@fmap_respects _ _ (matrix_graph R) _ _ _ _
+      (prop_direct_sum R (row_matrix g1) (row_matrix g2)))|].
+    exact (graph_tensor R (row_matrix g1) (row_matrix g2)).
   - reflexivity.
 Qed.
+
+Lemma behavior_interp {m n} (t : Term S m n) :
+    interp P S forward t ≈[RelR R] behavior t.
+Proof. exact (forward_graph t). Qed.
 
 Theorem behavior_agrees {m n} (t : Term S m n) :
     behavior_plus (fmap[include_simple] t) ≈[RelR R] behavior t.
