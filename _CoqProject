@@ -275,6 +275,7 @@ Functor/Structure/Constant.v
 Structure/Dagger.v
 Functor/Structure/Monoidal.v
 Functor/Structure/Monoidal/Braided.v
+Functor/Structure/Monoidal/MonoidTransport.v
 Functor/Structure/Monoidal/Hypergraph.v
 Functor/Structure/Monoidal/Compose.v
 Functor/Structure/Monoidal/Equivalence.v
@@ -467,6 +468,7 @@ Instance/Lambda/Value.v
 Instance/Matr.v
 Instance/Matr/PROP.v
 Instance/Mat/Bimonoid.v
+Instance/Mat/Underlying.v
 Instance/Matr/PROP/Examples.v
 Instance/Matr/Determinant.v
 Instance/Matr/Elimination.v

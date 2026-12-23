@@ -9119,6 +9119,41 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_63_minimal.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Functor.Structure.Monoidal.MonoidTransport.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.lax_ap_natural.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.lax_left.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.lax_right.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.Monoid_transport.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.MonoidObject_transport.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.MonoidHom_transport.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.Mon_transport.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.CommutativeMonoid_transport.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.MonoidTransport.Comonoid_transport.'; \
+	  echo 'Require Category.Instance.Mat.Underlying.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.vectors.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.action.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.act.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.Mat_Underlying.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.join.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.join_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.sum_blocks.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.act_blocks.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.join_natural.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.empty_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.Mat_Underlying_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.Mat_Underlying_Braided.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.diagonal_monoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.Mat_monoids.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.Mat_transport.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.vector_monoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.vector_add.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.vector_zero.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.one_monoid.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.eval_one.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.one_add.'; \
+	  echo 'Print Assumptions Category.Instance.Mat.Underlying.one_zero.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
