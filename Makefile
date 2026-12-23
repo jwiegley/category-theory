@@ -9057,6 +9057,68 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.SignalFlow.Presentation.Nat_matrix_presentation.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Theory.Algebra.Rig.Zmod.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.residue.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.representative.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.residue_value.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.repr_inj.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.residue_repr.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.residue_set.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.zadd.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.zmul.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Zmod.Zmod_Rig.'; \
+	  echo 'Require Category.Instance.SignalFlow.Rewriting.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.original_561.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.distributed_561.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.serial_561.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.final_561.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.distribute_discard.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.regroup_discard.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.cancel_branch.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.cancel_copy.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.merge_gains.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.example_5_61_chain.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.column_06.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.original_matrix.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.final_matrix.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.alternative.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.change_gains.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.two_wires.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.row_alt.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.column_alt.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.zero_alt.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.rect_alt.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_62_row.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_62_column.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_62_zero.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_62_rectangle.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.left_564.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.first_half.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.last_half.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.right_564.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.shortest_564.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.bypass_signal.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_63_not_derivable.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.Zmod_labels.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.mod3.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.r3.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.modular_graph.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.reduced_graph.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_63_modular.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.nodes.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.copies_used.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.copy_budget.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.sparse.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.nonzero_sum.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.nonzero_path.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.sparse_comp.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.sparse_blocks.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.sparse_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.delta_support.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.no_copy_sparse.'; \
+	  echo 'Print Assumptions Category.Instance.SignalFlow.Rewriting.exercise_5_63_minimal.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
