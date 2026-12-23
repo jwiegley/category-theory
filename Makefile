@@ -9154,6 +9154,85 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Mat.Underlying.one_zero.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.CMon.Tensor.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.ts_refl.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.ts_eq_Equivalence.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.ts_Setoid.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.CMonTensor.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_gen.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_med_fun.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_med_respects.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_ump.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_ump_gen.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_ump_tensor_gen.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_hom_ext.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_ump_unique.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.ts_eq_Equivalence_Prop.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_restrict.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.bilinear_set.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_universal.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_map.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.tensor_map_gen.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Tensor.CMonTensor_Functor.'; \
+	  echo 'Require Category.Instance.CMon.Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_respects.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_add.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_plus.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_zero.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_hom.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.NMon.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.NMon_one.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.NMon_eq.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_one.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.nat_smul_NMon_one.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.ts_interchange.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.ts_gen_nat_smul_l.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.ts_gen_nat_smul_r.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.ts_gen_nat_smul_balance.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.AgreeOnL.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.AgreeOnR.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.agreeL_respects.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.agreeL_zero.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.agreeL_plus.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.agreeR_zero.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.agreeR_plus.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.tensor_hom_ext2.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.tensor_hom_ext2r.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.tensor_hom_ext3.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_lam.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_lam_inv.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_rho.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_rho_inv.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_inner.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_inner_respects.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_inner_add_r.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_to.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_from_inner.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_from_inner_respects.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_from_inner_add_l.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_assoc_from.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_unit_left_iso.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_unit_right_iso.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_tensor_assoc_iso.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_braid.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_Braided.'; \
+	  echo 'Print Assumptions Category.Instance.CMon.Monoidal.CMon_Symmetric.'; \
+	  echo 'Require Category.Theory.Algebra.Rig.MonoidObject.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.NMon_extend.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.NMon_ext.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.rig_bilinear.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.rig_monoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.commutative_rig_monoid.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.monoid_rig.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.monoid_roundtrip_mu.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.monoid_roundtrip_eta.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.rig_roundtrip.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.Rig_iff_MonoidObject_in_CMon.'; \
+	  echo 'Print Assumptions Category.Theory.Algebra.Rig.MonoidObject.commutative_monoid_rig.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Import Category.Structure.Limit.FromProducts.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_arr.'; \
 	  echo 'Print Assumptions Category.Structure.Limit.FromProducts.aix_cod.'; \
