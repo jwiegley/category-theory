@@ -939,6 +939,7 @@ Structure/Limit/FromProducts.v
 Structure/Limit/Product/Finite.v
 Structure/Limit/Finite.v
 Structure/Colimit/Finite.v
+Structure/Colimit/Shapes.v
 Structure/Colimit/Zigzag.v
 Structure/Bicartesian/Matrix.v
 Structure/Limit/Indexed/Hom.v
