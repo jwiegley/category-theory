@@ -569,6 +569,7 @@ Instance/Rel/Rig.v
 Instance/Rel/Rig/Graph.v
 Instance/Rel/Rig/Converse.v
 Instance/Rel/Linear.v
+Instance/Rel/CompactClosed.v
 Instance/Rep.v
 Instance/Rng.v
 Instance/Rng/Algebras.v
