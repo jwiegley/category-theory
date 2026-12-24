@@ -160,6 +160,7 @@ Construction/Free/Quiver/Presented.v
 Construction/Free/Quiver/Coproduct.v
 Construction/Free/Quiver/Concrete.v
 Construction/Free/Quiver/Examples.v
+Construction/Free/Quiver/Initial.v
 Construction/Free/Quiver/Limit.v
 Construction/Free/TwoFunctors.v
 Construction/Span/Category.v
@@ -742,6 +743,7 @@ Instance/Two/Closed.v
 Instance/Two/Boolean.v
 Instance/Two/Predicates.v
 Instance/Two/Discrete.v
+Instance/Two/Codiscrete.v
 Instance/Vect/Free.v
 Instance/Vect/Tensor.v
 Instance/Vect/TensorAlgebra.v

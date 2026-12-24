@@ -139,3 +139,13 @@ Qed.
 Next Obligation.
   destruct x, y, z; auto with two_laws; cat.
 Qed.
+
+Require Import Category.Structure.Initial.
+
+(** Seven Sketches, Exercise 6.3: neither point reaches the other. *)
+Theorem Two_Discrete_no_Initial : @Initial Two_Discrete → False.
+Proof.
+  apply no_Initial_of_forall. intros [] H.
+  - exact (TwoDHom_X_Y_absurd (@is_initial_zero Two_Discrete TwoDX H TwoDY)).
+  - exact (TwoDHom_Y_X_absurd (@is_initial_zero Two_Discrete TwoDY H TwoDX)).
+Qed.

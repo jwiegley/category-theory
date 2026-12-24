@@ -210,3 +210,19 @@ Next Obligation.
   - exfalso.
     now apply ParHom_Y_X_absurd in X0.
 Qed.
+
+Require Import Category.Structure.Initial.
+
+(** Seven Sketches, Example 6.5. The source has two outgoing arrows to the target,
+    which has no return arrow. The tags distinguish the two arrows in the hom-setoid. *)
+Lemma ParOne_neq_ParTwo :
+  ((true; ParOne) ≈[Parallel] (false; ParTwo)) → False.
+Proof. discriminate. Qed.
+
+Theorem Parallel_no_Initial : @Initial Parallel → False.
+Proof.
+  apply no_Initial_of_forall. intros [] H.
+  - apply ParOne_neq_ParTwo. exact (@is_initial_unique Parallel ParX H ParY _ _).
+  - destruct (@is_initial_zero Parallel ParY H ParX) as [b f].
+    exact (ParHom_Y_X_absurd b f).
+Qed.

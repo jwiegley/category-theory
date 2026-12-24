@@ -229,3 +229,9 @@ Proof.
   rewrite !comp_assoc.
   now rewrite (@zero_unique C I z (p ∘ from i) (q ∘ from i)).
 Qed.
+
+(** To rule out a choice of initial object, refute its universal property
+    at each candidate. No decision procedure for initiality is required. *)
+Lemma no_Initial_of_forall {C : Category}
+  (refute : ∀ x : C, IsInitialObj x → False) : @Initial C → False.
+Proof. intro I; exact (refute _ (IsInitialObj_from_Initial I)). Qed.

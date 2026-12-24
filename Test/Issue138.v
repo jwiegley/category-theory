@@ -81,11 +81,9 @@ Check (FreeCatFunctor : QuiverCategory ⟶ StrictCat).
 
 Check (FreeForgetfulAdjunction : FreeCatFunctor ⊣ Forgetful).
 
-(* A concrete worked quiver: one node, one loop.
-   NB: bare [unit] in edge position resolves to the adjunction-unit notation, so
-   we must qualify the Coq type as [Datatypes.unit]. *)
-Definition B138_loop : Quiver :=
-  Build_Quiver_Standard_Eq Datatypes.unit (fun _ _ => Datatypes.unit).
+(* Share the one-node, one-loop graph with the initiality example. *)
+Require Category.Construction.Free.Quiver.Initial.
+Definition B138_loop : Quiver := Category.Construction.Free.Quiver.Initial.B138_loop.
 
 Check (FreeOnQuiver B138_loop : Category).
 Check (FreeCatFunctor B138_loop : Category).
