@@ -739,6 +739,7 @@ Instance/Top/Monadicity/TypeValued.v
 Instance/Two.v
 Instance/Two/Monoidal.v
 Instance/Two/Closed.v
+Instance/Two/Boolean.v
 Instance/Two/Predicates.v
 Instance/Two/Discrete.v
 Instance/Vect/Free.v
