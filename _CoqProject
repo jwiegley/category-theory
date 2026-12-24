@@ -355,6 +355,7 @@ Instance/Cones/Limit.v
 Instance/Concrete.v
 Instance/Coq.v
 Instance/Discrete.v
+Instance/Discrete/Pushout.v
 Instance/Discrete/Reconstruct.v
 Instance/Coq/Applicative.v
 Instance/Coq/Lists.v
@@ -670,6 +671,7 @@ Instance/Sets/Pointed/Coslice.v
 Instance/Sets/Pointed/Finite.v
 Instance/Sets/Pointed/Part.v
 Instance/Sets/Pushout.v
+Instance/Sets/Pushout/Halving.v
 Instance/Sets/Quotient.v
 Instance/Sets/QuotObj.v
 Instance/Sets/WellPowered.v
@@ -1045,6 +1047,7 @@ Structure/Pullback/Reduction.v
 Structure/Pullback/Wide.v
 Structure/Pullback/Wide/Complete.v
 Structure/Pushout.v
+Structure/Pushout/Iso.v
 Structure/Pushout/Split.v
 Structure/Regular.v
 Structure/Regular/Factorization.v
