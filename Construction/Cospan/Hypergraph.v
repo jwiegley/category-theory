@@ -41,7 +41,9 @@ Generalizable All Variables.
     Given a category [C] with finite colimits (an initial object [0],
     binary coproducts [+], and binary pushouts), the cospan category
     [CospanCat C] is a symmetric monoidal category with tensor given by
-    the coproduct of [C]:
+    the coproduct of [C]. The initial object and pushouts already give all
+    finite colimits by [finite_colimits_from_initial_and_pushouts] in
+    Structure/Colimit/Finite.v; here we use the chosen binary coproducts:
 
       X ⨂ Y   :=  X + Y               (in C)
       I       :=  0                    (initial object of C)

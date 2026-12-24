@@ -936,6 +936,8 @@ Structure/Limit/Coproduct.v
 Structure/Limit/FromProducts.v
 Structure/Limit/Product/Finite.v
 Structure/Limit/Finite.v
+Structure/Colimit/Finite.v
+Structure/Colimit/Zigzag.v
 Structure/Bicartesian/Matrix.v
 Structure/Limit/Indexed/Hom.v
 Structure/Limit/Power.v
@@ -1048,6 +1050,7 @@ Structure/Pullback/Wide.v
 Structure/Pullback/Wide/Complete.v
 Structure/Pushout.v
 Structure/Pushout/Iso.v
+Structure/Pushout/Pasting.v
 Structure/Pushout/Split.v
 Structure/Regular.v
 Structure/Regular/Factorization.v

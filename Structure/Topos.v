@@ -45,6 +45,8 @@ Generalizable All Variables.
    Colimits.v's [topos_has_finite_colimits] -- Paré's theorem, through the
    monadic power-object functor of [Structure/Topos/Monadic.v] -- again at
    generator level: initial object, binary coproducts, coequalizers, pushouts.
+   The initial object and pushouts suffice for every finite diagram by
+   [finite_colimits_from_initial_and_pushouts] in Structure/Colimit/Finite.v.
 
    Universe note: the class is a plain record of the component classes, each
    universe-polymorphic over the ambient category; it introduces no universe
