@@ -544,6 +544,8 @@ Instance/SignalFlow/Semantics.v
 Instance/SignalFlow/Behavior.v
 Instance/SignalFlow/Solutions.v
 Instance/SignalFlow/Examples.v
+Instance/SignalFlow/Examples/ODE.v
+Instance/SignalFlow/Examples/CruiseControl.v
 Instance/SignalFlow/Full.v
 Instance/SignalFlow/Presentation/Equations.v
 Instance/SignalFlow/Presentation/Copy.v
@@ -1074,6 +1076,7 @@ Theory/Algebra/Rig/Quantale.v
 Theory/Algebra/Rig/Matrix.v
 Theory/Algebra/Rig/Zmod.v
 Theory/Algebra/Rig/MonoidObject.v
+Theory/Algebra/Rig/Polynomial.v
 Theory/Algebra/Comonoid.v
 Theory/Algebra/Comonoid/Hom.v
 Theory/Algebra/Comonoid/Tensor.v
