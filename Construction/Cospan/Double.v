@@ -4,6 +4,7 @@ Require Import Category.Theory.Isomorphism.
 Require Import Category.Theory.DoubleCategory.
 Require Import Category.Structure.Pullback.
 Require Import Category.Structure.Pushout.
+Require Import Category.Structure.Pushout.Iso.
 Require Import Category.Construction.Cospan.Category.
 
 Generalizable All Variables.
@@ -277,7 +278,7 @@ Let PL : IsPushout (cospan_in2 h) (cospan_in1 (cospan_id b)) :=
 
 Lemma luni_comm :
   id[cospan_apex h] ∘ cospan_in2 h ≈ cospan_in2 h ∘ cospan_in1 (cospan_id b).
-Proof. simpl; cat. Qed.
+Proof. exact (pushout_commutes (pushout_along_id (cospan_in2 h))). Qed.
 
 Definition luni_map : pushout_apex PL ~> cospan_apex h :=
   pushout_med PL luni_comm.
@@ -325,12 +326,7 @@ Definition Cospan_dunit_left_bwd :
 |}.
 
 Lemma Cospan_dunit_left_from_to : pushout_in1 PL ∘ luni_map ≈ id.
-Proof.
-  apply (pushout_jointly_epic PL).
-  - rewrite <- (comp_assoc (pushout_in1 PL)), luni_map_in1; cat.
-  - rewrite <- (comp_assoc (pushout_in1 PL)), luni_map_in2.
-    rewrite (pushout_commutes PL); simpl; cat.
-Qed.
+Proof. exact (pushout_along_id_inverse PL luni_map luni_map_in1 luni_map_in2). Qed.
 
 (** *** Right unitor: [h ∘h dhid a ≅ h] *)
 
