@@ -361,12 +361,9 @@ Next Obligation.
     reflexivity.
 Qed.
 
-(* THE FIRST [HasCoequalizers FinSet] THE TREE HAS EVER HAD: no .v file declares
-   a constant of that type, [FinSet_Coequalizer] occurs nowhere at all, and the
-   two .v mentions of the phrase -- Instance/Sets/Coequalizer.v and
-   Instance/Sets/Coequalizer/Interconnect.v -- are NOT-DELIVERED notes about
-   those files.  A plain [Definition], NOT an [Instance]: a chosen coequalizer
-   must not become globally resolvable. *)
+(* This was the first [HasCoequalizers FinSet] witness (#405). Keep the
+   topos-derived choice local to this test, distinct from the pushout-based
+   instance later registered by Instance/FinSet/Colimit.v (#864). *)
 Definition FinSet_derived_HasCoequalizers : HasCoequalizers FinSet :=
   @topos_HasCoequalizers FinSet FinSet_Topos.
 

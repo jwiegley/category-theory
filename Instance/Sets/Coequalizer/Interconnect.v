@@ -32,11 +32,10 @@ Generalizable All Variables.
    [components], counts them at [po_apex], maps into them at
    [po_cls] and selects representatives at [po_cls_rep].
    A witness built there would compute the terminal COUNT by [eq_refl] on
-   a numeral.  It would also compute it in a category for which no
-   [HasCoequalizers] instance exists -- building one is a separate piece
-   of work and is NOT part of this file or of the issue it serves --
-   so it would exercise a parallel construction rather than the delivered
-   one.  The witness is therefore over [Sets].
+   a numeral.  At #315 there was no registered
+   [HasCoequalizers] instance for [FinSet].  Instance/FinSet/Colimit.v
+   now supplies one (#864), but it uses pushouts rather than the quotient
+   setoid construction this example exercises.  The witness is over [Sets].
 
    Over [Sets] the delivered coequalizer is the codomain under a coarser
    `≈`, and the coarser `≈` is an INDUCTIVE relation, so it does not

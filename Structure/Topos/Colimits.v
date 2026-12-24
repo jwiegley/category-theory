@@ -152,11 +152,8 @@ Open Scope category_scope.
    [Transported_Monoidal], Theory/Equivalence/Adjunction.v's
    [Transported_Adjunction] -- so what is new is the PULLBACK case, not the
    pattern); and, at the instance level, the FIRST [HasCoequalizers FinSet] the
-   tree has ever had (in Test/ProbeToposColimits405.v -- no .v file declares a
-   constant of that type, and the only two .v hits for the phrase
-   [HasCoequalizers FinSet] elsewhere are NOT-DELIVERED notes in
-   Instance/Sets/Coequalizer.v and Instance/Sets/Coequalizer/Interconnect.v
-   about what those two files do not build, which therefore do not go stale).
+   tree had (in Test/ProbeToposColimits405.v).  That #405 witness predates
+   the pushout-based instance in Instance/FinSet/Colimit.v (#864).
 
    NO CONSTANT DECLARED HERE IS REGISTERED AS AN [Instance].  A chosen colimit
    must not become globally resolvable: the delivered constants are plain
