@@ -74,19 +74,6 @@ Proof.
   - construct.
     + exact H.
     + construct; intuition eauto.
-    + construct; intuition eauto; simpl.
-      * extensionality z.
-        now destruct (x1 z), u.
-      * f_equal.
-        now destruct a.
-    + construct; intuition eauto; simpl.
-      * extensionality z.
-        now destruct (x1 z), u.
-      * f_equal.
-        now destruct b.
-    + construct; intuition eauto; simpl.
-      * extensionality w.
-        now destruct (x1 w); simplify.
     + destruct x1; simpl.
       reflexivity.
     + destruct x1; simpl.

@@ -41,10 +41,10 @@ Generalizable All Variables.
        unit_right  right unitality, ρ vs. the tensor and unit comparisons,
        assoc       associativity,  the associator α vs. two tensor comparisons.
 
-   The [pure_iso_left], [pure_iso_right] and [ap_iso_assoc] fields (and their
-   lax counterparts) record the derived isomorphisms used to phrase those
-   coherence squares; they are consequences of the comparisons, not extra
-   structure. *)
+   The strong form also records derived isomorphisms [pure_iso_left],
+   [pure_iso_right] and [ap_iso_assoc]. The lax coherence equations compare
+   morphisms, not isomorphisms. Requiring the endpoints of the associativity
+   square to be isomorphic would exclude the power-set functor (#871). *)
 
 Section MonoidalFunctor.
 
@@ -116,12 +116,6 @@ Class LaxMonoidalFunctor := {
   (* the component μ_{x,y} : F x ⨂ F y → F (x ⨂ y) of the tensor comparison *)
   lax_ap {x y} : F x ⨂ F y ~> F (x ⨂ y) := transform[ap_functor_nat] (x, y);
 
-  pure_left {x}  : I ⨂ F x ≅ F (I ⨂ x);  (* derived iso for left unitality *)
-  pure_right {x} : F x ⨂ I ≅ F (x ⨂ I);  (* derived iso for right unitality *)
-
-  (* derived iso for the associativity coherence square *)
-  ap_assoc {x y z} : (F x ⨂ F y) ⨂ F z ≅ F (x ⨂ (y ⨂ z));
-
   lax_monoidal_unit_left {x} :     (* left unitality: λ vs. μ and η *)
     to unit_left
        ≈ fmap[F] (to unit_left) ∘ lax_ap ∘ bimap lax_pure (id[F x]);
@@ -140,9 +134,6 @@ Program Definition MonoidalFunctor_Is_Lax (S : MonoidalFunctor) :
   lax_pure := to (@pure_iso S);
   ap_functor_nat := to (@ap_functor_iso S)
 |}.
-Next Obligation. apply pure_iso_left. Qed.
-Next Obligation. apply pure_iso_right. Qed.
-Next Obligation. apply ap_iso_assoc. Qed.
 Next Obligation. apply monoidal_unit_left. Qed.
 Next Obligation. apply monoidal_unit_right. Qed.
 Next Obligation. apply monoidal_assoc. Qed.

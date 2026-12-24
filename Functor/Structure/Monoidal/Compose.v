@@ -323,35 +323,6 @@ Next Obligation.
   rewrites; reflexivity.
 Qed.
 Next Obligation.
-  transitivity (F (I ⨂ G x))%object.
-  - transitivity (F (G x)).
-    + apply unit_left.
-    + apply fobj_iso.
-      symmetry.
-      apply unit_left.
-  - apply fobj_iso.
-    apply pure_left.
-Qed.
-Next Obligation.
-  transitivity (F (G x ⨂ I))%object.
-  - transitivity (F (G x)).
-    + apply unit_right.
-    + apply fobj_iso.
-      symmetry.
-      apply unit_right.
-  - apply fobj_iso.
-    apply pure_right.
-Qed.
-Next Obligation.
-  transitivity (F (G x ⨂ G y ⨂ G z))%object.
-  - apply ap_assoc.
-  - apply fobj_iso.
-    transitivity ((G x ⨂ G y) ⨂ G z)%object.
-    + symmetry.
-      apply tensor_assoc.
-    + apply ap_assoc.
-Qed.
-Next Obligation.
   rewrite lax_monoidal_unit_left.
   rewrite lax_monoidal_unit_left.
   rewrite !comp_assoc.

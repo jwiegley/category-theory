@@ -647,6 +647,7 @@ Instance/Sets/Topos.v
 Instance/Sets/Karoubi.v
 Instance/Sets/Par.v
 Instance/Sets/Powerset.v
+Instance/Sets/Powerset/Monoidal.v
 Instance/Sets/Powerset/Universal.v
 Instance/Sets/Powerset/Monad.v
 Instance/Sets/Powerset/Monad/Riehl.v
