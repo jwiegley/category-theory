@@ -1,5 +1,5 @@
 {
-  description = "An axiom-free formalization of category theory in Coq for personal study and practical work";
+  description = "A formalization of category theory in Rocq for personal study and practical work";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -66,7 +66,7 @@
           # (scripts/build-upstream-rocq.sh); no Rocq of its own.
           upstream = pkgs.mkShell {
             packages = (with pkgs.ocaml-ng.ocamlPackages_4_14; [
-              ocaml findlib zarith dune_3
+              ocaml findlib zarith dune_3 ppx_optcomp
               # Rocq's rocq-devtools package needs these two (its default.nix).
               yojson camlzip
             ]) ++ [ pkgs.gnumake pkgs.git pkgs.python3 pkgs.which ];

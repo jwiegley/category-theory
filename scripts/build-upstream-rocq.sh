@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Build an unreleased Rocq, with Stdlib and Equations, from the sources named
+# Build an unreleased Rocq, with Micromega, Stdlib and Equations, from the sources named
 # in .github/rocq-upstream.conf, and install them under one prefix.
 #
 #   scripts/build-upstream-rocq.sh resolve
-#       print three NAME=ID lines; each selected ID must name a commit
+#       print NAME=ID lines; each selected ID must name a commit
 #   scripts/build-upstream-rocq.sh check-manifest MANIFEST
-#       check the exact three-line format, without resolving or building
+#       check the exact manifest format, without resolving or building
 #   scripts/build-upstream-rocq.sh build PREFIX [MANIFEST]
 #       build and install into PREFIX, which must not exist or be empty.
 #       With MANIFEST (a file holding the output of `resolve`) build exactly
 #       those commits; without it, resolve first.
 #
 # Run it in `nix develop .#upstream`, which supplies OCaml, dune and zarith.
-# PREFIX/SOURCES records the three commits built; `. PREFIX/env.sh` puts the
+# PREFIX/SOURCES records the commits built; `. PREFIX/env.sh` puts the
 # result on PATH. See doc/UPSTREAM.md.
 set -eu -o pipefail
 unset CDPATH
@@ -29,7 +29,12 @@ esac
 
 is_commit() { [[ $1 =~ ^[0-9a-f]{40}$ ]]; }
 
-emit_manifest() { printf 'rocq=%s\nstdlib=%s\nequations=%s\n' "$rocq" "$stdlib" "$equations"; }
+# A three-record manifest replays a toolchain from before the plugin split.
+micromega=
+emit_manifest() {
+  printf 'rocq=%s\nstdlib=%s\nequations=%s\n' "$rocq" "$stdlib" "$equations"
+  if [ -n "$micromega" ]; then printf 'micromega=%s\n' "$micromega"; fi
+}
 
 load_manifest() {
   local file key row value
@@ -43,6 +48,11 @@ load_manifest() {
       is_commit "$value" || die "$file: $key is not a full lowercase commit ID"
       case $key in rocq) rocq=$value ;; stdlib) stdlib=$value ;; equations) equations=$value ;; esac
     done
+    if IFS= read -r row; then
+      [[ $row == micromega=* ]] || die "$file: expected micromega after equations"
+      micromega=${row#*=}
+      is_commit "$micromega" || die "$file: invalid micromega commit ID"
+    fi
   } < "$file"
   # Reject extra records (even without a final newline) and any other bytes
   # that would not be reproduced in SOURCES by the build.
@@ -134,6 +144,9 @@ if [ "$1" = resolve ] || [ $# -eq 2 ]; then
   rocq=$(resolve "$rocq_repo" "$rocq_ref")
   stdlib=$(resolve "$stdlib_repo" "$stdlib_ref")
   equations=$(resolve "$equations_repo" "$equations_ref")
+  micromega_repo=$(repository MICROMEGA_REPO)
+  micromega_ref=$(setting MICROMEGA_REF)
+  micromega=$(resolve "$micromega_repo" "$micromega_ref")
 fi
 
 if [ "$1" = resolve ]; then
@@ -159,6 +172,16 @@ dune install --prefix="$prefix" rocq-runtime rocq-core coq-core rocq-devtools
 export PATH="$prefix/bin:$PATH"
 export OCAMLPATH="$prefix/lib${OCAMLPATH:+:$OCAMLPATH}"
 export ROCQLIB="$prefix/lib/coq"
+
+# Current Stdlib imports the separate micromega_plugin theory. Install it
+# against this same Rocq runtime before asking dune to resolve Stdlib.
+if [ -n "$micromega" ]; then
+  micromega_repo=$(repository MICROMEGA_REPO)
+  fetch "$micromega_repo" "$micromega" "$work/micromega"
+  cd -- "$work/micromega"
+  dune build -j"$jobs" --only-packages=rocq-micromega-plugin @install
+  dune install --prefix="$prefix" rocq-micromega-plugin
+fi
 
 cd -- "$work/stdlib"
 dune build -j"$jobs" -p rocq-stdlib @install
