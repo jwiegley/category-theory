@@ -17895,6 +17895,38 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Construction.Profunctor.Opposite.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_fobj.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_fmap.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_map.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_map_Proper.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Functor.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Proper.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_invol.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Id_CoHom_Alt.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Id.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.CoHom_Id.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Repr_left.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Repr_right.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose_fmap_ci.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2_leg.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2_cowedge.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2_Proper.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_to_leg.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_from_leg.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_to_cowedge.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_from_cowedge.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_at.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_compose.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_compose_natural.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_repr_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_adjunction.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_repr_adjunction.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
