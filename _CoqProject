@@ -577,6 +577,7 @@ Instance/Rel/Rig/Graph.v
 Instance/Rel/Rig/Converse.v
 Instance/Rel/Linear.v
 Instance/Rel/CompactClosed.v
+Instance/Rel/Linear/Hypergraph.v
 Instance/Rep.v
 Instance/Rng.v
 Instance/Rng/Algebras.v
@@ -684,6 +685,7 @@ Instance/Sets/SpecialInitial.v
 Instance/Sets/Quotient/Partition.v
 Instance/Sets/Coequalizer.v
 Instance/Sets/Colimit.v
+Instance/Sets/Colimit/Formula.v
 Instance/Sets/Coequalizer/Interconnect.v
 Instance/Sets/CokernelPair.v
 Instance/Sets/Streams.v

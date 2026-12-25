@@ -239,7 +239,7 @@ Proof.
     { intros y ys' Heq; subst ys.
       destruct xs' as [|x' xs''].
       - simpl in Hbridge. assumption.
-      - rewrite olast_last in Hbridge.
+      - rewrite olast_cons, olast_last in Hbridge.
         (* Hbridge : R (last xs'' x') y *)
         (* We need R x y. We have Forall (R x) (x' :: xs'') so R x (last xs'' x'), then transitivity. *)
         assert (Hlast : forall (us : list A) (u : A),
@@ -255,14 +255,6 @@ Proof.
               constructor; assumption.
         }
         specialize (Hlast xs'' x' Hfx).
-        (* Hlast : R x (last xs'' x'); Hbridge : R (last (x' :: xs'') x) y. *)
-        (* Bridge the two forms: last (x' :: xs'') x = last xs'' x'. *)
-        assert (Heq : last (x' :: xs'') x = last xs'' x').
-        { clear. destruct xs'' as [|z zs]; [reflexivity|].
-          simpl. revert z. induction zs as [|w ws IH]; intros z.
-          - reflexivity.
-          - simpl. apply IH. }
-        rewrite Heq in Hbridge.
         eapply transitivity; eassumption.
     }
     (* Now derive Forall (R x) ys *)
@@ -279,19 +271,7 @@ Proof.
     + apply IHxs; [assumption|].
       destruct xs' as [|x' xs''].
       * simpl. trivial.
-      * (* olast (x' :: xs'') need to relate to ys. Use Hbridge which gives R (last xs'' x') y. *)
-        destruct ys as [|y ys'].
-        -- destruct (olast (x' :: xs'')); trivial.
-        -- rewrite olast_last.
-           rewrite olast_last in Hbridge.
-           (* Same default-equivalence trick as in the bridge derivation *)
-           assert (Heq2 : last (x' :: xs'') x = last xs'' x').
-           { clear. destruct xs'' as [|z zs]; [reflexivity|].
-             simpl. revert z. induction zs as [|w ws IH]; intros z.
-             - reflexivity.
-             - simpl. apply IH. }
-           rewrite Heq2 in Hbridge.
-           assumption.
+      * rewrite olast_cons in Hbridge. exact Hbridge.
     + apply List.Forall_app.
       split; assumption.
 Qed.

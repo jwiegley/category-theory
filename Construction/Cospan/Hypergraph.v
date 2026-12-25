@@ -203,106 +203,11 @@ Defined.
 
 End CospanTensorBasics.
 
-(** ** A note on the remaining Cospan→Hypergraph coherence
-
-    The general respect lemma [cospan_tensor f f' g g' : cospan_equiv f f'
-    -> cospan_equiv g g' -> cospan_equiv (cospan_tensor f g) (cospan_tensor f' g')]
-    requires constructing an iso of cospan apexes [apex f + apex g ≅ apex f' + apex g']
-    in the cospan setoid (which lives in [C^op]).
-
-    Two natural strategies were tried:
-
-      (a) Use [coprod_respects_iso] from [Cocartesian.v] to build the
-          coproduct iso in [C], then transport via [Isomorphism_Opposite]
-          to [C^op].  This requires converting the [C^op]-isos phi and psi
-          back into [C]-isos by swapping [to]/[from], but the swap creates
-          equational obligations of the form [from ∘ to ≈ id] where the
-          [id] is annotated with [C^op] vs [C], blocking type-equality
-          even though the morphism equations agree.
-
-      (b) Build the iso directly in [C^op] by manually filling
-          [Build_Isomorphism] with [cover (to phi) (to psi)] etc.  This
-          requires [Cocartesian (C^op)] (for the [cover] notation to
-          resolve), which we do not assume.
-
-    Both routes hit category-resolution friction that is mechanical but
-    non-trivial to discharge cleanly.  The most natural way to close this
-    is to first prove [@Cocartesian C -> @Cartesian (C^op)] (the
-    library's [Notation 'Cocartesian' C := (@Cartesian (C^op))] does the
-    reverse), giving us coproduct structure usable in either direction.
-    That conversion is straightforward but is a separate piece of
-    infrastructure.
-
-    For V2b we deliver the [cospan_tensor_id] case (above), the SCFA
-    data definitions, and a sharpened catalog of the remaining
-    coherence diagrams.  *)
-
-(** ** SCFA monoid/comonoid laws on the cocartesian witnesses
-
-    These don't require the full Monoidal-on-cospans structure; they
-    are equations between specific cospans, expressible directly via
-    the cocartesian structure of [C]. *)
-
-Section CospanSCFALaws.
-
-Context {C : Category}.
-Context `{H_Coc : @Cocartesian C}.
-Context `{H_Ini : @Initial C}.
-Context (HP : HasPushouts C).
-
-(** ** μ-unit laws on the witness cospans
-
-    These hold as cospan-equiv equations between
-    [cospan_compose (cospan_scfa_mu X) (cospan_tensor (cospan_scfa_eta X) (cospan_id X))]
-    and (the canonical "unit_left" cospan).  The proof is a pushout
-    calculation in [C].
-
-    The full SCFA proof requires having the [Monoidal (CospanCat C)]
-    structure available so we can state the laws against [unit_left],
-    [unit_right], [tensor_assoc] etc. on cospans — that infrastructure
-    is the next layer (Cospan_Monoidal etc., deferred to V2c since it
-    requires building all the unitor/associator cospans and proving
-    their naturality through pushouts).
-
-    What V2b CAN deliver: the [cospan_scfa_*] witnesses respect
-    [cospan_equiv] under composition and tensor, and small structural
-    equations between them — which is the building-block layer.
-
-    The witness equation [μ ∘ δ ≈ id] (specialness) requires showing
-    that pushing out the codiagonal against itself collapses to the
-    identity cospan.  This is structurally a pushout calculation, but
-    requires the [cospan_compose_apex] / [cospan_compose_in1] /
-    [cospan_compose_in2] accessors and a careful UMP argument. *)
-
-End CospanSCFALaws.
-
-(** ** Status note
-
-    V2b closes the trivial functoriality lemma
-    [cospan_tensor_id] and [cospan_tensor_respects] (above), which
-    are the [Proper]-instance ingredients for [cospan_tensor].
-
-    The remaining structural obligations (full [Monoidal] instance,
-    associator/unitors/braid as cospans + their naturality, SCFA
-    axioms as cospans, [Hypergraph] tensor/unit coherence) reduce to
-    a large body of pushout-cospan-equiv diagrams in [C].  Each is
-    structurally a [pushout_med_eq]-and-[merge_inl_inr]-style
-    calculation, but the aggregate (5 distinct instances × roughly 100
-    lines each = ~500 lines of mechanical pushout reasoning) is too
-    large for a single PR.
-
-    These remaining obligations are sharpened to V2c-applications: a
-    downstream consumer instantiating [Hypergraph (CospanCat Sets)] or
-    [Hypergraph (CospanCat FinSet)] for a CONCRETE category can
-    discharge them directly using the category's specific finite-
-    colimit structure, which is typically much more tractable than the
-    fully-abstract pushout reasoning required at the [HasPushouts]
-    level.
-
-    The V2b-V2c boundary is therefore drawn at: *abstract* coherence
-    proofs (the rest of the cospan-as-hypergraph derivation) are deferred,
-    but *typed data* for downstream concrete-category instantiation is
-    fully provided.  *)
+(** The tensor respects equivalence by [coprod_respects_iso]. The next
+    sections lift arrows and isomorphisms of [C] to cospans and establish
+    the coherence laws for [Cospan_Monoidal]. The Frobenius laws for the
+    witnesses above are in [Construction/Cospan/SCFA.v]; the assembled
+    [Cospan_Hypergraph] instance is in [Construction/Cospan/HypergraphInstance.v]. *)
 
 (** ** Morphism-as-cospan: lifting C-morphisms into [CospanCat C]
 

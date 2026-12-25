@@ -7,7 +7,7 @@ name: Rocq upstream
 #   rocq-22721    to hold master plus the changes rocq-prover/rocq#22721
 #                 needs; built against that pull request's head.
 #
-# Each branch names the Rocq, Stdlib and Equations it is built against in its
+# Each branch names the Rocq, Micromega, Stdlib and Equations it is built against in its
 # own .github/rocq-upstream.conf, and scripts/build-upstream-rocq.sh builds
 # them from source. See doc/UPSTREAM.md.
 #
@@ -119,7 +119,7 @@ jobs:
         run: |
           set -eu -o pipefail
           # Resolved once. The build below is given this file, so the cache
-          # key and the toolchain built under it name the same three commits.
+          # key and the toolchain built under it name the same commits.
           nix develop .#upstream --command scripts/build-upstream-rocq.sh resolve > "$RUNNER_TEMP/sources.txt"
           cat "$RUNNER_TEMP/sources.txt"
           scripts/build-upstream-rocq.sh check-manifest "$RUNNER_TEMP/sources.txt"
@@ -133,7 +133,7 @@ jobs:
         with:
           path: ~/rocq-upstream
           key: rocq-upstream-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-upstream-rocq.sh', 'flake.nix', 'flake.lock') }}-${{ steps.sources.outputs.key }}
-      - name: Build Rocq, Stdlib and Equations
+      - name: Build Rocq, Micromega, Stdlib and Equations
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           set -eu -o pipefail
