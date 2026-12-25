@@ -329,6 +329,7 @@ Instance/CMon/Free.v
 Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
 Instance/Circuit.v
+Instance/Circuit/Decoration.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
