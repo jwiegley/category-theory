@@ -979,6 +979,7 @@ Instance/Quantale/Cost.v
 Instance/Quantale/CostRig.v
 Instance/Quantale/BoolMatrix.v
 Instance/Quantale/Identities.v
+Instance/Quantale/Props.v
 Instance/Quantale/CostMatrix.v
 Structure/Monoid.v
 Structure/Ring.v
@@ -1040,6 +1041,7 @@ Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
 Structure/Quantale/Closed.v
+Structure/Quantale/Cartesian.v
 Structure/Quantale/Matrix.v
 Structure/Quantale/Product.v
 Structure/Quantale/Thin.v
