@@ -3143,6 +3143,14 @@ the global context".  Known live uses:
   index types (injectivity of `existT` via `Coq.Logic.Eqdep`).
   `Instance/Shapes.v` likewise depends on `eq_rect_eq` (verify:
   `Print Assumptions Category.Instance.Shapes.Tries_Cartesian`).
+  In `Instance/Sets/Operad.v`, `Print Assumptions` reports only
+  `Eqdep.Eq_rect_eq.eq_rect_eq` for `SetsOperad`, `SetsOperad_types`,
+  `SetsOperad_operations`, `SetsOperad_identity`, `SetsOperad_substitution`,
+  `EndOperad_inclusion`, `EndOperad_is_SetsOperad_at` and
+  `EndOperad_inclusion_map`. These specializations use `Eqdep.EqdepTheory.UIP`
+  for lists of colours. The parametric construction `SetsOperad_with_UIP`,
+  comparison `EndOperad_inclusion_with_UIP`, aritywise isomorphism
+  `EndOperad_at_with_UIP` and obstruction `Sets_cast_forces_UIP` are closed.
 - **The standard-library reals (`ClassicalDedekindReals.sig_forall_dec`,
   `ClassicalDedekindReals.sig_not_dec`,
   `FunctionalExtensionality.functional_extensionality_dep`)** —
