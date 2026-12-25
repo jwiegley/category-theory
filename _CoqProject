@@ -1119,6 +1119,7 @@ Theory/Centre.v
 Theory/Coend/Fubini.v
 Theory/Coend/Fubini/Recovery.v
 Theory/Concrete.v
+Theory/Concrete/Classes.v
 Theory/Concrete/Morphisms.v
 Theory/Coend/Yoneda.v
 Theory/Density.v
