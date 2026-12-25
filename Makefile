@@ -17895,6 +17895,45 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Theory.Concrete.Classes.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_in_injective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_in_surjective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_surjective_in_bijective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_class_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.surjective_class_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_class_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.InjectiveClass_Proper.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.SurjectiveClass_Proper.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.BijectiveClass_Proper.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.concrete_fun_id.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.concrete_fun_comp.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_class_id.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.surjective_class_id.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_class_id.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_class_comp.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.surjective_class_comp.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_class_comp.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.iso_in_bijective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.iso_in_injective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.iso_in_surjective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_class_iso_post.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_class_iso_pre.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.surjective_class_iso_post.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.surjective_class_iso_pre.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_class_iso_post.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_class_iso_pre.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_in_mono.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.surjective_in_epi.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Sets_bijective_iff_iso.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Sets_injective_iff_mono.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Sets_SurjectiveInjectiveFactorization.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Sets_negb_bijective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Coq_bool_to_nat_in_injective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Coq_pred_in_surjective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Coq_pred_not_injective.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Coq_bool_to_nat_not_surjective.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
