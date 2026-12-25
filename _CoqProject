@@ -668,6 +668,7 @@ Instance/Powerset/Boolean.v
 Instance/Powerset/Heyting.v
 Instance/Powerset/WellPowered.v
 Instance/InnerProduct/Galois.v
+Instance/Sets/Operad.v
 Instance/Sets/Pointed.v
 Instance/Sets/Pointed/Free.v
 Instance/Sets/Pointed/Coslice.v
