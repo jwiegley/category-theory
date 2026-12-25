@@ -140,6 +140,7 @@ Construction/Product/Abelian.v
 Construction/Product/Comma.v
 Construction/Profunctor/Compose.v
 Construction/Profunctor/Laws.v
+Construction/Profunctor/Opposite.v
 Construction/Quotient.v
 Construction/PreorderReflection.v
 Construction/Slice.v
