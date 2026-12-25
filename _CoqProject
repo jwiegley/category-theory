@@ -194,6 +194,8 @@ Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
 Construction/PROP/StrictPROP.v
 Construction/PROP/Functor.v
+Construction/PROP/Instance/Empty/Adjacent.v
+Construction/PROP/Instance/Empty.v
 Construction/PROP/Presentation/Universal.v
 Construction/PROP/Frobenius/Presentation.v
 Construction/PROP/Frobenius/Algebra.v
@@ -394,6 +396,7 @@ Instance/FinSet/Pushout.v
 Instance/FinSet/Colimit.v
 Instance/FinSet/Monoidal.v
 Instance/FinSet/PROP.v
+Instance/FinSet/Bij.v
 Instance/FinSet/Cospan/Operad.v
 Instance/FinSet/Cospan/PROP.v
 Instance/FinSet/Cospan/HomEqProp.v
@@ -1519,3 +1522,4 @@ Test/ProbePosetAFT737.v
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeBij828.v
