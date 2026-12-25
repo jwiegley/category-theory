@@ -104,6 +104,7 @@ Construction/Funny/Swap.v
 Construction/Funny/Associator.v
 Construction/Funny/Hom.v
 Construction/Funny/Closed.v
+Construction/Graph/Labelled.v
 Construction/Grothendieck.v
 Construction/Grothendieck/Fiber.v
 Construction/Grothendieck/Fibration.v
@@ -327,6 +328,7 @@ Instance/CMon/Coproduct.v
 Instance/CMon/Free.v
 Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
+Instance/Circuit.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
