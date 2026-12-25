@@ -10,6 +10,7 @@ Require Import Category.Structure.Initial.
 Require Import Category.Structure.Terminal.
 Require Import Category.Structure.Pushout.
 Require Import Category.Structure.Monoidal.
+Require Import Category.Structure.Monoidal.Symmetric.
 Require Import Category.Functor.Structure.Monoidal.
 Require Import Category.Construction.Cospan.Category.
 Require Import Category.Construction.Cospan.Bridging.
@@ -46,29 +47,11 @@ Generalizable All Variables.
     [coprod_zero_l], [coprod_zero_r], each carrying [id_decoration] on
     its codomain apex.
 
-    ** Architecture
-
-    Following the [DecCospan_Coherent] / [DecCospan_Bifunctor_Coherent]
-    pattern, the eight obligations of the [Monoidal] class are paired as
-
-      (a) the cospan-level fact (already proved generically by
-          [cospan_unit_left_natural], [cospan_unit_right_natural],
-          [cospan_tensor_assoc_natural], [cospan_triangle_identity],
-          [cospan_pentagon_identity]);
-
-      (b) a matching decoration-level coherence supplied by the
-          user-instantiable [DecCospan_Monoidal_Coherent] typeclass.
-
-    Each coherence field is stated as a SINGLE decorated-cospan
-    equivalence: the LHS-vs-RHS [dec_cospan_equiv] for the Monoidal
-    obligation in question.
-
-    The structural unitors and associator are defined as the
-    [dec_mor_as_cospan] of the corresponding C-iso, carrying the
-    canonical [id_decoration] on the codomain apex.  Their iso-laws
-    inherit from the [Category]-level [id_left] / [id_right] of
-    [DecoratedCospanCat] (which are themselves discharged by the
-    [DecCospan_Coherent] typeclass). *)
+    For the canonical choices, [dec_lift_natural] reduces the naturality
+    equations to squares on apexes. The remaining diagrams have only empty
+    decorations, so lift directly from [Cospan_Monoidal]. These arguments
+    use plain laxity; the bifunctor feeding the builder uses symmetry for
+    interchange. *)
 
 Section DecoratedCospanMonoidal.
 
@@ -84,21 +67,15 @@ Context (LM : @LaxMonoidalFunctor C D MC MD F).
 Context (id_decoration : forall X : C, @I D _ ~{D}~> F X).
 Context (cospan_merge :
           forall (N M : C), (N ⨂[MC] M)%object ~{C}~> (N + M)%object).
-Context `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
-                                     id_decoration cospan_merge}.
-Context `{DCBC : @DecCospan_Bifunctor_Coherent C HP H_Coc MC D MD F LM
-                                                id_decoration cospan_merge}.
-
-Notation DC := (DecoratedCospanCat HP LM id_decoration cospan_merge).
 
 (** Local aliases that fix the [LM], [cospan_merge], [id_decoration]
     arguments to those of the ambient section, so the proofs below
     don't have to re-pass them at every use. *)
 
-Notation Dtensor f g := (dec_cospan_tensor LM cospan_merge f g).
-Notation Dcompose g f := (dec_cospan_compose HP LM cospan_merge g f).
-Notation Did X := (dec_cospan_id id_decoration X).
-Notation Dlift f := (dec_mor_as_cospan id_decoration f).
+Local Abbreviation Dtensor f g := (dec_cospan_tensor LM cospan_merge f g).
+Local Abbreviation Dcompose g f := (dec_cospan_compose HP LM cospan_merge g f).
+Local Abbreviation Did X := (dec_cospan_id id_decoration X).
+Local Abbreviation Dlift f := (dec_mor_as_cospan id_decoration f).
 
 (** ** Coherence class for the Monoidal structure on [DecoratedCospanCat]
 
@@ -203,7 +180,7 @@ Class DecCospan_Monoidal_Coherent : Type := {
            (Dlift (to (@coprod_assoc C H_Coc (x + y)%object z w))));
 
   (** Decoration coherence for the unit_left iso laws.  The [to ∘ from]
-      composite of [dec_mor_iso_lift coprod_zero_l] reduces to [id] in
+      composite of [dec_iso_lift coprod_zero_l] reduces to [id] in
       [DC]; this requires the decoration coherence on the identity-cospan
       result of composing [Dlift (to phi)] with [Dlift (from phi)].  The
       cospan-level fact comes from [iso_to_from] / [iso_from_to] of
@@ -223,8 +200,6 @@ Class DecCospan_Monoidal_Coherent : Type := {
         (Did X)
 }.
 
-Context `{DCMC : DecCospan_Monoidal_Coherent}.
-
 Set Default Proof Using "All".
 
 (** ** [DecoratedCospan_Monoidal] : the Monoidal instance
@@ -234,8 +209,14 @@ Set Default Proof Using "All".
     [dec_iso_lift_from_to]; the naturality / triangle / pentagon
     obligations use the matching [dec_*_eq] field. *)
 
-Program Definition DecoratedCospan_Monoidal : @Monoidal DC := {|
-  I := (@initial_obj C H_Ini : DC);
+Program Definition DecoratedCospan_Monoidal
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : @DecCospan_Bifunctor_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCMC : DecCospan_Monoidal_Coherent} :
+  @Monoidal (DecoratedCospanCat HP LM id_decoration cospan_merge) := {|
+  I := @initial_obj C H_Ini;
   tensor := DecoratedCospan_Bifunctor HP LM id_decoration cospan_merge;
   unit_left :=
     fun X => {| to   := Dlift (to (@coprod_zero_l C H_Coc H_Ini X));
@@ -277,22 +258,177 @@ Qed.
 
 End DecoratedCospanMonoidal.
 
-(** ** Discussion: the coherence-class instance
+Set Default Proof Using "Type".
 
-    The [DecCospan_Monoidal_Coherent] class is the literature-correct
-    packaging of the decoration-side coherences for Theorem 3.5 of
-    Fong's "Decorated Cospans".  Each field is a single decorated-cospan
-    equivalence whose cospan part is delivered by the existing
-    [Cospan_Monoidal] infrastructure and whose decoration part is the
-    explicit datum.
+Section EmptyDecoration.
+Context {C : Category} (HP : HasPushouts C).
+Context `{H_Coc : @Cocartesian C} `{H_Ini : @Initial C}.
+Context {D : Category} `{MD : @Monoidal D} {F : C ⟶ D}.
+Context (LM : @LaxMonoidalFunctor C D Coproduct_SymmetricMonoidal MD F).
+Local Abbreviation Arrow := (@DecoratedCospanArrow C D MD F).
+Local Abbreviation DC := (DecoratedCospanCat HP LM (empty_decoration LM) decoration_merge).
+Local Abbreviation Dtensor := (dec_cospan_tensor LM decoration_merge).
+Local Abbreviation Dcompose := (dec_cospan_compose HP LM decoration_merge).
+Local Abbreviation Dlift := (dec_mor_as_cospan (empty_decoration LM)).
 
-    For the trivial decoration (the constant lax-monoidal functor
-    [F = Δ I_D]), every field's witness reduces to a routine
-    cospan-level transport: the decoration on each side is the
-    [id_decoration], and the apex iso transports it via [fmap[F] = id]
-    on the constant functor.
+Definition decorate_empty {x y : C} (f : CospanArrow x y) : Arrow x y :=
+  {| dc_cospan := f; dc_decoration := empty_decoration LM (cospan_apex f) |}.
 
-    For Fong's electrical-circuit decoration and Baez–Fong's Markov-
-    process decoration, the fields are populated by direct calculations
-    in the chosen lax-monoidal functor; each is roughly a 5-line
-    diagrammatic chase. *)
+Definition has_empty_decoration {x y : C} (f : Arrow x y) :=
+  dc_decoration f ≈ empty_decoration LM (cospan_apex (dc_cospan f)).
+
+Lemma compose_empty {x y z : C} (g : Arrow y z) (f : Arrow x y) :
+  has_empty_decoration g -> has_empty_decoration f -> has_empty_decoration (Dcompose g f).
+Proof.
+  unfold has_empty_decoration. intros Hg Hf. cbn [dc_decoration dec_cospan_compose].
+  rewrite compose_decoration_add, Hg, Hf, !empty_decoration_natural.
+  apply add_decoration_empty_left.
+Qed.
+
+Lemma tensor_empty {x y z w : C} (f : Arrow x y) (g : Arrow z w) :
+  has_empty_decoration f -> has_empty_decoration g -> has_empty_decoration (Dtensor f g).
+Proof.
+  unfold has_empty_decoration. intros Hf Hg. cbn [dc_decoration dec_cospan_tensor].
+  rewrite tensor_decoration_add, Hg, Hf, !empty_decoration_natural.
+  apply add_decoration_empty_left.
+Qed.
+
+Lemma empty_decoration_equiv {x y : C} (f g : Arrow x y) :
+  cospan_equiv (dc_cospan f) (dc_cospan g) ->
+  has_empty_decoration f -> has_empty_decoration g -> dec_cospan_equiv f g.
+Proof.
+  unfold has_empty_decoration. intros H Hf Hg.
+  refine {| dce_cospan_eq := H |}. now rewrite Hf, Hg, empty_decoration_natural.
+Qed.
+
+End EmptyDecoration.
+
+Ltac prove_empty_decoration :=
+  first [apply compose_empty; prove_empty_decoration
+        |apply tensor_empty; prove_empty_decoration
+        |unfold has_empty_decoration; reflexivity].
+
+Section CanonicalMonoidal.
+Context {C : Category} (HP : HasPushouts C).
+Context `{H_Coc : @Cocartesian C} `{H_Ini : @Initial C}.
+Context {D : Category} `{MD : @Monoidal D} {F : C ⟶ D}.
+Context (LM : @LaxMonoidalFunctor C D Coproduct_SymmetricMonoidal MD F).
+Local Abbreviation Arrow := (@DecoratedCospanArrow C D MD F).
+Local Abbreviation DC := (DecoratedCospanCat HP LM (empty_decoration LM) decoration_merge).
+Local Abbreviation Dtensor := (dec_cospan_tensor LM decoration_merge).
+Local Abbreviation Dcompose := (dec_cospan_compose HP LM decoration_merge).
+Local Abbreviation Dlift := (dec_mor_as_cospan (empty_decoration LM)).
+
+Definition dec_iso_lift {x y : C} (i : x ≅ y) : @Isomorphism DC x y.
+Proof.
+  unshelve refine (@Build_Isomorphism DC x y (Dlift (to i)) (Dlift (from i)) _ _).
+  - apply (empty_decoration_equiv LM); [exact (iso_to_from (mor_iso_lift HP i))| |];
+      prove_empty_decoration.
+  - apply (empty_decoration_equiv LM); [exact (iso_from_to (mor_iso_lift HP i))| |];
+      prove_empty_decoration.
+Defined.
+
+(** A square of apex isomorphisms lifts when its middle map transports
+    the decoration. Collapse the two boundary pushouts before comparing. *)
+Lemma dec_lift_natural {x y u v : C} (f : Arrow x y) (g : Arrow u v)
+    (i : x ≅ u) (j : y ≅ v)
+    (k : cospan_apex (dc_cospan f) ≅ cospan_apex (dc_cospan g)) :
+  to k ∘ cospan_in1 (dc_cospan f) ≈ cospan_in1 (dc_cospan g) ∘ to i ->
+  to k ∘ cospan_in2 (dc_cospan f) ≈ cospan_in2 (dc_cospan g) ∘ to j ->
+  fmap[F] (to k) ∘ dc_decoration f ≈ dc_decoration g ->
+  dec_cospan_equiv (Dcompose g (Dlift (to i))) (Dcompose (Dlift (to j)) f).
+Proof.
+  intros H1 H2 Hd.
+  pose (l := {| dc_cospan := Build_CospanArrow _
+    (cospan_in1 (dc_cospan g) ∘ to i) (cospan_in2 (dc_cospan g));
+    dc_decoration := dc_decoration g |} : Arrow x v).
+  pose (r := {| dc_cospan := Build_CospanArrow _
+    (cospan_in1 (dc_cospan f)) (cospan_in2 (dc_cospan f) ∘ from j);
+    dc_decoration := dc_decoration f |} : Arrow x v).
+  eapply dec_cospan_equiv_trans with (g:=l).
+  - unshelve econstructor.
+    { exact (cospan_compose_mor_as_cospan_right HP (dc_cospan g) (to i)). }
+    cbn [dc_decoration dec_cospan_compose]. rewrite compose_decoration_add.
+    cbn [dc_decoration dec_mor_as_cospan].
+    rewrite empty_decoration_natural, add_decoration_empty_left, decoration_map_comp.
+    apply decoration_map_id, pushout_med_in2.
+  - apply dec_cospan_equiv_sym. eapply dec_cospan_equiv_trans with (g:=r).
+    + unshelve econstructor.
+      { exact (cospan_compose_mor_iso_left HP (dc_cospan f) j). }
+      cbn [dc_decoration dec_cospan_compose]. rewrite compose_decoration_add.
+      cbn [dc_decoration dec_mor_as_cospan].
+      rewrite empty_decoration_natural, add_decoration_empty_right, decoration_map_comp.
+      apply decoration_map_id, pushout_med_in1.
+    + unshelve econstructor.
+      * exists k. split; [exact H1|].
+        change (to k ∘ (cospan_in2 (dc_cospan f) ∘ from j) ≈ cospan_in2 (dc_cospan g)).
+        now rewrite comp_assoc, H2, <- comp_assoc, iso_to_from, id_right.
+      * exact Hd.
+Qed.
+
+Local Abbreviation Did := (dec_cospan_id (empty_decoration LM)).
+
+Lemma dec_unit_left_natural {x y : C} (f : Arrow x y) :
+  dec_cospan_equiv (Dcompose f (Dlift (to coprod_zero_l)))
+                   (Dcompose (Dlift (to coprod_zero_l)) (Dtensor (Did 0%object) f)).
+Proof.
+  apply (dec_lift_natural (Dtensor (Did 0%object) f) f coprod_zero_l coprod_zero_l coprod_zero_l).
+  - symmetry. exact (@to_unit_left_natural C Coproduct_SymmetricMonoidal _ _ (cospan_in1 (dc_cospan f))).
+  - symmetry. exact (@to_unit_left_natural C Coproduct_SymmetricMonoidal _ _ (cospan_in2 (dc_cospan f))).
+  - cbn [dc_decoration dec_cospan_tensor]. rewrite tensor_decoration_add.
+    cbn [dc_decoration dec_cospan_id].
+    rewrite empty_decoration_natural, add_decoration_empty_left, decoration_map_comp.
+    apply decoration_map_id, inr_merge.
+Qed.
+
+Lemma dec_unit_right_natural {x y : C} (f : Arrow x y) :
+  dec_cospan_equiv (Dcompose f (Dlift (to coprod_zero_r)))
+                   (Dcompose (Dlift (to coprod_zero_r)) (Dtensor f (Did 0%object))).
+Proof.
+  apply (dec_lift_natural (Dtensor f (Did 0%object)) f coprod_zero_r coprod_zero_r coprod_zero_r).
+  - symmetry. exact (@to_unit_right_natural C Coproduct_SymmetricMonoidal _ _ (cospan_in1 (dc_cospan f))).
+  - symmetry. exact (@to_unit_right_natural C Coproduct_SymmetricMonoidal _ _ (cospan_in2 (dc_cospan f))).
+  - cbn [dc_decoration dec_cospan_tensor]. rewrite tensor_decoration_add.
+    cbn [dc_decoration dec_cospan_id].
+    rewrite empty_decoration_natural, add_decoration_empty_right, decoration_map_comp.
+    apply decoration_map_id, inl_merge.
+Qed.
+
+Lemma dec_tensor_assoc_natural {x y z w v u : C}
+    (g : Arrow x y) (h : Arrow z w) (i : Arrow v u) :
+  dec_cospan_equiv (Dcompose (Dtensor g (Dtensor h i)) (Dlift (to coprod_assoc)))
+                   (Dcompose (Dlift (to coprod_assoc)) (Dtensor (Dtensor g h) i)).
+Proof.
+  apply (dec_lift_natural (Dtensor (Dtensor g h) i) (Dtensor g (Dtensor h i)) coprod_assoc coprod_assoc coprod_assoc).
+  - apply cover_assoc_to.
+  - apply cover_assoc_to.
+  - cbn [dc_decoration dec_cospan_tensor]. rewrite !tensor_decoration_pair.
+    cbn [dc_decoration dec_cospan_tensor]. rewrite !tensor_decoration_pair.
+    apply pair_decoration_assoc.
+Qed.
+
+#[export] Instance DecCospan_Monoidal_Coherent_from_lax :
+  DecCospan_Monoidal_Coherent HP LM (empty_decoration LM) decoration_merge.
+Proof.
+  constructor.
+  - exact (@dec_unit_left_natural).
+  - intros x y g. exact (from_naturality_of_to_M
+      (dec_iso_lift coprod_zero_l) (dec_iso_lift coprod_zero_l)
+      g (Dtensor (Did 0%object) g) (dec_unit_left_natural g)).
+  - exact (@dec_unit_right_natural).
+  - intros x y g. exact (from_naturality_of_to_M
+      (dec_iso_lift coprod_zero_r) (dec_iso_lift coprod_zero_r)
+      g (Dtensor g (Did 0%object)) (dec_unit_right_natural g)).
+  - exact (@dec_tensor_assoc_natural).
+  - intros x y z w v u g h i. exact (from_naturality_of_to_M
+      (dec_iso_lift coprod_assoc) (dec_iso_lift coprod_assoc)
+      (Dtensor g (Dtensor h i)) (Dtensor (Dtensor g h) i) (dec_tensor_assoc_natural g h i)).
+  - intros x y. apply (empty_decoration_equiv LM);
+      [exact (@cospan_triangle_identity C H_Coc H_Ini HP x y)| |]; prove_empty_decoration.
+  - intros x y z w. apply (empty_decoration_equiv LM);
+      [exact (@cospan_pentagon_identity C H_Coc HP x y z w)| |]; prove_empty_decoration.
+  - intros X Y phi. exact (iso_to_from (dec_iso_lift phi)).
+  - intros X Y phi. exact (iso_from_to (dec_iso_lift phi)).
+Qed.
+
+End CanonicalMonoidal.

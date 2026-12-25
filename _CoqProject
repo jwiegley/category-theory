@@ -231,6 +231,7 @@ Construction/ColouredPROP/Supply/Instance.v
 Construction/ColouredPROP/LNL.v
 Construction/ColouredPROP/UnitBridge.v
 Construction/DecoratedCospan.v
+Construction/DecoratedCospan/Decoration.v
 Construction/DecoratedCospan/Category.v
 Construction/DecoratedCospan/Symmetric.v
 Construction/DecoratedCospan/Monoidal.v
@@ -1512,6 +1513,7 @@ Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
 
+Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
 Test/ProbeFinSetPROP827.v
