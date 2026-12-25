@@ -586,6 +586,14 @@ It checks the 17 named definitions and examples in `Test/ProbeFinSetPROP827.v`
 global context; the strictness proof uses finite-position injectivity and
 transport, not functional extensionality.
 
+For #828 the gate checks `Groupoid_Forget` and its three obligations in
+`Construction/Groupoid.v`, retaining the checks on the `ForgetCore` alias,
+its faithfulness and the core adjunction. It checks `Bij_empty`, `Bij_PROP`,
+`Bij_StrictPROP` and the permutation normal form in the empty-signature
+construction, including both directions of `FreePROP_Empty_iso_Bij` and
+the examples in `Test/ProbeBij828.v`. The arity transports use decidable
+equality of natural numbers, not a general proof irrelevance axiom.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,

@@ -1,6 +1,7 @@
 Require Import Category.Lib.
 Require Import Category.Theory.Category.
 Require Import Category.Theory.Isomorphism.
+Require Import Category.Theory.Functor.
 
 Generalizable All Variables.
 
@@ -118,4 +119,10 @@ Program Definition Groupoid (C : Category) : Category := {|
   homset  := @iso_setoid C;
   id      := @iso_id C;
   compose := @iso_compose C
+|}.
+
+(** The inclusion of the core, identity on objects. *)
+Program Definition Groupoid_Forget (C : Category) : Groupoid C ⟶ C := {|
+  fobj := fun x => x;
+  fmap := fun _ _ f => to f
 |}.
