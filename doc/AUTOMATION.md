@@ -69,18 +69,9 @@ If you depend on this library and want to add your own automation:
    relevant section variable that any tactic step touches, which in
    typeclass-heavy code is effectively all of them.])
 
-   **Known exception:** seven files use `Set Default Proof Using "All"`
-   today — the five
-   `Construction/DecoratedCospan/{Category,Symmetric,Monoidal,
-   Braided,Hypergraph}.v` files, each carrying an 11-variable `Context`
-   block, together with `Construction/Localization/Universal.v` and
-   `Construction/Reflective/Idempotent.v`.  The per-proof `Proof using`
-   refactor is a tractable but tedious follow-up; the current memory
-   overhead is ~7 GB per file, which is borderline acceptable for the
-   library's CI budget.
-   New files in similar territory should NOT follow this pattern —
-   instead, take the per-proof `Proof using` discipline from the
-   outset.
+   `Instance/Fun/Pullback.v` and `Instance/Top/Homotopy.v` are examples
+   of existing files that set this default. In new proofs, name the
+   extra dependencies with `Proof using` instead.
 5. **Prefer flat projections over deep nests.** Use `scfa_mu (scfa X)`
    rather than `@mu _ _ _ (@frob_monoid _ _ _ (@cfrob_frobenius _ _ _
    (@scfa_commutative _ _ _ (scfa X))))`. The flat projections are
