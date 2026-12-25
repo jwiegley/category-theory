@@ -329,6 +329,7 @@ Instance/CMon/Free.v
 Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
 Instance/Circuit.v
+Instance/Circuit/Decoration.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
@@ -577,6 +578,7 @@ Instance/Rel/Rig/Graph.v
 Instance/Rel/Rig/Converse.v
 Instance/Rel/Linear.v
 Instance/Rel/CompactClosed.v
+Instance/Rel/Linear/Hypergraph.v
 Instance/Rep.v
 Instance/Rng.v
 Instance/Rng/Algebras.v
@@ -684,6 +686,7 @@ Instance/Sets/SpecialInitial.v
 Instance/Sets/Quotient/Partition.v
 Instance/Sets/Coequalizer.v
 Instance/Sets/Colimit.v
+Instance/Sets/Colimit/Formula.v
 Instance/Sets/Coequalizer/Interconnect.v
 Instance/Sets/CokernelPair.v
 Instance/Sets/Streams.v
@@ -1188,6 +1191,7 @@ Theory/Multicategory/Representable.v
 Theory/Multicategory/Endomorphism.v
 Theory/Multicategory/Operad.v
 Theory/Multicategory/Algebra.v
+Theory/Multicategory/Algebra/Coloured.v
 Theory/Lambek.v
 Theory/Metacategory.v
 Theory/Metacategory/ArrowsOnly.v
