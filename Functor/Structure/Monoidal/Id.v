@@ -82,7 +82,6 @@ Next Obligation.
 Defined.
 Next Obligation. simpl; intros; simplify; cat. Qed.
 Next Obligation. simpl; intros; simplify; cat. Qed.
-Next Obligation. apply tensor_assoc. Qed.
 Next Obligation. rewrite bimap_id_id; cat. Qed.
 Next Obligation. rewrite bimap_id_id; cat. Qed.
 Next Obligation. rewrite !bimap_id_id; cat. Qed.
