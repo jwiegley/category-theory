@@ -1,5 +1,5 @@
 {
-  description = "An axiom-free formalization of category theory in Coq for personal study and practical work";
+  description = "A formalization of category theory in Rocq for personal study and practical work";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
