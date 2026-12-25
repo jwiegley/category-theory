@@ -452,9 +452,6 @@ Program Definition ProductFunctor_LaxMonoidal :
     → LaxMonoidalFunctor (F ∏⟶ G) := fun _ _ => {|
   lax_pure                := _;
   ap_functor_nat          := ProductFunctor_LaxMonoidal_ap_functor_nat _ _;
-  pure_left               := _;
-  pure_right              := _;
-  ap_assoc                := _;
   lax_monoidal_unit_left  := _;
   lax_monoidal_unit_right := _;
   lax_monoidal_assoc      := _
@@ -462,15 +459,6 @@ Program Definition ProductFunctor_LaxMonoidal :
 Next Obligation.
   unshelve esplit; apply lax_pure.
 Defined.
-Next Obligation.
-  intros; isomorphism; split; apply pure_left || apply pure_right.
-Qed.
-Next Obligation.
-  intros; isomorphism; split; apply pure_left || apply pure_right.
-Qed.
-Next Obligation.
-  intros; isomorphism; split; apply ap_assoc.
-Qed.
 Next Obligation. intros; split; apply lax_monoidal_unit_left. Qed.
 Next Obligation. intros; split; apply lax_monoidal_unit_right. Qed.
 Next Obligation. intros; split; apply lax_monoidal_assoc. Qed.
@@ -515,9 +503,6 @@ Program Definition ProductFunctor_LaxMonoidal_proj1 :
   LaxMonoidalFunctor (F ∏⟶ G) → LaxMonoidalFunctor F := fun P => {|
   lax_pure                := _;
   ap_functor_nat          := ProductFunctor_LaxMonoidal_proj1_ap_functor_nat P;
-  pure_left               := _;
-  pure_right              := _;
-  ap_assoc                := _;
   lax_monoidal_unit_left  := _;
   lax_monoidal_unit_right := _;
   lax_monoidal_assoc      := _
@@ -525,27 +510,6 @@ Program Definition ProductFunctor_LaxMonoidal_proj1 :
 Next Obligation.
   apply (fst (@lax_pure _ _ _ _ _ P)).
 Defined.
-Next Obligation.
-  isomorphism.
-  - apply (fst (to (@pure_left _ _ _ _ _ P (x, I)))).
-  - apply (fst (from (@pure_left _ _ _ _ _ P (x, I)))).
-  - apply (fst (iso_to_from (@pure_left _ _ _ _ _ P (x, I)))).
-  - apply (fst (iso_from_to (@pure_left _ _ _ _ _ P (x, I)))).
-Qed.
-Next Obligation.
-  isomorphism.
-  - apply (fst (to (@pure_right _ _ _ _ _ P (x, I)))).
-  - apply (fst (from (@pure_right _ _ _ _ _ P (x, I)))).
-  - apply (fst (iso_to_from (@pure_right _ _ _ _ _ P (x, I)))).
-  - apply (fst (iso_from_to (@pure_right _ _ _ _ _ P (x, I)))).
-Qed.
-Next Obligation.
-  isomorphism.
-  - apply (fst (to (@ap_assoc _ _ _ _ _ P (x, I) (y, I) (z, I)))).
-  - apply (fst (from (@ap_assoc _ _ _ _ _ P (x, I) (y, I) (z, I)))).
-  - apply (fst (iso_to_from (@ap_assoc _ _ _ _ _ P (x, I) (y, I) (z, I)))).
-  - apply (fst (iso_from_to (@ap_assoc _ _ _ _ _ P (x, I) (y, I) (z, I)))).
-Qed.
 Next Obligation.
   apply (fst (@lax_monoidal_unit_left _ _ _ _ _ P (x, I))).
 Qed.
@@ -615,9 +579,6 @@ Program Definition ProductFunctor_LaxMonoidal_proj2 :
   LaxMonoidalFunctor (F ∏⟶ G) → LaxMonoidalFunctor G := fun P => {|
   lax_pure                := _;
   ap_functor_nat          := ProductFunctor_LaxMonoidal_proj2_ap_functor_nat P;
-  pure_left               := _;
-  pure_right              := _;
-  ap_assoc                := _;
   lax_monoidal_unit_left  := _;
   lax_monoidal_unit_right := _;
   lax_monoidal_assoc      := _
@@ -625,27 +586,6 @@ Program Definition ProductFunctor_LaxMonoidal_proj2 :
 Next Obligation.
   apply (snd (@lax_pure _ _ _ _ _ P)).
 Defined.
-Next Obligation.
-  isomorphism.
-  - apply (snd (to (@pure_left _ _ _ _ _ P (I, x)))).
-  - apply (snd (from (@pure_left _ _ _ _ _ P (I, x)))).
-  - apply (snd (iso_to_from (@pure_left _ _ _ _ _ P (I, x)))).
-  - apply (snd (iso_from_to (@pure_left _ _ _ _ _ P (I, x)))).
-Qed.
-Next Obligation.
-  isomorphism.
-  - apply (snd (to (@pure_right _ _ _ _ _ P (I, x)))).
-  - apply (snd (from (@pure_right _ _ _ _ _ P (I, x)))).
-  - apply (snd (iso_to_from (@pure_right _ _ _ _ _ P (I, x)))).
-  - apply (snd (iso_from_to (@pure_right _ _ _ _ _ P (I, x)))).
-Qed.
-Next Obligation.
-  isomorphism.
-  - apply (snd (to (@ap_assoc _ _ _ _ _ P (I, x) (I, y) (I, z)))).
-  - apply (snd (from (@ap_assoc _ _ _ _ _ P (I, x) (I, y) (I, z)))).
-  - apply (snd (iso_to_from (@ap_assoc _ _ _ _ _ P (I, x) (I, y) (I, z)))).
-  - apply (snd (iso_from_to (@ap_assoc _ _ _ _ _ P (I, x) (I, y) (I, z)))).
-Qed.
 Next Obligation.
   apply (snd (@lax_monoidal_unit_left _ _ _ _ _ P (I, x))).
 Qed.
@@ -771,91 +711,12 @@ Program Definition ProductFunctor_fst_LaxMonoidal :
     → LaxMonoidalFunctor (ProductFunctor_fst P) := fun L => {|
   lax_pure := _;
   ap_functor_nat := ProductFunctor_fst_LaxMonoidal_ap_functor_nat L;
-  pure_left  := _;
-  pure_right := _;
-  ap_assoc := _;
   lax_monoidal_unit_left := _;
   lax_monoidal_unit_right := _;
   lax_monoidal_assoc := _
 |}.
 Next Obligation.
   exact (fst (@lax_pure _ _ _ _ _ L)).
-Defined.
-Next Obligation.
-  destruct (@pure_left _ _ _ _ _ L (x, I));
-  simplify; simpl in *;
-  simplify; simpl in *.
-  transitivity (fst (P (I ⨂ x, I ⨂ I)%object)).
-  - isomorphism; auto.
-  - isomorphism.
-    + exact (fst (@bimap _ _ _ P _ _ _ _ id (Isomorphism.to unit_left))).
-    + exact (fst (@bimap _ _ _ P _ _ _ _ id (Isomorphism.from unit_left))).
-    + rewrite fst_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_to_from.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-    + rewrite fst_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_from_to.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-Defined.
-Next Obligation.
-  destruct (@pure_right _ _ _ _ _ L (x, I));
-  simplify; simpl in *;
-  simplify; simpl in *.
-  transitivity (fst (P (x ⨂ I, I ⨂ I)%object)).
-  - isomorphism; auto.
-  - isomorphism.
-    + exact (fst (@bimap _ _ _ P _ _ _ _ id (Isomorphism.to unit_left))).
-    + exact (fst (@bimap _ _ _ P _ _ _ _ id (Isomorphism.from unit_left))).
-    + rewrite fst_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_to_from.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-    + rewrite fst_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_from_to.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-Defined.
-Next Obligation.
-  destruct (@ap_assoc _ _ _ _ _ L (x, I) (y, I) (z, I));
-  simplify; simpl in *;
-  simplify; simpl in *.
-  transitivity (fst (P (x ⨂ y ⨂ z, I ⨂ I ⨂ I)%object)).
-  - isomorphism; auto.
-  - isomorphism.
-    + exact (fst (@bimap _ _ _ P _ _ _ _ id
-                         (Isomorphism.to unit_left ∘
-                          Isomorphism.to unit_left))).
-    + exact (fst (@bimap _ _ _ P _ _ _ _ id
-                         (Isomorphism.from unit_left ∘
-                          Isomorphism.from unit_left))).
-    + rewrite fst_comp.
-      rewrite <- bimap_comp.
-      rewrite <- !comp_assoc.
-      rewrite (comp_assoc _ (Isomorphism.from _)).
-      rewrite Isomorphism.iso_to_from.
-      rewrite !id_left.
-      rewrite Isomorphism.iso_to_from.
-      rewrite bimap_id_id.
-      reflexivity.
-    + rewrite fst_comp.
-      rewrite <- bimap_comp.
-      rewrite <- !comp_assoc.
-      rewrite (comp_assoc _ (Isomorphism.to _)).
-      rewrite Isomorphism.iso_from_to.
-      rewrite !id_left.
-      rewrite Isomorphism.iso_from_to.
-      rewrite bimap_id_id.
-      reflexivity.
 Defined.
 Next Obligation.
   unfold ProductFunctor_fst_LaxMonoidal_obligation_1.
@@ -1005,91 +866,12 @@ Program Definition ProductFunctor_snd_LaxMonoidal :
     → LaxMonoidalFunctor (ProductFunctor_snd P) := fun L => {|
   lax_pure := _;
   ap_functor_nat := ProductFunctor_snd_LaxMonoidal_ap_functor_nat L;
-  pure_left  := _;
-  pure_right := _;
-  ap_assoc := _;
   lax_monoidal_unit_left := _;
   lax_monoidal_unit_right := _;
   lax_monoidal_assoc := _
 |}.
 Next Obligation.
   exact (snd (@lax_pure _ _ _ _ _ L)).
-Defined.
-Next Obligation.
-  destruct (@pure_left _ _ _ _ _ L (I, x));
-  simplify; simpl in *;
-  simplify; simpl in *.
-  transitivity (snd (P (I ⨂ I, I ⨂ x)%object)).
-  - isomorphism; auto.
-  - isomorphism.
-    + exact (snd (@bimap _ _ _ P _ _ _ _ (Isomorphism.to unit_left) id)).
-    + exact (snd (@bimap _ _ _ P _ _ _ _ (Isomorphism.from unit_left) id)).
-    + rewrite snd_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_to_from.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-    + rewrite snd_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_from_to.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-Defined.
-Next Obligation.
-  destruct (@pure_right _ _ _ _ _ L (I, x));
-  simplify; simpl in *;
-  simplify; simpl in *.
-  transitivity (snd (P (I ⨂ I, x ⨂ I)%object)).
-  - isomorphism; auto.
-  - isomorphism.
-    + exact (snd (@bimap _ _ _ P _ _ _ _ (Isomorphism.to unit_left) id)).
-    + exact (snd (@bimap _ _ _ P _ _ _ _ (Isomorphism.from unit_left) id)).
-    + rewrite snd_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_to_from.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-    + rewrite snd_comp.
-      rewrite <- bimap_comp.
-      rewrite Isomorphism.iso_from_to.
-      rewrite id_left.
-      rewrite bimap_id_id.
-      reflexivity.
-Defined.
-Next Obligation.
-  destruct (@ap_assoc _ _ _ _ _ L (I, x) (I, y) (I, z));
-  simplify; simpl in *;
-  simplify; simpl in *.
-  transitivity (snd (P (I ⨂ I ⨂ I, x ⨂ y ⨂ z)%object)).
-  - isomorphism; auto.
-  - isomorphism.
-    + exact (snd (@bimap _ _ _ P _ _ _ _
-                         (Isomorphism.to unit_left ∘
-                          Isomorphism.to unit_left) id)).
-    + exact (snd (@bimap _ _ _ P _ _ _ _
-                         (Isomorphism.from unit_left ∘
-                          Isomorphism.from unit_left) id)).
-    + rewrite snd_comp.
-      rewrite <- bimap_comp.
-      rewrite <- !comp_assoc.
-      rewrite (comp_assoc _ (Isomorphism.from _)).
-      rewrite Isomorphism.iso_to_from.
-      rewrite !id_left.
-      rewrite Isomorphism.iso_to_from.
-      rewrite bimap_id_id.
-      reflexivity.
-    + rewrite snd_comp.
-      rewrite <- bimap_comp.
-      rewrite <- !comp_assoc.
-      rewrite (comp_assoc _ (Isomorphism.to _)).
-      rewrite Isomorphism.iso_from_to.
-      rewrite !id_left.
-      rewrite Isomorphism.iso_from_to.
-      rewrite bimap_id_id.
-      reflexivity.
 Defined.
 Next Obligation.
   unfold ProductFunctor_snd_LaxMonoidal_obligation_1.
