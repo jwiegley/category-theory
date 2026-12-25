@@ -17895,6 +17895,25 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Sets.Effective.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_surjection_ker_coeq.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_epic_ker_coeq.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_epic_kernel_pair_coeq.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_epic_RegularEpi.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_epic_iff_RegularEpi.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_RegularEpi_iff_surjective.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_ker_quotient.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_ker_quotient_proj.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_first_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_first_iso_to.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_first_iso_from.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_coarsen_effective_split_dec.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.sets_image_epi_ker_coeq.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.parity_proj.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.parity_proj_ker_coeq.'; \
+	  echo 'Print Assumptions Category.Instance.Sets.Effective.parity_ker_0_2.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \

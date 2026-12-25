@@ -692,6 +692,7 @@ Instance/Sets/Streams.v
 Instance/Sets/Split.v
 Instance/Sets/Regular.v
 Instance/Sets/Pullback.v
+Instance/Sets/Effective.v
 Instance/Shapes.v
 Instance/Top.v
 Instance/Top/Coproduct.v

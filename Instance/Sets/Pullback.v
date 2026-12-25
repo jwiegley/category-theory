@@ -289,9 +289,10 @@ Generalizable All Variables.
        here is NOT proved isomorphic to the derived one.  The two are
        isomorphic by [pullback_unique], but that composition is not
        performed and the comparison map is not named.
-     - No [Regular Sets], no [HasCoequalizers]-based coequalizer of a
-       kernel pair, and so no statement that a surjection is the
-       coequalizer of its kernel pair.
+     - No [Regular Sets], and no coequalizer of a kernel pair.  That a
+       surjection is the coequalizer of its kernel pair is
+       [sets_surjection_ker_coeq] in Instance/Sets/Effective.v (#2155); an
+       earlier revision said that no such statement existed.
      - No internal-equivalence-relation class, hence no theorem that
        [sets_ker] is one; (B) gives the six leg equations and stops.  No
        quotient by a kernel pair is formed and nothing here is related to
