@@ -80,6 +80,7 @@ Construction/Elements/Kan.v
 Construction/Elements/Slice.v
 Construction/Enriched.v
 Construction/Enriched/Natural.v
+Construction/Enriched/Adjunction.v
 Construction/Enriched/Compose.v
 Construction/Enriched/Ab.v
 Construction/FreeAb.v
@@ -1350,6 +1351,7 @@ Test/ProbeLeftInverse376.v
 Test/ProbeStrict377.v
 Test/ProbeConnected378.v
 Test/ProbeAdjointCompose379.v
+Test/ProbeEnrichedAdjunction817.v
 Test/ProbePowerset382.v
 Test/ProbeGalois381.v
 Test/ProbeQuantifier384.v
