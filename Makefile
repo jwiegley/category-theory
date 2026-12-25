@@ -17895,6 +17895,50 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Adjunction.IsoIdentity.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.id_endo_commutes.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.id_endo_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.conjugate_id_cancel.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.transport_retraction.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.cancel_middle.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_transform.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.iso_id_to_from.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.iso_id_from_to.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.transported_unit.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_iso_inverse.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_iso_inverse_unit.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.transported_unit_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_iso_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_iso_inverse_natural.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_as_iso_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_as_iso_of_iso_to.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_as_iso_of_iso_from.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.left_adjoint_fully_faithful_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.UnitFixed_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.CounitFixed_of_unit_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.iso_id_op.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_transform.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_iso_inverse.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_iso_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_iso_of_iso_inverse.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_as_iso_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_as_iso_of_iso_to.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_as_iso_of_iso_from.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.right_adjoint_fully_faithful_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.CounitFixed_of_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.UnitFixed_of_counit_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_iso_of_equiv.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.unit_as_iso_of_equiv.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_iso_of_equiv.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.counit_as_iso_of_equiv.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.xor_twist.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.xor_twist_component.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.xor_twist_unit.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.xor_twist_inverse.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.PropSets_trunc_Incl_iso.'; \
+	  echo 'Print Assumptions Category.Adjunction.IsoIdentity.PropSets_counit_iso.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \

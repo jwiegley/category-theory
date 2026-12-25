@@ -766,6 +766,7 @@ Instance/Monoid/Translation.v
 Adjunction/CokernelPair.v
 Adjunction/Fullness.v
 Adjunction/FullFaithful.v
+Adjunction/IsoIdentity.v
 Adjunction/Map.v
 Adjunction/Parameter.v
 Adjunction/Choice.v
