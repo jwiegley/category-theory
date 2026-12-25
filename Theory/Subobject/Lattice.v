@@ -161,10 +161,9 @@ Generalizable All Variables.
    [sub_is_monic] field with no transport.  Structure/Regular/
    Factorization.v carries [Regular_OFS], the (regular epi, mono) system
    of a regular category, with [image_comparison_monic] as its mono leg;
-   [Regular_HasImages] below is [HasImages_of_OFS] applied to it.  That
-   corollary is CONDITIONAL and stays so: no [Regular] instance exists
-   anywhere in this tree, as Instance/Sets/Pullback.v records in terms
-   ("a class with no instance anywhere"), and this file adds none.
+   [Regular_HasImages] below is [HasImages_of_OFS] applied to it.  Instance/FinSet/Factorization.v
+   supplies [FinSet_Topos_Regular] and [FinSet_Regular]; the latter
+   uses the counted image as kernel quotient.
 
    The powerset analogue.  Instance/Powerset.v carries
    [subset_inter] and [subset_union], the predicate-level meet and join of
@@ -214,13 +213,9 @@ Generalizable All Variables.
    relating meet and join is neither proved nor stated, and there is no
    complement, no implication and no negation on [SubObj x].  No
    antisymmetry: every lattice law holds at ≈ and none at Leibniz
-   equality, as explained above.  No concrete inhabitant of any of the
-   three hypotheses -- this file has no [HasPullbacks], [HasWidePullbacks]
-   or [HasImages] instance for any category, and [Regular_HasImages]
-   rests on a class with no instance in tree; the whole development is a
-   conditional over structure supplied from outside, and doc/
-   INHABITATION.md is where the question of which witnesses exist is
-   settled.  No limit presentation: [IsIntersection] is a greatest lower
+   equality, as explained above.  This file supplies no concrete [HasPullbacks],
+   [HasWidePullbacks] or [HasImages] instance.  For witnesses, including
+   the regular category [FinSet], see doc/INHABITATION.md.  No limit presentation: [IsIntersection] is a greatest lower
    bound in the factorization preorder, not a limit cone over a shape
    category, and Structure/Pullback/Wide.v carries no limit presentation
    either (its own header says so), so Riehl's Definition
@@ -1192,9 +1187,7 @@ Definition HasImages_of_OFS (O : OFS E (@MonoClass C)) : HasImages C :=
 End OFSImages.
 
 (* A regular category has images, through its (regular epi, mono) system
-   Regular_OFS (Structure/Regular/Factorization.v).  CONDITIONAL: no
-   [Regular] instance exists in this tree (Instance/Sets/Pullback.v),
-   so this corollary is an implication awaiting a model, and it is the
-   only route in this file from an established structure to [HasImages]. *)
+   Regular_OFS (Structure/Regular/Factorization.v).  Apply this to [FinSet_Regular]
+   from Instance/FinSet/Factorization.v for a concrete example. *)
 Definition Regular_HasImages {C : Category} (R : Regular C) : HasImages C :=
   HasImages_of_OFS (@Regular_OFS C R).
