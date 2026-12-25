@@ -17895,6 +17895,35 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Structure.Dagger.Unitary.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.Unitary_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_iso.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.iso_dagger_unitary.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_from.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_iff_iso_dagger.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_id.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_comp.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_dagger.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_of_dagger.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_inv_to_left.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_inv_on_left.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_inv_on_right.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_inv_to_right.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.UnitaryHom_Setoid.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_iso_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_comp_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_dagger_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_dagger_involutive.'; \
+	  echo 'Require Category.Instance.Rel.Unitary.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.Rel_iso_from.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.Rel_iso_is_unitary.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.Rel_iso_unitary_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.Rel_iso_unitary_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.Rel_unitary_iso_unitary.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.negb_graph_unitary.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Unitary.some_number_not_unitary.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
