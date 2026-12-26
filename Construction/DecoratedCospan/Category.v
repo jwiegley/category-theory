@@ -10,9 +10,12 @@ Require Import Category.Structure.Initial.
 Require Import Category.Structure.Terminal.
 Require Import Category.Structure.Pushout.
 Require Import Category.Structure.Monoidal.
+Require Import Category.Structure.Monoidal.Symmetric.
 Require Import Category.Functor.Structure.Monoidal.
 Require Import Category.Construction.Cospan.Category.
 Require Import Category.Construction.DecoratedCospan.
+
+Require Export Category.Construction.DecoratedCospan.Decoration.
 
 Generalizable All Variables.
 
@@ -49,32 +52,11 @@ Generalizable All Variables.
         formula respects the apex-iso transport produced by the
         cospan-level proof.
 
-    The decoration-level facts are the "lax-monoidal coherence" half
-    of Fong's [3.2. Proposition].  They are not free: they depend on the
-    chosen identity-decoration [id_decoration] and merge map
-    [cospan_merge] being COHERENT with the lax monoidal structure on
-    [F].  Fong supplies these coherences as part of the decorated-cospan
-    data of his [3.1. Definition] (a lax braided monoidal functor
-    [F : (C, +) -> (D, tensor)]), and the diagram chases discharging
-    them are the content of the proof of his [3.2. Proposition].
-
-    In this Coq formalisation we bundle those coherences as a
-    typeclass [DecCospan_Coherent], parameterised by the same data
-    used in [Construction/DecoratedCospan.v].  Concrete instances of
-    [DecCospan_Coherent] correspond exactly to Fong's "decorated
-    cospan structure" ([3.1. Definition]): a lax monoidal functor [F]
-    with a chosen identity-decoration map and merge map, satisfying
-    the unit / associativity / functoriality coherences.
-
-    With [DecCospan_Coherent] in scope, the four [Category] obligations
-    are discharged by routing the cospan part through
-    [Cospan.Category]'s lemmas and the decoration part through the
-    [DecCospan_Coherent] fields.
-
-    This is the literature-correct packaging: it makes explicit the
-    fact (well-known in the categorical-systems literature) that the
-    decorated-cospan category is well-defined exactly when the
-    decoration data satisfies a specific list of coherences. *)
+    For the canonical coproduct tensor, [DecCospan_Coherent_from_lax]
+    proves the decoration half by addition at the common pushout apex.
+    No braid is needed for the category laws. The generic builder retains
+    explicit coherence parameters for arbitrary identity and merge data,
+    in particular for [forget_decoration] in [Cospan.BlackBox]. *)
 
 Section DecoratedCospanCategory.
 
@@ -100,11 +82,6 @@ Context (cospan_merge :
       (ii) the identity decoration composes coherently on the left;
       (iii) the identity decoration composes coherently on the right;
       (iv) the composite decoration is associative.
-
-    A concrete instance — e.g. for Fong's electrical-circuit example,
-    or for Baez–Fong Markov processes — provides explicit proofs of
-    each, typically by direct calculation in the chosen [F] and the
-    chosen identity-decoration.
 
     The cospan-level part of each law is proved generically below
     using [Cospan.Category]'s lemmas; the decoration-level part is
@@ -176,14 +153,10 @@ Class DecCospan_Coherent : Type := {
     pair the corresponding cospan-level lemma with the matching
     decoration-level coherence field. *)
 
-Context `{DCC : DecCospan_Coherent}.
-
-Set Default Proof Using "All".
-
 (** Proper instance for composition.  The cospan part comes from
     [cospan_compose_respects_aux]; the decoration part from
     [dc_compose_respects_dec]. *)
-Lemma dec_cospan_compose_respects_aux
+Lemma dec_cospan_compose_respects_aux `{DCC : DecCospan_Coherent}
       {X Y Z : C}
       (g g' : DecoratedCospanArrow Y Z) (f f' : DecoratedCospanArrow X Y)
       (Hf : dec_cospan_equiv f f') (Hg : dec_cospan_equiv g g') :
@@ -200,7 +173,7 @@ Proof.
     exact (dc_compose_respects_dec g g' f f' Hf Hg).
 Qed.
 
-#[export] Program Instance dec_cospan_compose_respects {X Y Z : C} :
+#[export] Program Instance dec_cospan_compose_respects `{DCC : DecCospan_Coherent} {X Y Z : C} :
   Proper (equiv ==> equiv ==> equiv)
     (@dec_cospan_compose C HP MC D MD F LM H_Coc cospan_merge X Y Z).
 Next Obligation.
@@ -211,7 +184,7 @@ Qed.
 (** Identity laws and associativity, each pairing the cospan-level
     lemma with the matching coherence field. *)
 
-Lemma dec_cospan_id_left {X Y : C} (f : DecoratedCospanArrow X Y) :
+Lemma dec_cospan_id_left `{DCC : DecCospan_Coherent} {X Y : C} (f : DecoratedCospanArrow X Y) :
   dec_cospan_equiv
     (dec_cospan_compose HP LM cospan_merge (dec_cospan_id id_decoration Y) f)
     f.
@@ -221,7 +194,7 @@ Proof.
   - simpl. exact (dc_id_left_dec f).
 Qed.
 
-Lemma dec_cospan_id_right {X Y : C} (f : DecoratedCospanArrow X Y) :
+Lemma dec_cospan_id_right `{DCC : DecCospan_Coherent} {X Y : C} (f : DecoratedCospanArrow X Y) :
   dec_cospan_equiv
     (dec_cospan_compose HP LM cospan_merge f (dec_cospan_id id_decoration X))
     f.
@@ -231,7 +204,7 @@ Proof.
   - simpl. exact (dc_id_right_dec f).
 Qed.
 
-Lemma dec_cospan_compose_assoc {X Y Z W : C}
+Lemma dec_cospan_compose_assoc `{DCC : DecCospan_Coherent} {X Y Z W : C}
       (h : DecoratedCospanArrow Z W)
       (g : DecoratedCospanArrow Y Z)
       (f : DecoratedCospanArrow X Y) :
@@ -246,7 +219,7 @@ Proof.
   - exact (dc_compose_assoc_dec h g f).
 Qed.
 
-Lemma dec_cospan_compose_assoc_sym {X Y Z W : C}
+Lemma dec_cospan_compose_assoc_sym `{DCC : DecCospan_Coherent} {X Y Z W : C}
       (h : DecoratedCospanArrow Z W)
       (g : DecoratedCospanArrow Y Z)
       (f : DecoratedCospanArrow X Y) :
@@ -261,13 +234,13 @@ Qed.
 
 (** ** [DecoratedCospanCat] as a [Category] record *)
 
-Program Definition DecoratedCospanCat : Category := {|
+Program Definition DecoratedCospanCat `{DCC : DecCospan_Coherent} : Category := {|
   obj      := @obj C;
   hom      := fun X Y => DecoratedCospanArrow X Y;
   homset   := fun X Y => DecoratedCospanArrow_Setoid;
   id       := fun X => dec_cospan_id id_decoration X;
   compose  := fun X Y Z g f => dec_cospan_compose HP LM cospan_merge g f;
-  compose_respects := fun X Y Z => @dec_cospan_compose_respects X Y Z;
+  compose_respects := fun X Y Z => @dec_cospan_compose_respects DCC X Y Z;
   id_left  := fun X Y f => dec_cospan_id_left f;
   id_right := fun X Y f => dec_cospan_id_right f;
   comp_assoc := fun X Y Z W f g h => dec_cospan_compose_assoc f g h;
@@ -279,95 +252,67 @@ End DecoratedCospanCategory.
 Arguments DecoratedCospanCat
   {C} HP {H_Coc} {MC} {D} {MD} {F} LM id_decoration cospan_merge {DCC}.
 
-(** ** Path to the full symmetric monoidal layer
+Section CanonicalCategory.
+Context {C : Category} (HP : HasPushouts C).
+Context `{H_Coc : @Cocartesian C} `{H_Ini : @Initial C}.
+Context {D : Category} `{MD : @Monoidal D} {F : C ⟶ D}.
+Context (LM : @LaxMonoidalFunctor C D Coproduct_SymmetricMonoidal MD F).
 
-    Given [DecoratedCospanCat], the next-layer structure (Fong, [3.5.
-    Theorem] of "Decorated Cospans") is a SYMMETRIC MONOIDAL category —
-    in fact a HYPERGRAPH category — extending the underlying
-    [CospanCat]'s SMC structure with decoration data:
+Local Abbreviation Arrow := (@DecoratedCospanArrow C D MD F).
 
-      - tensor of two decorated cospans: tensor the cospans (via
-        [Cospan_Monoidal]) and tensor the decorations via [lax_ap[F]];
+(** Equation (6.76) in the common-apex form. *)
+Lemma compose_decoration_add {x y z : C} (g : Arrow y z) (f : Arrow x y) :
+  let P := pushout (cospan_in2 (dc_cospan f)) (cospan_in1 (dc_cospan g)) in
+  dec_compose_decoration HP LM decoration_merge g f
+    ≈ add_decoration LM (fmap[F] (pushout_in1 P) ∘ dc_decoration f)
+                        (fmap[F] (pushout_in2 P) ∘ dc_decoration g).
+Proof.
+  unfold dec_compose_decoration, decoration_merge.
+  rewrite fmap_id, id_right, <- !comp_assoc.
+  rewrite <- copair_decoration. unfold pair_decoration. now rewrite <- comp_assoc.
+Qed.
 
-      - unitors and associator: inherited from [Cospan_Monoidal]
-        (which transports cleanly to the decoration side via the
-        lax-monoidal unit and associativity coherences);
+Lemma decoration_map_comp {x y z : C} (g : y ~> z) (f : x ~> y) (a : @I D MD ~{D}~> F x) :
+  fmap[F] g ∘ (fmap[F] f ∘ a) ≈ fmap[F] (g ∘ f) ∘ a.
+Proof. now rewrite comp_assoc, fmap_comp. Qed.
 
-      - braid: inherited from [Cospan_BraidedMonoidal] plus the
-        symmetric coherence [bimap d_f d_g ∘ braid = braid ∘ bimap d_g d_f]
-        (which holds when [F] is a SYMMETRIC lax monoidal functor —
-        Fong's standing assumption).
+Lemma decoration_map_id {x : C} (f : x ~> x) (a : @I D MD ~{D}~> F x) :
+  f ≈ id -> fmap[F] f ∘ a ≈ a.
+Proof. intro H. now rewrite H, fmap_id, id_left. Qed.
 
-    The categorical infrastructure for stating each obligation is
-    already in place: [Cospan_Monoidal], [Cospan_BraidedMonoidal],
-    [Cospan_SymmetricMonoidal] live in [Construction/Cospan/Symmetric.v]
-    and supply the cospan-level part of every equation.  The
-    decoration side is, on every equation, a routine appeal to one of:
+#[export] Instance DecCospan_Coherent_from_lax :
+  DecCospan_Coherent HP LM (empty_decoration LM) decoration_merge.
+Proof.
+  constructor.
+  - intros X Y Z g g' f f' [ [phi [H1 H2]] Hf ] [ [psi [H3 H4]] Hg ].
+    cbn [dce_cospan_eq projT1] in *.
+    rewrite !compose_decoration_add, add_decoration_natural.
+    rewrite !decoration_map_comp. apply add_decoration_respects.
+    + etransitivity.
+      * apply compose_respects; [apply fmap_respects; apply pushout_med_in1|reflexivity].
+      * now rewrite <- decoration_map_comp, Hf.
+    + etransitivity.
+      * apply compose_respects; [apply fmap_respects; apply pushout_med_in2|reflexivity].
+      * now rewrite <- decoration_map_comp, Hg.
+  - intros X Y f. rewrite compose_decoration_add, add_decoration_natural.
+    cbn [dc_decoration dec_cospan_id].
+    rewrite !empty_decoration_natural, add_decoration_empty_right.
+    rewrite decoration_map_comp. apply decoration_map_id, pushout_med_in1.
+  - intros X Y f. rewrite compose_decoration_add, add_decoration_natural.
+    cbn [dc_decoration dec_cospan_id].
+    rewrite !empty_decoration_natural, add_decoration_empty_left.
+    rewrite decoration_map_comp. apply decoration_map_id, pushout_med_in2.
+  - intros X Y Z W h g f. rewrite !compose_decoration_add.
+    cbn [dc_decoration dec_cospan_compose].
+    rewrite !compose_decoration_add, !add_decoration_natural, add_decoration_assoc.
+    rewrite !decoration_map_comp.
+    apply add_decoration_respects; [|apply add_decoration_respects];
+      (apply compose_respects; [apply fmap_respects|reflexivity]).
+    + etransitivity; [apply compose_respects; [apply pushout_med_in1|reflexivity]|].
+      apply pushout_med_in1.
+    + etransitivity; [apply compose_respects; [apply pushout_med_in1|reflexivity]|].
+      apply pushout_med_in2.
+    + apply pushout_med_in2.
+Qed.
 
-      - [lax_monoidal_unit_left], [lax_monoidal_unit_right]
-        (for the unitor coherences);
-      - [lax_monoidal_assoc] (for the associator coherence);
-      - the symmetric-lax-monoidal property [F (braid) = braid] (for
-        the braid coherence — this is an EXTRA assumption on [F]
-        beyond plain [LaxMonoidalFunctor]).
-
-    Packaging-wise, the cleanest formulation mirrors
-    [DecCospan_Coherent]: bundle the decoration-side coherences into a
-    class [DecCospan_Monoidal_Coherent] and a class
-    [DecCospan_Symmetric_Coherent], then [Program Instance] them as
-    [DecoratedCospan_Monoidal] / [DecoratedCospan_SymmetricMonoidal].
-
-    Hypergraph upgrade: with the [Cospan_Hypergraph] instance on
-    [CospanCat], the canonical hypergraph structure on
-    [DecoratedCospanCat] is the same cospan-level SCFA wrapped with
-    chosen decorations on each generator.  The four
-    [Hypergraph]-class obligations follow once the underlying SMC is
-    in place.
-
-    ** Sticking point analysis
-
-    The implementation cost of the SMC layer is roughly the same as
-    [Construction/Cospan/Symmetric.v] (~400 lines), repeated on the
-    decoration side.  Most of the work is bookkeeping: each obligation
-    is "do the cospan-level fact, then transport along the lax
-    coherence".  No genuinely new mathematics enters — the decoration
-    layer is, in Fong's words, "natively monoidal" because [F] is.
-
-    The implementation is mechanical but volumetric; we expose the
-    [DecoratedCospanCat] [Category] record (above) as the primary
-    landing point and document the SMC + Hypergraph upgrades as
-    follow-up work with concrete coherence-class signatures.  Once a
-    concrete application — Baez–Fong circuits, Markov processes — is
-    formalised, the corresponding coherence-class instance is the
-    bulk of the work; the SMC + Hypergraph instances themselves are
-    then a thin wrapping. *)
-
-(** ** Discussion: the four coherence fields
-
-    Fong's "Decorated Cospans" paper proves each of the four
-    [DecCospan_Coherent] fields directly in the [F = Set] case (where
-    decorations are literal elements of [F N]), using:
-
-      - [dc_id_left_dec] / [dc_id_right_dec]: the lax monoidal-unit
-        coherences [lax_monoidal_unit_left] / [lax_monoidal_unit_right]
-        (van de Wetering's restatement; see [Functor/Structure/Monoidal.v]);
-
-      - [dc_compose_assoc_dec]: the lax monoidal-associativity
-        coherence [lax_monoidal_assoc];
-
-      - [dc_compose_respects_dec]: the naturality of [lax_ap] under
-        the apex-iso transport, combined with [fmap]'s respectfulness.
-
-    Each is a short calculation in the lax monoidal data, but the
-    statements are bulky because they refer to the pushout-mediator
-    iso explicitly.  We have packaged them as an OPAQUE typeclass so
-    downstream sites discharge them once per concrete decoration
-    structure (rather than having every cospan-category user
-    re-derive them).
-
-    A concrete instance — for the trivial decoration [F = const(I_D)] —
-    is the canonical "no-decoration" case where every coherence holds
-    by the [const]-functor laws + [lax_pure ∘ ... = lax_pure] collapses.
-    More interesting instances (Baez–Fong electrical circuits, Fong's
-    Markov processes) provide bespoke proofs that we leave to the
-    application-specific downstream files. *)
+End CanonicalCategory.
