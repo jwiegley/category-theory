@@ -1889,6 +1889,30 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Instance.Sets.Chain.'; \
 	  echo 'Require Import Category.Instance.Ab.DirectedColimit.'; \
 	  echo 'Require Import Category.Functor.Hom.Limit.'; \
+	  echo 'Require Category.Construction.Free.Quiver.Loop.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.free_iso_lengths.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.free_iso_is_id.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.LoopQuiver.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_power.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_power_length.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_power_round.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_length_comp.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_power_comp.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_length_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_power_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_monoid_nat_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_hom_nat_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_count.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_iterate.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_free.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.coq_mon_object.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.singleton_word_round.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.nat_plus_is_free_on_one_generator.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_compose_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_monoid_is_free_on_one_generator.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_generator_insert.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_iso_is_id.'; \
+	  echo 'Print Assumptions Category.Construction.Free.Quiver.Loop.loop_not_groupoid.'; \
 	  echo 'Require Import Category.Construction.Free.Quiver.Limit.'; \
 	  echo 'Require Import Category.Instance.Sets.Pullback.'; \
 	  echo 'Require Import Category.Structure.Limit.Initial.'; \
