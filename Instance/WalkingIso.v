@@ -574,23 +574,15 @@ Lemma wi_equiv_length {x y : WIsoNode} (p q : x ~{FreeWIso}~> y) :
   p ≈ q -> tlist_length p = tlist_length q.
 Proof. intro H; exact (tlist'_equiv_lengths _ _ _ _ _ _ _ H). Qed.
 
-(* A FREE CATEGORY HAS NO NON-IDENTITY ISOMORPHISM: both legs of one have
-   length zero, because length is additive under concatenation and
-   invariant under the hom-setoid.  Stated for an ARBITRARY quiver -- it
-   mentions nothing of this file -- so it is an upstreaming candidate for
-   [Construction/Free/Quiver.v].  Note the composition orientation:
-   [g ∘ f] in [FreeOnQuiver] is [f +++ g], so the [change] is what lets
-   [tlist_app_length] fire. *)
+(* Retain the original qualified name and signature. The proof now lives
+   in Construction/Free/Quiver.v, with [free_iso_is_id] identifying both
+   legs after transporting along the endpoint equality. *)
 Lemma free_iso_lengths {Q : Quiver} {x y : Q}
   (f : x ~{FreeOnQuiver Q}~> y) (g : y ~{FreeOnQuiver Q}~> x)
   (H : @equiv _ (@homset (FreeOnQuiver Q) x x)
          (@compose (FreeOnQuiver Q) x y x g f) (@id (FreeOnQuiver Q) x)) :
   (tlist_length f = 0)%nat /\ (tlist_length g = 0)%nat.
-Proof.
-  pose proof (tlist'_equiv_lengths _ _ _ _ _ _ _ H) as HL.
-  change (@compose (FreeOnQuiver Q) x y x g f) with (f +++ g) in HL.
-  rewrite tlist_app_length in HL. simpl in HL. split; lia.
-Qed.
+Proof. exact (Category.Construction.Free.Quiver.free_iso_lengths f g H). Qed.
 
 Lemma wi_AA_length (n : nat) : tlist_length (wi_AA n) = (n + n)%nat.
 Proof.
