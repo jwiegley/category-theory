@@ -21,7 +21,7 @@ by hand (below).
 ## What a branch is built against
 
 A branch names its compiler in `.github/rocq-upstream.conf`: a repository
-and a ref for Rocq, for Stdlib and for Equations. The file is read as
+and a ref for Rocq, Micromega, Stdlib and Equations. The file is read as
 `KEY=VALUE` data. Use an `https://`, `ssh://` or `file:///` URL, or an
 absolute local path: resolution and fetching run in different directories.
 A ref is a branch name, a full ref (`refs/heads/...`,
@@ -31,12 +31,12 @@ an abbreviated commit. Use `refs/heads/...` for a branch named like a pin.
 A tag must ultimately point to a commit. `resolve` uses the advertised ID,
 peeled for an annotated tag; it does not check the object's type. `build`
 checks out the object and verifies that `HEAD` equals the requested ID.
-The copy on `master` names the three default branches. A branch that tracks a pull request names
+The copy on `master` names the four default branches. A branch that tracks a pull request names
 that pull request's head and the library branches of its overlay, and keeps
 that copy to itself: when such a branch is merged into `master`, `master`'s
 copy of the file is the one to keep.
 
-`scripts/build-upstream-rocq.sh` builds the three from source and installs
+`scripts/build-upstream-rocq.sh` builds all four from source and installs
 them under one prefix:
 
 ```bash
@@ -55,9 +55,12 @@ fresh prefix or empty the partial installation yourself.
 
 To build the same commits again, keep `sources.txt` and pass it to `build`
 with a fresh prefix. `check-manifest FILE` and `build` accept the
-same format: three newline-terminated `name=commit` records in the order
-`rocq`, `stdlib`, `equations`, with lowercase 40-hex IDs and no other data.
-`~/rocq-upstream/SOURCES` records the three commits installed.
+same format: newline-terminated `name=commit` records in the order
+`rocq`, `stdlib`, `equations`, `micromega`, with lowercase 40-hex IDs and
+no other data. The plugin is built before Stdlib, which imports its
+`micromega_plugin` theory. Older manifests ending after `equations` still
+replay toolchains from before the split; they fetch no extra dependency.
+`~/rocq-upstream/SOURCES` records the exact commits installed.
 Sourcing `env.sh` appends `-native-compiler no` to `COQEXTRAFLAGS` without
 removing existing flags; use a clean shell if those flags belonged to a
 different compiler. Rocq's `dev/ci/scripts/ci-category_theory.sh` also

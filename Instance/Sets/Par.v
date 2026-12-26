@@ -201,17 +201,13 @@ Qed.
 
 (* The maps [to]/[from] below attempt a currying isomorphism
    (A & B ⇀ C) ≅ (A ⇀ (B ⇀ C)) for the classical product
-   A & B = A + B + (A × B). The [_impossible] lemmas show no such iso exists:
-   each direction loses information, so neither round trip is the identity. *)
-
-(* This is an invalid definition, since there are three ways we could produce
-   an [option c], but no way to decide which. *)
+   A & B = A + B + (A × B). These particular maps do not satisfy the inverse laws
+   under the inhabitation hypotheses below. [to] always returns [Some]
+   and reads only the paired inputs; [from] discards both single inputs. *)
 Definition to {a b c} :
   (a + (b + (a * b)) → option c) → (a → option (b → option c)) :=
   fun f a => Some (fun b => f (inr (inr (a, b)))).
 
-(* Meanwhile, there is only one scenario that yields an [option c] here,
-   leaving us unable to use the information at hand for the other two. *)
 Definition from {a b c} :
   (a → option (b → option c)) → (a + (b + (a * b)) → option c) :=
   fun f x =>
@@ -224,18 +220,6 @@ Definition from {a b c} :
       | Some k => k b
       end
     end.
-
-Lemma to_from {a b c} :
-  Basics.compose to from = @Datatypes.id (a → option (b → option c)).
-Proof.
-  extensionality f.
-  simpl.
-  extensionality x.
-  unfold to, from.
-  destruct (f x).
-  - f_equal.
-  - (* Stuck proving False. *)
-Abort.
 
 Lemma to_from_impossible {a b c} :
   Basics.compose to from = @Datatypes.id (a → option (b → option c))
@@ -250,21 +234,6 @@ Proof.
   unfold to, from in H2.
   discriminate.
 Qed.
-
-Lemma from_to {a b c} :
-  Basics.compose from to = @Datatypes.id (a + (b + (a * b)) → option c).
-Proof.
-  extensionality f.
-  simpl.
-  extensionality x.
-  unfold to, from.
-  destruct x; simpl.
-  - (* Stuck proving a fact we can't determine. *)
-    admit.
-  - destruct s; simpl.
-    + admit.
-    + destruct p; auto.
-Abort.
 
 Lemma from_to_impossible {a b c} :
   Basics.compose from to = @Datatypes.id (a + (b + (a * b)) → option c)

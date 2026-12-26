@@ -56,13 +56,10 @@ Generalizable All Variables.
    objects it is about.
 
    Nor did any concrete category carry the kernel pair.  [kernel_pair]
-   (Structure/Regular.v) is [pullback f f]; the only in-tree constant
-   built from it at a fixed category is [image_kernel_pair]
-   (Structure/Regular/Factorization.v), and that sits under
-   [Context (R : Regular C)], a class with no instance anywhere:
-   searching [Regular] tree-wide, then discarding [RegularEpi], the
-   [regular_*] field names and the von-Neumann-regularity vocabulary,
-   leaves only [Require]s of Structure/Regular.v and that one binder.
+   (Structure/Regular.v) is [pullback f f].  The generic
+   [image_kernel_pair] (Structure/Regular/Factorization.v) takes
+   [Regular C].  Since #883, [FinSet_Regular] supplies this structure
+   at [FinSet]; the kernel pair here needs only pullbacks.
    The [Instance/*/Regular.v] files are about the von Neumann regularity
    of ARROWS (Theory/Morphisms.v), a different notion sharing the
    word.

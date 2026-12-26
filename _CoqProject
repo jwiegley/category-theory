@@ -329,6 +329,7 @@ Instance/CMon/Free.v
 Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
 Instance/Circuit.v
+Instance/Circuit/Decoration.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
@@ -399,6 +400,7 @@ Instance/FinSet/Cospan/HomEqProp.v
 Instance/FinSet/Topos.v
 Instance/FinSet/Skeleton.v
 Instance/FinSet/Regular.v
+Instance/FinSet/Factorization.v
 Instance/FinSet/Decategorify.v
 Instance/FinSet/Subsets.v
 Instance/FinSet/Subobject.v
@@ -578,6 +580,7 @@ Instance/Rel/Rig/Graph.v
 Instance/Rel/Rig/Converse.v
 Instance/Rel/Linear.v
 Instance/Rel/CompactClosed.v
+Instance/Rel/Linear/Hypergraph.v
 Instance/Rep.v
 Instance/Rng.v
 Instance/Rng/Algebras.v
@@ -685,11 +688,13 @@ Instance/Sets/SpecialInitial.v
 Instance/Sets/Quotient/Partition.v
 Instance/Sets/Coequalizer.v
 Instance/Sets/Colimit.v
+Instance/Sets/Colimit/Formula.v
 Instance/Sets/Coequalizer/Interconnect.v
 Instance/Sets/CokernelPair.v
 Instance/Sets/Streams.v
 Instance/Sets/Split.v
 Instance/Sets/Regular.v
+Instance/Sets/Factorization.v
 Instance/Sets/Pullback.v
 Instance/Shapes.v
 Instance/Top.v
@@ -980,6 +985,7 @@ Instance/Quantale/Cost.v
 Instance/Quantale/CostRig.v
 Instance/Quantale/BoolMatrix.v
 Instance/Quantale/Identities.v
+Instance/Quantale/Props.v
 Instance/Quantale/CostMatrix.v
 Structure/Monoid.v
 Structure/Ring.v
@@ -1041,6 +1047,7 @@ Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
 Structure/Quantale/Closed.v
+Structure/Quantale/Cartesian.v
 Structure/Quantale/Matrix.v
 Structure/Quantale/Product.v
 Structure/Quantale/Thin.v
@@ -1051,6 +1058,7 @@ Structure/Topos.v
 Structure/Topos/Power.v
 Structure/Topos/Monadic.v
 Structure/Topos/Colimits.v
+Structure/Topos/Factorization.v
 Structure/Topos/Grothendieck.v
 Structure/Pullback/Limit.v
 Structure/Pullback/Reduction.v
@@ -1188,6 +1196,7 @@ Theory/Multicategory/Representable.v
 Theory/Multicategory/Endomorphism.v
 Theory/Multicategory/Operad.v
 Theory/Multicategory/Algebra.v
+Theory/Multicategory/Algebra/Coloured.v
 Theory/Lambek.v
 Theory/Metacategory.v
 Theory/Metacategory/ArrowsOnly.v
