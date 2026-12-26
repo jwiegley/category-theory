@@ -283,6 +283,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Thin.'; \
 	  echo 'Require Import Category.Test.ProbeMonoidalPreorder771.'; \
+	  echo 'Require Import Category.Construction.Enriched.Two.'; \
+	  echo 'Require Import Category.Test.ProbeBoolPreorders785.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.'; \
 	  echo 'Require Import Category.Test.ProbeClosedPreorder797.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Closed.Composition.'; \
@@ -2324,6 +2326,15 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_arrows.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_inhabited.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.hom_relation_means_arrow.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.preorder_enriched_roundtrip.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.enriched_preorder_roundtrip.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.preorder_enriched_decision_roundtrip.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Enriched_Two_preorder_bijection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolPreorders785.bool_preorder_inverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolPreorders785.bool_enriched_inverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolPreorders785.bool_chain_forward.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolPreorders785.bool_chain_backward.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolPreorders785.bool_chain_not_record_equality.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.ClosedMonoidalPreorder.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.closed_monoidal_preorder.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Closed.cmp_hom.'; \
