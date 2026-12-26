@@ -142,6 +142,8 @@ Construction/Profunctor/Compose.v
 Construction/Profunctor/Laws.v
 Construction/Quotient.v
 Construction/PreorderReflection.v
+Construction/PreorderReflection/Adjunction.v
+Construction/PreorderReflection/Quiver.v
 Construction/Slice.v
 Construction/Slice/Pullback.v
 Construction/Slice/Terminal.v
@@ -1528,3 +1530,4 @@ Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
 Test/ProbeFinSetPROP827.v
+Test/ProbePreorderReflection803.v

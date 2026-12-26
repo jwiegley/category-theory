@@ -2709,6 +2709,36 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions One_Small.'; \
 	  echo 'Print Assumptions ArrowQuiverOfCat.'; \
 	  echo 'Print Assumptions PreorderReflect.'; \
+	  echo 'Require Category.Construction.PreorderReflection.Adjunction.'; \
+	  echo 'Require Category.Construction.PreorderReflection.Quiver.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.reflect_parallel.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflection_order.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflection_comparison.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.proset_reflection_universal.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflection_iso_iff.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflection_universal.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.PreorderReflector.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflection_adjunction.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.Thin_Reflective_in_Cat.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.PreorderReflectFunctor.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflector_obj.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflector_map.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Adjunction.preorder_reflection_unit.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.quiver_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.reachability_PreOrder.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.free_reflection_is_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.all_parallel_paths_present_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.G1_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.G2_printed_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.G2_isolated_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.G3_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.G4_reachability.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.one_object_reflection_is_terminal.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.loop_reflection_is_terminal.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.loop_reflection_is_terminal_Cat.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.congruence_interval.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.congruence_intervalT.'; \
+	  echo 'Print Assumptions Category.Construction.PreorderReflection.Quiver.presentation_interval.'; \
 	  echo 'Print Assumptions preorder_reflect_thin.'; \
 	  echo 'Print Assumptions Reflect.'; \
 	  echo 'Print Assumptions commutative_shape_factors.'; \
