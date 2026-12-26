@@ -573,6 +573,7 @@ Instance/Proset/Skeletal.v
 Instance/Proset/Limit.v
 Instance/Proset/Transform.v
 Instance/Proset/Order.v
+Instance/Poset/Divisibility.v
 Instance/Proset/Monad.v
 Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
@@ -1526,6 +1527,7 @@ Test/ProbeQuantale799.v
 Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
+Test/ProbeDivisibility758.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
