@@ -271,9 +271,6 @@ Proof.
       now apply List.in_map.
 Qed.
 
-(* Injectivity of [Fin.FS], proved through a local partial inverse rather
-   than by [injection] on a dependent constructor, so that it holds by
-   plain reduction on every supported version. *)
 (* NOTE ON THE NAME.  Instance/FinSet/Classifier.v and
    Instance/FinSet/Pushout.v already export a [fin_pred], with a
    DIFFERENT type — theirs takes a default value and returns a [Fin.t n],
@@ -284,12 +281,7 @@ Definition fin_pred_option {n : nat} (i : Fin.t (Datatypes.S n)) : option (Fin.t
   Fin.caseS' i (fun _ => option (Fin.t n)) None (fun q => Some q).
 
 Lemma FS_injective {n : nat} (x y : Fin.t n) : Fin.FS x = Fin.FS y → x = y.
-Proof.
-  intro H.
-  apply (f_equal fin_pred_option) in H.
-  simpl in H.
-  now injection H.
-Qed.
+Proof. exact (@Fin.FS_inj n x y). Qed.
 
 (* [Fin.FS] is injective, so it carries duplicate-freeness along. *)
 Lemma nodup_map_FS {k : nat} (l : list (Fin.t k)) :

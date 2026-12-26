@@ -74,6 +74,9 @@ Construction/Deloop/Transform.v
 Construction/Displayed/Codomain.v
 Construction/Displayed/Total.v
 Construction/Elements.v
+Construction/Elements/DiscreteFibration.v
+Construction/Elements/Endpoint.v
+Construction/Elements/Pullback.v
 Construction/Subdivision.v
 Construction/TwistedArrow.v
 Construction/Elements/Kan.v
@@ -232,6 +235,7 @@ Construction/ColouredPROP/Supply/Instance.v
 Construction/ColouredPROP/LNL.v
 Construction/ColouredPROP/UnitBridge.v
 Construction/DecoratedCospan.v
+Construction/DecoratedCospan/Decoration.v
 Construction/DecoratedCospan/Category.v
 Construction/DecoratedCospan/Symmetric.v
 Construction/DecoratedCospan/Monoidal.v
@@ -330,6 +334,7 @@ Instance/CMon/Free.v
 Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
 Instance/Circuit.v
+Instance/Circuit/Decoration.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
@@ -400,6 +405,7 @@ Instance/FinSet/Cospan/HomEqProp.v
 Instance/FinSet/Topos.v
 Instance/FinSet/Skeleton.v
 Instance/FinSet/Regular.v
+Instance/FinSet/Factorization.v
 Instance/FinSet/Decategorify.v
 Instance/FinSet/Subsets.v
 Instance/FinSet/Subobject.v
@@ -431,6 +437,7 @@ Instance/Fun/Action/Monad/Comparison.v
 Instance/Fun/Pullback.v
 Instance/Fun/Classifier.v
 Instance/Fun/Topos.v
+Instance/Grammar.v
 Instance/Grp.v
 Instance/Grpd.v
 Instance/Grp/Abelianization.v
@@ -692,6 +699,7 @@ Instance/Sets/CokernelPair.v
 Instance/Sets/Streams.v
 Instance/Sets/Split.v
 Instance/Sets/Regular.v
+Instance/Sets/Factorization.v
 Instance/Sets/Pullback.v
 Instance/Shapes.v
 Instance/Top.v
@@ -982,6 +990,7 @@ Instance/Quantale/Cost.v
 Instance/Quantale/CostRig.v
 Instance/Quantale/BoolMatrix.v
 Instance/Quantale/Identities.v
+Instance/Quantale/Props.v
 Instance/Quantale/CostMatrix.v
 Structure/Monoid.v
 Structure/Ring.v
@@ -1043,6 +1052,7 @@ Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
 Structure/Quantale/Closed.v
+Structure/Quantale/Cartesian.v
 Structure/Quantale/Matrix.v
 Structure/Quantale/Product.v
 Structure/Quantale/Thin.v
@@ -1053,6 +1063,7 @@ Structure/Topos.v
 Structure/Topos/Power.v
 Structure/Topos/Monadic.v
 Structure/Topos/Colimits.v
+Structure/Topos/Factorization.v
 Structure/Topos/Grothendieck.v
 Structure/Pullback/Limit.v
 Structure/Pullback/Reduction.v
@@ -1185,10 +1196,12 @@ Theory/Lawvere/Monad.v
 Theory/Lawvere/PROP.v
 Theory/Multicategory.v
 Theory/Multicategory/Functor.v
+Theory/Multicategory/Free.v
 Theory/Multicategory/Representable.v
 Theory/Multicategory/Endomorphism.v
 Theory/Multicategory/Operad.v
 Theory/Multicategory/Algebra.v
+Theory/Multicategory/Algebra/Coloured.v
 Theory/Lambek.v
 Theory/Metacategory.v
 Theory/Metacategory/ArrowsOnly.v
@@ -1515,6 +1528,7 @@ Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
 
+Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
 Test/ProbePortGraph834.v

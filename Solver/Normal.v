@@ -455,16 +455,7 @@ Example ex_normalize
   f ∘ (id ∘ g ∘ h) ≈ (f ∘ g) ∘ h.
 Proof.
   intros.
-  (* Set Ltac Profiling. *)
   normalize.
   clear.
-(*
-  reify_and_change.
-  clear.                        (* no effect *)
-*)
-(*
-  structure.                    (* only works on Coq 8.16 *)
-*)
   reflexivity.
-  (* Show Ltac Profile. *)
 Qed.

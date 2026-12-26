@@ -1,7 +1,11 @@
 Require Import Category.Lib.
+Require Import Category.Theory.Category.
 Require Import Category.Theory.Functor.
+Require Import Category.Theory.Isomorphism.
+Require Import Category.Structure.Cone.
 Require Import Category.Structure.Terminal.
 Require Import Category.Structure.Limit.
+Require Import Category.Structure.Limit.Preservation.
 Require Import Category.Instance.Cones.
 
 Generalizable All Variables.
@@ -75,6 +79,42 @@ Proof.
     exact (uniqueness (@ump_limits _ _ _ L N) (`1 f) (`2 f)).
   - exact (uniqueness (@ump_limits _ _ _ L N) (`1 g) (`2 g)).
 Defined.
+
+(* Seven Sketches §3.5.2, Definition 3.92. Compare the composites in
+   [Cones F], so the isomorphisms respect every leg. No identification
+   of the bundled universal-property witnesses is needed. *)
+Section TerminalCones.
+Context {J C : Category} {F : J ⟶ C}.
+
+Definition cones_limit_roundtrip (T : @Terminal (Cones F)) :
+  @terminal_obj _ (Cones_Limit F (@Limit_Cones _ _ F T))
+    ≅[Cones F] @terminal_obj _ T :=
+  terminal_unique (Cones_Limit F (@Limit_Cones _ _ F T)) T.
+
+Definition limit_cones_roundtrip (L : Limit F) :
+  @limit_cone _ _ _ (@Limit_Cones _ _ F (Cones_Limit F L))
+    ≅[Cones F] @limit_cone _ _ _ L :=
+  cones_limit_roundtrip (Cones_Limit F L).
+
+(* With the cone fixed, its legs are part of the input. With only the
+   apex fixed, [IsALimit] instead supplies the legs as part of its data. *)
+Definition is_limit_cone_iff_terminal (N : Cone F) :
+  IsLimitCone N ↔ @IsTerminalObj (Cones F) N :=
+  (fun H => IsTerminalObj_from_Terminal (Cones_Limit F (limitcone_limit N H)),
+   fun T => limit_limitcone (@Limit_Cones _ _ F (Terminal_from_IsTerminalObj T))).
+
+Definition is_a_limit_iff_terminal (c : C) :
+  IsALimit F c ↔ { A : ACone c F &
+    @IsTerminalObj (Cones F) (@Build_Cone _ _ F c A) }.
+Proof.
+  split.
+  - intro H. exists (@limit_acone _ _ _ _ H).
+    apply (fst (is_limit_cone_iff_terminal _)). exact (isalimit_limitcone H).
+  - intros [A T].
+    exact (limitcone_isalimit (snd (is_limit_cone_iff_terminal _) T)).
+Defined.
+
+End TerminalCones.
 
 Definition Colimit_Cocones `(F : J ⟶ C) (T : @Terminal (Cocones F)) :
   Colimit F := @Limit_Cones _ _ (Opposite_Functor F) T.

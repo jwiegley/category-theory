@@ -84,8 +84,8 @@ setoid-based; morphism `=` is a category error (and won't proof-check).
 | `fobj[F]`      | object-action of `F`                             | `Theory/Functor.v`        |
 | `F ⟹ G`        | natural transformation `F → G`                   | `Theory/Natural/Transformation.v` |
 | `F ∙ G`        | vertical composition of nat. transformations     | `Theory/Natural/Transformation.v` |
-| `N ⊲ F`        | right whisker (post-compose by `F`)              | `Theory/Natural/Transformation.v` |
-| `F ⊳ N`        | left whisker (pre-compose by `F`)                | `Theory/Natural/Transformation.v` |
+| `N ⊲ F`        | right whisker (pre-compose by `F`)               | `Theory/Natural/Transformation.v` |
+| `F ⊳ N`        | left whisker (post-compose by `F`)               | `Theory/Natural/Transformation.v` |
 
 ## Monoidal / symmetric monoidal
 

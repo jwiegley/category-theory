@@ -48,10 +48,4 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Build checkout in the released Linux switch
-        env:
-          IMAGE: rocq/rocq-prover@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93
-        run: |
-          git archive HEAD | docker run --rm -i --platform linux/amd64 "$IMAGE" bash -ec '
-            src=$(mktemp -d); cd "$src"; tar xf -
-            bash scripts/opam-release-build.sh
-          '
+        run: bash check --opam-only
