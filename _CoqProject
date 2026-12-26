@@ -432,6 +432,7 @@ Instance/Fun/Action/Monad/Comparison.v
 Instance/Fun/Pullback.v
 Instance/Fun/Classifier.v
 Instance/Fun/Topos.v
+Instance/Grammar.v
 Instance/Grp.v
 Instance/Grpd.v
 Instance/Grp/Abelianization.v
@@ -1190,6 +1191,7 @@ Theory/Lawvere/Monad.v
 Theory/Lawvere/PROP.v
 Theory/Multicategory.v
 Theory/Multicategory/Functor.v
+Theory/Multicategory/Free.v
 Theory/Multicategory/Representable.v
 Theory/Multicategory/Endomorphism.v
 Theory/Multicategory/Operad.v
