@@ -625,6 +625,7 @@ Instance/SimplicialComplex/Image.v
 Instance/SimplicialComplex/Order.v
 Instance/SimplicialComplex/Examples.v
 Instance/Square.v
+Instance/Square/Free.v
 Instance/Presented/Cyclic.v
 Instance/WalkingIso.v
 Instance/Presented/Three.v
@@ -1259,6 +1260,7 @@ Test/ProbeFunnyPoly.v
 Test/ProbeFreeGroupoid.v
 Test/ProbeQuiverConstructions.v
 Test/ProbeSquare.v
+Test/ProbeFreeSquare804.v
 Test/ProbeSetsQuotient.v
 Test/ProbeCouniversal.v
 Test/ProbeUniversalElement.v
