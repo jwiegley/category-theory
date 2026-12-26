@@ -313,6 +313,8 @@ they appear in the witnessed table above.  `FinSetCospan` in
 It is a many-coloured instance, not the first inhabited multicategory:
 `Comm_Multi` in `Theory/Multicategory/Algebra.v` already has one colour.
 
+`CircAction` (`Instance/Circuit/Algebra.v`, #881) witnesses `ColouredOperadAction CospanOperad` without hypotheses. It gives the first in-tree algebra with a genuinely many-coloured source: `CircAlgebra_with_UIP` takes the list UIP required by the target, and `CircAlgebra` uses the same standard-library instance as `SetsOperad`. The filler setoid at `t` consists of `Circ`-decorated cospans `0 → n ← t`; the terminals need not exhaust the vertices. `closed_circuit_assembly` and `exercise_6_88` in `Instance/Circuit/Example6100.v` compute the same closed circuit independently without UIP. `wire_decorated` uses decorated composition directly; it does not supply `DecCospan_Coherent` for a full decorated-cospan category.
+
 ### The skeleton choice note
 
 The `Skeleton` record is inhabited in-tree, but it is not dischargeable

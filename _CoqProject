@@ -331,6 +331,9 @@ Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
 Instance/Circuit.v
 Instance/Circuit/Decoration.v
+Instance/Circuit/Marked.v
+Instance/Circuit/Algebra.v
+Instance/Circuit/Example6100.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
@@ -1526,5 +1529,6 @@ Test/ProbePosetAFT737.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
+Test/ProbeCircuitAlgebra881.v
 Test/ProbeStrictPROP826.v
 Test/ProbeFinSetPROP827.v
