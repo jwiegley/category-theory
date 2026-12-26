@@ -2177,6 +2177,26 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution_reduced.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_reduced_direct.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution_direct.'; \
+	  echo 'Require Category.Instance.Circuit.Marked.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.MarkedCirc.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.wire_circuit.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.wire_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.wire_decorated.'; \
+	  echo 'Require Category.Instance.Circuit.Algebra.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_identity.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_substitution.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_symmetry.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.CircAction.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.CircAlgebra_with_UIP.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_decorated.'; \
+	  echo 'Require Category.Instance.Circuit.Example6100.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex6100_edges.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex6100_vertex_count.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex6100_rows.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.closed_circuit_assembly.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex688_edges.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.exercise_6_88.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_step.'; \

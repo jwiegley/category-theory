@@ -622,6 +622,15 @@ and `ex696_substitution_direct` in `Instance/FinSet/Cospan/Operad.v`; each repor
 context".  List UIP for `CospanOperad` follows from decidability of equality
 on naturals.
 
+For the circuit algebra (#881), the closed-only audit checks:
+
+- `Instance/Circuit/Marked.v`: `MarkedCirc`, `wire_circuit`, `wire_tensor`, `wire_decorated`.
+- `Instance/Circuit/Algebra.v`: `assemble`, `assemble_identity`, `assemble_substitution`, `assemble_symmetry`, `CircAction`, `CircAlgebra_with_UIP`, `assemble_decorated`.
+- `Instance/Circuit/Example6100.v`: `ex6100_edges`, `ex6100_vertex_count`, `ex6100_rows`, `closed_circuit_assembly`, `ex688_edges`, `exercise_6_88`.
+
+The concrete results that depend on list UIP are recorded separately under
+“Stdlib axioms” below.
+
 It also checks these declarations in `Test/ProbeSpider868.v`:
 `spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
 `spider868_wire`, `spider868_no_fin_two_one`,
@@ -3160,6 +3169,7 @@ the global context".  Known live uses:
   for lists of colours. The parametric construction `SetsOperad_with_UIP`,
   comparison `EndOperad_inclusion_with_UIP`, aritywise isomorphism
   `EndOperad_at_with_UIP` and obstruction `Sets_cast_forces_UIP` are closed.
+  `CircAlgebra` and `CircAlgebra_decorated` in `Instance/Circuit/Algebra.v`, and `closed_circuit_example` and `ex6100_agrees_with_ex688` in `Instance/Circuit/Example6100.v`, inherit only `Eqdep.Eq_rect_eq.eq_rect_eq` through the concrete target `SetsOperad`. `CircAction` (including the substitution law itself), `CircAlgebra_with_UIP` with its explicit premise, `closed_circuit_assembly` and `exercise_6_88` report “Closed under the global context”.
 - **The standard-library reals (`ClassicalDedekindReals.sig_forall_dec`,
   `ClassicalDedekindReals.sig_not_dec`,
   `FunctionalExtensionality.functional_extensionality_dep`)** —
