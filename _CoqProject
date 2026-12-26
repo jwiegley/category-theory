@@ -572,6 +572,7 @@ Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
 Instance/Theory/Lindenbaum.v
 Instance/Rel.v
+Instance/FinRel.v
 Instance/Rel/Dagger.v
 Instance/Rel/Rig.v
 Instance/Rel/Rig/Graph.v
@@ -1521,3 +1522,4 @@ Test/ProbePosetAFT737.v
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeFinRel830.v
