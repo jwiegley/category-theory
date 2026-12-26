@@ -74,6 +74,9 @@ Construction/Deloop/Transform.v
 Construction/Displayed/Codomain.v
 Construction/Displayed/Total.v
 Construction/Elements.v
+Construction/Elements/DiscreteFibration.v
+Construction/Elements/Endpoint.v
+Construction/Elements/Pullback.v
 Construction/Subdivision.v
 Construction/TwistedArrow.v
 Construction/Elements/Kan.v
