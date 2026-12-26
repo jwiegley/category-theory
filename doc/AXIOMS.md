@@ -689,6 +689,8 @@ chosen bounds as Type-valued data; no choice axiom is assumed. The Boolean
 complete-target probe takes informative weak excluded middle as an explicit
 argument. The exact qualified gate is in `Makefile`.
 
+For divisibility (#758), `make print-assumptions` checks the named declarations of `Instance/Poset/Divisibility.v` and `Test/ProbeDivisibility758.v`, including the finite arrow and cover specifications, both binary universal properties, both arbitrary-diagram characterizations and the refuted bounds. They are closed under the global context. The exact qualified list is in `Makefile`.
+
 For unital commutative quantales (#799), `make print-assumptions` checks
 all named non-local declarations of `Structure/Quantale.v`, its product and
 thin-category dictionary, `Instance/Quantale/Bool.v`, and the non-real

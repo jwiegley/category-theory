@@ -2670,6 +2670,62 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions proset_Complete_iff_all_meets.'; \
 	  echo 'Print Assumptions proset_Cocomplete_iff_all_joins.'; \
 	  echo 'Print Assumptions Nat_no_Terminal.'; \
+	  echo 'Require Category.Instance.Poset.Divisibility.'; \
+	  echo 'Require Category.Test.ProbeDivisibility758.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Proset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_antisymmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Terminal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Initial.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.nat_usual_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.nat_discrete_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.nat_reverse_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.two_divides_four.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibilityb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibilityb_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.two_does_not_divide_three.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.three_does_not_divide_two.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_incomparable.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_not_total.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_vertices.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_arrows_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_arrows_1_to_10.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.strict_divisibilityb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.strict_divisibilityb_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_covers.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_covers_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_covers_1_to_10.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Cartesian.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Cocartesian.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_limit_iff_gcd.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_colimit_iff_lcm.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_top.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_bottom.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divides_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.zero_divides_only_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.zero_divisor_test.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.usual_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.discrete_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.reverse_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_interval_not_total.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_product.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_coproduct.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_meet_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_join_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_glb.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_lub.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.empty_divisibility_diagram.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_empty_limit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_empty_colimit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_limit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_colimit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_not_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_not_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_id_limit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_id_colimit.'; \
 	  echo 'Print Assumptions Elements.'; \
 	  echo 'Print Assumptions Elements_proj.'; \
 	  echo 'Print Assumptions Elements_Comma.'; \
