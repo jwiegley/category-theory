@@ -92,8 +92,11 @@ pseudo double categories with companions and conjoints, enriched category
 theory with Sets-weighted limits, the general and special adjoint functor
 theorems with reflective subcategories and orthogonal localization, Lawvere
 theories, symmetric multicategories and operads, and elementary topos
-theory with a fully computable witness on skeletal finite sets — all
-axiom-free.
+theory with a fully computable witness on skeletal finite sets.
+[The axiom audit](doc/AXIOMS.md) lists which results are closed under the
+global context and which concrete instances use standard-library axioms.
+[The inhabitation guide](doc/INHABITATION.md) distinguishes conditional
+results from those with concrete models in the library.
 
 ### Programming sub-library
 
@@ -223,8 +226,9 @@ Some features and choices made in this library:
     specific category instances defined over `Prop`, such as the category
     `Rel` with heterogeneous relations as arrows.
 
-  - No axioms are used anywhere in the core theory; they appear only at times
-    when defining specific category instances, mostly for the `Coq` category.
+  - The only parameters declared by the library are the three phase
+    parameters in `Instance/ZX.v`. `make print-assumptions` checks the
+    declarations listed in [the audit](doc/AXIOMS.md), not every definition.
 
   - Homsets are defined as computationally-relevant homsetoids (that is, using
     `crelation`). This is done using a variant of the `Setoid` type class

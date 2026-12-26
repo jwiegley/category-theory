@@ -3545,9 +3545,9 @@ Corrections to earlier readings of two entries:
   above records its propagation. The `Instance/Rel.v` occurrences remain
   inside a comment block, and `Print Assumptions Category.Instance.Rel.Rel`
   still reports "Closed under the global context".
-- `Instance/Sets/Par.v` uses the `extensionality` tactic only inside
-  proofs that end in `Abort.`, so those uses never enter the
-  environment; the file introduces no axiom on that account.
+- `Instance/Sets/Par.v` previously used `extensionality` only in two
+  aborted currying proofs. Those sketches have been removed; the counterexamples
+  `to_from_impossible` and `from_to_impossible` need no extensionality.
 
 So if you `Require Import` and build on these instance layers — or on
 files from `Coq.Logic.*` more generally — those axioms become part of
