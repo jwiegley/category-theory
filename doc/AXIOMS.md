@@ -682,6 +682,8 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For the free and commutative squares (#804), `make print-assumptions` checks the declarations in `Instance/Square/Free.v` and the examples in `Test/ProbeFreeSquare804.v`, including the decision procedures, strict uniqueness, reverse refutation and strict isomorphism eliminating the diagonal. The exact qualified list is in `Makefile`. All are closed under the global context.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
