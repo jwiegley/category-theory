@@ -154,13 +154,7 @@ Ltac categorify := reify_terms_and_then
             [now vm_compute|eauto];
           clear).
 
-Ltac categorical := reify_terms_and_then
-  ltac:(fun env g =>
-          change (@exprD _ env g);
-          simple eapply expr_sound;
-            [now vm_compute|eauto];
-          clear;
-          now vm_compute).
+Ltac categorical := categorify; now vm_compute.
 
 Example ex_categorical (C : Category) (x y z w : C)
   (f : z ~> w) (g : y ~> z) (h : x ~> y) (i : x ~> z) :
@@ -177,12 +171,4 @@ Example ex_categorical (C : Category) (x y z w : C)
 Proof.
   intros.
   categorical.
-  (* normalize. *)
-  (* categorify. *)
-  (* assert (Comp (Morph 2) (Comp (Morph 1) (Morph 0)) ≈ *)
-  (*           Comp (Comp (Morph 2) (Morph 1)) (Morph 0)). { *)
-  (*   now vm_compute. *)
-  (* } *)
-  (* rewrite X. *)
-  (* now vm_compute. *)
 Qed.

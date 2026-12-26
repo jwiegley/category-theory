@@ -7,7 +7,6 @@ pre-commit:
     admitted:
       glob: "*.v"
       run: |
-        current=$(grep -ciE '(Admitted\.|[^_]admit|Abort\.)' {staged_files} 2>/dev/null | awk -F: '{s+=$2} END {print s+0}')
         baseline=$(cat .admitted-baseline 2>/dev/null || echo 0)
         total=$(find . -name '*.v' -print0 | xargs -0 grep -ciE '(Admitted\.|[^_]admit|Abort\.)' 2>/dev/null | awk -F: '{s+=$2} END {print s+0}')
         if [ "$total" -gt "$baseline" ]; then

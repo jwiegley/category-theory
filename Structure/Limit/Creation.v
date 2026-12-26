@@ -62,39 +62,24 @@ Generalizable All Variables.
    [L : Limit (F ◯ K)] as an explicit hypothesis, and the reader can see
    in its signature which half of Riehl's remark is being used.
 
-   Contents: the cone-level limit predicate and its conversions; the
-   calculus of cone isomorphisms, including uniqueness of limits up to a
-   compatible isomorphism; the image of a cone under a functor; cone-level
-   preservation and reflection; the class [CreatesLimit] with Mac Lane's
-   remaining two clauses derived; §V.4 Theorem 2 in both halves with the
-   shape variants; the strict (Riehl 3.4.7) variant and the bridge between
-   the two classes; creation under composition; and the colimit duals.
+   Contents: [CreatesLimit] and the two derived clauses of Mac Lane's
+   definition; both halves of §V.4 Theorem 2 and their shape variants;
+   strict creation (Riehl 3.4.7) and its comparison with creation up to
+   isomorphism; composition, the colimit duals and joint creation.
 
-   CONE LEVEL, NOT APEX LEVEL.  The predicate [IsLimitCone] below says
-   that a GIVEN cone is universal.  The library's [IsALimit]
-   (Structure/Limit.v) pins only the apex and carries its own chosen
-   [limit_acone], whose legs are unrelated to any cone one holds; the
-   argument at Construction/Comma/Limit.v shows why that is
-   genuinely too weak here.  The cone-level notion was already being
-   written out by hand at three places — [PreservesImageLimit]
-   (Construction/Comma/Limit.v), the leg hypothesis of
-   [ff_reflect_ump] (Theory/Equivalence/Limit.v) and [rapl_ump]
-   (Adjunction/Continuity.v) — so this file names an existing notion
-   rather than introducing one.  The two bridges to [PreservesImageLimit]
-   are identity functions and live in Construction/Comma/Creation.v; the
-   leg side condition of [ff_reflect_ump] discharges by [reflexivity]
-   because the legs of [FCone] ARE the image legs.  Issue #427 owns
-   cone-level preservation as such; when it lands, [IsLimitCone],
-   [PreservesLimitCone] and [FCone] belong next to [cone_leg] in
-   Structure/Limit/Preservation.v, and [FCone] merges with [fmap_cone]
-   (Theory/Equivalence/Limit.v).  They are restated here — some 35
-   lines, including [cone_leg_coh] — only because that file sits above
-   this layer: importing it here would compile, but it would invert the
-   layering.  The name [ReflectsLimit]
-   is deliberately left unused; #481 may want it.  (#481 left it unused:
-   [ReflectsLimitCone] is that predicate, and Structure/Limit/
-   Reflection.v quantifies it over shapes, classes of shapes and all
-   diagrams.)
+   CONE LEVEL, NOT APEX LEVEL.  [IsLimitCone] says that a GIVEN cone is
+   universal.  [IsALimit] (Structure/Limit.v) pins only the apex and
+   carries its own [limit_acone], whose legs need not be those of the
+   cone being lifted.  The bridges in Construction/Comma/Creation.v
+   between [PreservesImageLimit] and [PreservesLimitCone] over all shapes
+   repackage a [Limit] as a cone with its universal property. The types
+   are not convertible, but both round trips hold by [eq_refl].
+
+   Since #427, Structure/Limit/Preservation.v supplies [IsLimitCone],
+   the cone isomorphism calculus, [FCone] (incorporating [fmap_cone]
+   from Theory/Equivalence/Limit.v), [PreservesLimitCone] and
+   [ReflectsLimitCone].  Structure/Limit/Reflection.v (#481) quantifies
+   reflection over shapes, classes of shapes and all diagrams.
 
    THE STRICTNESS QUESTION, AND WHAT THE SETOID SETTING FORCES.  Mac
    Lane's definition asks for a pair [(a, σ)] with [F a = x] and
