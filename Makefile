@@ -253,7 +253,8 @@ check: format-check admitted-check bench-config-check claude-md-counts-check ind
 # Print Print-Assumptions output for the library's key definitions.
 # See doc/AXIOMS.md for the expected output ("Closed under the global
 # context" for all except ZX-instance definitions, which list the 3
-# user-supplied Phase parameters).
+# user-supplied Phase parameters). For decorated cospans (#872), audit
+# the derived coherences and the finite witnesses, not just the class.
 print-assumptions: category-theory
 	@echo "============================================================"
 	@echo "Print Assumptions audit"
@@ -271,6 +272,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Construction.PROP.'; \
 	  echo 'Require Import Category.Construction.Cospan.HypergraphInstance.'; \
 	  echo 'Require Import Category.Construction.DecoratedCospan.Hypergraph.'; \
+	  echo 'Require Category.Test.ProbeDecoratedCospan872.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.'; \
 	  echo 'Require Import Category.Test.ProbeSpider867.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.'; \
@@ -2038,6 +2040,18 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions PROP.'; \
 	  echo 'Print Assumptions Cospan_Hypergraph.'; \
 	  echo 'Print Assumptions DecoratedCospan_Hypergraph.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Decoration.Coproduct_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Decoration.add_decoration_exchange.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Category.DecCospan_Coherent_from_lax.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Symmetric.DecCospan_Bifunctor_Coherent_from_lax.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Monoidal.DecCospan_Monoidal_Coherent_from_lax.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Braided.DecCospan_Braided_Coherent_from_lax.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Braided.DecCospan_Symmetric_Coherent_from_lax.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Hypergraph.DecCospan_Hypergraph_Coherent_from_lax.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Hypergraph.dec_cospan_scfa.'; \
+	  echo 'Print Assumptions Category.Construction.DecoratedCospan.Hypergraph.DecoratedCospan_Hypergraph_Sets.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDecoratedCospan872.FinSetIdentityHypergraph.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDecoratedCospan872.BookHypergraph.'; \
 	  echo 'Print Assumptions fold_mu_of.'; \
 	  echo 'Print Assumptions unfold_delta_of.'; \
 	  echo 'Print Assumptions fold_eta_of.'; \
