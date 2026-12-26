@@ -197,6 +197,7 @@ Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
 Construction/PROP/StrictPROP.v
 Construction/PROP/Functor.v
+Construction/PROP/PortGraph.v
 Construction/PROP/Presentation/Universal.v
 Construction/PROP/Frobenius/Presentation.v
 Construction/PROP/Frobenius/Algebra.v
@@ -1530,4 +1531,5 @@ Test/ProbePosetAFT737.v
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
 Test/ProbeStrictPROP826.v
+Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
