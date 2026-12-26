@@ -2109,6 +2109,63 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_composite.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_identity.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_symmetry.'; \
+	  echo 'Require Category.Instance.FinRel.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_to_Rel.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_to_Rel_Full.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_to_Rel_Faithful.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_id_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_Skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_Initial.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_Cocartesian.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_BraidedMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_StrictMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_PROP.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_StrictPROP.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_data.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_hom.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_id.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_sym.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_comp.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_sym_is_paws.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_sym_left.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_sym_right.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_comp_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_tensor_is_cover.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_prop_tensor_blocks.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.finrel_ex58_left.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.finrel_ex58_right.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.finrel_ex58_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.finrel_ex58_left_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.finrel_ex58_right_values.'; \
+	  echo 'Print Assumptions Category.Instance.FinRel.finrel_ex58_tensor_values.'; \
+	  echo 'Require Category.Test.ProbeFinRel830.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_monoidal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_braided.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_strict_prop.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_full.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_inferred_faithful.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_same_monoidal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_unit_is_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_tensor_is_plus.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_embedding_objects.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_embedding_homs.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_diagonal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_swap_left.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_swap_right.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_first_then_second.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_left_block.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_right_block.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_no_left_right.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_no_right_left.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_picture_left.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_picture_right.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFinRel830.finrel830_picture_tensor.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.StrictPROP.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_of_nat_bijective.'; \
 	  echo 'Print Assumptions Category.Construction.PROP.StrictPROP.prop_index.'; \

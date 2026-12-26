@@ -586,6 +586,12 @@ It checks the 17 named definitions and examples in `Test/ProbeFinSetPROP827.v`
 global context; the strictness proof uses finite-position injectivity and
 transport, not functional extensionality.
 
+For #830 the gate checks the finite-relation PROP and its strict refinement,
+the fully faithful inclusion in `Rel`, skeletality, the operations and worked
+tables in `Instance/FinRel.v`, and the examples in `Test/ProbeFinRel830.v`.
+The finite selection in `FinRel_Skeletal` stays in `Prop` and needs no choice
+axiom.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,
