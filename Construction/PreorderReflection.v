@@ -17,16 +17,17 @@
     opposite: [preorder_reflect_obj] below proves objects are untouched
     DEFINITIONALLY, and only morphisms are identified.  This construction is
     the category-level ANALOGUE of the posetal reflection, which is how
-    jwiegley/category-theory#803 words it; the object-identifying construction
-    is a separate obligation that remains open.
+    jwiegley/category-theory#803 words it.  For the posetal reflection see
+    [Poset_Reflective_in_Ord] in Instance/Ord/Poset.v: mutual relatedness
+    coarsens the carrier equivalence, not Leibniz equality of objects.
 
     WHY "REFLECTION" IS EARNED HERE.  Not by citation, but by the universal
     property proved below: [ThinLift] shows every functor into a thin category
     factors through [Reflect] uniquely ([ThinLift_proj], [ThinLift_unique]).
     That makes [PreorderReflect C] THE universal thin quotient of [C], rather
-    than merely a quotient that happens to be thin.  The full reflective
-    adjunction with the inclusion of preorders into [Cat] is a stronger
-    statement and is NOT proved here (see SCOPE).
+    than merely a quotient that happens to be thin.  The adjunction with the full
+    inclusion of thin categories is proved in
+    Construction/PreorderReflection/Adjunction.v.
 
     WHY IT MATTERS HERE.  A diagram commutes exactly when it factors through
     the preorder reflection of its indexing category.  That is the packaging
@@ -64,19 +65,15 @@
 
     SCOPE.  jwiegley/category-theory#803 lists SEVEN work items.  This file
     supplies item 1 (the total hom-congruence and the quotient), plus the
-    universal property below.  The remaining SIX are NOT built here and nothing
-    below depends on them: the truncated object preorder
-    [c ≤ c' := inhabited (c ~> c')] and its comparison with [PreorderReflect]
-    (item 2); functoriality of [PreorderReflect] on [Cat] (3); the reflective
-    adjunction with the inclusion of preorders (4); Exercise 3.21, the
-    reflection of [FreeOnQuiver G] as a reachability preorder (5); Exercise
-    3.22, the reflection of the loop category (6); and Remark 3.23's two-sided
-    [HomRel] containment (7).
+    universal property below.  Construction/PreorderReflection/Adjunction.v
+    supplies the Prop-valued object preorder, functoriality and the
+    adjunction (items 2–4).  Construction/PreorderReflection/Quiver.v
+    treats reachability, the loop and the bounds on path congruences
+    (items 5–7).  Neither satellite is needed by the quotient itself.
 
-    NAMES.  #803's plan names the module [Construction/PreorderReflection.v]
-    and the constant [PreorderReflect]; those two are taken from it so that
-    issue lands here cleanly.  [TotalRel], [preorder_reflect_thin], [Reflect],
-    [Thin] and [ThinLift] are this file's own coinages, not the plan's. *)
+    NAMES.  The module name and [PreorderReflect] follow #803's plan;
+    [TotalRel], [preorder_reflect_thin], [Reflect], [Thin] and [ThinLift]
+    were introduced here. *)
 
 Require Import Category.Lib.
 Require Import Category.Theory.Category.
@@ -168,5 +165,5 @@ End Universal.
 
 (** So [PreorderReflect C] is THE universal thin quotient of [C], not merely a
     quotient that happens to be thin.  This is what earns the word
-    "reflection" here; the full reflective adjunction with the inclusion of
-    preorders into [Cat] is stronger and is item 4 of #803. *)
+    "reflection" here; [Thin_Reflective_in_Cat] in
+    Construction/PreorderReflection/Adjunction.v packages the adjunction. *)
