@@ -51,57 +51,23 @@ Generalizable All Variables.
     monoidal and hypergraph structure (with the wide embedding of
     [Cospan(C)]) is [3.5. Theorem].
 
-    ** Note on the lax-braided / lax-symmetric requirement
-
-    Fong's [3.1. Definition] takes only a plain LAX MONOIDAL functor
-    [(F, ϕ) : (C, +) → (D, ⊗)]; that is all the bare DECORATED-COSPAN
-    DATA and the [3.2. Proposition] category structure need.  The extra
-    BRAIDING/SYMMETRY hypothesis enters at [3.5. Theorem], which assumes
-    [(D, ⊗)] braided monoidal and [F] LAX BRAIDED monoidal in order to
-    obtain the symmetric monoidal and hypergraph structure.  (When the
-    codomain is [(Set, ×)] this is the lax-symmetric case Fong uses in his
-    examples.)  The braiding/symmetry condition (the laxator [lax_ap]
-    commutes with the braidings of [+] and [⊗]) is genuinely needed for
-    two purposes:
-
-      1. to make the resulting category symmetric monoidal — the
-         braiding on decorated cospans must respect decorations;
-      2. to establish the Frobenius / hypergraph laws — since [μ] for
-         the SCFA on [X+Y] uses braiding to interleave decorations.
-
-    In this library's factoring of the construction we ask only for
-    [LaxMonoidalFunctor] at the BASE level (this file): just enough
-    to get [DecoratedCospanCat] as a category.  The symmetric and
-    hypergraph layers (see [Construction/DecoratedCospan/Braided.v],
-    [.../Symmetric.v], [.../Hypergraph.v]) capture the additional
-    coherence requirements through dedicated classes
-    [DecCospan_{Braided,Symmetric}_Coherent], whose fields encode
-    exactly the consequences of [F] being lax-symmetric on the
-    decorated-cospan side.  Instantiating these classes for a
-    non-lax-symmetric [F] is impossible in general — they implicitly
-    enforce the requirement.
-
-    If you instantiate this file's classes from a [LaxMonoidalFunctor]
-    that is NOT lax-symmetric you can build [DecCospan_Coherent] and
-    the base category structure, but the [Braided] / [Symmetric] /
-    [Hypergraph] layers will be unprovable.
+    The bare data and the category laws (Proposition 3.2) need only
+    lax monoidality. For Seven Sketches, Definition 6.68 and Theorem
+    6.77, [DecoratedCospan/Decoration.v] uses the coproduct tensor and
+    constructs [empty_decoration] from the lax unit. Symmetric laxity
+    gives the middle exchange needed for tensor interchange and makes
+    the lifted braid natural. The structural and Frobenius maps carry
+    empty decorations; [DecoratedCospan/Hypergraph.v] transports the
+    supply from [Cospan_Hypergraph].
 
     Applications: electrical circuits (Baez–Fong), Markov processes,
     chemical reaction networks, signal-flow graphs.  In each case the
     decorations encode "internal" data of the apex that black-boxes to
     the observable boundary behaviour.
 
-    ** Coq-specific organisation
-
-    We parameterise by [C], [D], a [HasPushouts C], a [Terminal D] (so we
-    have a unit [1_D ~> F N] interpretation of "I_D ~> F N"; the actual
-    unit of the monoidal [D] is supplied by [@Monoidal D]), and the lax
-    monoidal functor [F].
-
-    In the original Fong paper the decorations live in [Set] and a
-    decoration of [N] is literally an element of [F N].  Generalising
-    to a monoidal codomain [D] with unit [I_D], an element is a morphism
-    [I_D ~> F N], recovering the [Set]-case when [D = Set]. *)
+    The monoidal unit of [D] need not be terminal. In the cartesian
+    [Sets] specialization it is the singleton, so [I_D ~> F N] gives
+    exactly the elements of [F N] up to the hom-setoid relation. *)
 
 Section DecoratedCospan.
 
@@ -202,27 +168,9 @@ Defined.
 
 (** ** Identity decorated cospan
 
-    On [X], the identity cospan [X = X = X] decorated by the canonical
-    "empty" decoration [lax_pure ∘ F!(∅?)] — but since the apex IS [X]
-    itself, the decoration is just a designated [d_X : I ~> F X].  For
-    the identity element we need a coherent choice.
-
-    Fong's original formulation uses [F(∅)]-decorations where [∅] is the
-    initial object, recovered as [lax_pure : I_D ~> F I_C] composed with
-    [F (zero : 0 ~> X)] when [C] has an initial object.  In the general
-    monoidal-codomain setting, this requires a chosen initial-element
-    map, which we abstract as the decoration field.
-
-    For the identity we take the BLACK-BOXING decoration: every cospan
-    [X = X = X] is decorated by [lax_pure ∘ F(zero)] when the source-
-    coproduct initial object is available.  For now we PARAMETERISE the
-    identity decoration: the user supplies it.
-
-    Fong's formal definition (proof of [3.2. Proposition]): the identity at
-    [X] is the identity cospan decorated by [1 →^{ϕ_1} F ∅ →^{F!} F X],
-    i.e. [F! ∘ lax_pure]; here [∅ = I_C] is the unit of [(C, +)] and
-    [! : ∅ ~> X] is the unique map.  We instead supply [I ~> F X] explicitly
-    via an abstract [id_decoration] family. *)
+    Keep [id_decoration] explicit in this data layer. For the coproduct
+    tensor, [empty_decoration] supplies the canonical family
+    [F(! : 0 ~> X) ∘ lax_pure] of Fong's Proposition 3.2. *)
 
 Context (id_decoration : forall X : C, @I D _ ~{D}~> F X).
 
@@ -280,10 +228,7 @@ Context `{H_Coc : @Cocartesian C}.
     [cospan_merge] is genuinely needed and supplied as part of the
     decoration data.
 
-    To keep the construction abstract we PARAMETERISE by [cospan_merge].
-    The downstream files providing concrete instances (the classical
-    [Cocartesian]-coproduct case, the multicategorical case, etc.) will
-    supply this hypothesis. *)
+    The canonical witnesses use [decoration_merge], the identity. *)
 
 Context (cospan_merge :
           forall (N M : C), (N ⨂[MC] M)%object ~{C}~> (N + M)%object).
@@ -328,20 +273,8 @@ Definition dec_cospan_compose
       (c) associativity [(h ∘ g) ∘ f ≈ h ∘ (g ∘ f)] (the decoration side
           reduces via [lax_monoidal_assoc]).
 
-    These are exactly the well-definedness, associativity, and unitality
-    obligations of Fong's [3.2. Proposition].  Because the cospan-level
-    proofs are already done in [Construction/Cospan/Category.v] and the
-    decoration-level proofs are all instances of the lax-monoidal-functor
-    coherences, the full proof is mechanical but volumetric (Fong defers
-    the diagram-chases to Appendix A.1-A.3 of arXiv:1502.00872).
-
-    We expose the DATA (objects, morphisms, equivalence, composition, id)
-    here as the core API; the full category proof is captured in the
-    derived [DecoratedCospanCat] [Category] record whose laws are
-    discharged in [DecoratedCospan/Category.v] downstream.  For this
-    commit, the construction is complete at the structural level — the
-    cospan/decoration combinators, equivalence relation, and composition
-    are all present and typecheck. *)
+    [DecoratedCospan/Category.v] proves these laws for the canonical
+    choices in [DecCospan_Coherent_from_lax]. *)
 
 End DecoratedCospan.
 
