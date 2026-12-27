@@ -696,6 +696,8 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For discrete commutative monoids (#772), `make print-assumptions` checks the named constructions and exercise lemmas in `Instance/Discrete/Monoidal.v` and the witnesses in `Test/ProbeDiscreteMonoidal772.v`. Thinness on `DiscreteCat A` is an explicit hypothesis of that coherence proof, discharged on naturals by decidable equality; the discrete preorder and the setoid construction need no such hypothesis.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
