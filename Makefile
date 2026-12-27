@@ -299,6 +299,9 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Instance.Pos.AFT.'; \
 	  echo 'Require Import Category.Instance.Pos.AFT.Meet.'; \
 	  echo 'Require Import Category.Instance.Pos.AFT.Binary.'; \
+	  echo 'Require Import Category.Instance.Poset.Meet.'; \
+	  echo 'Require Import Category.Instance.Poset.Examples.'; \
+	  echo 'Require Import Category.Test.ProbeMeet761.'; \
 	  echo 'Require Import Category.Test.ProbePosetAFT737.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
@@ -2602,6 +2605,58 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.meet_preserves_iff_left_adjoint.'; \
 	  echo 'Print Assumptions Category.Instance.Pos.AFT.Binary.preorder_right_preserves_binary_meets.'; \
 	  echo 'Print Assumptions Category.Instance.Pos.AFT.Binary.preorder_left_preserves_binary_joins.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.singleton_product.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.singleton_coproduct.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_singleton.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_singleton.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_singleton_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_singleton_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_singleton_poset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_singleton_poset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_idempotent_thin.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_idempotent_thin.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.repeated_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.repeated_join.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.poset_idempotent.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.limit_reindex.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.limit_reindex_leg.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_antitone_subset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_monotone_subset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.DiscreteThree.order.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.DiscreteThree.pq.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.DiscreteThree.no_upper_bound.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.discrete3_no_join.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.discrete3_no_colimit.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.le.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.order.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.ab.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.diagram.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.greatest.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.c_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.d_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.c_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.d_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.meet_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.distinct.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.not_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.two_distinct_meets.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.singleton_projection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.singleton_injection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.poset_singletons.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.poset_singleton_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.binary_meet_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.binary_join_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.binary_equalities.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.meet_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.join_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.reindexed_meet.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.reindexed_leg.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.no_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.no_colimit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.incomparable.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.opposing_arrows.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.distinct_limits.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.singleton_counterexample.'; \
 	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.f.'; \
 	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.source_binary_join.'; \
 	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.target_binary_join.'; \
