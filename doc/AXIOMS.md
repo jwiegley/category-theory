@@ -96,16 +96,17 @@ important to keep them apart.
    hypergraph and both spider results are inhabited and axiom-free.  See
    the cospan note in [INHABITATION.md](INHABITATION.md).
 
-2. **Axiom-free *as written*, but not yet instantiated.**  `Hypergraph`
-   is a `Class : Type` declaration, and `DecoratedCospan_Hypergraph`
-   is a `Program Definition` living under a section `Context`
-   `{DCHGC : DecCospan_Hypergraph_Coherent}` whose coherence class is
-   NEVER instantiated anywhere in the library (there is no inhabitant
-   of `DecCospan_Hypergraph_Coherent` or of `HypergraphPROP`).  For
-   these, "Closed under the global context" is trivially or vacuously
-   true and certifies no concrete result.  (`PROP` itself, by contrast,
-   IS inhabited — by `FreePROP`, `PresentedPROP`, `Lawvere_PROP`, and
-   `RepeatPROP` — so it is not in this list.)
+   An earlier revision recorded `DecoratedCospan_Hypergraph` as
+   conditional on an uninhabited coherence class. Since #872 the six
+   coherence instances follow from the functor laws for the canonical
+   decoration. The audit checks those instances, `dec_cospan_scfa`, the
+   general theorem, its finite-colimit `Sets` form and both concrete
+   `FinSet` witnesses in `Test/ProbeDecoratedCospan872.v`. Arbitrary
+   choices of identity and merge still require their own proofs.
+
+2. **Auditing a class is not auditing a witness.** `Hypergraph` is a
+   `Class : Type` declaration. The constructions above give inhabitants;
+   the check on the class itself does not.
 
    Running `Print Assumptions` on a `Class` *type* reports the
    assumptions of the type expression, not of any inhabitant — a type
@@ -532,6 +533,14 @@ following specific definitions:
 - `spider_frobenius`
 - `Hypergraph_CompactClosed`
 - `ZX_Cat`
+
+For decorated cospans (#872), the target also checks
+`Coproduct_SymmetricMonoidal`, `add_decoration_exchange`,
+`DecCospan_Coherent_from_lax`, `DecCospan_Bifunctor_Coherent_from_lax`,
+`DecCospan_Monoidal_Coherent_from_lax`, `DecCospan_Braided_Coherent_from_lax`,
+`DecCospan_Symmetric_Coherent_from_lax`, `DecCospan_Hypergraph_Coherent_from_lax`,
+`dec_cospan_scfa`, `DecoratedCospan_Hypergraph_Sets`, and both witnesses
+`FinSetIdentityHypergraph` and `BookHypergraph` in `Test/ProbeDecoratedCospan872.v`.
 
 For the single-object spider (#867), the target also checks
 `fold_mu_of`, `unfold_delta_of`, `fold_eta_of`, `fold_eps_of`,
