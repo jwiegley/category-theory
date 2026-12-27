@@ -603,6 +603,12 @@ construction, including both directions of `FreePROP_Empty_iso_Bij` and
 the examples in `Test/ProbeBij828.v`. The arity transports use decidable
 equality of natural numbers, not a general proof irrelevance axiom.
 
+For #830 the gate checks the finite-relation PROP and its strict refinement,
+the fully faithful inclusion in `Rel`, skeletality, the operations and worked
+tables in `Instance/FinRel.v`, and the examples in `Test/ProbeFinRel830.v`.
+The finite selection in `FinRel_Skeletal` stays in `Prop` and needs no choice
+axiom.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,
