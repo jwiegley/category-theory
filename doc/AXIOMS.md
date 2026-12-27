@@ -845,6 +845,7 @@ The skeleton development (Mac Lane §IV.4) adds:
 - `skeletality_is_not_equivalence_invariant` (`Theory/Skeleton/Separation.v`)
 - `FinSet_Skeletal` (`Instance/FinSet/Skeleton.v`)
 - `Proset_Skeletal_iff_Antisymmetric` (`Instance/Proset/Skeletal.v`)
+- The `Category.Instance.Poset.Dagger.*` block (#767) checks the dagger preorder round trips and the reconstruction boundary. The equality preorder needs no rigidity hypothesis. The `DiscreteCat` comparison takes `DiscreteRigid`; the converse for thin discrete categories derives object UIP from the existence of an isomorphism, without assuming UIP.
 
 The target further covers the Mac Lane exercise layer — the category of
 groups, and the fixed-factor product functor built over it.  These sit

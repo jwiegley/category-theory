@@ -331,6 +331,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Theory.Skeleton.Separation.'; \
 	  echo 'Require Import Category.Instance.FinSet.Skeleton.'; \
 	  echo 'Require Import Category.Instance.Proset.Skeletal.'; \
+	  echo 'Require Category.Instance.Poset.Dagger.'; \
 	  echo 'Require Import Category.Construction.Quotient.'; \
 	  echo 'Require Import Category.Construction.Free.Quiver.Presented.'; \
 	  echo 'Require Import Category.Instance.Proset.Limit.'; \
@@ -2825,6 +2826,35 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions skeletality_is_not_equivalence_invariant.'; \
 	  echo 'Print Assumptions FinSet_Skeletal.'; \
 	  echo 'Print Assumptions Proset_Skeletal_iff_Antisymmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DaggerPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.thin_map.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.symmetric_dagger_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_iff_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_setoid.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_dagger_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_dagger_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_roundtrip_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_proset_equivalence.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_PreOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_proset_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_proset_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.thin_proset_comparison.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_proset_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_proset_prop_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_proset_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.skeletal_dagger_is_discrete.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.set_discrete_preorder_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.discrete_PreOrder_discrete.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.discrete_preorder_set_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.skeletal_dagger_set.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.set_DiscreteCat_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DiscreteCat_set_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DiscreteCat_set_equivalence.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.discrete_preorder_DiscreteCat_iff_UIP.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DiscreteCat_set_roundtrip_forces_UIP.'; \
 	  echo 'Print Assumptions CongClosure_Congruence.'; \
 	  echo 'Print Assumptions cc_least.'; \
 	  echo 'Print Assumptions cc_kernel.'; \
