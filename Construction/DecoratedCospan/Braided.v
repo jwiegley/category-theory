@@ -13,6 +13,7 @@ Require Import Category.Structure.Monoidal.
 Require Import Category.Structure.Monoidal.Braided.
 Require Import Category.Structure.Monoidal.Symmetric.
 Require Import Category.Functor.Structure.Monoidal.
+Require Import Category.Functor.Structure.Monoidal.Braided.
 Require Import Category.Construction.Cospan.Category.
 Require Import Category.Construction.Cospan.Bridging.
 Require Import Category.Construction.Cospan.Hypergraph.
@@ -47,23 +48,10 @@ Generalizable All Variables.
     decoration coherences on top of [Cospan_BraidedMonoidal] /
     [Cospan_SymmetricMonoidal] from [Construction/Cospan/Symmetric.v].
 
-    ** Architecture
-
-      [DecCospan_Braided_Coherent]      (braid naturality + hexagon)
-      [DecCospan_Symmetric_Coherent]    (braid involution)
-
-    Each coherence field states a [dec_cospan_equiv] between the
-    decorated-cospan LHS and RHS of the matching Braided/Symmetric
-    obligation, with the braiding built as [dec_mor_as_cospan paws]
-    (the [paws] swap from [C]'s [Cocartesian] structure lifted to a
-    decorated cospan via the canonical [id_decoration]).
-
-    The cospan-level part is already proved in
-    [Cospan_BraidedMonoidal] / [Cospan_SymmetricMonoidal]; the
-    decoration-level part is the genuine content of the field, and
-    typically requires [F] to be a SYMMETRIC lax monoidal functor
-    (i.e. [F (braid_C) ∘ lax_ap ≈ lax_ap ∘ braid_D]).  Concrete
-    decoration instances supply explicit proofs from their chosen [F]. *)
+    For the canonical data, [lax_braid_compat] proves naturality of the
+    swap on arbitrary decorations via [pair_decoration_braid]. Both
+    hexagons and involutivity have only empty decorations, so inherit
+    their cospan equations without further assumptions. *)
 
 Section DecoratedCospanBraided.
 
@@ -79,18 +67,11 @@ Context (LM : @LaxMonoidalFunctor C D MC MD F).
 Context (id_decoration : forall X : C, @I D _ ~{D}~> F X).
 Context (cospan_merge :
           forall (N M : C), (N ⨂[MC] M)%object ~{C}~> (N + M)%object).
-Context `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
-                                     id_decoration cospan_merge}.
-Context `{DCBC : @DecCospan_Bifunctor_Coherent C HP H_Coc MC D MD F LM
-                                                id_decoration cospan_merge}.
-Context `{DCMC : @DecCospan_Monoidal_Coherent C HP H_Coc H_Ini MC D MD F LM
-                                               id_decoration cospan_merge}.
 
-Notation DC := (DecoratedCospanCat HP LM id_decoration cospan_merge).
-Notation Dtensor f g := (dec_cospan_tensor LM cospan_merge f g).
-Notation Dcompose g f := (dec_cospan_compose HP LM cospan_merge g f).
-Notation Did X := (dec_cospan_id id_decoration X).
-Notation Dlift f := (dec_mor_as_cospan id_decoration f).
+Local Abbreviation Dtensor f g := (dec_cospan_tensor LM cospan_merge f g).
+Local Abbreviation Dcompose g f := (dec_cospan_compose HP LM cospan_merge g f).
+Local Abbreviation Did X := (dec_cospan_id id_decoration X).
+Local Abbreviation Dlift f := (dec_mor_as_cospan id_decoration f).
 
 (** ** Coherence class for the Braided structure on [DecoratedCospanCat]
 
@@ -156,14 +137,19 @@ Class DecCospan_Braided_Coherent : Type := {
               (Dtensor (Did x) (Dlift (@paws C H_Coc y z)))))
 }.
 
-Context `{DCBrC : DecCospan_Braided_Coherent}.
-
 Set Default Proof Using "All".
 
 (** ** [DecoratedCospan_BraidedMonoidal] : the BraidedMonoidal instance *)
 
 Program Definition DecoratedCospan_BraidedMonoidal
-  : @BraidedMonoidal DC := {|
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : @DecCospan_Bifunctor_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCMC : @DecCospan_Monoidal_Coherent C HP H_Coc H_Ini MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBrC : DecCospan_Braided_Coherent}
+  : @BraidedMonoidal (DecoratedCospanCat HP LM id_decoration cospan_merge) := {|
   braided_is_monoidal := DecoratedCospan_Monoidal HP LM id_decoration cospan_merge;
   braid := fun X Y => Dlift (@paws C H_Coc X Y)
 |}.
@@ -239,12 +225,18 @@ Class DecCospan_Symmetric_Coherent : Type := {
         (Did (y + x)%object)
 }.
 
-Context `{DCSC : DecCospan_Symmetric_Coherent}.
-
 (** ** [DecoratedCospan_SymmetricMonoidal] : the SymmetricMonoidal instance *)
 
 Program Definition DecoratedCospan_SymmetricMonoidal
-  : @SymmetricMonoidal DC := {|
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : @DecCospan_Bifunctor_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCMC : @DecCospan_Monoidal_Coherent C HP H_Coc H_Ini MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBrC : DecCospan_Braided_Coherent}
+  `{DCSC : DecCospan_Symmetric_Coherent}
+  : @SymmetricMonoidal (DecoratedCospanCat HP LM id_decoration cospan_merge) := {|
   symmetric_is_braided := DecoratedCospan_BraidedMonoidal
 |}.
 Next Obligation.
@@ -253,24 +245,40 @@ Qed.
 
 End DecoratedCospanBraided.
 
-(** ** Discussion: when [F] must be symmetric
+Section CanonicalBraid.
+Context {C : Category} (HP : HasPushouts C).
+Context `{H_Coc : @Cocartesian C} `{H_Ini : @Initial C}.
+Context {D : Category} `{SD : @SymmetricMonoidal D} {F : C ⟶ D}.
+Context (S : @SymmetricLaxMonoidalFunctor C D Coproduct_SymmetricMonoidal SD F).
+Local Abbreviation LM := (@braided_is_lax _ _ _ _ _ S).
+Local Abbreviation Dtensor := (dec_cospan_tensor LM decoration_merge).
 
-    The [DecCospan_Braided_Coherent] field [dec_braid_natural_eq]
-    requires the decoration on the LHS — built by tensoring decorations
-    via [lax_ap] then composing with the cospan-side [braid] — to agree
-    with the decoration on the RHS.  In Fong's [F = Set] case (where
-    decorations are global elements of [F N]) this is automatic; in the
-    general monoidal-codomain case it requires [F] to be a SYMMETRIC
-    lax monoidal functor, i.e. [F (braid_C) ∘ lax_ap ≈ lax_ap ∘ braid_D].
+#[export] Instance DecCospan_Braided_Coherent_from_lax :
+  DecCospan_Braided_Coherent HP LM (empty_decoration LM) decoration_merge.
+Proof.
+  constructor.
+  - intros x y z w f h.
+    apply (dec_lift_natural HP LM (Dtensor f h) (Dtensor h f)
+             coprod_comm coprod_comm coprod_comm).
+    + apply cover_paws.
+    + apply cover_paws.
+    + cbn [dc_decoration dec_cospan_tensor]. rewrite !tensor_decoration_pair.
+      apply pair_decoration_braid.
+  - intros x y z. apply (empty_decoration_equiv LM); [|prove_empty_decoration..].
+    eapply cospan_equiv_trans; [apply cospan_compose_assoc|].
+    eapply cospan_equiv_trans; [|apply cospan_compose_assoc_sym].
+    exact (@hexagon_identity _ (Cospan_BraidedMonoidal HP) x y z).
+  - intros x y z. apply (empty_decoration_equiv LM); [|prove_empty_decoration..].
+    eapply cospan_equiv_trans; [apply cospan_compose_assoc|].
+    eapply cospan_equiv_trans; [|apply cospan_compose_assoc_sym].
+    exact (@hexagon_identity_sym _ (Cospan_BraidedMonoidal HP) x y z).
+Qed.
 
-    [DecCospan_Symmetric_Coherent]'s single field
-    [dec_braid_invol_eq] follows on the cospan side from
-    [paws_invol] (proved generically in [Cospan_SymmetricMonoidal]);
-    its decoration side is the [id_decoration]-coherence on the
-    identity cospan, i.e., the composite of two identity-style
-    decorations through [paws ∘ paws ≈ id] collapses back to
-    [id_decoration].
+#[export] Instance DecCospan_Symmetric_Coherent_from_lax :
+  DecCospan_Symmetric_Coherent HP LM (empty_decoration LM) decoration_merge.
+Proof.
+  constructor. intros x y. apply (empty_decoration_equiv LM); [|prove_empty_decoration..].
+  exact (@cospan_braid_invol_C C H_Coc HP x y).
+Qed.
 
-    Both coherence classes are populated trivially when [F = Δ I_D]
-    (the constant lax-monoidal functor), in which case all decorations
-    are [id : I_D ~> I_D] and every coherence reduces to refl. *)
+End CanonicalBraid.
