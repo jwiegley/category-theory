@@ -22,8 +22,9 @@ make fullclean  # removes Makefile.coq as well
 # Install library
 make install
 
-# Check for admitted proofs or TODOs
+# List potential proof issues (informational), then enforce the proof budget
 make todo
+make admitted-check
 
 # Guard the preamble's file counts against _CoqProject and the tree
 make claude-md-counts-check
@@ -327,7 +328,8 @@ To test a specific construction:
 coqdep -R . Category Theory/MyConstruction.v | grep -v "^#"
 
 # Compile dependencies first
-make Theory/Category.vo Theory/Functor.vo
+make Makefile.coq
+make -f Makefile.coq -j2 Theory/Category.vo Theory/Functor.vo
 
 # Then compile your file
 coqc -R . Category Theory/MyConstruction.v
