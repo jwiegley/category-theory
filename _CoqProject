@@ -146,6 +146,8 @@ Construction/Profunctor/Compose.v
 Construction/Profunctor/Laws.v
 Construction/Quotient.v
 Construction/PreorderReflection.v
+Construction/PreorderReflection/Adjunction.v
+Construction/PreorderReflection/Quiver.v
 Construction/Slice.v
 Construction/Slice/Pullback.v
 Construction/Slice/Terminal.v
@@ -1544,3 +1546,4 @@ Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
 Test/ProbeFinRel830.v
 Test/ProbeBij828.v
+Test/ProbePreorderReflection803.v
