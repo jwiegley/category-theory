@@ -775,22 +775,15 @@ Qed.
     [free_ext_is_the_unique_algebra_map] relate the extension to
     Instance/Coq/Lists.v's [list_initial].
 
-    NOT BUILT, deliberately.
+    The one-object graph.  Mac Lane obtains the free monoid as the free
+    category on a one-vertex graph.  Construction/Free/Quiver.v states the
+    universal property in StrictCat under strict functor equality
+    ([UniversalArrowQuiverCat], [FreeForgetfulAdjunction]).  Here we prove
+    the free-monoid universal property directly for every alphabet [X].
 
-    - The (ℕ, +)-as-free-monoid-on-one-generator consequence is owned by
-      issue #802 and nothing here anticipates it; the only monoid used as a
-      fold target is [XorMon].
-
-    - The one-object-graph reading is recorded but not transferred: Mac Lane
-      obtains the free monoid as the free category on a one-vertex graph, and
-      Construction/Free/Quiver.v carries that theorem
-      ([UniversalArrowQuiverCat], [FreeForgetfulAdjunction]) with its
-      universal property stated in StrictCat under strict functor equality.
-      Identifying [FreeMon X] with the hom-monoid of [FreeOnQuiver] at a
-      one-vertex quiver needs the delooping dictionary at functor level
-      (Construction/Deloop.v defers exactly that step, and its transport is
-      issue #220); it is NOT proved here, and no file
-      Construction/Free/Quiver/Loop.v exists to cite.  What IS proved is the
-      free-monoid universal property directly, which is what the citing
-      issues ask for. *)
+    For a singleton alphabet, Construction/Free/Quiver/Loop.v (#802)
+    identifies the endomorphism monoid of the free category on one loop
+    with [FreeMon Datatypes.unit] ([loop_monoid_is_free_on_one_generator])
+    and the additive naturals.  This comparison with the path construction
+    is not proved here for arbitrary [X]. *)
 

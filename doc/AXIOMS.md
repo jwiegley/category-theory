@@ -595,6 +595,20 @@ It checks the 17 named definitions and examples in `Test/ProbeFinSetPROP827.v`
 global context; the strictness proof uses finite-position injectivity and
 transport, not functional extensionality.
 
+For #828 the gate checks `Groupoid_Forget` and its three obligations in
+`Construction/Groupoid.v`, retaining the checks on the `ForgetCore` alias,
+its faithfulness and the core adjunction. It checks `Bij_empty`, `Bij_PROP`,
+`Bij_StrictPROP` and the permutation normal form in the empty-signature
+construction, including both directions of `FreePROP_Empty_iso_Bij` and
+the examples in `Test/ProbeBij828.v`. The arity transports use decidable
+equality of natural numbers, not a general proof irrelevance axiom.
+
+For #830 the gate checks the finite-relation PROP and its strict refinement,
+the fully faithful inclusion in `Rel`, skeletality, the operations and worked
+tables in `Instance/FinRel.v`, and the examples in `Test/ProbeFinRel830.v`.
+The finite selection in `FinRel_Skeletal` stays in `Prop` and needs no choice
+axiom.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,
@@ -621,6 +635,15 @@ It also checks `FinSetCospan`, `CospanOperad`, `CospanOperad_types`,
 and `ex696_substitution_direct` in `Instance/FinSet/Cospan/Operad.v`; each reports "Closed under the global
 context".  List UIP for `CospanOperad` follows from decidability of equality
 on naturals.
+
+For the circuit algebra (#881), the closed-only audit checks:
+
+- `Instance/Circuit/Marked.v`: `MarkedCirc`, `wire_circuit`, `wire_tensor`, `wire_decorated`.
+- `Instance/Circuit/Algebra.v`: `assemble`, `assemble_identity`, `assemble_substitution`, `assemble_symmetry`, `CircAction`, `CircAlgebra_with_UIP`, `assemble_decorated`.
+- `Instance/Circuit/Example6100.v`: `ex6100_edges`, `ex6100_vertex_count`, `ex6100_rows`, `closed_circuit_assembly`, `ex688_edges`, `exercise_6_88`.
+
+The concrete results that depend on list UIP are recorded separately under
+“Stdlib axioms” below.
 
 It also checks these declarations in `Test/ProbeSpider868.v`:
 `spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
@@ -3162,6 +3185,7 @@ the global context".  Known live uses:
   for lists of colours. The parametric construction `SetsOperad_with_UIP`,
   comparison `EndOperad_inclusion_with_UIP`, aritywise isomorphism
   `EndOperad_at_with_UIP` and obstruction `Sets_cast_forces_UIP` are closed.
+  `CircAlgebra` and `CircAlgebra_decorated` in `Instance/Circuit/Algebra.v`, and `closed_circuit_example` and `ex6100_agrees_with_ex688` in `Instance/Circuit/Example6100.v`, inherit only `Eqdep.Eq_rect_eq.eq_rect_eq` through the concrete target `SetsOperad`. `CircAction` (including the substitution law itself), `CircAlgebra_with_UIP` with its explicit premise, `closed_circuit_assembly` and `exercise_6_88` report “Closed under the global context”.
 - **The standard-library reals (`ClassicalDedekindReals.sig_forall_dec`,
   `ClassicalDedekindReals.sig_not_dec`,
   `FunctionalExtensionality.functional_extensionality_dep`)** —
