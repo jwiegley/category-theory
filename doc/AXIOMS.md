@@ -3077,6 +3077,8 @@ including its local selected-coproduct field repackaging. The exact names
 are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 “Closed under the global context”.
 
+For material collections and catalysis (#777), `make print-assumptions` checks the named public declarations and constructors of `Structure/Monoidal/Preorder/Catalysis.v` and `Instance/Materials.v` and the examples in `Test/ProbeMaterials777.v`. The free extension is unique at `≈`; the reaction order uses inhabited paths in `Prop` without choosing representatives. The non-closedness result concerns the specified `chemistry` generators. The exact qualified list is in `Makefile`.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)

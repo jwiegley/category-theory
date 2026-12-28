@@ -3166,6 +3166,108 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions GAFT_at_Sets_Id.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Structure.Monoidal.Preorder.Catalysis.'; \
+	  echo 'Require Category.Instance.Materials.'; \
+	  echo 'Require Category.Test.ProbeMaterials777.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Catalysis.Catalyses.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Catalysis.catalysis_derivation.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.Catalysis.catalyst_prevents_order_reflection.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Material.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_empty.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_digit.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_head.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_rest.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_place.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_quantity.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_quantity_place.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_ext.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_finite_support.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_quantity_sum.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_unit_left.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_unit_right.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_assoc.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_comm.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_atom.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_quantity_atom.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_of_bag.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_of_bag_app.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_quantity_bag.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Substance.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_of_bag_eq.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_expand.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_of_bag_expand.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.MaterialMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_extend.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_extend_atom.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.material_extend_unique.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_step.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_fire.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.mat_derives.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_refl.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_trans.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_PreOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_generator.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_context.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_SymmetricMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_residuation.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_least.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_inversion.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_stuck.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.water.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.sodium.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.hydroxide.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.hydrogen.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.peroxide.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.sodium_oxide.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.sodium_hydride.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.two_water.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.two_sodium.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.sodium_products.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.chemistry.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.sodium_in_water.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.catalyst_start.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.catalyst_middle.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.catalyst_finish.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.reacts.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.chemistry_monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.water_sodium_reaction.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.sodium_free_stuck.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.no_uncatalysed_water.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.water_sodium_catalyst_example.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_tensor_not_order_reflecting.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.water_sodium_transpose.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.peroxide_sodium_reaction.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_no_sodium_residual.'; \
+	  echo 'Print Assumptions Category.Instance.Materials.Mat_not_closed.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.salt_single.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.methane_oxygen.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.water_neon.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.equal_bags.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.unequal_multiplicities.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.extension_repeats.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.extension_unique.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.chemistry_order.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.chemistry_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.chemistry_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.chemistry_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.chemistry_sum.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.reaction_arrow.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.empty_presentation.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.all_reactions_closed.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.spectator_neon.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.neon_conserved.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.no_free_disposal.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.catalyst_returns.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.catalyst_necessary.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.sodium_does_not_reflect.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.printed_reaction.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.printed_transpose.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.two_water_is_not_the_residual.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMaterials777.printed_pair_no_residual.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Print Assumptions GAFT_at_Sets_Id_is_Id.'; \
 	  echo 'Print Assumptions Sets_HasEqualizers.'; \
 	  echo 'Print Assumptions split_pair_idempotent.'; \
