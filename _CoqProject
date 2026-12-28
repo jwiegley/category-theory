@@ -554,6 +554,7 @@ Instance/Pos/AFT/Meet.v
 Instance/Pos/AFT/Binary.v
 Instance/Pos/Monadicity.v
 Instance/Poset.v
+Instance/Poset/RelClosure.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
@@ -1536,6 +1537,7 @@ Test/ProbeQuantale799.v
 Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
+Test/ProbeRelClosure763.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
