@@ -13,6 +13,7 @@ Require Import Category.Structure.Monoidal.
 Require Import Category.Structure.Monoidal.Braided.
 Require Import Category.Structure.Monoidal.Symmetric.
 Require Import Category.Functor.Structure.Monoidal.
+Require Import Category.Functor.Structure.Monoidal.Braided.
 Require Import Category.Construction.Cospan.Category.
 Require Import Category.Construction.Cospan.Hypergraph.
 Require Import Category.Construction.Cospan.Symmetric.
@@ -30,42 +31,10 @@ Generalizable All Variables.
     nLab: https://ncatlab.org/nlab/show/decorated+cospan
     Wikipedia: https://en.wikipedia.org/wiki/Symmetric_monoidal_category
 
-    This module assembles the symmetric monoidal hierarchy on
-    [DecoratedCospanCat] by layering decoration coherences on top of the
-    [Cospan_*] structural witnesses from [Construction/Cospan/Symmetric.v].
-
-    Following the [DecCospan_Coherent] pattern established in
-    [Construction/DecoratedCospan/Category.v], each layer bundles its
-    decoration-side coherence requirements as a typeclass, parameterised
-    by the same lax-monoidal data ([F], [LM], [id_decoration],
-    [cospan_merge]) used to define [DecoratedCospanCat] itself.
-
-    Concrete instances of each coherence class correspond to the
-    explicit constructions one finds in the categorical-systems
-    literature (Fong's circuits, Baez–Fong Markov processes,
-    Fong–Spivak signal-flow diagrams).  The structural propositions of
-    this file are independent of any concrete instance; they organise
-    the bookkeeping so that a downstream consumer supplying the
-    coherence-class instance receives the full symmetric monoidal
-    hypergraph structure for free.
-
-    ** Layered class architecture
-
-    [DecCospan_Coherent]         (Category obligations — already in
-                                  [DecoratedCospan/Category.v])
-        ↓ provides
-    [DecCospan_Bifunctor_Coherent] (decoration-side bifunctor laws)
-        ↓ provides
-    [DecCospan_Monoidal_Coherent]  (unitor/associator decoration coherence)
-        ↓ provides
-    [DecCospan_Braided_Coherent]   (braid decoration coherence; requires
-                                  F to be symmetric-lax-monoidal)
-        ↓ provides
-    [DecCospan_Symmetric_Coherent] (symmetric braid coherence)
-
-    Each step pairs the cospan-level fact (already in
-    [Construction/Cospan/Symmetric.v]) with the matching decoration-level
-    coherence. *)
+    The tensor uses the same laxator as composition. Naturality suffices
+    for transport along apex isomorphisms, but interchange exchanges the
+    two middle decorations at the common apex. This is where the symmetric
+    lax hypothesis of Seven Sketches, Definition 6.68 first enters. *)
 
 Section DecoratedCospanSymmetric.
 
@@ -81,8 +50,6 @@ Context (LM : @LaxMonoidalFunctor C D MC MD F).
 Context (id_decoration : forall X : C, @I D _ ~{D}~> F X).
 Context (cospan_merge :
           forall (N M : C), (N ⨂[MC] M)%object ~{C}~> (N + M)%object).
-Context `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
-                                     id_decoration cospan_merge}.
 
 (** ** Decorated cospan tensor
 
@@ -133,12 +100,10 @@ Definition dec_cospan_tensor
       (ii) [dec_tensor_respects_dec]: pairwise [dec_cospan_equiv]
           transports through the tensor;
 
-      (iii) [dec_tensor_compose_dec]: tensor distributes over composition
+      (iii) [dec_tensor_compose_compat_dec]: tensor distributes over composition
           (interchange law on the decoration side).
 
-    Each is a routine appeal to the lax-monoidal naturality of [F]
-    combined with the apex-iso transport produced by the corresponding
-    [Cospan/Hypergraph.v] lemma. *)
+    The comparison in (iii) uses [pushout_cover_combine]. *)
 
 Class DecCospan_Bifunctor_Coherent : Type := {
   (** Decoration coherence for [tensor_id]: the tensor of two identity
@@ -186,13 +151,14 @@ Class DecCospan_Bifunctor_Coherent : Type := {
           (dec_cospan_tensor f f')
 }.
 
-Context `{DCBC : DecCospan_Bifunctor_Coherent}.
-
 Set Default Proof Using "All".
 
 (** ** Bifunctor-level lemmas, pairing cospan + decoration coherences *)
 
-Lemma dec_cospan_tensor_id (X Y : C) :
+Lemma dec_cospan_tensor_id
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : DecCospan_Bifunctor_Coherent} (X Y : C) :
   dec_cospan_equiv
     (dec_cospan_tensor
        (dec_cospan_id id_decoration X)
@@ -205,6 +171,9 @@ Proof.
 Qed.
 
 Lemma dec_cospan_tensor_respects
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : DecCospan_Bifunctor_Coherent}
       {X Y X' Y' : C}
       (f f' : DecoratedCospanArrow X Y)
       (g g' : DecoratedCospanArrow X' Y')
@@ -223,6 +192,9 @@ Proof.
 Qed.
 
 Lemma dec_cospan_tensor_compose_compat
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : DecCospan_Bifunctor_Coherent}
       {X Y Z X' Y' Z' : C}
       (g : DecoratedCospanArrow Y Z) (f : DecoratedCospanArrow X Y)
       (g' : DecoratedCospanArrow Y' Z') (f' : DecoratedCospanArrow X' Y') :
@@ -244,6 +216,9 @@ Qed.
 (** ** [DecoratedCospan_Bifunctor]: the Bifunctor on [DecoratedCospanCat] *)
 
 #[export] Program Instance dec_cospan_tensor_respects_proper
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : DecCospan_Bifunctor_Coherent}
   {X Y X' Y' : C} :
   Proper (equiv ==> equiv ==> equiv)
     (@dec_cospan_tensor X X' Y Y').
@@ -253,6 +228,9 @@ Next Obligation.
 Qed.
 
 Program Definition DecoratedCospan_Bifunctor
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
+  `{DCBC : DecCospan_Bifunctor_Coherent}
   : ((DecoratedCospanCat HP LM id_decoration cospan_merge)
        ∏ (DecoratedCospanCat HP LM id_decoration cospan_merge))
     ⟶ (DecoratedCospanCat HP LM id_decoration cospan_merge) := {|
@@ -284,30 +262,58 @@ Definition dec_mor_as_cospan {X Y : C} (f : X ~> Y)
 
 End DecoratedCospanSymmetric.
 
-(** ** Path to the full SMC layer
+Section CanonicalTensor.
+Context {C : Category} `{H_Coc : @Cocartesian C} `{H_Ini : @Initial C}.
+Context {D : Category} `{MD : @Monoidal D} {F : C ⟶ D}.
+Context (LM : @LaxMonoidalFunctor C D Coproduct_SymmetricMonoidal MD F).
+Local Abbreviation Arrow := (@DecoratedCospanArrow C D MD F).
 
-    The Bifunctor instance above is the first of the four pieces of the
-    decorated symmetric monoidal hypergraph structure.  The remaining
-    three (Monoidal, BraidedMonoidal, SymmetricMonoidal) follow the same
-    layered-coherence pattern:
+Lemma tensor_decoration_pair {x y z w : C} (f : Arrow x y) (g : Arrow z w) :
+  dec_tensor_decoration LM decoration_merge f g
+    ≈ pair_decoration LM (dc_decoration f) (dc_decoration g).
+Proof.
+  unfold dec_tensor_decoration, decoration_merge, pair_decoration.
+  now rewrite fmap_id, id_left.
+Qed.
 
-    - [DecCospan_Monoidal_Coherent] bundles the unitor + associator
-      decoration coherences.  The cospan-level facts come from
-      [Cospan_Monoidal] in [Construction/Cospan/Hypergraph.v].
+Lemma tensor_decoration_add {x y z w : C} (f : Arrow x y) (g : Arrow z w) :
+  dec_tensor_decoration LM decoration_merge f g
+    ≈ add_decoration LM (fmap[F] inl ∘ dc_decoration f)
+                        (fmap[F] inr ∘ dc_decoration g).
+Proof.
+  rewrite tensor_decoration_pair, <- copair_decoration.
+  now rewrite merge_inl_inr, fmap_id, id_left.
+Qed.
 
-    - [DecCospan_Braided_Coherent] bundles the braid-decoration
-      coherence.  The cospan-level fact comes from
-      [Cospan_BraidedMonoidal] in [Construction/Cospan/Symmetric.v].
-      The decoration-side coherence requires [F] to be symmetric in the
-      sense that [lax_ap[F] ∘ braid ≈ F(braid) ∘ lax_ap[F]] — i.e. [F]
-      is a SYMMETRIC lax monoidal functor.
+End CanonicalTensor.
 
-    - [DecCospan_Symmetric_Coherent] bundles the braid-involution
-      decoration coherence — typically automatic from the braided
-      coherence and [paws_invol].
+Section TensorInterchange.
+Context {C : Category} (HP : HasPushouts C).
+Context `{H_Coc : @Cocartesian C} `{H_Ini : @Initial C}.
+Context {D : Category} `{SD : @SymmetricMonoidal D} {F : C ⟶ D}.
+Context (S : @SymmetricLaxMonoidalFunctor C D Coproduct_SymmetricMonoidal SD F).
+Local Abbreviation LM := (@braided_is_lax _ _ _ _ _ S).
 
-    Once those three classes are populated, the [Monoidal /
-    BraidedMonoidal / SymmetricMonoidal] instances on
-    [DecoratedCospanCat] are constructed in the same pairing-pattern
-    as the Bifunctor above: each Program Obligation pairs the
-    cospan-level lemma with the matching coherence-class field. *)
+#[export] Instance DecCospan_Bifunctor_Coherent_from_lax :
+  DecCospan_Bifunctor_Coherent HP LM (empty_decoration LM) decoration_merge.
+Proof.
+  constructor.
+  - intros X Y. rewrite tensor_decoration_add.
+    cbn [dec_cospan_id dc_decoration].
+    now rewrite !empty_decoration_natural, add_decoration_empty_left, empty_decoration_natural.
+  - intros X Y X' Y' f f' g g' [[phi [H1 H2]] Hf] [[psi [H3 H4]] Hg].
+    cbn [projT1] in Hf, Hg. rewrite !tensor_decoration_pair.
+    etransitivity; [apply (pair_decoration_natural LM (to phi) (to psi))|].
+    now rewrite Hf, Hg.
+  - intros X Y Z X' Y' Z' g f g' f'.
+    rewrite tensor_decoration_add, compose_decoration_add.
+    cbn [dc_decoration dec_cospan_compose dec_cospan_tensor].
+    rewrite !tensor_decoration_add, !compose_decoration_add, !add_decoration_natural.
+    rewrite add_decoration_exchange, !decoration_map_comp.
+    apply add_decoration_respects; apply add_decoration_respects;
+      (apply compose_respects; [apply fmap_respects|reflexivity]);
+      (etransitivity; [apply compose_respects; [first [apply inl_merge | apply inr_merge]|reflexivity]|]);
+      first [apply pushout_med_in1 | apply pushout_med_in2].
+Qed.
+
+End TensorInterchange.

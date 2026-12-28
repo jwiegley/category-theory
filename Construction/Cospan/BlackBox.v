@@ -172,10 +172,10 @@ Context (LM : @LaxMonoidalFunctor C D MC MD F).
 Context (id_decoration : forall X : C, @I D _ ~{D}~> F X).
 Context (cospan_merge :
           forall (N M : C), (N ⨂[MC] M)%object ~{C}~> (N + M)%object).
-Context `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
-                                     id_decoration cospan_merge}.
 
 Program Definition forget_decoration
+  `{DCC : @DecCospan_Coherent C HP H_Coc MC D MD F LM
+            id_decoration cospan_merge}
   : (DecoratedCospanCat HP LM id_decoration cospan_merge) ⟶ (CospanCat C HP) := {|
   fobj := fun X => X;
   fmap := fun X Y f => @forget_decoration_morphism C D MD F X Y f
@@ -199,11 +199,10 @@ End ForgetDecorationFunctor.
 
     [CospanCat C HP] carries the canonical hypergraph structure
     [Cospan_Hypergraph] (in [Construction/Cospan/HypergraphInstance.v]).
-    Lifting [DecoratedCospanCat F] to a full hypergraph category — by
-    pairing the cospan-level SCFA with a CHOSEN decoration on each of
-    [μ, η, δ, ε] — and then forgetting the decoration leaves the SCFA
-    on [forget_decoration X = X] equal to [Cospan_Hypergraph]'s SCFA,
-    so preservation is REFLEXIVE: [F (μ_X) = μ_{F X}] etc.
+    [DecoratedCospan_Hypergraph] equips its four SCFA generators with
+    [empty_decoration]. Forgetting it recovers the plain generators
+    definitionally. The arbitrary-data API above also supports other
+    choices of identity and merge when given their coherence witness.
 
     The strict form of hypergraph-functor preservation:
 
@@ -212,16 +211,9 @@ End ForgetDecorationFunctor.
       F (delta_X)  ≈ delta_{F X}
       F (eps_X)    ≈ eps_{F X}
 
-    follows from the cospan-level reflexivity ([forget_decoration_id]
-    and [forget_decoration_compose]) combined with the definitional
-    equality of [scfa] generators on a [DecoratedCospanCat F]-object's
-    underlying cospan-category object.  The full packaging requires
-    DecoratedCospanCat itself as a [Category] record (the
-    [Construction/DecoratedCospan.v] module exports the API and the
-    Setoid; the [Category] record packaging follows the standard pattern
-    from [CospanCat]'s construction).
+    thus holds on the canonical generators by reflexivity. *)
 
-    ** Discussion: the general black-boxing functor
+(** ** Discussion: the general black-boxing functor
 
     In its full generality (Baez–Fong, Fong–Spivak), black-boxing is a
     hypergraph functor
@@ -258,37 +250,7 @@ End ForgetDecorationFunctor.
     SCFA-generator (since the decoration is, by definition, an extra
     layer wrapped around the cospan).
 
-    Formally building the [HypergraphFunctor] instance requires:
-
-      1. [DecoratedCospanCat F] as a [Category] record (done by
-         [Construction/DecoratedCospan/Category.v], parameterised by
-         a [DecCospan_Coherent] instance);
-
-      2. the SMC structure on [DecoratedCospanCat] (the
-         [Construction/DecoratedCospan/Category.v] discussion section
-         outlines the [DecCospan_Monoidal_Coherent] +
-         [DecCospan_Symmetric_Coherent] coherence-class signatures);
-
-      3. the [Hypergraph] structure on [DecoratedCospanCat] (chosen
-         decorations on each of the four SCFA generators, lifting
-         [Cospan_Hypergraph]'s scfa fields one level).
-
-    With (1)-(3) in scope, the [HypergraphFunctor] instance for
-    [forget_decoration] takes [hf_unit_iso := iso_id] and
-    [hf_tensor_iso X Y := iso_id] (the functor acts as the identity
-    on objects), and discharges each of the four preservation
-    equations by [reflexivity] (since
-    [forget_decoration_morphism (scfa_gen_dec X) = scfa_gen X]
-    holds on the nose by the choice of decorated SCFA).
-
-    This file provides the forgetful functor [forget_decoration] and
-    the recipe above for packaging it as the canonical Fong-style
-    "black-box is a hypergraph functor" (Theorem 6.1 in his thesis,
-    arXiv:1609.05382).  The [HypergraphFunctor] instance itself is NOT
-    yet constructed here: it awaits the [DecCospan_*_Coherent]
-    instances of steps (1)-(3) above (the [HypergraphFunctor]
-    inhabitants currently in the library are the trivial
-    [Id_HypergraphFunctor] of [Structure/Monoidal/HypergraphFunctor.v]
-    and the images of the forgetful bridge
-    [SymmetricMonoidalFunctor_HypergraphFunctor] of
-    [Functor/Structure/Monoidal/Hypergraph.v]). *)
+    [Construction/DecoratedCospan/Hypergraph.v] provides the source
+    hypergraph category for symmetric lax decorations. Packaging
+    [forget_decoration] itself as a [HypergraphFunctor], including
+    its monoidal comparison maps, is separate work. *)
