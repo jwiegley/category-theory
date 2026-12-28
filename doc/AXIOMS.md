@@ -696,6 +696,8 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For finite chains (#765), `make print-assumptions` checks all named declarations in `Instance/Poset/Chain.v` and `Test/ProbeChain765.v`. They are closed under the global context. The comparison uses the finite enumeration's retraction, and the choice of ordinal arrows uses the two conversions between `le_t` and natural-number ≤.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
