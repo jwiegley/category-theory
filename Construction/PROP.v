@@ -264,20 +264,14 @@ Coercion hpprop : HypergraphPROP >-> PROP.
        [Construction/PROP/Term.v] for the syntax and
        [Construction/PROP/TermEq.v] for the quotient.
 
-    2. **Permutation PROP** (literature canonical, not yet in the
-       library).  Its morphisms [m ~> n] are nonempty exactly when
-       [m = n], in which case they are the symmetric group [S_n] of
-       permutations of [Fin n].  Building [Perm n] requires
-       either an inductive presentation of permutations as a quotient
-       of [list (Fin n × Fin n)] adjacency generators, or the
-       bijection presentation [{ p : Fin n -> Fin n | bij p }] under
-       extensional equality.  [Instance/FinSet.v] now supplies part of
-       the finite-combinatorics substrate (skeletal [FinSet] with
-       computable coproducts and a [Fin.t] case-analysis toolkit), but
-       the permutation subcategory [Perm n] itself remains unbuilt;
-       downstream consumers needing [Perm n] morphisms supply their
-       own datatype while retaining all theorems proven against the
-       [PROP] class.
+    2. **Permutation PROP** ([Instance/FinSet/Bij.v]).  [Bij] is the core
+       of [FinSet] with the disjoint-union tensor.  Its homs are empty
+       off the diagonal by [Bij_empty]; [Perm n] is the type of bijections
+       of [Fin.t n], with the vertex group [Perm_group n].  The earlier
+       note that this PROP remained unbuilt is superseded by [Bij_PROP]
+       and [Bij_StrictPROP].  [Construction/PROP/Instance/Empty.v] proves
+       [FreePROP_Empty_iso_Bij] in [PROPCat] by reducing empty-signature
+       terms to permutations and reconstructing them by adjacent swaps.
 
     3. **Trivial / discrete-thin PROP** (the terminal PROP).  Objects
        are [nat], every hom-set is a singleton (the unique morphism is

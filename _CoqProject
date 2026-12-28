@@ -74,12 +74,16 @@ Construction/Deloop/Transform.v
 Construction/Displayed/Codomain.v
 Construction/Displayed/Total.v
 Construction/Elements.v
+Construction/Elements/DiscreteFibration.v
+Construction/Elements/Endpoint.v
+Construction/Elements/Pullback.v
 Construction/Subdivision.v
 Construction/TwistedArrow.v
 Construction/Elements/Kan.v
 Construction/Elements/Slice.v
 Construction/Enriched.v
 Construction/Enriched/Natural.v
+Construction/Enriched/Adjunction.v
 Construction/Enriched/Compose.v
 Construction/Enriched/Ab.v
 Construction/FreeAb.v
@@ -142,6 +146,8 @@ Construction/Profunctor/Compose.v
 Construction/Profunctor/Laws.v
 Construction/Quotient.v
 Construction/PreorderReflection.v
+Construction/PreorderReflection/Adjunction.v
+Construction/PreorderReflection/Quiver.v
 Construction/Slice.v
 Construction/Slice/Pullback.v
 Construction/Slice/Terminal.v
@@ -163,6 +169,7 @@ Construction/Free/Quiver/Concrete.v
 Construction/Free/Quiver/Examples.v
 Construction/Free/Quiver/Initial.v
 Construction/Free/Quiver/Limit.v
+Construction/Free/Quiver/Loop.v
 Construction/Free/TwoFunctors.v
 Construction/Span/Category.v
 Construction/Cospan/Category.v
@@ -194,6 +201,9 @@ Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
 Construction/PROP/StrictPROP.v
 Construction/PROP/Functor.v
+Construction/PROP/Instance/Empty/Adjacent.v
+Construction/PROP/Instance/Empty.v
+Construction/PROP/PortGraph.v
 Construction/PROP/Presentation/Universal.v
 Construction/PROP/Frobenius/Presentation.v
 Construction/PROP/Frobenius/Algebra.v
@@ -398,6 +408,7 @@ Instance/FinSet/Pushout.v
 Instance/FinSet/Colimit.v
 Instance/FinSet/Monoidal.v
 Instance/FinSet/PROP.v
+Instance/FinSet/Bij.v
 Instance/FinSet/Cospan/Operad.v
 Instance/FinSet/Cospan/PROP.v
 Instance/FinSet/Cospan/HomEqProp.v
@@ -578,6 +589,7 @@ Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
 Instance/Theory/Lindenbaum.v
 Instance/Rel.v
+Instance/FinRel.v
 Instance/Rel/Dagger.v
 Instance/Rel/Rig.v
 Instance/Rel/Rig/Graph.v
@@ -1291,6 +1303,7 @@ Test/ProbeDirectedColimit330.v
 Test/ProbeHomLimit331.v
 Test/ProbeHomContinuous428.v
 Test/ProbeQuiverLimit332.v
+Test/ProbeFreeLoop802.v
 Test/ProbeSetsPullback333.v
 Test/ProbeLimitInitial334.v
 Test/ProbeFiniteProducts335.v
@@ -1362,6 +1375,7 @@ Test/ProbeLeftInverse376.v
 Test/ProbeStrict377.v
 Test/ProbeConnected378.v
 Test/ProbeAdjointCompose379.v
+Test/ProbeEnrichedAdjunction817.v
 Test/ProbePowerset382.v
 Test/ProbeGalois381.v
 Test/ProbeQuantifier384.v
@@ -1520,6 +1534,7 @@ Test/ProbeSpider868.v
 Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeBoolPreorders785.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
@@ -1531,4 +1546,8 @@ Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
 Test/ProbeCircuitAlgebra881.v
 Test/ProbeStrictPROP826.v
+Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeFinRel830.v
+Test/ProbeBij828.v
+Test/ProbePreorderReflection803.v
