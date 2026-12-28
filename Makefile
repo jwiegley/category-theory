@@ -5809,6 +5809,51 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.Powerset_CompleteHeyting.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_inf_inter.'; \
 	  echo 'Print Assumptions Category.Instance.Powerset.Heyting.powerset_frame_exponent.'; \
+	  echo 'Require Category.Instance.Powerset.Quantale.'; \
+	  echo 'Require Category.Test.ProbePowersetQuantale780.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.Powerset_WeakMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_mutual_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_tensor_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_tensor_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_tensor_assoc.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_tensor_comm.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.Powerset_WeakMeetQuantale.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_tensor_join.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_residual_at.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_residual_complement_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.powerset_ext_iff_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.Powerset_MonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.Powerset_Quantale.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.Powerset_Quantale_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_subset.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.NatPredicates_WeakMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_order.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_mutual_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_unit_at.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_tensor_at.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_tensor_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_tensor_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_tensor_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_tensor_assoc.'; \
+	  echo 'Print Assumptions Category.Instance.Powerset.Quantale.nat_predicate_tensor_comm.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_weak_structure.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_whole_not_empty.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_intersection.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_residuation.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_material.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_empty_not_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_unit_equiv.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_strict_structure.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_strict_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_strict_meet.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_strict_residual.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_union.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_frame_union.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_strict_union.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_distributivity.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_same_predicate.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_change_representatives.'; \
+	  echo 'Print Assumptions Category.Test.ProbePowersetQuantale780.p780_implication_direction.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_space_lift.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.POpenSets.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Opens.opens_lattice.'; \
