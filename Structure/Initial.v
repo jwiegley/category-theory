@@ -214,21 +214,15 @@ Program Definition initial_hom_unique {C : Category} (I1 I2 : @Initial C) :
 |}.
 Next Obligation. apply (@zero_unique C I1). Qed.
 
-(* Any two morphisms out of an object isomorphic to `0` agree.  Transport both
-   along the isomorphism -- `p ≈ (p ∘ from i) ∘ to i` -- and the transported
-   halves are morphisms out of `0` proper, where [zero_unique] applies.
+(* Any two morphisms out of an object isomorphic to `0` agree.  Transport
+   the initial structure to the common source, then use [zero_unique].
 
    This is the engine behind strict initiality (Structure/BiCCC.v's
    [initial_strict]): once an object is KNOWN isomorphic to `0`, arrows out of
    it are forced, even though arrows INTO `0` are not. *)
 Lemma iso_initial_arrow_unique {C : Category} `{I : @Initial C} {y z : C}
       (i : y ≅ @initial_obj C I) (p q : y ~> z) : p ≈ q.
-Proof.
-  rewrite <- (id_right p), <- (id_right q).
-  rewrite <- (iso_from_to i).
-  rewrite !comp_assoc.
-  now rewrite (@zero_unique C I z (p ∘ from i) (q ∘ from i)).
-Qed.
+Proof. exact (@zero_unique C (Initial_iso I y (iso_sym i)) z p q). Qed.
 
 (** To rule out a choice of initial object, refute its universal property
     at each candidate. No decision procedure for initiality is required. *)
