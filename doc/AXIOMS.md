@@ -3077,6 +3077,8 @@ including its local selected-coproduct field repackaging. The exact names
 are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 “Closed under the global context”.
 
+For database schemas (#805), `make print-assumptions` checks the `Category.Construction.Schema.` block: the presentation and its projection, the column isomorphism, descent, the strict typing comma and instance category, construction and forgetful functor, object and morphism laws, automatic satisfaction, both employee schemas and their equation, counting and typing witnesses. All are closed under the global context.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
