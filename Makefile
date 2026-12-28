@@ -2149,6 +2149,8 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_composite.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_identity.'; \
 	  echo 'Print Assumptions Category.Test.ProbeFinSetPROP827.chosen_symmetry.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Category.Instance.FinRel.'; \
 	  echo 'Print Assumptions Category.Instance.FinRel.FinRel.'; \
 	  echo 'Print Assumptions Category.Instance.FinRel.FinRel_to_Rel.'; \
