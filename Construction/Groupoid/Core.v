@@ -173,10 +173,7 @@ Qed.
    precisely because an isomorphism is determined by its [to] component
    (Theory/Isomorphism.v's [to_equiv_implies_iso_equiv]). *)
 
-Program Definition ForgetCore (C : Category) : Groupoid C ⟶ C := {|
-  fobj := fun x => x;
-  fmap := fun _ _ f => to f
-|}.
+Definition ForgetCore (C : Category) : Groupoid C ⟶ C := Groupoid_Forget C.
 
 Lemma ForgetCore_Faithful (C : Category) : Faithful (ForgetCore C).
 Proof.
