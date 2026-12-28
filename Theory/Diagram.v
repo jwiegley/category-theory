@@ -130,11 +130,10 @@ Generalizable All Variables.
    property [ThinLift], which makes it THE universal thin quotient rather than
    a quotient that happens to be thin.
 
-   SCOPE.  What Construction/PreorderReflection.v supplies is the construction
-   and its thinness only.  The remaining parts of
-   jwiegley/category-theory#803 -- the truncated object preorder, functoriality
-   of the reflection on [Cat], and the adjunction with the inclusion of
-   preorders -- are NOT built, and nothing below depends on them. *)
+   SCOPE.  This file uses the quotient and its thinness from
+   Construction/PreorderReflection.v.  The Prop-valued preorder and
+   reflective adjunction are in Construction/PreorderReflection/Adjunction.v
+   (#803); the diagram criterion does not depend on them. *)
 
 #[local] Existing Instance edgeset.
 
