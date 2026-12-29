@@ -28,7 +28,8 @@ From there, you can use the standard Makefile:
 
 There are also some additional targets for development:
 
-    make lint           # check for admitted proofs and TODOs
+    make lint           # report proof markers and check configuration, counts and probes
+    make admitted-check # reject live Admitted. lines and enforce the sketch budget
     make format-check   # check for trailing whitespace
     make format         # fix trailing whitespace
     make timing         # build with per-file timing
@@ -77,7 +78,7 @@ This library is broken up into several major areas:
   - When a concept, such as limits, can be defined using more fundamental
     terms, that version of limits can be found in a subdirectory of the
     derived concept, for example there is `Category.Structure.Limit` and
-    `Category.Limit.Kan.Extension`. This is done to demonstrate the
+    `Category.Structure.Limit.Kan.Extension`. This is done to demonstrate the
     relationship of ideas; for example:
     `Category.Construction.Comma.Natural.Transformation`. As a result, files
     with the same name occur often, with the parent directory establishing

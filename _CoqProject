@@ -146,6 +146,8 @@ Construction/Profunctor/Compose.v
 Construction/Profunctor/Laws.v
 Construction/Quotient.v
 Construction/PreorderReflection.v
+Construction/PreorderReflection/Adjunction.v
+Construction/PreorderReflection/Quiver.v
 Construction/Slice.v
 Construction/Slice/Pullback.v
 Construction/Slice/Terminal.v
@@ -167,6 +169,7 @@ Construction/Free/Quiver/Concrete.v
 Construction/Free/Quiver/Examples.v
 Construction/Free/Quiver/Initial.v
 Construction/Free/Quiver/Limit.v
+Construction/Free/Quiver/Loop.v
 Construction/Free/TwoFunctors.v
 Construction/Span/Category.v
 Construction/Cospan/Category.v
@@ -198,6 +201,8 @@ Construction/PROP/Algebra.v
 Construction/PROP/Presentation.v
 Construction/PROP/StrictPROP.v
 Construction/PROP/Functor.v
+Construction/PROP/Instance/Empty/Adjacent.v
+Construction/PROP/Instance/Empty.v
 Construction/PROP/PortGraph.v
 Construction/PROP/Presentation/Universal.v
 Construction/PROP/Frobenius/Presentation.v
@@ -336,6 +341,9 @@ Instance/CMon/Tensor.v
 Instance/CMon/Monoidal.v
 Instance/Circuit.v
 Instance/Circuit/Decoration.v
+Instance/Circuit/Marked.v
+Instance/Circuit/Algebra.v
+Instance/Circuit/Example6100.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
 Instance/Cat/Cartesian/Closed.v
@@ -400,6 +408,7 @@ Instance/FinSet/Pushout.v
 Instance/FinSet/Colimit.v
 Instance/FinSet/Monoidal.v
 Instance/FinSet/PROP.v
+Instance/FinSet/Bij.v
 Instance/FinSet/Cospan/Operad.v
 Instance/FinSet/Cospan/PROP.v
 Instance/FinSet/Cospan/HomEqProp.v
@@ -576,11 +585,13 @@ Instance/Proset/Skeletal.v
 Instance/Proset/Limit.v
 Instance/Proset/Transform.v
 Instance/Proset/Order.v
+Instance/Poset/Divisibility.v
 Instance/Proset/Monad.v
 Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
 Instance/Theory/Lindenbaum.v
 Instance/Rel.v
+Instance/FinRel.v
 Instance/Rel/Dagger.v
 Instance/Rel/Rig.v
 Instance/Rel/Rig/Graph.v
@@ -628,6 +639,7 @@ Instance/SimplicialComplex/Image.v
 Instance/SimplicialComplex/Order.v
 Instance/SimplicialComplex/Examples.v
 Instance/Square.v
+Instance/Square/Free.v
 Instance/Presented/Cyclic.v
 Instance/WalkingIso.v
 Instance/Presented/Three.v
@@ -1262,6 +1274,7 @@ Test/ProbeFunnyPoly.v
 Test/ProbeFreeGroupoid.v
 Test/ProbeQuiverConstructions.v
 Test/ProbeSquare.v
+Test/ProbeFreeSquare804.v
 Test/ProbeSetsQuotient.v
 Test/ProbeCouniversal.v
 Test/ProbeUniversalElement.v
@@ -1294,6 +1307,7 @@ Test/ProbeDirectedColimit330.v
 Test/ProbeHomLimit331.v
 Test/ProbeHomContinuous428.v
 Test/ProbeQuiverLimit332.v
+Test/ProbeFreeLoop802.v
 Test/ProbeSetsPullback333.v
 Test/ProbeLimitInitial334.v
 Test/ProbeFiniteProducts335.v
@@ -1525,15 +1539,21 @@ Test/ProbeSpider868.v
 Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeBoolPreorders785.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
 Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
+Test/ProbeDivisibility758.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
+Test/ProbeCircuitAlgebra881.v
 Test/ProbeStrictPROP826.v
 Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeFinRel830.v
+Test/ProbeBij828.v
+Test/ProbePreorderReflection803.v
