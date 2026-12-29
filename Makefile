@@ -1565,6 +1565,49 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.FinSet.Subsets.finpow_image_preimage_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Subsets.fin_direct_image_obj.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Subsets.fin_inverse_image_obj.'; \
+	  echo 'Require Category.Instance.FinSet.Cardinality.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Topos.FinSet_Pow_one.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Topos.FinSet_Pow_three.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.fin_countP_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_MonotoneFun.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_monotone_map.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.fin_countP_bound.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_to_ordinal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_to_ordinal_val.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_bits.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_000.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_100.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_010.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_001.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_110.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_101.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_011.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_111.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_complete.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_nodup.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_hom_dec.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_supersets.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_supersets_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_inclusion_table.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_strict.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_strict_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_covers.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_covers_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_hasse.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_order.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_covers.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_covers_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_hasse.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_000.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_100.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_010.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_001.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_110.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_101.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_011.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_111.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_to_chain4.'; \
 	  echo 'Require Import Category.Instance.Top.Image.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Image.Opens_preimage.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Image.Opens_preimage_obj.'; \

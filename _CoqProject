@@ -418,6 +418,7 @@ Instance/FinSet/Regular.v
 Instance/FinSet/Factorization.v
 Instance/FinSet/Decategorify.v
 Instance/FinSet/Subsets.v
+Instance/FinSet/Cardinality.v
 Instance/FinSet/Subobject.v
 Instance/FinSet/QuotObj.v
 Instance/FinSet/WellPowered.v
@@ -1380,6 +1381,7 @@ Test/ProbeConnected378.v
 Test/ProbeAdjointCompose379.v
 Test/ProbeEnrichedAdjunction817.v
 Test/ProbePowerset382.v
+Test/ProbeCardinality769.v
 Test/ProbeGalois381.v
 Test/ProbeQuantifier384.v
 Test/ProbePerp385.v
