@@ -43,13 +43,10 @@ Generalizable All Variables.
 
      (1) THE LOOP.  One node with a single endo-edge; the free category has
          arrows 1, f, f^2, ..., i.e. the free monoid on one generator read as a
-         one-object category.  NOT BUILT HERE.  That identification belongs to
-         issue #802 ("the free category on a single loop is the additive
-         naturals"), which owns it together with the general fact that a free
-         category has only identity isomorphisms.  Neither is in the tree yet:
-         as of this file there is no Construction/Free/Quiver/Loop.v.  It is
-         recapped here only so the reader knows which of Mac Lane's examples
-         this file does and does not cover.
+         one-object category.  See [loop_free] in Construction/Free/Quiver/Loop.v
+         for the identification with the delooping of the additive naturals,
+         and [free_iso_is_id] in Construction/Free/Quiver.v for rigidity
+         over an arbitrary quiver (#802).
 
      (2) THE WALKING ARROW.  One edge with distinct endpoints; the free
          category is that arrow plus an identity at each end.  Delivered as
