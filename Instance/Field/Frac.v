@@ -436,16 +436,11 @@ Proof. apply rig_mul_assoc. Qed.
 
 Lemma kmul_swap_r (a b c : carrier (rig_setoid K)) :
   (a * b) * c ≈ (a * c) * b.
-Proof.
-  rewrite kmulA, (kmulC b c), <- kmulA; reflexivity.
-Qed.
+Proof. exact (mul_swap_r (field_dom K) a b c). Qed.
 
 Lemma kmul4_shuffle1 (a b c d : carrier (rig_setoid K)) :
   (a * b) * (c * d) ≈ (a * c) * (b * d).
-Proof.
-  rewrite kmulA, <- (kmulA b c d), (kmulC b c), (kmulA c b d), <- kmulA.
-  reflexivity.
-Qed.
+Proof. exact (mul4_shuffle1 (field_dom K) a b c d). Qed.
 
 (* Read off the domain structure of K rather than reproved: a field is
    an integral domain, and [dom_mul_nonzero] is that domain's. *)

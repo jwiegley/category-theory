@@ -272,21 +272,12 @@ Proof.
   now rewrite rng_neg_mul_l.
 Qed.
 
-(* A ring homomorphism commutes with subtraction.  [RigHom_neg]
-   (Theory/Algebra/Rig.v) supplies the negation half; nothing here is
-   new mathematics, but the shape is what the descent step below wants
-   and Instance/Ab/Subtract.v's [ab_map_sub] is stated for an [AbHom],
-   which a [RigHom] is only after transport through [Rng_Forget_Ab]. *)
+(* Forget multiplication to apply the additive preservation law. *)
 Lemma rig_map_sub {R S : RingObject} (f : R ~{Rng}~> S)
   (x y : carrier (rig_setoid R)) :
   rig_map f (ab_sub (ring_ab R) x y)
     ≈ ab_sub (ring_ab S) (rig_map f x) (rig_map f y).
-Proof.
-  unfold ab_sub; simpl.
-  rewrite (rig_map_add f).
-  apply rig_add_respects; [ reflexivity |].
-  apply (RigHom_neg R S f).
-Qed.
+Proof. exact (ab_map_sub (fmap[Rng_Forget_Ab] f) x y). Qed.
 
 (* THE IDENTITY THAT FORCES TWO-SIDEDNESS:
        x·y - x'·y' ≈ x·(y - y') + (x - x')·y'

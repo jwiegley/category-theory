@@ -285,6 +285,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Thin.'; \
 	  echo 'Require Import Category.Test.ProbeMonoidalPreorder771.'; \
+	  echo 'Require Category.Instance.Discrete.Monoidal.'; \
+	  echo 'Require Category.Test.ProbeDiscreteMonoidal772.'; \
 	  echo 'Require Import Category.Construction.Enriched.Two.'; \
 	  echo 'Require Import Category.Test.ProbeBoolPreorders785.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.'; \
@@ -301,6 +303,9 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Instance.Pos.AFT.'; \
 	  echo 'Require Import Category.Instance.Pos.AFT.Meet.'; \
 	  echo 'Require Import Category.Instance.Pos.AFT.Binary.'; \
+	  echo 'Require Import Category.Instance.Poset.Meet.'; \
+	  echo 'Require Import Category.Instance.Poset.Examples.'; \
+	  echo 'Require Import Category.Test.ProbeMeet761.'; \
 	  echo 'Require Import Category.Test.ProbePosetAFT737.'; \
 	  echo 'Require Import Category.Instance.FinSet.Cospan.Operad.'; \
 	  echo 'Require Import Category.Construction.PROP.StrictPROP.'; \
@@ -333,6 +338,7 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Theory.Skeleton.Separation.'; \
 	  echo 'Require Import Category.Instance.FinSet.Skeleton.'; \
 	  echo 'Require Import Category.Instance.Proset.Skeletal.'; \
+	  echo 'Require Category.Instance.Poset.Dagger.'; \
 	  echo 'Require Import Category.Construction.Quotient.'; \
 	  echo 'Require Import Category.Construction.Free.Quiver.Presented.'; \
 	  echo 'Require Import Category.Instance.Proset.Limit.'; \
@@ -408,6 +414,98 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Construction.Free.Groupoid.'; \
 	  echo 'Require Import Category.Instance.Grp.Free.'; \
 	  echo 'Require Import Category.Instance.Square.'; \
+	  echo 'Require Category.Instance.Square.Free.'; \
+	  echo 'Require Category.Test.ProbeFreeSquare804.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.EnumeratesHom.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.enumerates_hom_index.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.enumerates_hom_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.enumerates_hom_dec.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_nf.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_entry.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_enumeration.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_equiv_dec.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.comm_square_nf.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.comm_square_entry.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.comm_square_enumeration.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.comm_square_equiv_dec.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.wsq_all_pairs_nodup.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.SquareHomTotal.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_ten_morphisms.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.comm_square_nine_morphisms.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_parallel_distinct.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_endpoints.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_square_nonparallel.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_to_comm_square.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_to_comm_square_obj.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_to_comm_square_projection.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_to_comm_square_unique.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.free_to_comm_square_table.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.no_object_preserving_comm_to_free.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalEdge.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DS_side.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DS_j.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalEdge_rect.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalEdge_ind.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalEdge_rec.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalEdge_sind.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalQuiver.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_edge_count.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_edge.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_edge_index.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalFinite.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_eqn_count.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_lhs.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_rhs.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalEqns.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.DiagonalPresentation.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.SquareWithDiagonal.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_gen.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_side.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_j.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_via_B.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_via_C.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_commutes.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_inclusion.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.include_square.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_subst.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_substitution.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.erase_diagonal.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_subst_round.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_round.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.square_with_diagonal_presents_comm_square.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.SquareWithDiagonal_Thin.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_nf.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.diagonal_entry.'; \
+	  echo 'Print Assumptions Category.Instance.Square.Free.square_with_diagonal_nine_morphisms.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_same_path.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_different_paths.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_same_class.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_parallel_probe.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_parallel_probe.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_targets_differ.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_codes.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_codes.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_empty_code.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_empty_code.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_path_round.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_path_round.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_codes_exact.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_codes_exact.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_index_round.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_index_round.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_count.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.comm_square_count.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_strict_unique.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.reverse_requires_only_objects.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.free_square_last_image.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_five_generators.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_two_relations.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_strict_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_both_round_trips.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_fixed_nodes.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_fixed_sides.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_j_erased.'; \
+	  echo 'Print Assumptions Category.Test.ProbeFreeSquare804.diagonal_representative.'; \
 	  echo 'Require Import Category.Instance.Square.Product.'; \
 	  echo 'Require Import Category.Instance.Square.Rectangle.'; \
 	  echo 'Require Import Category.Theory.Universal.Arrow.Dual.'; \
@@ -1473,6 +1571,49 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.FinSet.Subsets.finpow_image_preimage_adjunction.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Subsets.fin_direct_image_obj.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Subsets.fin_inverse_image_obj.'; \
+	  echo 'Require Category.Instance.FinSet.Cardinality.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Topos.FinSet_Pow_one.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Topos.FinSet_Pow_three.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.fin_countP_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_MonotoneFun.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_monotone_map.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.fin_countP_bound.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_to_ordinal.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_to_ordinal_val.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_bits.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_000.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_100.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_010.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_001.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_110.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_101.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_011.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.sub3_111.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_complete.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_nodup.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_hom_dec.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_supersets.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_supersets_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_inclusion_table.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_strict.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_strict_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_covers.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_covers_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_hasse.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_order.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_covers.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_covers_iff.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.chain4_hasse.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_000.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_100.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_010.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_001.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_110.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_101.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_011.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cardinality_111.'; \
+	  echo 'Print Assumptions Category.Instance.FinSet.Cardinality.cube3_to_chain4.'; \
 	  echo 'Require Import Category.Instance.Top.Image.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Image.Opens_preimage.'; \
 	  echo 'Print Assumptions Category.Instance.Top.Image.Opens_preimage_obj.'; \
@@ -2373,6 +2514,26 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution_reduced.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_reduced_direct.'; \
 	  echo 'Print Assumptions Category.Instance.FinSet.Cospan.Operad.ex696_substitution_direct.'; \
+	  echo 'Require Category.Instance.Circuit.Marked.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.MarkedCirc.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.wire_circuit.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.wire_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Marked.wire_decorated.'; \
+	  echo 'Require Category.Instance.Circuit.Algebra.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_identity.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_substitution.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_symmetry.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.CircAction.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.CircAlgebra_with_UIP.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Algebra.assemble_decorated.'; \
+	  echo 'Require Category.Instance.Circuit.Example6100.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex6100_edges.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex6100_vertex_count.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex6100_rows.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.closed_circuit_assembly.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.ex688_edges.'; \
+	  echo 'Print Assumptions Category.Instance.Circuit.Example6100.exercise_6_88.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_unfold.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Hypergraph.Spider.NormalForm.spider_fold_step.'; \
@@ -2534,6 +2695,39 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_arrows.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_inhabited.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.hom_relation_means_arrow.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.CMon_discrete_data.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.CMon_discrete_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_assoc.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_comm.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.CMon_discrete_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.Discrete_SymmetricMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_preorder_Discrete.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_preorder_braid_id.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_StrictMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_commutative.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_braid_id.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_tensor_map.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_no_step.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_shared_base.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_commutative.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_category_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_category_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_setoid_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_setoid_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_addition.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_braid.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_no_Leibniz_braid.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Two.preorder_enriched_roundtrip.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Two.enriched_preorder_roundtrip.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Two.preorder_enriched_decision_roundtrip.'; \
@@ -2696,6 +2890,58 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Pos.AFT.Meet.meet_preserves_iff_left_adjoint.'; \
 	  echo 'Print Assumptions Category.Instance.Pos.AFT.Binary.preorder_right_preserves_binary_meets.'; \
 	  echo 'Print Assumptions Category.Instance.Pos.AFT.Binary.preorder_left_preserves_binary_joins.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.singleton_product.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.singleton_coproduct.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_singleton.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_singleton.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_singleton_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_singleton_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_singleton_poset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_singleton_poset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_idempotent_thin.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_idempotent_thin.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.repeated_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.repeated_join.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.poset_idempotent.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.limit_reindex.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.limit_reindex_leg.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.meet_antitone_subset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Meet.join_monotone_subset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.DiscreteThree.order.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.DiscreteThree.pq.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.DiscreteThree.no_upper_bound.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.discrete3_no_join.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.discrete3_no_colimit.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.le.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.order.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.ab.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.diagram.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.greatest.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.c_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.d_meet.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.c_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.d_limit.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.meet_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.distinct.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.Four.not_skeletal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Examples.two_distinct_meets.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.singleton_projection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.singleton_injection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.poset_singletons.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.poset_singleton_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.binary_meet_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.binary_join_iso.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.binary_equalities.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.meet_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.join_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.reindexed_meet.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.reindexed_leg.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.no_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.no_colimit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.incomparable.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.opposing_arrows.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.distinct_limits.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMeet761.singleton_counterexample.'; \
 	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.f.'; \
 	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.source_binary_join.'; \
 	  echo 'Print Assumptions Category.Test.ProbePosetAFT737.target_binary_join.'; \
@@ -2862,6 +3108,35 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions skeletality_is_not_equivalence_invariant.'; \
 	  echo 'Print Assumptions FinSet_Skeletal.'; \
 	  echo 'Print Assumptions Proset_Skeletal_iff_Antisymmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DaggerPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.thin_map.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.symmetric_dagger_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_iff_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_setoid.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_dagger_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_dagger_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_preorder_roundtrip_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_proset_equivalence.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_PreOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_proset_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_proset_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.thin_proset_comparison.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.setoid_proset_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_proset_prop_equiv.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.dagger_proset_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.skeletal_dagger_is_discrete.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.set_discrete_preorder_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.discrete_PreOrder_discrete.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.discrete_preorder_set_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.skeletal_dagger_set.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.set_DiscreteCat_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DiscreteCat_set_roundtrip.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DiscreteCat_set_equivalence.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.discrete_preorder_DiscreteCat_iff_UIP.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Dagger.DiscreteCat_set_roundtrip_forces_UIP.'; \
 	  echo 'Print Assumptions CongClosure_Congruence.'; \
 	  echo 'Print Assumptions cc_least.'; \
 	  echo 'Print Assumptions cc_kernel.'; \
@@ -2875,6 +3150,62 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions proset_Complete_iff_all_meets.'; \
 	  echo 'Print Assumptions proset_Cocomplete_iff_all_joins.'; \
 	  echo 'Print Assumptions Nat_no_Terminal.'; \
+	  echo 'Require Category.Instance.Poset.Divisibility.'; \
+	  echo 'Require Category.Test.ProbeDivisibility758.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Proset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_antisymmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Terminal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Initial.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.nat_usual_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.nat_discrete_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.nat_reverse_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.two_divides_four.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibilityb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibilityb_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.two_does_not_divide_three.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.three_does_not_divide_two.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_incomparable.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_not_total.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_vertices.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_arrows.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_arrows_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_arrows_1_to_10.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.strict_divisibilityb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.strict_divisibilityb_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_covers.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_covers_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_covers_1_to_10.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Cartesian.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.Divisibility_Cocartesian.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_limit_iff_gcd.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Divisibility.divisibility_colimit_iff_lcm.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_top.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_bottom.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divides_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.zero_divides_only_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.zero_divisor_test.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.usual_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.discrete_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.reverse_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_order_tests.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_interval_not_total.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_product.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_coproduct.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_meet_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_join_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_glb.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_lub.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.empty_divisibility_diagram.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_empty_limit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_empty_colimit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_limit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_colimit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_not_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.six_and_ten_not_zero.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_id_limit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDivisibility758.divisibility_id_colimit.'; \
 	  echo 'Print Assumptions Elements.'; \
 	  echo 'Print Assumptions Elements_proj.'; \
 	  echo 'Print Assumptions Elements_Comma.'; \
@@ -18140,6 +18471,97 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
+	  echo "Require Category.Instance.Lambda.Multi."; \
+	  echo "Require Category.Instance.Poset.RelClosure."; \
+	  echo "Require Category.Test.ProbeRelClosure763."; \
+	  echo "Print Assumptions Category.Instance.Lambda.Multi.multi_least_preorder."; \
+	  echo "Print Assumptions Category.Instance.Lambda.Multi.multi_monotone."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.PreorderOn."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.U."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.preorder_inclusion."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.relation_inclusion_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.preorder_inclusion_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.RelOn."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.PosOn."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.U_monotone."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.reachable."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.reachable_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.Cl."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.Cl_monotone."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_underlying_iff."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_underlying_galois."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_functor."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.underlying_functor."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_underlying_adjunction."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.relation_maps."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.free_preorder_maps_out."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.free_preorder_map_iso."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.free_preorder_maps_in."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.no_maps_in_counterexample."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.mask."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.pairs."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.vertices."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.all_pairs."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.all_vertices."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.bit."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.decode."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.decode_injective."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.decode_complete."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.included."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.included_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.strict."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.covers."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.strictb."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.coverb."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.strictb_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.double_negated_decidability."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.coverb_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.inclusions."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.hasse."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.inclusions_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.hasse_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.diagram_size."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.mask_eq_dec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.edge_eq_dec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.nodup_vertices."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.nodup_inclusions."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.nodup_hasse."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_rect."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_ind."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_rec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_sind."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.one."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.two."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.three."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.chain_le."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.chain_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.chain."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q'."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q_included."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q'_not_included."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Cl_Q_below."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Cl_Q'_not_below."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.g."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.maps_in_converse_counterexample."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.closure_on_objects."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.underlying_on_objects."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.restrict_closure."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.extend_inclusion."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.extension_preserves_values."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.restriction_preserves_values."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.has_step."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.path_data."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.loop_cover."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.diagonal_inclusion."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.not_diagonal_cover."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.all_masks_iff_excluded_middle."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.generators_not_underlying."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.generated_not_given."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.three_order_check."; \
 	} >> .pa-tmp/pa.v
 	@{ \
 	  echo 'Require Category.Instance.Poset.Chain.'; \

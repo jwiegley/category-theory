@@ -636,6 +636,15 @@ and `ex696_substitution_direct` in `Instance/FinSet/Cospan/Operad.v`; each repor
 context".  List UIP for `CospanOperad` follows from decidability of equality
 on naturals.
 
+For the circuit algebra (#881), the closed-only audit checks:
+
+- `Instance/Circuit/Marked.v`: `MarkedCirc`, `wire_circuit`, `wire_tensor`, `wire_decorated`.
+- `Instance/Circuit/Algebra.v`: `assemble`, `assemble_identity`, `assemble_substitution`, `assemble_symmetry`, `CircAction`, `CircAlgebra_with_UIP`, `assemble_decorated`.
+- `Instance/Circuit/Example6100.v`: `ex6100_edges`, `ex6100_vertex_count`, `ex6100_rows`, `closed_circuit_assembly`, `ex688_edges`, `exercise_6_88`.
+
+The concrete results that depend on list UIP are recorded separately under
+“Stdlib axioms” below.
+
 It also checks these declarations in `Test/ProbeSpider868.v`:
 `spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
 `spider868_wire`, `spider868_no_fin_two_one`,
@@ -696,6 +705,14 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For the free and commutative squares (#804), `make print-assumptions` checks the declarations in `Instance/Square/Free.v` and the examples in `Test/ProbeFreeSquare804.v`, including the decision procedures, strict uniqueness, reverse refutation and strict isomorphism eliminating the diagonal. The exact qualified list is in `Makefile`. All are closed under the global context.
+
+For the meet and join calculus (#761), `make print-assumptions` checks the named definitions and proofs in `Instance/Poset/Meet.v`, `Instance/Poset/Examples.v` and `Test/ProbeMeet761.v`, including the nonexistence and non-skeletality witnesses. The subset comparisons use the two given bounds, not choice or completeness. The exact qualified list is in `Makefile`.
+
+For discrete commutative monoids (#772), `make print-assumptions` checks the named constructions and exercise lemmas in `Instance/Discrete/Monoidal.v` and the witnesses in `Test/ProbeDiscreteMonoidal772.v`. Thinness on `DiscreteCat A` is an explicit hypothesis of that coherence proof, discharged on naturals by decidable equality; the discrete preorder and the setoid construction need no such hypothesis.
+
+For the fixed-carrier free preorder (#763), `make print-assumptions` checks `multi_least_preorder`, `multi_monotone` and the declarations of `Instance/Poset/RelClosure.v` and `Test/ProbeRelClosure763.v`. `decode_complete` takes pointwise decidability explicitly. The probe proves that unrestricted mask completeness is equivalent to excluded middle, not that excluded middle holds. The adjunction and maps-out isomorphism need no decidability or choice.
+
 For finite chains (#765), `make print-assumptions` checks all named declarations in `Instance/Poset/Chain.v` and `Test/ProbeChain765.v`. They are closed under the global context. The comparison uses the finite enumeration's retraction, and the choice of ordinal arrows uses the two conversions between `le_t` and natural-number ≤.
 
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
@@ -704,6 +721,8 @@ satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
 chosen bounds as Type-valued data; no choice axiom is assumed. The Boolean
 complete-target probe takes informative weak excluded middle as an explicit
 argument. The exact qualified gate is in `Makefile`.
+
+For divisibility (#758), `make print-assumptions` checks the named declarations of `Instance/Poset/Divisibility.v` and `Test/ProbeDivisibility758.v`, including the finite arrow and cover specifications, both binary universal properties, both arbitrary-diagram characterizations and the refuted bounds. They are closed under the global context. The exact qualified list is in `Makefile`.
 
 For unital commutative quantales (#799), `make print-assumptions` checks
 all named non-local declarations of `Structure/Quantale.v`, its product and
@@ -847,6 +866,7 @@ The skeleton development (Mac Lane §IV.4) adds:
 - `skeletality_is_not_equivalence_invariant` (`Theory/Skeleton/Separation.v`)
 - `FinSet_Skeletal` (`Instance/FinSet/Skeleton.v`)
 - `Proset_Skeletal_iff_Antisymmetric` (`Instance/Proset/Skeletal.v`)
+- The `Category.Instance.Poset.Dagger.*` block (#767) checks the dagger preorder round trips and the reconstruction boundary. The equality preorder needs no rigidity hypothesis. The `DiscreteCat` comparison takes `DiscreteRigid`; the converse for thin discrete categories derives object UIP from the existence of an isomorphism, without assuming UIP.
 
 The target further covers the Mac Lane exercise layer — the category of
 groups, and the fixed-factor product functor built over it.  These sit
@@ -3176,6 +3196,7 @@ the global context".  Known live uses:
   for lists of colours. The parametric construction `SetsOperad_with_UIP`,
   comparison `EndOperad_inclusion_with_UIP`, aritywise isomorphism
   `EndOperad_at_with_UIP` and obstruction `Sets_cast_forces_UIP` are closed.
+  `CircAlgebra` and `CircAlgebra_decorated` in `Instance/Circuit/Algebra.v`, and `closed_circuit_example` and `ex6100_agrees_with_ex688` in `Instance/Circuit/Example6100.v`, inherit only `Eqdep.Eq_rect_eq.eq_rect_eq` through the concrete target `SetsOperad`. `CircAction` (including the substitution law itself), `CircAlgebra_with_UIP` with its explicit premise, `closed_circuit_assembly` and `exercise_6_88` report “Closed under the global context”.
 - **The standard-library reals (`ClassicalDedekindReals.sig_forall_dec`,
   `ClassicalDedekindReals.sig_not_dec`,
   `FunctionalExtensionality.functional_extensionality_dep`)** —
