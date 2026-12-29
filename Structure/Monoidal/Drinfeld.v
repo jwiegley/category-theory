@@ -579,10 +579,7 @@ Qed.
 Lemma bimap_id_to_from_cancel_cons {h x y z : C} (i : x ≅ y)
       (k : z ~> (h ⨂ y)%object) :
   (id[h] ⨂ to i) ∘ ((id[h] ⨂ i⁻¹) ∘ k) ≈ k.
-Proof.
-  rewrite comp_assoc, <- bimap_comp, iso_to_from, id_left, bimap_id_id, id_left.
-  reflexivity.
-Qed.
+Proof. exact (bimap_id_tf_cons i k). Qed.
 
 (** The left unitor is a morphism of half-braidings [hb_tensor hb_unit σ ⟶ σ].
     Expanding [hb_tensor_to] and the unit half-braiding, the chase collapses the
