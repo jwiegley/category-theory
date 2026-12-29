@@ -707,6 +707,8 @@ asserted, and no arbitrary quotient or skeleton existence is assumed.
 
 For the free and commutative squares (#804), `make print-assumptions` checks the declarations in `Instance/Square/Free.v` and the examples in `Test/ProbeFreeSquare804.v`, including the decision procedures, strict uniqueness, reverse refutation and strict isomorphism eliminating the diagonal. The exact qualified list is in `Makefile`. All are closed under the global context.
 
+For the meet and join calculus (#761), `make print-assumptions` checks the named definitions and proofs in `Instance/Poset/Meet.v`, `Instance/Poset/Examples.v` and `Test/ProbeMeet761.v`, including the nonexistence and non-skeletality witnesses. The subset comparisons use the two given bounds, not choice or completeness. The exact qualified list is in `Makefile`.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
