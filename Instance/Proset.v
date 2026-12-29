@@ -18,9 +18,9 @@ Generalizable All Variables.
    when [R x y] holds: identities come from reflexivity and composition from
    transitivity. See Instance/Pos.v for [Pos], the category whose
    objects are posets, and Instance/Ord.v for [Ord], the category whose
-   objects are ALL preorders (Mac Lane's Preord, #372).  #786, the
-   preorder/Bool-category equivalence, is still open; it should consume
-   that [Ord] rather than build one.
+   objects are ALL preorders (Mac Lane's Preord, #372).  The Bool-category
+   equivalence (#786) uses decidable preorders: [Preord_to_Ord] in
+   Instance/Preord.v embeds them fully faithfully into [Ord].
 
    Because antisymmetry is not required, distinct objects [x] and [y] may be
    isomorphic (when both [R x y] and [R y x] hold) without being equal; this

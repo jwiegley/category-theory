@@ -3080,6 +3080,13 @@ including its local selected-coproduct field repackaging. The exact names
 are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 “Closed under the global context”.
 
+For the equivalence between decidable preorders and Bool-categories (#786),
+all 35 `Print Assumptions` queries in `Makefile` for `Construction/Enriched/Cat.v`,
+`Instance/Preord.v`, `Construction/Enriched/Two/Equivalence.v` and
+`Test/ProbeBoolEquivalence786.v` report “Closed under the global context”.
+The general enriched functor setoid does not assume uniqueness of identity
+proofs. The probe uses `UIP_dec` only at the finite object type `ParObj`.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)

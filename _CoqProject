@@ -85,6 +85,7 @@ Construction/Enriched.v
 Construction/Enriched/Natural.v
 Construction/Enriched/Adjunction.v
 Construction/Enriched/Compose.v
+Construction/Enriched/Cat.v
 Construction/Enriched/Ab.v
 Construction/FreeAb.v
 Construction/Additive/Completion/Matrix.v
@@ -95,6 +96,7 @@ Construction/Additive/Completion.v
 Construction/Enriched/Fun.v
 Construction/Enriched/Sets.v
 Construction/Enriched/Two.v
+Construction/Enriched/Two/Equivalence.v
 Construction/Enriched/Self.v
 Construction/FAlg.v
 Construction/FCoalg.v
@@ -551,6 +553,7 @@ Instance/One/Diagonal.v
 Instance/Ordinal.v
 Instance/Ordinal/Large.v
 Instance/Ord.v
+Instance/Preord.v
 Instance/Ord/Poset.v
 Instance/Parallel.v
 Instance/Parallel/Wide.v
@@ -1544,6 +1547,7 @@ Test/ProbeSignalFlow842.v
 Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
 Test/ProbeBoolPreorders785.v
+Test/ProbeBoolEquivalence786.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
