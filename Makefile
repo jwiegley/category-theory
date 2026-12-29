@@ -18614,6 +18614,46 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeChain765.bool_identity_decision.'; \
 	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_second_decision.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Lambda.Closure.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.step_unique.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.normal_unique.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_var.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_pair_l.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_pair_r.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_fst.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_snd.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_app_l.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.blocked_app_r.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.app_left.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.app_right.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.evaluates.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.ready.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.reducible.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.prepend.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.sub_reducible.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.NormReduction.at_identity.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm_sound.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm_extensive.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm_invariant.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.norm_idempotent.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.rewritable.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.rewritable_PreOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Lambda.Closure.Norm_ClosureOperator.'; \
+	  echo 'Require Category.Test.ProbeLambdaClosure766.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_pair.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_pair_argument.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_higher_order.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_open.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_blocked.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_paths.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_readback.'; \
+	  echo 'Print Assumptions Category.Test.ProbeLambdaClosure766.norm_iso.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \

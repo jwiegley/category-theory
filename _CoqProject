@@ -477,6 +477,7 @@ Instance/Grp/QuotObj.v
 Instance/Grp/WellPowered.v
 Instance/Grp/TwoFunctors.v
 Instance/Lambda.v
+Instance/Lambda/Closure.v
 Instance/Lambda/Eval.v
 Instance/Lambda/Example.v
 Instance/Lambda/Exp.v
@@ -1483,6 +1484,7 @@ Test/ProbeReflective370.v
 Test/ProbeSolenoid410.v
 Test/ProbeComponents462.v
 Test/ProbeClosure463.v
+Test/ProbeLambdaClosure766.v
 Test/ProbeGroupAction464.v
 Test/ProbeTensorMonad465.v
 Test/ProbeSupLat466.v
