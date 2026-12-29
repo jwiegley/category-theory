@@ -3082,6 +3082,13 @@ including its local selected-coproduct field repackaging. The exact names
 are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 “Closed under the global context”.
 
+For the coproduct tensor and the product examples (#490), the 46 `Print Assumptions`
+queries in `Makefile` for `Structure/Monoidal/Cocartesian.v`,
+`Instance/CartesianExamples.v`, `Instance/Top/Monoidal.v` and
+`Test/ProbeCocartesian490.v` report “Closed under the global context”.
+The `Top` product example is conditional on binary products; the `PTopCat`
+example supplies them from `PTop_Cartesian` without a hypothesis.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)

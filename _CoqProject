@@ -346,6 +346,7 @@ Instance/Circuit/Algebra.v
 Instance/Circuit/Example6100.v
 Instance/Cat.v
 Instance/Cat/Cartesian.v
+Instance/CartesianExamples.v
 Instance/Cat/Cartesian/Closed.v
 Instance/Cat/Cocartesian.v
 Instance/Cat/Exponential.v
@@ -748,6 +749,7 @@ Instance/Top/Prop.v
 Instance/Top/Subspace.v
 Instance/Top/Subspace/TypeValued.v
 Instance/Top/Complete.v
+Instance/Top/Monoidal.v
 Instance/Top/Complete/ConeComma.v
 Instance/Top/Complete/Refutations.v
 Instance/Top/Cocomplete.v
@@ -1030,6 +1032,7 @@ Structure/Monoidal/Balanced.v
 Structure/Monoidal/Braided.v
 Structure/Monoidal/Braided/Proofs.v
 Structure/Monoidal/Cartesian.v
+Structure/Monoidal/Cocartesian.v
 Structure/Monoidal/Heunen_Vicary.v
 Structure/Monoidal/Heunen_Vicary/Cartesian.v
 Structure/Monoidal/Heunen_Vicary/Proofs.v
@@ -1561,6 +1564,7 @@ Test/ProbeCircuitAlgebra881.v
 Test/ProbeStrictPROP826.v
 Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeCocartesian490.v
 Test/ProbeFinRel830.v
 Test/ProbeBij828.v
 Test/ProbePreorderReflection803.v
