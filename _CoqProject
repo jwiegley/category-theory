@@ -587,6 +587,7 @@ Instance/Proset/Skeletal.v
 Instance/Proset/Limit.v
 Instance/Proset/Transform.v
 Instance/Proset/Order.v
+Instance/Poset/Dagger.v
 Instance/Poset/Divisibility.v
 Instance/Proset/Monad.v
 Instance/Proset/Monad/Awodey.v
@@ -1540,6 +1541,7 @@ Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
 Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
+Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeClosedPreorder797.v
