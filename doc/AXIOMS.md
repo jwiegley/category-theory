@@ -711,6 +711,8 @@ For the meet and join calculus (#761), `make print-assumptions` checks the named
 
 For discrete commutative monoids (#772), `make print-assumptions` checks the named constructions and exercise lemmas in `Instance/Discrete/Monoidal.v` and the witnesses in `Test/ProbeDiscreteMonoidal772.v`. Thinness on `DiscreteCat A` is an explicit hypothesis of that coherence proof, discharged on naturals by decidable equality; the discrete preorder and the setoid construction need no such hypothesis.
 
+For the fixed-carrier free preorder (#763), `make print-assumptions` checks `multi_least_preorder`, `multi_monotone` and the declarations of `Instance/Poset/RelClosure.v` and `Test/ProbeRelClosure763.v`. `decode_complete` takes pointwise decidability explicitly. The probe proves that unrestricted mask completeness is equivalent to excluded middle, not that excluded middle holds. The adjunction and maps-out isomorphism need no decidability or choice.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use

@@ -18472,6 +18472,97 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.theta_sigma_component.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Action.Monad.Comparison.K_Comparison.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo "Require Category.Instance.Lambda.Multi."; \
+	  echo "Require Category.Instance.Poset.RelClosure."; \
+	  echo "Require Category.Test.ProbeRelClosure763."; \
+	  echo "Print Assumptions Category.Instance.Lambda.Multi.multi_least_preorder."; \
+	  echo "Print Assumptions Category.Instance.Lambda.Multi.multi_monotone."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.PreorderOn."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.U."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.preorder_inclusion."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.relation_inclusion_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.preorder_inclusion_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.RelOn."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.PosOn."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.U_monotone."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.reachable."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.reachable_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.Cl."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.Cl_monotone."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_underlying_iff."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_underlying_galois."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_functor."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.underlying_functor."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.closure_underlying_adjunction."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.relation_maps."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.free_preorder_maps_out."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.free_preorder_map_iso."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.free_preorder_maps_in."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.no_maps_in_counterexample."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.mask."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.pairs."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.vertices."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.all_pairs."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.all_vertices."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.bit."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.decode."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.decode_injective."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.decode_complete."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.included."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.included_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.strict."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.covers."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.strictb."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.coverb."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.strictb_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.double_negated_decidability."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.coverb_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.inclusions."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.hasse."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.inclusions_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.hasse_spec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.diagram_size."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.mask_eq_dec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.edge_eq_dec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.nodup_vertices."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.nodup_inclusions."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.TwoRelations.nodup_hasse."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_rect."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_ind."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_rec."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.point_sind."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.one."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.two."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.three."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.chain_le."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.chain_preorder."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.chain."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q'."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q_included."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Q'_not_included."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Cl_Q_below."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.Cl_Q'_not_below."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.g."; \
+	  echo "Print Assumptions Category.Instance.Poset.RelClosure.ThreeRelations.maps_in_converse_counterexample."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.closure_on_objects."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.underlying_on_objects."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.restrict_closure."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.extend_inclusion."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.extension_preserves_values."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.restriction_preserves_values."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.has_step."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.path_data."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.loop_cover."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.diagonal_inclusion."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.not_diagonal_cover."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.all_masks_iff_excluded_middle."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.generators_not_underlying."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.generated_not_given."; \
+	  echo "Print Assumptions Category.Test.ProbeRelClosure763.three_order_check."; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
