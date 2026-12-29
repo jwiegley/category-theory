@@ -561,6 +561,8 @@ Instance/Pos/AFT/Binary.v
 Instance/Pos/Monadicity.v
 Instance/Poset.v
 Instance/Poset/Meet.v
+Instance/Poset/Preservation.v
+Instance/Poset/Generative.v
 Instance/Poset/Examples.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
@@ -964,6 +966,7 @@ Structure/Limit/Preservation/Separation.v
 Structure/Limit/Product.v
 Structure/Limit/Weak.v
 Structure/Limit/Comparison.v
+Structure/Limit/BinaryComparison.v
 Structure/Limit/Diagrams.v
 Structure/Limit/Coproduct.v
 Structure/Limit/FromProducts.v
@@ -1550,6 +1553,7 @@ Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
 Test/ProbeDivisibility758.v
 Test/ProbeMeet761.v
+Test/ProbeGenerative764.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
