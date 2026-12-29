@@ -603,6 +603,12 @@ construction, including both directions of `FreePROP_Empty_iso_Bij` and
 the examples in `Test/ProbeBij828.v`. The arity transports use decidable
 equality of natural numbers, not a general proof irrelevance axiom.
 
+For #830 the gate checks the finite-relation PROP and its strict refinement,
+the fully faithful inclusion in `Rel`, skeletality, the operations and worked
+tables in `Instance/FinRel.v`, and the examples in `Test/ProbeFinRel830.v`.
+The finite selection in `FinRel_Skeletal` stays in `Prop` and needs no choice
+axiom.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,
@@ -629,6 +635,15 @@ It also checks `FinSetCospan`, `CospanOperad`, `CospanOperad_types`,
 and `ex696_substitution_direct` in `Instance/FinSet/Cospan/Operad.v`; each reports "Closed under the global
 context".  List UIP for `CospanOperad` follows from decidability of equality
 on naturals.
+
+For the circuit algebra (#881), the closed-only audit checks:
+
+- `Instance/Circuit/Marked.v`: `MarkedCirc`, `wire_circuit`, `wire_tensor`, `wire_decorated`.
+- `Instance/Circuit/Algebra.v`: `assemble`, `assemble_identity`, `assemble_substitution`, `assemble_symmetry`, `CircAction`, `CircAlgebra_with_UIP`, `assemble_decorated`.
+- `Instance/Circuit/Example6100.v`: `ex6100_edges`, `ex6100_vertex_count`, `ex6100_rows`, `closed_circuit_assembly`, `ex688_edges`, `exercise_6_88`.
+
+The concrete results that depend on list UIP are recorded separately under
+“Stdlib axioms” below.
 
 It also checks these declarations in `Test/ProbeSpider868.v`:
 `spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
@@ -690,6 +705,8 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For the free and commutative squares (#804), `make print-assumptions` checks the declarations in `Instance/Square/Free.v` and the examples in `Test/ProbeFreeSquare804.v`, including the decision procedures, strict uniqueness, reverse refutation and strict isomorphism eliminating the diagonal. The exact qualified list is in `Makefile`. All are closed under the global context.
+
 For the meet and join calculus (#761), `make print-assumptions` checks the named definitions and proofs in `Instance/Poset/Meet.v`, `Instance/Poset/Examples.v` and `Test/ProbeMeet761.v`, including the nonexistence and non-skeletality witnesses. The subset comparisons use the two given bounds, not choice or completeness. The exact qualified list is in `Makefile`.
 
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
@@ -698,6 +715,8 @@ satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
 chosen bounds as Type-valued data; no choice axiom is assumed. The Boolean
 complete-target probe takes informative weak excluded middle as an explicit
 argument. The exact qualified gate is in `Makefile`.
+
+For divisibility (#758), `make print-assumptions` checks the named declarations of `Instance/Poset/Divisibility.v` and `Test/ProbeDivisibility758.v`, including the finite arrow and cover specifications, both binary universal properties, both arbitrary-diagram characterizations and the refuted bounds. They are closed under the global context. The exact qualified list is in `Makefile`.
 
 For unital commutative quantales (#799), `make print-assumptions` checks
 all named non-local declarations of `Structure/Quantale.v`, its product and
@@ -3170,6 +3189,7 @@ the global context".  Known live uses:
   for lists of colours. The parametric construction `SetsOperad_with_UIP`,
   comparison `EndOperad_inclusion_with_UIP`, aritywise isomorphism
   `EndOperad_at_with_UIP` and obstruction `Sets_cast_forces_UIP` are closed.
+  `CircAlgebra` and `CircAlgebra_decorated` in `Instance/Circuit/Algebra.v`, and `closed_circuit_example` and `ex6100_agrees_with_ex688` in `Instance/Circuit/Example6100.v`, inherit only `Eqdep.Eq_rect_eq.eq_rect_eq` through the concrete target `SetsOperad`. `CircAction` (including the substitution law itself), `CircAlgebra_with_UIP` with its explicit premise, `closed_circuit_assembly` and `exercise_6_88` report “Closed under the global context”.
 - **The standard-library reals (`ClassicalDedekindReals.sig_forall_dec`,
   `ClassicalDedekindReals.sig_not_dec`,
   `FunctionalExtensionality.functional_extensionality_dep`)** —
