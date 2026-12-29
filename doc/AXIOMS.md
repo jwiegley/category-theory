@@ -709,6 +709,8 @@ For the free and commutative squares (#804), `make print-assumptions` checks the
 
 For the meet and join calculus (#761), `make print-assumptions` checks the named definitions and proofs in `Instance/Poset/Meet.v`, `Instance/Poset/Examples.v` and `Test/ProbeMeet761.v`, including the nonexistence and non-skeletality witnesses. The subset comparisons use the two given bounds, not choice or completeness. The exact qualified list is in `Makefile`.
 
+For discrete commutative monoids (#772), `make print-assumptions` checks the named constructions and exercise lemmas in `Instance/Discrete/Monoidal.v` and the witnesses in `Test/ProbeDiscreteMonoidal772.v`. Thinness on `DiscreteCat A` is an explicit hypothesis of that coherence proof, discharged on naturals by decidable equality; the discrete preorder and the setoid construction need no such hypothesis.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use

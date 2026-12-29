@@ -285,6 +285,8 @@ print-assumptions: category-theory
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Thin.'; \
 	  echo 'Require Import Category.Test.ProbeMonoidalPreorder771.'; \
+	  echo 'Require Category.Instance.Discrete.Monoidal.'; \
+	  echo 'Require Category.Test.ProbeDiscreteMonoidal772.'; \
 	  echo 'Require Import Category.Construction.Enriched.Two.'; \
 	  echo 'Require Import Category.Test.ProbeBoolPreorders785.'; \
 	  echo 'Require Import Category.Structure.Monoidal.Preorder.Closed.'; \
@@ -2693,6 +2695,39 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_arrows.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.two_way_inhabited.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalPreorder771.hom_relation_means_arrow.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.CMon_discrete_data.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.CMon_discrete_symmetric.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_assoc.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_comm.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.CMon_discrete_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.Discrete_SymmetricMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_preorder_Discrete.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.discrete_preorder_braid_id.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_StrictMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_commutative.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Discrete.Monoidal.DiscreteCat_braid_id.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_tensor_map.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_no_step.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_shared_base.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_addition_commutative.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_category_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_category_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_setoid_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.discrete_setoid_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_addition.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_symmetric.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_braid.'; \
+	  echo 'Print Assumptions Category.Test.ProbeDiscreteMonoidal772.tagged_no_Leibniz_braid.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Two.preorder_enriched_roundtrip.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Two.enriched_preorder_roundtrip.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Two.preorder_enriched_decision_roundtrip.'; \

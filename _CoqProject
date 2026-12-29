@@ -372,6 +372,7 @@ Instance/Cones/Limit.v
 Instance/Concrete.v
 Instance/Coq.v
 Instance/Discrete.v
+Instance/Discrete/Monoidal.v
 Instance/Discrete/Pushout.v
 Instance/Discrete/Reconstruct.v
 Instance/Coq/Applicative.v
@@ -1543,6 +1544,7 @@ Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeDiscreteMonoidal772.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
