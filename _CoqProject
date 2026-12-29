@@ -372,6 +372,7 @@ Instance/Cones/Limit.v
 Instance/Concrete.v
 Instance/Coq.v
 Instance/Discrete.v
+Instance/Discrete/Monoidal.v
 Instance/Discrete/Pushout.v
 Instance/Discrete/Reconstruct.v
 Instance/Coq/Applicative.v
@@ -418,6 +419,7 @@ Instance/FinSet/Regular.v
 Instance/FinSet/Factorization.v
 Instance/FinSet/Decategorify.v
 Instance/FinSet/Subsets.v
+Instance/FinSet/Cardinality.v
 Instance/FinSet/Subobject.v
 Instance/FinSet/QuotObj.v
 Instance/FinSet/WellPowered.v
@@ -560,6 +562,10 @@ Instance/Pos/AFT/Meet.v
 Instance/Pos/AFT/Binary.v
 Instance/Pos/Monadicity.v
 Instance/Poset.v
+Instance/Poset/Meet.v
+Instance/Poset/Examples.v
+Instance/Poset/RelClosure.v
+Instance/Poset/Chain.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
@@ -585,6 +591,8 @@ Instance/Proset/Skeletal.v
 Instance/Proset/Limit.v
 Instance/Proset/Transform.v
 Instance/Proset/Order.v
+Instance/Poset/Dagger.v
+Instance/Poset/Divisibility.v
 Instance/Proset/Monad.v
 Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
@@ -638,6 +646,7 @@ Instance/SimplicialComplex/Image.v
 Instance/SimplicialComplex/Order.v
 Instance/SimplicialComplex/Examples.v
 Instance/Square.v
+Instance/Square/Free.v
 Instance/Presented/Cyclic.v
 Instance/WalkingIso.v
 Instance/Presented/Three.v
@@ -1272,6 +1281,7 @@ Test/ProbeFunnyPoly.v
 Test/ProbeFreeGroupoid.v
 Test/ProbeQuiverConstructions.v
 Test/ProbeSquare.v
+Test/ProbeFreeSquare804.v
 Test/ProbeSetsQuotient.v
 Test/ProbeCouniversal.v
 Test/ProbeUniversalElement.v
@@ -1378,6 +1388,7 @@ Test/ProbeConnected378.v
 Test/ProbeAdjointCompose379.v
 Test/ProbeEnrichedAdjunction817.v
 Test/ProbePowerset382.v
+Test/ProbeCardinality769.v
 Test/ProbeGalois381.v
 Test/ProbeQuantifier384.v
 Test/ProbePerp385.v
@@ -1535,7 +1546,9 @@ Structure/Monoidal/Hypergraph/Spider/NormalForm.v
 Test/ProbeSpider868.v
 Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
+Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeDiscreteMonoidal772.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
@@ -1543,6 +1556,10 @@ Test/ProbeQuantale799.v
 Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
+Test/ProbeDivisibility758.v
+Test/ProbeMeet761.v
+Test/ProbeRelClosure763.v
+Test/ProbeChain765.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
