@@ -49,9 +49,10 @@ Definition FinSet_Topos : ElementaryTopos FinSet := {|
     4-element set, by [eq_refl] — the exponential codec of
     [Instance/FinSet/Closed.v] is a closed nat power. *)
 
-Example FinSet_Pow_two : @Pow FinSet FinSet_Topos 2%nat = 4%nat := eq_refl.
-
 Example FinSet_Pow_zero : @Pow FinSet FinSet_Topos 0%nat = 1%nat := eq_refl.
+Example FinSet_Pow_one : @Pow FinSet FinSet_Topos 1%nat = 2%nat := eq_refl.
+Example FinSet_Pow_two : @Pow FinSet FinSet_Topos 2%nat = 4%nat := eq_refl.
+Example FinSet_Pow_three : @Pow FinSet FinSet_Topos 3%nat = 8%nat := eq_refl.
 
 (** The truth point evaluates to [fin_true] on the sole element of 1. *)
 
