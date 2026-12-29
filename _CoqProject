@@ -564,6 +564,7 @@ Instance/Poset.v
 Instance/Poset/Meet.v
 Instance/Poset/Examples.v
 Instance/Poset/RelClosure.v
+Instance/Poset/Chain.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
@@ -1556,6 +1557,7 @@ Test/ProbePosetAFT737.v
 Test/ProbeDivisibility758.v
 Test/ProbeMeet761.v
 Test/ProbeRelClosure763.v
+Test/ProbeChain765.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v

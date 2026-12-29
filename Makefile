@@ -18563,6 +18563,57 @@ print-assumptions: category-theory
 	  echo "Print Assumptions Category.Test.ProbeRelClosure763.generated_not_given."; \
 	  echo "Print Assumptions Category.Test.ProbeRelClosure763.three_order_check."; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Poset.Chain.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.Chain_TotalOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ordinal_hom_choice.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ordinal_finite.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.chain_strict.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.same_direction_no_inversion.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ChainComparison.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.finite_chain_compare.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ordinal_compare.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.chain_crossing.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossing.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.adjoint_noncrossing.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossing_transpose.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossing_adjoint.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossing_iff_adjoint.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossing_atb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossing_atb_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossingb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.noncrossingb_spec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.chain_adjunction_dec.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.total_order_compare.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.finite_total_noncrossing_iff_adjoint.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_collapse.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_first_f.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_second_f.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_g.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_noncrossingb.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_first_check.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_second_check.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_first_noncrossing.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_first_pair_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_second_crossing.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Chain.ex99_second_pair_not_adjunction.'; \
+	  echo 'Require Category.Test.ProbeChain765.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.three_total.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.first_pair_instance.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.book_values.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_drawings.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_table.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_first_table.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_second_table.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_first_biconditional.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.bottom_tie_crossing.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.bottom_tie_check.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.empty_chain_check.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.bool_enumeration.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.bool_tie.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.bool_identity_decision.'; \
+	  echo 'Print Assumptions Category.Test.ProbeChain765.ex99_second_decision.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
