@@ -9,12 +9,6 @@ Require Import Category.Structure.Limit.Preservation.
 Require Import Category.Instance.Proset.Limit.
 Require Import Category.Structure.Limit.BinaryComparison.
 Require Import Category.Instance.Proset.
-Require Import Category.Construction.Opposite.
-Require Import Category.Structure.Cartesian.
-Require Import Category.Structure.Thin.
-Require Import Category.Structure.Limit.Preservation.
-Require Import Category.Instance.Proset.Limit.
-Require Import Category.Structure.Limit.BinaryComparison.
 Require Import Category.Instance.Proset.Order.
 Require Import Stdlib.Classes.RelationClasses.
 Require Import Stdlib.Relations.Relation_Definitions.
