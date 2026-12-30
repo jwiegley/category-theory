@@ -603,6 +603,7 @@ Instance/Proset/Transform.v
 Instance/Proset/Order.v
 Instance/Poset/Dagger.v
 Instance/Poset/Divisibility.v
+Instance/Poset/Numeric.v
 Instance/Proset/Monad.v
 Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
@@ -1576,6 +1577,7 @@ Test/ProbeQuantale801.v
 Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
 Test/ProbeDivisibility758.v
+Test/ProbeNumeric759.v
 Test/ProbeMeet761.v
 Test/ProbeRelClosure763.v
 Test/ProbeChain765.v
