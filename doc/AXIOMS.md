@@ -3092,6 +3092,12 @@ For material collections and catalysis (#777), `make print-assumptions` checks t
 
 For database schemas (#805), `make print-assumptions` checks the `Category.Construction.Schema.` block: the presentation and its projection, the column isomorphism, descent, the strict typing comma and instance category, construction and forgetful functor, object and morphism laws, automatic satisfaction, both employee schemas and their equation, counting and typing witnesses. All are closed under the global context.
 
+In `Instance/Lambda/Step.v`, `make print-assumptions` checks `value_is_nf`
+and `AppL_LAM`. Both are closed under the global context. Their earlier
+induction proofs used `proof_irrelevance` and `eq_rect_eq`, respectively.
+The direct proofs use `Value_irreducible` and `ST_AppL`. This does not
+extend to `Step_deterministic`, which still uses `proof_irrelevance`.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
