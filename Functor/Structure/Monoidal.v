@@ -33,7 +33,9 @@ Generalizable All Variables.
    isomorphisms [ap_iso] and [pure_iso] oriented in the lax direction; a
    strict monoidal functor would take them to be identities. The oplax (a.k.a.
    opmonoidal, colax, comonoidal) variant reverses both comparisons,
-   F (x ⨂ y) ~> F x ⨂ F y and F I ~> I, and is not formalized here.
+   F (x ⨂ y) ~> F x ⨂ F y and F I ~> I. It is [OplaxMonoidalFunctor] in
+   Functor/Structure/Monoidal/Oplax.v, defined as a lax monoidal functor
+   between the opposite monoidal categories.
 
    Three coherence conditions are imposed in each form:
 

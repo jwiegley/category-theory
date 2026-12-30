@@ -18986,6 +18986,58 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_top_unit.'; \
 	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_top_braid.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Functor.Structure.Monoidal.Oplax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.OplaxMonoidalFunctor.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.oplax_pure.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.oplax_ap.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.oplax_ap_natural.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.oplax_unit_left.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.oplax_unit_right.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Oplax.oplax_assoc.'; \
+	  echo 'Require Category.Functor.Structure.Monoidal.Preorder.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.LaxComparisons.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.lax_of_comparisons.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.comparisons_of_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.lax_iff_comparisons.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.MonoidalMonotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.OplaxMonoidalMonotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.StrongMonoidalMonotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.StrictMonoidalMonotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.strict_is_strong.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.strong_is_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.strong_is_oplax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.strong_of_lax_oplax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.monotone_functor.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.LaxBetween.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.OplaxBetween.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.lax_of_monotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.monotone_of_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.monoidal_monotone_iff_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.monotone_of_lax_of_monotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.lax_of_monotone_of_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.oplax_of_monotone.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.monotone_of_oplax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.oplax_monotone_iff_oplax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.nat_add_weak.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.double_strict.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.square_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.square_not_strong.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.cap_oplax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.cap_not_lax.'; \
+	  echo 'Print Assumptions Category.Functor.Structure.Monoidal.Preorder.double_not_identity_on_objects.'; \
+	  echo 'Require Category.Test.ProbeMonoidalMonotone782.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_round.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_oplax_round.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_strict_values.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_lax_values.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_oplax_values.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_strong_from_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_lax_from_strict.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_square_gap.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_cap_gap.'; \
+	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_square_functor.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \

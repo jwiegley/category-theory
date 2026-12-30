@@ -3120,6 +3120,11 @@ queries in `Makefile` for `Structure/Monoidal/Cocartesian.v`,
 The `Top` product example is conditional on binary products; the `PTopCat`
 example supplies them from `PTop_Cartesian` without a hypothesis.
 
+For monoidal monotones and the oplax dual (#782), the 47 `Print Assumptions`
+queries in `Makefile` for `Functor/Structure/Monoidal/Oplax.v`,
+`Functor/Structure/Monoidal/Preorder.v` and `Test/ProbeMonoidalMonotone782.v`
+report “Closed under the global context”.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
