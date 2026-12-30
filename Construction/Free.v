@@ -87,12 +87,16 @@ Context {C : Category@{o h p}}.
    setting is this file read in reverse: forget the composition law of a
    category, then study linear representations of what remains — functors
    from the free category to Vect — with the quivers of finite
-   representation type classified by the ADE Dynkin diagrams.  Applied
-   category theory runs the same recipe toward data: a database schema is
-   a finitely presented category, a free category on tables and foreign
-   keys quotiented by path equations, with instances as functors to Set
-   and data migration by adjoints (Fong, Spivak, "Seven Sketches in
-   Compositionality", CUP 2019, Chapter 3).  The one-object case is the
+   representation type classified by the ADE Dynkin diagrams.
+
+   Applied category theory runs the same recipe toward data.
+   [Construction/Schema.v] presents database schemas by tables, attribute
+   nodes, columns and path equations. Its instances are functors to [Sets]
+   with fixed attribute values, and functoriality enforces the business
+   rules. For data migration by adjoints, see Fong and Spivak, ‘Seven
+   Sketches in Compositionality’, CUP 2019, Chapter 3.
+
+   The one-object case is the
    free monoid, as the header's Wikipedia entry records: on a
    single-vertex quiver the paths are words over the edge set under
    concatenation, the reading behind lists in Theory/Coq/List.v and the

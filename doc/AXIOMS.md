@@ -707,9 +707,21 @@ asserted, and no arbitrary quotient or skeleton existence is assumed.
 
 For the free and commutative squares (#804), `make print-assumptions` checks the declarations in `Instance/Square/Free.v` and the examples in `Test/ProbeFreeSquare804.v`, including the decision procedures, strict uniqueness, reverse refutation and strict isomorphism eliminating the diagonal. The exact qualified list is in `Makefile`. All are closed under the global context.
 
+For binary preservation and generative effects (#764), `make print-assumptions`
+checks the comparisons in `Structure/Limit/BinaryComparison.v`, the order
+predicates and their consequences in `Instance/Poset/Preservation.v`, the
+finite adjunction and its counterexample in `Instance/Poset/Generative.v`,
+and the controls in `Test/ProbeGenerative764.v`. All 59 queries (the `Print
+Assumptions` entries for these four modules in `Makefile`) report “Closed
+under the global context”.
+
 For the meet and join calculus (#761), `make print-assumptions` checks the named definitions and proofs in `Instance/Poset/Meet.v`, `Instance/Poset/Examples.v` and `Test/ProbeMeet761.v`, including the nonexistence and non-skeletality witnesses. The subset comparisons use the two given bounds, not choice or completeness. The exact qualified list is in `Makefile`.
 
 For discrete commutative monoids (#772), `make print-assumptions` checks the named constructions and exercise lemmas in `Instance/Discrete/Monoidal.v` and the witnesses in `Test/ProbeDiscreteMonoidal772.v`. Thinness on `DiscreteCat A` is an explicit hypothesis of that coherence proof, discharged on naturals by decidable equality; the discrete preorder and the setoid construction need no such hypothesis.
+
+For the fixed-carrier free preorder (#763), `make print-assumptions` checks `multi_least_preorder`, `multi_monotone` and the declarations of `Instance/Poset/RelClosure.v` and `Test/ProbeRelClosure763.v`. `decode_complete` takes pointwise decidability explicitly. The probe proves that unrestricted mask completeness is equivalent to excluded middle, not that excluded middle holds. The adjunction and maps-out isomorphism need no decidability or choice.
+
+For finite chains (#765), `make print-assumptions` checks all named declarations in `Instance/Poset/Chain.v` and `Test/ProbeChain765.v`. They are closed under the global context. The comparison uses the finite enumeration's retraction, and the choice of ordinal arrows uses the two conversions between `le_t` and natural-number ≤.
 
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
@@ -3081,6 +3093,25 @@ Issue #862 adds 32 explicit assumption-gate entries from
 including its local selected-coproduct field repackaging. The exact names
 are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 “Closed under the global context”.
+
+For #766, `make print-assumptions` checks all 28 definitions and proofs in `Instance/Lambda/Closure.v` and all 8 in `Test/ProbeLambdaClosure766.v` (count `def` and `prf` entries in their `.glob` files). All report “Closed under the global context”. This does not extend to the entire Lambda development: on Rocq 9.3.0 `Print Assumptions` for `strong_normalization`, `Step_deterministic` and `normal_forms_unique` reports `proof_irrelevance`; the new witness and uniqueness proof are independent of those results.
+
+For material collections and catalysis (#777), `make print-assumptions` checks the named public declarations and constructors of `Structure/Monoidal/Preorder/Catalysis.v` and `Instance/Materials.v` and the examples in `Test/ProbeMaterials777.v`. The free extension is unique at `≈`; the reaction order uses inhabited paths in `Prop` without choosing representatives. The non-closedness result concerns the specified `chemistry` generators. The exact qualified list is in `Makefile`.
+
+For database schemas (#805), `make print-assumptions` checks the `Category.Construction.Schema.` block: the presentation and its projection, the column isomorphism, descent, the strict typing comma and instance category, construction and forgetful functor, object and morphism laws, automatic satisfaction, both employee schemas and their equation, counting and typing witnesses. All are closed under the global context.
+
+In `Instance/Lambda/Step.v`, `make print-assumptions` checks `value_is_nf`
+and `AppL_LAM`. Both are closed under the global context. Their earlier
+induction proofs used `proof_irrelevance` and `eq_rect_eq`, respectively.
+The direct proofs use `Value_irreducible` and `ST_AppL`. This does not
+extend to `Step_deterministic`, which still uses `proof_irrelevance`.
+
+For the equivalence between decidable preorders and Bool-categories (#786),
+all 35 `Print Assumptions` queries in `Makefile` for `Construction/Enriched/Cat.v`,
+`Instance/Preord.v`, `Construction/Enriched/Two/Equivalence.v` and
+`Test/ProbeBoolEquivalence786.v` report “Closed under the global context”.
+The general enriched functor setoid does not assume uniqueness of identity
+proofs. The probe uses `UIP_dec` only at the finite object type `ParObj`.
 
 For the coproduct tensor and the product examples (#490), the 46 `Print Assumptions`
 queries in `Makefile` for `Structure/Monoidal/Cocartesian.v`,
