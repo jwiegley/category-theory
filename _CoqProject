@@ -296,6 +296,8 @@ Functor/Structure/Monoidal/Hypergraph.v
 Functor/Structure/Monoidal/Compose.v
 Functor/Structure/Monoidal/Equivalence.v
 Functor/Structure/Monoidal/Id.v
+Functor/Structure/Monoidal/Oplax.v
+Functor/Structure/Monoidal/Preorder.v
 Functor/Structure/Monoidal/Pure.v
 Functor/Structure/Monoidal/Strict.v
 Functor/Structure/Terminal.v
@@ -1562,6 +1564,7 @@ Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeMonoidalMonotone782.v
 Test/ProbeDiscreteMonoidal772.v
 Test/ProbeMaterials777.v
 Test/ProbeBoolPreorders785.v
