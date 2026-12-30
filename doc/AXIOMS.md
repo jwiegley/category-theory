@@ -740,6 +740,26 @@ context. `bool_quantale` takes informative weak excluded middle as an
 explicit argument; `bool_quantale_iff_wlem` proves it necessary for that
 Boolean quantale's chosen arbitrary joins. The exact gate is in `Makefile`.
 
+`Instance/Poset/Numeric.v` (#759) is split across the closed gate. A
+per-declaration `Print Assumptions` sweep of its 28 named definitions,
+lemmas and theorems reports:
+
+- Closed under the global context, and gated in `Makefile`: `Z_Setoid`,
+  `Z_PreOrder`, `Z_Proset`, `Z_TotalOrder`, `nat_in_Z`,
+  `comprehension_nat_nonneg`, `comprehension_nat_not_positive`,
+  `comprehension_empty` and `R_PropEquiv`.
+- `sig_forall_dec` only: `R_PreOrder`, `R_Proset`, `R_order_preserving`,
+  `R_additive`, `R_monotone_functor`, `shift` and `negate`.
+- `sig_forall_dec` and `functional_extensionality_dep`: `R_TotalOrder`,
+  `inv_succ_infimum_zero`, `inv_succ_meet_zero`, `R_Add_CMon`,
+  `R_additive_hom`,
+  `shift_order_preserving`, `shift_not_additive`, `negate_additive`,
+  `negate_not_order_preserving`, `order_preserving_not_additive`,
+  `additive_not_order_preserving` and `identity_both`.
+
+Both are inherited from the standard library's classical real line; the
+file declares no axiom.
+
 The concrete extended-real `Instance/Quantale/Cost.v` is deliberately
 outside that closed gate. A per-declaration `Print Assumptions` sweep of
 its 17 named definitions and lemmas reports:
@@ -3301,6 +3321,10 @@ the global context".  Known live uses:
   and seven probes, with direct `Stdlib.Reals.Reals` imports in
   `Instance/Quantale/Cost.v` and `Test/ProbeQuantaleCost799.v`; the
   `Rdefinitions` count stays fourteen.
+  CORRECTION (#759): the same count is now twenty-three development files
+  and eight probes, with `Instance/Poset/Numeric.v` and
+  `Test/ProbeNumeric759.v` importing `Stdlib.Reals.Rdefinitions`; the
+  development `Rdefinitions` count is fifteen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each

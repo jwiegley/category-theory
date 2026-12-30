@@ -19038,6 +19038,18 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_cap_gap.'; \
 	  echo 'Print Assumptions Category.Test.ProbeMonoidalMonotone782.p782_square_functor.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Poset.Numeric.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Z_Setoid.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Z_PreOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Z_Proset.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Z_TotalOrder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.nat_in_Z.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.comprehension_nat_nonneg.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.comprehension_nat_not_positive.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.comprehension_empty.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.R_PropEquiv.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
