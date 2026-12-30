@@ -18828,6 +18828,71 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Lambda.Step.value_is_nf.'; \
 	  echo 'Print Assumptions Category.Instance.Lambda.Step.AppL_LAM.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Structure.Limit.BinaryComparison.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_at.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_at_exl.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_at_exr.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_at_unique.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_at.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_at_inl.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_at_inr.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_at_unique.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_exl.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_exr.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.prod_comparison_unique.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_inl.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_inr.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.coprod_comparison_unique.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.fmap_cocone.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.fmap_cocone_comparison_commutes.'; \
+	  echo 'Print Assumptions Category.Structure.Limit.BinaryComparison.fmap_cocone_comparison_unique.'; \
+	  echo 'Require Category.Instance.Poset.Preservation.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.infimum_product.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.supremum_coproduct.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.join_comparison_le.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.meet_comparison_le.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.PreservesBinaryJoins.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.PreservesBinaryMeets.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.comparison_invertible.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.HasGenerativeEffect.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.GenerativeAt.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.generative_at_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.generative_at_strict.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.generative_at_effect.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Preservation.generative_not_colimit.'; \
+	  echo 'Require Category.Instance.Poset.Generative.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.Ex113.leP.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.Ex113.leQ.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.Ex113.preorderP.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.Ex113.preorderQ.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.Ex113.f.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.Ex113.g.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_galois.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_left.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_right.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_adjunction.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_join_Q.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_join_P.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_no_reverse.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_image_not_supremum.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_join_not_preserved.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_strict.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_generative.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Generative.ex113_not_colimit.'; \
+	  echo 'Require Category.Test.ProbeGenerative764.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.id_preserves_joins.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.id_preserves_meets.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.identity_not_generative.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.either_join.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.distinct_join_comparison.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.chosen_product_readback.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.chosen_coproduct_readback.'; \
+	  echo 'Print Assumptions Category.Test.ProbeGenerative764.fmap_cocone_readback.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
