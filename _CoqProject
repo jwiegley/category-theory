@@ -493,6 +493,7 @@ Instance/Lambda/Step.v
 Instance/Lambda/Sub.v
 Instance/Lambda/Ty.v
 Instance/Lambda/Value.v
+Instance/Materials.v
 Instance/Matr.v
 Instance/Matr/PROP.v
 Instance/Mat/Bimonoid.v
@@ -1070,6 +1071,7 @@ Structure/Monoidal/Strict.v
 Structure/Monoidal/Preorder.v
 Structure/Monoidal/Preorder/Weak.v
 Structure/Monoidal/Preorder/Thin.v
+Structure/Monoidal/Preorder/Catalysis.v
 Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
@@ -1551,6 +1553,7 @@ Test/ProbeSignalFlow842.v
 Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
 Test/ProbeDiscreteMonoidal772.v
+Test/ProbeMaterials777.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v

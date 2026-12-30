@@ -3088,6 +3088,8 @@ are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 
 For #766, `make print-assumptions` checks all 28 definitions and proofs in `Instance/Lambda/Closure.v` and all 8 in `Test/ProbeLambdaClosure766.v` (count `def` and `prf` entries in their `.glob` files). All report “Closed under the global context”. This does not extend to the entire Lambda development: on Rocq 9.3.0 `Print Assumptions` for `strong_normalization`, `Step_deterministic` and `normal_forms_unique` reports `proof_irrelevance`; the new witness and uniqueness proof are independent of those results.
 
+For material collections and catalysis (#777), `make print-assumptions` checks the named public declarations and constructors of `Structure/Monoidal/Preorder/Catalysis.v` and `Instance/Materials.v` and the examples in `Test/ProbeMaterials777.v`. The free extension is unique at `≈`; the reaction order uses inhabited paths in `Prop` without choosing representatives. The non-closedness result concerns the specified `chemistry` generators. The exact qualified list is in `Makefile`.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
