@@ -18934,6 +18934,58 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.constant_top.'; \
 	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.roundtrip_top.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Structure.Monoidal.Cocartesian.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.Cocartesian_Monoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.Cocartesian_BraidedMonoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.Cocartesian_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.cocartesian_tensor_map.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.cocartesian_unit_left.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.cocartesian_unit_right.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.cocartesian_associator.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Cocartesian.cocartesian_braid.'; \
+	  echo 'Require Category.Instance.CartesianExamples.'; \
+	  echo 'Print Assumptions Category.Instance.CartesianExamples.Sets_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.CartesianExamples.Sets_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.CartesianExamples.Cat_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.CartesianExamples.Cat_SymmetricMonoidal.'; \
+	  echo 'Require Category.Instance.Top.Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Monoidal.PTop_Terminal.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Monoidal.PTop_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Monoidal.PTop_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Monoidal.Top_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Top.Monoidal.Top_Monoidal.'; \
+	  echo 'Require Category.Test.ProbeCocartesian490.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_tensor_shared.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_tensor_objects.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_tensor_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_unitor_left_inverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_unitor_right_inverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_associator_inverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.coproduct_braid_inverse.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.inferred_sets.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_default.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_projection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.cat_projection.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_product.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_carrier.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_singleton.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.sets_swap.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.cat_product.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.cat_product_category.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.cat_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.cat_one.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.cat_swap.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_ptop_shared.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_ptop_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_ptop_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_ptop_braid.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_top_shared.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_top_tensor.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_top_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeCocartesian490.p490_top_braid.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
