@@ -291,65 +291,27 @@ Proof. now unmerge; cat. Qed.
 Theorem cover_comp {x y z w v u : C}
         (f : y ~> z) (h : x ~> y) (g : v ~> u) (i : w ~> v) :
   cover f g ∘ cover h i ≈ cover (f ∘ h) (g ∘ i).
-Proof.
-  unmerge.
-  rewrite !comp_assoc.
-  rewrite <- merge_comp.
-  unfold cover.
-  rewrite !comp_assoc.
-  rewrite inl_merge.
-  rewrite inr_merge.
-  reflexivity.
-Qed.
+Proof. apply (@split_comp _ O). Qed.
 
 Theorem cover_left {x y z v u : C}
         (f : y ~> z) (h : x ~> y) (g : v ~> u) :
   cover f g ∘ left h ≈ cover (f ∘ h) g.
-Proof.
-  unmerge.
-  rewrite <- merge_comp.
-  rewrite inr_merge.
-  rewrite comp_assoc.
-  rewrite inl_merge.
-  rewrite comp_assoc.
-  reflexivity.
-Qed.
+Proof. apply (@first_split _ O). Qed.
 
 Theorem left_cover {x y z v u : C}
         (f : y ~> z) (h : x ~> y) (g : v ~> u) :
   left f ∘ cover h g ≈ cover (f ∘ h) g.
-Proof.
-  unmerge.
-  rewrite <- merge_comp.
-  rewrite !comp_assoc.
-  rewrite inl_merge.
-  rewrite inr_merge.
-  reflexivity.
-Qed.
+Proof. apply (@split_first _ O). Qed.
 
 Theorem cover_right {x y z v u : C}
         (f : y ~> z) (h : x ~> y) (g : v ~> u) :
   cover g f ∘ right h ≈ cover g (f ∘ h).
-Proof.
-  unmerge.
-  rewrite <- merge_comp.
-  rewrite !comp_assoc.
-  rewrite inl_merge.
-  rewrite inr_merge.
-  reflexivity.
-Qed.
+Proof. apply (@second_split _ O). Qed.
 
 Theorem right_cover {x y z v u : C}
         (f : y ~> z) (h : x ~> y) (g : v ~> u) :
   right f ∘ cover g h ≈ cover g (f ∘ h).
-Proof.
-  unmerge.
-  rewrite <- merge_comp.
-  rewrite !comp_assoc.
-  rewrite inl_merge.
-  rewrite inr_merge.
-  reflexivity.
-Qed.
+Proof. apply (@split_second _ O). Qed.
 
 Theorem cover_inl {x y z w : C} (f : x ~> y) (g : z ~> w):
   cover f g ∘ inl ≈ inl ∘ f.
