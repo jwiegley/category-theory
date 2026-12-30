@@ -12,7 +12,7 @@ Require Import Category.Solver.Normal.
 (** * The decision procedure and its soundness theorem
 
     This file is the top of the [Solver/] reflective tower (Expr → Denote →
-    Normal → Reify → Decide).  It assembles a decision procedure for morphism
+    Reify → Normal → Decide).  It assembles a decision procedure for morphism
     equalities and proves the one fact that makes the reflective tactic sound:
     if the procedure reports that two reified terms are equal, then their
     denotations are equal under [≈].  The technique is the standard "proof by
