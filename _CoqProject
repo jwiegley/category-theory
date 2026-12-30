@@ -166,6 +166,7 @@ Construction/Free/Quiver.v
 Construction/Free/Groupoid.v
 Construction/Free/Quiver/Constructions.v
 Construction/Free/Quiver/Presented.v
+Construction/Schema.v
 Construction/Free/Quiver/Coproduct.v
 Construction/Free/Quiver/Concrete.v
 Construction/Free/Quiver/Examples.v
@@ -374,6 +375,7 @@ Instance/Cones/Limit.v
 Instance/Concrete.v
 Instance/Coq.v
 Instance/Discrete.v
+Instance/Discrete/Monoidal.v
 Instance/Discrete/Pushout.v
 Instance/Discrete/Reconstruct.v
 Instance/Coq/Applicative.v
@@ -478,6 +480,7 @@ Instance/Grp/QuotObj.v
 Instance/Grp/WellPowered.v
 Instance/Grp/TwoFunctors.v
 Instance/Lambda.v
+Instance/Lambda/Closure.v
 Instance/Lambda/Eval.v
 Instance/Lambda/Example.v
 Instance/Lambda/Exp.v
@@ -493,6 +496,7 @@ Instance/Lambda/Step.v
 Instance/Lambda/Sub.v
 Instance/Lambda/Ty.v
 Instance/Lambda/Value.v
+Instance/Materials.v
 Instance/Matr.v
 Instance/Matr/PROP.v
 Instance/Mat/Bimonoid.v
@@ -564,7 +568,11 @@ Instance/Pos/AFT/Binary.v
 Instance/Pos/Monadicity.v
 Instance/Poset.v
 Instance/Poset/Meet.v
+Instance/Poset/Preservation.v
+Instance/Poset/Generative.v
 Instance/Poset/Examples.v
+Instance/Poset/RelClosure.v
+Instance/Poset/Chain.v
 Instance/Proset/Galois.v
 Instance/Proset/Galois/FixedPoints.v
 Instance/Props.v
@@ -696,6 +704,7 @@ Instance/Powerset/Quantifier.v
 Instance/Powerset/Closed.v
 Instance/Powerset/Boolean.v
 Instance/Powerset/Heyting.v
+Instance/Powerset/Quantale.v
 Instance/Powerset/WellPowered.v
 Instance/InnerProduct/Galois.v
 Instance/Sets/Operad.v
@@ -968,6 +977,7 @@ Structure/Limit/Preservation/Separation.v
 Structure/Limit/Product.v
 Structure/Limit/Weak.v
 Structure/Limit/Comparison.v
+Structure/Limit/BinaryComparison.v
 Structure/Limit/Diagrams.v
 Structure/Limit/Coproduct.v
 Structure/Limit/FromProducts.v
@@ -1068,6 +1078,7 @@ Structure/Monoidal/Strict.v
 Structure/Monoidal/Preorder.v
 Structure/Monoidal/Preorder/Weak.v
 Structure/Monoidal/Preorder/Thin.v
+Structure/Monoidal/Preorder/Catalysis.v
 Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
@@ -1358,6 +1369,7 @@ Test/ProbeInterior727.v
 Test/ProbeModalities745.v
 Test/ProbePowersetClosed389.v
 Test/ProbePowersetBoolean383.v
+Test/ProbePowersetQuantale780.v
 Test/ProbeGroupRepr341.v
 Test/ProbeFreeRing400.v
 Test/ProbeUniversalArrows312.v
@@ -1483,6 +1495,7 @@ Test/ProbeReflective370.v
 Test/ProbeSolenoid410.v
 Test/ProbeComponents462.v
 Test/ProbeClosure463.v
+Test/ProbeLambdaClosure766.v
 Test/ProbeGroupAction464.v
 Test/ProbeTensorMonad465.v
 Test/ProbeSupLat466.v
@@ -1546,6 +1559,8 @@ Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeDiscreteMonoidal772.v
+Test/ProbeMaterials777.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeBoolEquivalence786.v
 Test/ProbeClosedPreorder797.v
@@ -1556,6 +1571,9 @@ Test/ProbeQuantaleCost799.v
 Test/ProbePosetAFT737.v
 Test/ProbeDivisibility758.v
 Test/ProbeMeet761.v
+Test/ProbeRelClosure763.v
+Test/ProbeChain765.v
+Test/ProbeGenerative764.v
 
 Test/ProbeDecoratedCospan872.v
 Test/ProbeCospanOperad879.v
@@ -1563,6 +1581,7 @@ Test/ProbeCircuitAlgebra881.v
 Test/ProbeStrictPROP826.v
 Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeSchema805.v
 Test/ProbeFinRel830.v
 Test/ProbeBij828.v
 Test/ProbePreorderReflection803.v

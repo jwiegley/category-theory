@@ -81,6 +81,11 @@ Generalizable All Variables.
     operations for it, the Galois connection, the adjunction, and the
     meet/join consequences.  Nothing above is redefined.
 
+    Unlike [EnsT T] in Instance/Ens.v, whose arrows are endofunctions
+    of [T] that preserve and reflect membership, [Subsets X] has only
+    inclusions as arrows. Instance/Powerset/Quantale.v uses these same
+    inclusions, with intersection as tensor and the whole set as unit.
+
     ** PRIOR ART: THE OTHER INCLUSION-ORDERED POWER SET
 
     Instance/Rel/Dagger.v already carries [psub], inclusion of
