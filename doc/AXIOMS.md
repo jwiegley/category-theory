@@ -3090,6 +3090,8 @@ For #766, `make print-assumptions` checks all 28 definitions and proofs in `Inst
 
 For material collections and catalysis (#777), `make print-assumptions` checks the named public declarations and constructors of `Structure/Monoidal/Preorder/Catalysis.v` and `Instance/Materials.v` and the examples in `Test/ProbeMaterials777.v`. The free extension is unique at `≈`; the reaction order uses inhabited paths in `Prop` without choosing representatives. The non-closedness result concerns the specified `chemistry` generators. The exact qualified list is in `Makefile`.
 
+For database schemas (#805), `make print-assumptions` checks the `Category.Construction.Schema.` block: the presentation and its projection, the column isomorphism, descent, the strict typing comma and instance category, construction and forgetful functor, object and morphism laws, automatic satisfaction, both employee schemas and their equation, counting and typing witnesses. All are closed under the global context.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)

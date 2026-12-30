@@ -164,6 +164,7 @@ Construction/Free/Quiver.v
 Construction/Free/Groupoid.v
 Construction/Free/Quiver/Constructions.v
 Construction/Free/Quiver/Presented.v
+Construction/Schema.v
 Construction/Free/Quiver/Coproduct.v
 Construction/Free/Quiver/Concrete.v
 Construction/Free/Quiver/Examples.v
@@ -1572,6 +1573,7 @@ Test/ProbeCircuitAlgebra881.v
 Test/ProbeStrictPROP826.v
 Test/ProbePortGraph834.v
 Test/ProbeFinSetPROP827.v
+Test/ProbeSchema805.v
 Test/ProbeFinRel830.v
 Test/ProbeBij828.v
 Test/ProbePreorderReflection803.v

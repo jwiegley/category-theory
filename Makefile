@@ -3145,6 +3145,28 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions QuotientCongLift.'; \
 	  echo 'Print Assumptions free_square_diagonals_distinct.'; \
 	  echo 'Print Assumptions presented_no_eqns_separates.'; \
+	  echo 'Require Category.Construction.Schema.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.Schema.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.SchemaCat.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.SchemaProj.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.schema_columns_are_edges.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.SchemaLaws.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.schema_descent.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.TypingComma.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.identity_typing.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.SchemaInstances.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.instance_forget.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.instance_functor.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.make_instance.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.instance_attribute.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.instance_map_attribute.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.instance_satisfies_equations.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.easy_employee_schema.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.easy_employee_no_equations.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.employee_schema.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.employee_rules_parallel.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.employee_columns_count.'; \
+	  echo 'Print Assumptions Category.Construction.Schema.employee_typing.'; \
 	  echo 'Print Assumptions proset_limit_iff_glb.'; \
 	  echo 'Print Assumptions proset_colimit_iff_lub.'; \
 	  echo 'Print Assumptions proset_Complete_iff_all_meets.'; \
