@@ -18893,6 +18893,47 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeGenerative764.chosen_coproduct_readback.'; \
 	  echo 'Print Assumptions Category.Test.ProbeGenerative764.fmap_cocone_readback.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Construction.Enriched.Cat.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Cat.efmap_transport.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Cat.EnrichedFunctor_Setoid.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Cat.VCat.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Cat.VCat_equiv_obj.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Cat.VCat_equiv_of_thin.'; \
+	  echo 'Require Category.Instance.Preord.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.MonotoneMap_Setoid.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.Preord.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.OrdObject_of_TwoPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.OrdHom_of_MonotoneMap.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.Preord_to_Ord.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.Preord_to_Ord_Full.'; \
+	  echo 'Print Assumptions Category.Instance.Preord.Preord_to_Ord_Faithful.'; \
+	  echo 'Require Category.Construction.Enriched.Two.Equivalence.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.monotone_bool_functor.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.bool_functor_monotone.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.preorder_unit_to.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.preorder_unit_from.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.bool_counit_to.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.bool_counit_from.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.BoolCat.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.bool_functors_agree.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.bool_counit.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.Preord_to_BoolCat.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.BoolCat_to_Preord.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.preorder_unit.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Two.Equivalence.Preord_BoolCat_equivalence.'; \
+	  echo 'Require Category.Test.ProbeBoolEquivalence786.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.forward_pair.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.reversed_pair.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.enrich_pair.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.pair_same_objects.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.pair_distinct_maps.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.enriched_pairs_distinct.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.witnessed_unit.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.witnessed_roundtrip_not_equality.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.constant_top.'; \
+	  echo 'Print Assumptions Category.Test.ProbeBoolEquivalence786.roundtrip_top.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
