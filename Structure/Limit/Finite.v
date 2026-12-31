@@ -229,7 +229,9 @@ Open Scope category_scope.
    products or coproducts of shapes, under quotients, or under [Sub]; no
    bijective enumeration, no cardinality and no decidable equality of
    arrows — [fc_size] is a bound; no creation or preservation theorem
-   over arbitrary finite shapes (the [PreservesFiniteLimits] record below
+   over arbitrary finite shapes in this file (preservation is now
+   Functor/Structure/Exact/Generators.v's
+   [preserves_finite_limits_iff_diagrams], given [HasEqualizers]; the [PreservesFiniteLimits] record below
    instead uses the terminal, binary-product and pullback generators); no
    comparison of [finite_limit] with a [Complete] category's chosen limit
    at any strength; a computing witness only since #415: by the pullback

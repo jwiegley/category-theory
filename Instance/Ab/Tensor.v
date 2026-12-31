@@ -42,8 +42,9 @@
       induction on the term), keeping the relation's induction principle
       one case shorter everywhere it is consumed.
 
-   2. NO FREE-ALGEBRA DETOUR.  The tree has no free abelian group to
-      quotient (verified across Construction/ and Instance/); building
+   2. NO FREE-ALGEBRA DETOUR.  The tree had no free abelian group to
+      quotient when this was written; Instance/Ab/Free.v has since built
+      one ([FreeAbObject]), and this file does not use it.  Building
       formal sums directly keeps the development self-contained and the
       mediator's respectfulness a single induction over [ts_eq], each
       rule discharged by the corresponding law of the target — which is

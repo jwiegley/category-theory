@@ -123,9 +123,9 @@ Generalizable All Variables.
    Adjacent but not subsuming: Structure/Pushout/Split.v's
    [pushout_both_Monic] derives monic injections from split legs of a
    pushout, and a binary coproduct is a pushout over the initial object --
-   but that identification is issue #862's and is not in tree, so the
-   generic "zero object + binary coproducts ⟹ the injections split" is
-   stated here for the first time.
+   an identification since proved in Structure/Pushout/Coproduct.v
+   (#862).  The generic "zero object + binary coproducts ⟹ the injections
+   split" is proved directly here.
 
    ** Without a zero object the injections need not be monic
 

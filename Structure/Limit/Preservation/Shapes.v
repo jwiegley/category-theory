@@ -14,6 +14,11 @@ Generalizable All Variables.
 
 (** * Preservation over a class of diagram shapes (Riehl §3.4)
 
+    STATUS: experimental, and NOT in _CoqProject, so [make] does not build
+    it.  The library's finiteness predicate is [FiniteCategory] of
+    Structure/Limit/Finite.v; where the text below says the tree has none,
+    it describes the state before that file.
+
     Riehl's Definition 3.4.1 speaks of functors preserving the limits of all
     diagrams "of a given shape, or of a given size" — a quantification the
     tree has had no vocabulary for: the per-diagram classes and the

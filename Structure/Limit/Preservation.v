@@ -75,7 +75,7 @@ Generalizable All Variables.
 
    Quantification over a fixed shape and over an arbitrary class of shapes
    is here; finite shapes and the discrete (product) case are in
-   Structure/Limit/Preservation/Shapes.v, which may import the named shape
+   the unbuilt draft Structure/Limit/Preservation/Shapes.v, which may import the named shape
    categories that this file must not.
 
    None of the classes below is registered for instance resolution:

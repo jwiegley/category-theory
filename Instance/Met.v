@@ -101,10 +101,9 @@ Open Scope R_scope.
        Instance/Two.v and Construction/Karoubi.v.  This file does NOT take
        that road: [MetricSpace] below is a record with a distance FUNCTION
        and Fong & Spivak's four axioms, not an [Enriched] instance, and no
-       attempt is made here to identify the two presentations.  A metric
-       space in this file is symmetric and separated, so it is not a
-       Lawvere metric space and the enriched machinery would not apply to
-       it unchanged.
+       attempt is made here to identify the two presentations.  On
+       Lawvere's reading a metric space of this file is the special case
+       that is also symmetric, separated and finite-valued.
 
    THE CODOMAIN OF THE DISTANCE is the standard library's [R].  The choice
    is forced rather than stylistic, and the header of
