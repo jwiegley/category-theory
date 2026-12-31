@@ -431,6 +431,17 @@ Program Definition ThreeArrows : Metacategory := {|
 
 Definition Three : Category := FromArrows ThreeArrows.
 
+(* The unguarded [identity] would need a table entry for arrow 6. *)
+Lemma Three_no_object : obj[Three] → False.
+Proof.
+  intros [u [h _]].
+  specialize (h 6%nat).
+  unfold composite in h; simpl in h.
+  repeat (apply P.F.add_mapsto_iff in h;
+          destruct h as [[e _]|[_ h]]; [discriminate e|]).
+  exact (proj1 (P.F.empty_mapsto_iff _ _) h).
+Qed.
+
 Definition cardinality (M : Metacategory) : nat :=
   M.cardinal (P.filter (fun '(dom, cod) v =>
                           ((dom =? v)%nat && (cod =? v)%nat)%bool)

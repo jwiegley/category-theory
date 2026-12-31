@@ -19091,6 +19091,66 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Monoidal.Z_add_weak.'; \
 	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Monoidal.nat_add_base.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Three.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_order.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Three_Chain.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Three_Chain_thin.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_no.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_maybe.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_yes.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_cases.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_le_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Three.ArrowsOnly_Three.'; \
+	  echo 'Print Assumptions Category.Instance.Three.object_Three_cases.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_rank.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_arrow_unique.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_arrow_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_obj0.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_obj1.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_obj2.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_unrank.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_rank_unrank.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_unrank_rank.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_arrow.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_eq_le.'; \
+	  echo 'Print Assumptions Category.Instance.Three.ArrowsOnly_to_chain.'; \
+	  echo 'Print Assumptions Category.Instance.Three.chain_to_ArrowsOnly.'; \
+	  echo 'Print Assumptions Category.Instance.Three.three_object_iso.'; \
+	  echo 'Print Assumptions Category.Instance.Three.ArrowsOnly_Three_iso.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Three.Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min_val.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_yes_top.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.Three_Cartesian.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.Three_Terminal.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.Three_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.Three_Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min_unit_left.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min_unit_right.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min_assoc.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_min_comm.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.Three_MonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_bridge_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Three.Monoidal.three_bridge_tensor.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Construction.Enriched.Three.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.three_from_yes.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.ThreeGraded.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.ThreeGraded_of_Enriched.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.Enriched_of_ThreeGraded.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.three_graded_roundtrip.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.three_enriched_roundtrip.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.Suspect.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.suspect_grade.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.Suspects.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.Suspects_Enriched.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.Three.suspects_roundtrip.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
