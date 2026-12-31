@@ -318,9 +318,9 @@ Generalizable All Variables.
     relation" is answered with a surjection and its universal
     characterisation, and no more.  (6) NO NON-DEGENERACY WITNESS.  No
     concrete ring map is instantiated, so nothing below shows [bal_change]
-    is ever NOT injective; the tree has no non-commutative ring at all
-    (Instance/Mod/Tensor.v records that gap), so the
-    non-commutative reading of ex3 is uninstantiated here as elsewhere.
+    is ever NOT injective.  The tree has a non-commutative ring,
+    [UT2] (Instance/Rng/Algebras/Associative.v), but the
+    non-commutative reading of ex3 is not instantiated at it here.
     (7) ONLY THREE OF THE BOUNDARIES ARE PINNED IN Test/.
     Test/ProbeModSpanning449.v carries this file's full 25-`Require` list
     plus the file, and pins three: NEGATIVE 1, the submodule round trip

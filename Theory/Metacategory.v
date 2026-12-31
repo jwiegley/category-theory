@@ -111,9 +111,10 @@ Generalizable All Variables.
    literal data and their laws reduce to computation rather than case
    analysis. The witnesses [ZeroArrows], [OneArrow], [TwoArrows] and
    [ThreeArrows] are written as explicit tables of composable pairs;
-   [Three] is [FromArrows ThreeArrows]; [cardinality] counts the identity
-   arrows, the entries [(i, i)] mapping to [i], and [ThreeArrows_card_3]
-   evaluates it to three. The [structure] and [check_structure] tactics
+   [Three] is [FromArrows ThreeArrows]; [cardinality] counts the table
+   entries [(i, i)] mapping to [i], and [ThreeArrows_card_3] evaluates it to
+   three. These are not objects of [Three], which has none
+   ([Three_no_object]). The [structure] and [check_structure] tactics
    discharge the membership obligations for these witnesses.
    Theory/Metacategory/DecideExample.v presses the point further,
    settling the associativity coherences over
@@ -442,44 +443,18 @@ Proof.
   exact (proj1 (P.F.empty_mapsto_iff _ _) h).
 Qed.
 
+(* The number of diagonal entries [(i, i) ↦ i] of the table, which are not
+   the objects of [FromArrows M]: see [Three_no_object]. *)
 Definition cardinality (M : Metacategory) : nat :=
   M.cardinal (P.filter (fun '(dom, cod) v =>
                           ((dom =? v)%nat && (cod =? v)%nat)%bool)
                        (pairs M)).
-
-Lemma elements_filter {elt} (m : M.t elt) (P : M.key → elt → bool) :
-  M.elements (P.filter P m)
-    = filter (fun p => P (fst p) (snd p)) (M.elements m).
-Proof.
-  unfold P.filter.
-  apply P.fold_rec; intros.
-  - rewrite (proj1 (P.elements_Empty m0) H); simpl.
-    apply P.elements_empty.
-  - destruct (P k e) eqn:Heqe.
-    + apply add_equal_iff in H1.
-Abort.
-
-Lemma length_elements_filter {elt} (m : M.t elt) k v (P : M.key * elt → bool) :
-  length (filter P (M.elements (M.add k v m)))
-    = length (filter P ((k, v) :: M.elements m)).
-Proof.
-Abort.
-
-Theorem elements_rect {elt} (P : list (M.key * elt) → Type) :
-  (∀ m1 m2, M.Equal m1 m2 → P (M.elements m1) → P (M.elements m2))
-  → ∀ m k v, P ((k, v) :: M.elements m) → P (M.elements (M.add k v m)).
-Proof.
-Abort.
 
 (* jww (2017-06-10): This needs automation. A computational tactic that
    reflects on map structures would be valuable here, since we are computing
    on known results. *)
 Lemma ThreeArrows_card_3 : cardinality ThreeArrows = 3%nat.
 Proof.
-  (* unfold cardinality; simpl. *)
-  (* rewrite M.cardinal_1. *)
-  (* rewrite elements_filter. *)
-  (* apply elements_rect; simpl; intros. *)
   assert (P.transpose_neqkey
             M.Equal
             (λ (k : M.key) (e : nat) (m : M.t nat),
@@ -553,40 +528,5 @@ Proof.
        repeat (unfold not; intros; simplify_maps; try congruence)).
   rewrite P.fold_Empty; auto; apply M.empty_1.
 Qed.
-
-(* Definition objects_of (M : Metacategory) : *)
-(*   ∀ P : nat → Type, P 0%nat → (∀ n : nat, P n → P (S n)) → ∀ n : nat, P n *)
-
-#[local] Obligation Tactic := program_simpl.
-
-(*
-Program Definition FromThree {C : Category} (c : C) : Three ⟶ C := {|
-  fobj := fun x =>
-   match x with
-   | existT _ 0%nat _ => c
-   | existT _ 1%nat _ => c
-   | existT _ 2%nat _ => c
-   | _ => False_rect _ _
-   end
-|}.
-Next Obligation.
-  destruct x. specialize (H1 X); contradiction.
-  destruct x. specialize (H X); contradiction.
-  destruct x. specialize (H0 X); contradiction.
-  destruct X.
-  pose proof (c0 0%nat).
-  unfold composite in H2; simpl in H2.
-  simplify_maps. structure.
-  simplify_maps. structure.
-  simplify_maps. structure.
-  simplify_maps. discriminate.
-  simplify_maps. structure.
-  simplify_maps. structure.
-  simplify_maps. structure.
-  simplify_maps. structure.
-  simplify_maps. discriminate.
-  simplify_maps. structure.
-Qed.
-*)
 
 End Metacategory.

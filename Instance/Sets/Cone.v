@@ -54,12 +54,14 @@ Generalizable All Variables.
    compatible-family limit that file already carried.  THIS file is the
    rider: the comparison of the two apexes, the remark's natural bijection,
    its identification with the diagonal-limit adjunction, and the equalizer
-   and tuple readings.  It is a LEAF -- nothing in the tree depends on it --
-   which is why it may carry the heavy [Require]s that the core cannot.
+   and tuple readings.  It is kept apart from the core because of
+   its heavy [Require]s; Instance/Sets/InverseLimit.v is its one
+   development consumer.
 
    WHY THESE ARE NOT IN Instance/Sets/Complete.v.  Two separate reasons, and
    only the second is a hard one.  (i) Instance/Sets/Complete.v's transitive
-   closure is held at 33 modules ([coqdep -sort], counting the file itself);
+   closure was held at 33 modules when this file was written ([coqdep
+   -sort], counting the file itself; not re-measured since);
    [Structure/Limit/Unique] -- which supplies [limit_unique_iso], i.e. the
    whole comparison -- costs it one more, and the natural-bijection block
    costs four.  Those go here instead, and the number is the reason.  (ii)
@@ -200,9 +202,10 @@ Generalizable All Variables.
 
    A UNIVERSE CONTRAST WORTH KNOWING.  [Parallel]'s constraint block is
    LITERALLY EMPTY, so the equalizer reading carries no [Set] pin at all --
-   unlike the discrete reading in Instance/Sets/Complete.v, whose pin is
-   [DiscreteCat_Functor]'s.  The asymmetry is the shape functor's, not the
-   limit machinery's.
+   unlike the discrete reading in Instance/Sets/Complete.v, whose pin was
+   [DiscreteCat_Functor]'s until that functor was annotated in
+   Instance/Discrete.v (2026-09-17).  The asymmetry was the shape functor's,
+   not the limit machinery's.
 
    SEVEN SKETCHES: THE TUPLE FORM
 
@@ -258,11 +261,13 @@ Generalizable All Variables.
    [presented_restrict] (Construction/Free/Quiver/Presented.v), which is
    not exercised.
 
-   CLOSURE.  86 modules by [coqdep -sort] counting this file; the drop-one
-   marginals are [Adjunction/Diagonal/Limit] 14, [Instance/Sets/Karoubi] 5,
+   CLOSURE, as measured when this file was written and not since.  86
+   modules by [coqdep -sort] counting this file; the drop-one marginals were [Adjunction/Diagonal/Limit] 14, [Instance/Sets/Karoubi] 5,
    [Theory/Diagram] 2, [Construction/Free/Quiver/Presented] 2,
    [Adjunction/GAFT/Sets] 2, [Structure/Limit/Unique] 1, every other
-   [Require] 0.  Nothing depends on this file, so that cost lands on no one.
+   [Require] 0.  That cost
+   falls on Instance/Sets/InverseLimit.v and the probes that import this
+   file.
 
    STATUS: axiom-free.  [Print Assumptions] reports "Closed under the global
    context" for every constant below; the Makefile's [print-assumptions]

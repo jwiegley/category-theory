@@ -581,7 +581,8 @@ Qed.
    constant on isomorphism classes (Cantor's reading), and it separates
    them. *)
 (* NOTE ON THE NAME.  Theory/Metacategory.v exports a [cardinality]
-   that counts the identity arrows of a metacategory — an unrelated notion.
+   that counts the diagonal entries [(i, i) ↦ i] of a composition table —
+   an unrelated notion.
    The prefix here marks this one as the cardinality of an object of
    [Set_f], so the two cannot be confused. *)
 Definition setf_cardinality (A : Set_f) : nat := fs_card A.

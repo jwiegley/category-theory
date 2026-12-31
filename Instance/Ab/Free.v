@@ -41,7 +41,7 @@ Generalizable All Variables.
     adjunction appears below.
 
     A GAP THE TREE RECORDED AND THIS FILE CLOSES.
-    Instance/Ab/Tensor.v states, of its own construction, that
+    Instance/Ab/Tensor.v stated, when it was written, that
     "the tree has no free abelian group to quotient (verified across
     Construction/ and Instance/)".  That is why the tensor product there
     is built by generators and relations bespoke to the pair (G, H).

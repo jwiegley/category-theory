@@ -127,7 +127,7 @@ Constraint Set < uh.
 Context (Cu Du : Category@{uo uh uh}) (Fu : Cu ⟶ Du) (fam : bool → Cu)
         (HC : @Cartesian Cu) (HD : @Cartesian Du).
 
-(* control (a): the cone type over the unannotated functor is formable *)
+(* control (a): the cone type over the functor is formable *)
 Check (fun N : Cone (@DiscreteCat_Functor bool Cu fam) => N).
 
 (* control (b): the comparison at the annotated functor *)

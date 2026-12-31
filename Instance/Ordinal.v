@@ -1089,6 +1089,20 @@ Definition ord3_0 : Ord_obj 3 := ord_at 0%nat (le_t_S (le_t_S le_t_n)).
 Definition ord3_1 : Ord_obj 3 := ord_at 1%nat (le_t_S le_t_n).
 Definition ord3_2 : Ord_obj 3 := ord_at 2%nat le_t_n.
 
+(* [Ord_obj 3] is a record over [nat] with a bound, so case analysis on its
+   three objects has to be proved; the fourth branch spends the bound. *)
+Lemma ord_obj_three_cases (x : Ord_obj 3) :
+  ((x = ord3_0) + (x = ord3_1) + (x = ord3_2))%type.
+Proof.
+  destruct x as [i H]; destruct i as [| [| [| i]]].
+  - left; left; apply ord_obj_eq; reflexivity.
+  - left; right; apply ord_obj_eq; reflexivity.
+  - right; apply ord_obj_eq; reflexivity.
+  - exfalso.
+    exact (le_t_zero_absurd
+             (le_t_SS_inv (le_t_SS_inv (le_t_SS_inv H)))).
+Defined.
+
 (* ... which restricts on the three generating steps to the three morphisms. *)
 Theorem Functor_of_Triple_step0 {C : Category} (X : nat → C)
   (f0 : X 0%nat ~> X 1%nat) (f1 : X 1%nat ~> X 2%nat) (f2 : X 2%nat ~> X 3%nat) :

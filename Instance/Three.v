@@ -38,13 +38,7 @@ Definition three_yes : Ord_obj 3 := ord3_2.
 
 Lemma three_cases (x : Ord_obj 3) :
   ((x = three_no) + (x = three_maybe) + (x = three_yes))%type.
-Proof.
-  destruct x as [[|[|[|k]]] h].
-  - left; left; apply ord_obj_eq; reflexivity.
-  - left; right; apply ord_obj_eq; reflexivity.
-  - right; apply ord_obj_eq; reflexivity.
-  - exfalso; pose proof (le_t_to_le h); lia.
-Defined.
+Proof. exact (ord_obj_three_cases x). Defined.
 
 Lemma three_le_iff (x y : Ord_obj 3) :
   thin_preorder (Ordinal 3) x y <-> (ord_val x <= ord_val y)%nat.
