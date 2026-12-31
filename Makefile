@@ -19050,6 +19050,18 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Poset.Numeric.comprehension_empty.'; \
 	  echo 'Print Assumptions Category.Instance.Poset.Numeric.R_PropEquiv.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Structure.Monoidal.Preorder.OrderedMonoid.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.OrderedCommutativeMonoid.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.ocm_monotone_right.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.ocm_monotone.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.ocm_unit_right.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.OrderedMonoid_SymmetricMonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.OrderedMonoid_SymmetricMonoidal.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.OrderedMonoid_of_smp.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.ordered_monoid_round.'; \
+	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.nat_ordered_monoid.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
