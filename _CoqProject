@@ -608,6 +608,7 @@ Instance/Proset/Monad.v
 Instance/Proset/Monad/Awodey.v
 Instance/Proset/Monad/Interior.v
 Instance/Theory/Lindenbaum.v
+Instance/Reals/Monoidal.v
 Instance/Rel.v
 Instance/FinRel.v
 Instance/Rel/Dagger.v
@@ -1085,6 +1086,7 @@ Structure/Monoidal/Preorder.v
 Structure/Monoidal/Preorder/Weak.v
 Structure/Monoidal/Preorder/Thin.v
 Structure/Monoidal/Preorder/Catalysis.v
+Structure/Monoidal/Preorder/OrderedMonoid.v
 Structure/Monoidal/Preorder/Closed.v
 Structure/Monoidal/Preorder/Closed/Calculus.v
 Structure/Quantale.v
@@ -1565,6 +1567,7 @@ Test/ProbeFrob869.v
 Test/ProbeSignalFlow842.v
 Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
+Test/ProbeOrderedMonoid774.v
 Test/ProbeMonoidalMonotone782.v
 Test/ProbeDiscreteMonoidal772.v
 Test/ProbeMaterials777.v

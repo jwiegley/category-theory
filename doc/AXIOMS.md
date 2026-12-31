@@ -760,6 +760,15 @@ lemmas and theorems reports:
 Both are inherited from the standard library's classical real line; the
 file declares no axiom.
 
+For the ordered-commutative-monoid recipe (#774), the 9 `Print Assumptions`
+queries in `Makefile` for `Structure/Monoidal/Preorder/OrderedMonoid.v`
+report “Closed under the global context”. Its instance at the reals,
+`Instance/Reals/Monoidal.v`, is outside that gate: each of its 8 named
+constants (`Reals_Additive_OrderedMonoid`, `Reals_Additive_MonoidalPreorder`, `Reals_Additive_SymmetricMonoidal`, `reals_add_monotone`, `reals_add_unit`, `reals_add_assoc`, `reals_add_comm`, `reals_tensor_unit`) reports
+`sig_forall_dec` and `functional_extensionality_dep`, the footprint already
+recorded above for the real-arithmetic constants of
+`Instance/Poset/Numeric.v`.
+
 The concrete extended-real `Instance/Quantale/Cost.v` is deliberately
 outside that closed gate. A per-declaration `Print Assumptions` sweep of
 its 17 named definitions and lemmas reports:
@@ -3325,6 +3334,10 @@ the global context".  Known live uses:
   and eight probes, with `Instance/Poset/Numeric.v` and
   `Test/ProbeNumeric759.v` importing `Stdlib.Reals.Rdefinitions`; the
   development `Rdefinitions` count is fifteen.
+  CORRECTION (#774): the same count is now twenty-four development files
+  and nine probes, with `Instance/Reals/Monoidal.v` and
+  `Test/ProbeOrderedMonoid774.v` importing `Stdlib.Reals.Rdefinitions`;
+  the development `Rdefinitions` count is sixteen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
