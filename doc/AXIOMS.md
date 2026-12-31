@@ -779,7 +779,7 @@ classical real line recorded above for `Instance/Poset/Numeric.v`.
 
 The concrete extended-real `Instance/Quantale/Cost.v` is deliberately
 outside that closed gate. A per-declaration `Print Assumptions` sweep of
-its 17 named definitions and lemmas reports:
+its 18 named definitions and lemmas reports:
 
 - `Cost`, `cost_order`, `cost_zero`, and `cost_infinity`: `sig_forall_dec`.
 - `cost_preorder`, `cost_plus_nonnegative`, `cost_plus`, `cost_residual`,
@@ -787,7 +787,7 @@ its 17 named definitions and lemmas reports:
   `functional_extensionality_dep`.
 - `cost_ext` and `cost_antisymmetric`: `sig_forall_dec` and
   `proof_irrelevance`.
-- `cost_monoidal` and `cost_closed`: `sig_forall_dec`,
+- `Cost_OrderedMonoid`, `cost_monoidal` and `cost_closed`: `sig_forall_dec`,
   `functional_extensionality_dep`, and `proof_irrelevance`.
 - `cost_bound_dec` and `cost_joins`: `sig_forall_dec`, `sig_not_dec`,
   and `functional_extensionality_dep`.
@@ -798,6 +798,17 @@ The two `sig_*` names are `ClassicalDedekindReals` assumptions of the
 standard real construction and completeness; `proof_irrelevance` is
 used by `cost_ext` to identify nonnegativity proofs. These are inherited
 only by the concrete real model and its probes, not by generic quantales.
+
+`Instance/Cost.v` (#781), Cost as a symmetric monoidal preorder with its
+opposite, is outside the gate for the same reason. The same sweep of its
+14 named constants reports `sig_forall_dec` alone for
+`cost_infinity_bottom`, `cost_zero_top` and `cost_le`, and
+`sig_forall_dec`, `functional_extensionality_dep` and `proof_irrelevance`
+for the other 11: `Cost_TotalOrder`, `Cost_SymmetricMonoidalPreorder`,
+`Cost_SymmetricMonoidal`, `cost_unit_tensor`, `cost_plus_infinity`,
+`cost_plus_monotone`, `cost_plus_unit`, `cost_plus_assoc`,
+`cost_plus_comm`, `Cost_op_SymmetricMonoidal` and
+`Cost_op_identification`.
 
 For the rig of a quantale (#840), `make print-assumptions` checks all
 non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
@@ -3356,6 +3367,10 @@ the global context".  Known live uses:
   and ten probes, with `Instance/Poset/Numeric/Monoidal.v` and
   `Test/ProbeFloor783.v` importing `Stdlib.Reals.Rdefinitions`; the
   development `Rdefinitions` count is seventeen.
+  CORRECTION (#781): the same count is now twenty-six development files
+  and eleven probes, with `Instance/Cost.v` and `Test/ProbeCost781.v`
+  importing `Stdlib.Reals.Reals`; the development `Rdefinitions` count
+  stays seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
