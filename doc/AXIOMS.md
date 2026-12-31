@@ -3154,6 +3154,12 @@ queries in `Makefile` for `Functor/Structure/Monoidal/Oplax.v`,
 `Functor/Structure/Monoidal/Preorder.v` and `Test/ProbeMonoidalMonotone782.v`
 report “Closed under the global context”.
 
+For the arithmetic monoidal preorders (#775), the 17 `Print Assumptions`
+queries in `Makefile` for `Instance/Nat/Monoidal.v`,
+`Instance/Nat/Divisibility.v` and `Instance/Int/Monoidal.v` report “Closed
+under the global context”. The integer file imports `ZArith` and
+`Instance/Poset/Numeric.v` but uses only that file's closed `Z_PreOrder`.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
