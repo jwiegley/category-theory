@@ -41,9 +41,9 @@ Open Scope R_scope.
    b" as the hom-object ∞, and without that value the enriched reading has
    nothing to say about spaces that fall into separate pieces.  What is
    asserted here is only that ∞ is needed for the structure to exist; NO
-   enriched-category statement is proved in this file, and the identification
-   of Cost-categories with extended metric spaces is not formalized anywhere
-   in this tree.
+   enriched-category statement is proved in this file.  Cost-categories are
+   Instance/Cost/Metric.v's [LawvereMetricSpace] (#787), and no comparison
+   of them with the extended metric spaces below is formalized.
 
    This file supplies the structure and the comparison the book's remark
    needs: [ExtMetricSpace], and the identification of ordinary metric spaces
