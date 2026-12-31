@@ -19062,6 +19062,28 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.ordered_monoid_round.'; \
 	  echo 'Print Assumptions Category.Structure.Monoidal.Preorder.OrderedMonoid.nat_ordered_monoid.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Nat.Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.Nat_Add_OrderedMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.Nat_Mul_OrderedMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.Nat_Add_MonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.Nat_Mul_MonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.nat_add_mul_distinct.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.nat_add_mul_tensors_distinct.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.nat_mul_weak.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.pow2_strict.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.pow2_monoidal_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Monoidal.identity_not_add_to_mul.'; \
+	  echo 'Require Category.Instance.Nat.Divisibility.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Divisibility.divide_mul_monotone_left.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Divisibility.Divisibility_Mul_OrderedMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Divisibility.Divisibility_Mul_MonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Divisibility.divides_add_not_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Nat.Divisibility.divisibility_add_not_monoidal.'; \
+	  echo 'Require Category.Instance.Int.Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Int.Monoidal.Z_mul_not_monotone.'; \
+	  echo 'Print Assumptions Category.Instance.Int.Monoidal.Z_mul_not_monoidal.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
