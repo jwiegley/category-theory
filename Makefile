@@ -19151,6 +19151,14 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Enriched.Three.Suspects_Enriched.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Three.suspects_roundtrip.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Cost.Bool.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.Bool.two_of_bool.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.Bool.bool_two_order.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.Bool.bool_two_unit.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.Bool.bool_two_tensor.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.Bool.bool_weak.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
