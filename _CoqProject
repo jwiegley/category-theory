@@ -612,6 +612,7 @@ Instance/Nat/Monoidal.v
 Instance/Nat/Divisibility.v
 Instance/Int/Monoidal.v
 Instance/Reals/Monoidal.v
+Instance/Poset/Numeric/Monoidal.v
 Instance/Rel.v
 Instance/FinRel.v
 Instance/Rel/Dagger.v
@@ -1572,6 +1573,7 @@ Test/ProbeDaggerPreorders767.v
 Test/ProbeMonoidalPreorder771.v
 Test/ProbeOrderedMonoid774.v
 Test/ProbeArithmetic775.v
+Test/ProbeFloor783.v
 Test/ProbeMonoidalMonotone782.v
 Test/ProbeDiscreteMonoidal772.v
 Test/ProbeMaterials777.v

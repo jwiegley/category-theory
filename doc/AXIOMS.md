@@ -769,6 +769,14 @@ constants (`Reals_Additive_OrderedMonoid`, `Reals_Additive_MonoidalPreorder`, `R
 recorded above for the real-arithmetic constants of
 `Instance/Poset/Numeric.v`.
 
+`Instance/Poset/Numeric/Monoidal.v` (#783) is split across the closed gate.
+A per-declaration `Print Assumptions` sweep of its 18 named constants
+reports `Z_Add_OrderedMonoid`, `Z_Add_MonoidalPreorder`, `Z_add_weak` and
+`nat_add_base` closed under the global context, and these are gated in
+`Makefile`. Each of the other 14 (`reals_add_weak`, `nat_into_R_strict_monotone`, `floorZ`, `floorZ_spec`, `floorZ_unique`, `floorZ_monotone`, `floor_lax_monotone`, `floorZ_half`, `floorZ_two_halves`, `floor_not_strong`, `floorN`, `clamped_floor_not_lax`, `floorN_superadditive_nonneg`, `floorZ_INR`) reports
+`sig_forall_dec` and `functional_extensionality_dep`, the footprint of the
+classical real line recorded above for `Instance/Poset/Numeric.v`.
+
 The concrete extended-real `Instance/Quantale/Cost.v` is deliberately
 outside that closed gate. A per-declaration `Print Assumptions` sweep of
 its 17 named definitions and lemmas reports:
@@ -3344,6 +3352,10 @@ the global context".  Known live uses:
   and nine probes, with `Instance/Reals/Monoidal.v` and
   `Test/ProbeOrderedMonoid774.v` importing `Stdlib.Reals.Rdefinitions`;
   the development `Rdefinitions` count is sixteen.
+  CORRECTION (#783): the same count is now twenty-five development files
+  and ten probes, with `Instance/Poset/Numeric/Monoidal.v` and
+  `Test/ProbeFloor783.v` importing `Stdlib.Reals.Rdefinitions`; the
+  development `Rdefinitions` count is seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
