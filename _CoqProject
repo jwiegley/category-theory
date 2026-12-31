@@ -1031,6 +1031,7 @@ Instance/Variety/GroupComparison.v
 Instance/Quantale/Bool.v
 Instance/Quantale/Cost.v
 Instance/Cost.v
+Instance/Cost/Bool.v
 Instance/Quantale/CostRig.v
 Instance/Quantale/BoolMatrix.v
 Instance/Quantale/Identities.v
@@ -1580,6 +1581,7 @@ Test/ProbeArithmetic775.v
 Test/ProbeFloor783.v
 Test/ProbeThree779.v
 Test/ProbeCost781.v
+Test/ProbeBoolCost784.v
 Test/ProbeMonoidalMonotone782.v
 Test/ProbeDiscreteMonoidal772.v
 Test/ProbeMaterials777.v

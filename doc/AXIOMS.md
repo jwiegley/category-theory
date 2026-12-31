@@ -810,6 +810,23 @@ for the other 11: `Cost_TotalOrder`, `Cost_SymmetricMonoidalPreorder`,
 `cost_plus_comm`, `Cost_op_SymmetricMonoidal` and
 `Cost_op_identification`.
 
+`Instance/Cost/Bool.v` (#784), the monoidal monotones between Bool and
+Cost, is split across the gate. The same sweep of its 27 named constants
+reports `two_of_bool`, `bool_two_order`, `bool_two_unit`,
+`bool_two_tensor` and `bool_weak` closed, and these are gated in
+`Makefile`. The other 22 report:
+
+- `bool_to_cost`, `cost_to_bool_finite` and
+  `cost_to_bool_finite_section`: `sig_forall_dec`.
+- `cost_to_bool_zero`, `cost_one` and `cost_to_bool_maps_differ`:
+  `sig_forall_dec` and `functional_extensionality_dep`.
+- `cost_to_bool_finite_spec`: `sig_forall_dec` and `proof_irrelevance`.
+- the remaining 15 (`cost_weak`, the three `*_strict` monotones, their
+  nine `*_monotone`, `*_unit` and `*_tensor` clauses,
+  `cost_to_bool_zero_spec` and `cost_to_bool_zero_section`):
+  `sig_forall_dec`, `functional_extensionality_dep` and
+  `proof_irrelevance`.
+
 For the rig of a quantale (#840), `make print-assumptions` checks all
 non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
 including `Rig_of_Quantale` and `Bool_Rig_iso_Rig_of_Bool_quantale`.
@@ -3371,6 +3388,10 @@ the global context".  Known live uses:
   and eleven probes, with `Instance/Cost.v` and `Test/ProbeCost781.v`
   importing `Stdlib.Reals.Reals`; the development `Rdefinitions` count
   stays seventeen.
+  CORRECTION (#784): the same count is now twenty-seven development
+  files, with `Instance/Cost/Bool.v` importing `Stdlib.Reals.Reals`; the
+  probe count stays eleven and the development `Rdefinitions` count
+  seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
