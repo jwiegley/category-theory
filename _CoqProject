@@ -97,6 +97,7 @@ Construction/Enriched/Fun.v
 Construction/Enriched/Sets.v
 Construction/Enriched/Two.v
 Construction/Enriched/Two/Equivalence.v
+Construction/Enriched/Three.v
 Construction/Enriched/Self.v
 Construction/FAlg.v
 Construction/FCoalg.v
@@ -802,6 +803,8 @@ Instance/Two/Boolean.v
 Instance/Two/Predicates.v
 Instance/Two/Discrete.v
 Instance/Two/Codiscrete.v
+Instance/Three.v
+Instance/Three/Monoidal.v
 Instance/Vect/Free.v
 Instance/Vect/Tensor.v
 Instance/Vect/TensorAlgebra.v
@@ -1574,6 +1577,7 @@ Test/ProbeMonoidalPreorder771.v
 Test/ProbeOrderedMonoid774.v
 Test/ProbeArithmetic775.v
 Test/ProbeFloor783.v
+Test/ProbeThree779.v
 Test/ProbeMonoidalMonotone782.v
 Test/ProbeDiscreteMonoidal772.v
 Test/ProbeMaterials777.v

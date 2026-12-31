@@ -1061,8 +1061,9 @@ Qed.
    built arrows-only from a composition table.  It is NOT a rival
    three-object category: under that file's unguarded [identity] field no
    arrow of its table is an identity, so [Three] has no objects at all --
-   a machine-checked fact recorded in that file's header.  No comparison
-   is attempted here.) *)
+   [Three_no_object] there.  The arrows-only [Three] of
+   Theory/Metacategory/ArrowsOnly.v does have three, and Instance/Three.v
+   compares it with the chain on [_3].) *)
 Definition _3@{o h p} : Category@{o h p} := Ordinal@{o h p} 3.
 Definition _4@{o h p} : Category@{o h p} := Ordinal@{o h p} 4.
 
