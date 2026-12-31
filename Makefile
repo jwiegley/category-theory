@@ -19084,6 +19084,13 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Int.Monoidal.Z_mul_not_monotone.'; \
 	  echo 'Print Assumptions Category.Instance.Int.Monoidal.Z_mul_not_monoidal.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Instance.Poset.Numeric.Monoidal.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Monoidal.Z_Add_OrderedMonoid.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Monoidal.Z_Add_MonoidalPreorder.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Monoidal.Z_add_weak.'; \
+	  echo 'Print Assumptions Category.Instance.Poset.Numeric.Monoidal.nat_add_base.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
