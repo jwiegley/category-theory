@@ -158,6 +158,7 @@ Construction/Slice/Adjunction.v
 Construction/Slice/Creation.v
 Construction/Sq.v
 Construction/Subcategory.v
+Construction/Subcategory/Dagger.v
 Construction/Subcategory/Dense.v
 Construction/Subcategory/Finite.v
 Construction/Subcategory/FullConverse.v
@@ -619,6 +620,7 @@ Instance/Rel.v
 Instance/FinRel.v
 Instance/Rel/Dagger.v
 Instance/Rel/Unitary.v
+Instance/Rel/Finite.v
 Instance/Rel/Rig.v
 Instance/Rel/Rig/Graph.v
 Instance/Rel/Rig/Converse.v

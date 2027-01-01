@@ -19209,6 +19209,29 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Sets.Effective.parity_proj_ker_coeq.'; \
 	  echo 'Print Assumptions Category.Instance.Sets.Effective.parity_ker_0_2.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Construction.Subcategory.Dagger.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Full_DaggerClosed.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Sub_Dagger.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Full_Sub_Dagger.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Incl_dagger.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Incl_dagger_strict.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Sub_Dagger_unique.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Sub_isometry_iff.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Sub_coisometry_iff.'; \
+	  echo 'Print Assumptions Category.Construction.Subcategory.Dagger.Full_sub_unitary.'; \
+	  echo 'Require Category.Instance.Rel.Finite.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.FinRels_Full.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.FinRel_Dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.true_false_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PartialInjection_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PartialInjection_id.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PartialInjection_compose.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PInjs_Wide.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PInjs_DaggerClosed.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PInj_Dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PInjs_not_Full.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
