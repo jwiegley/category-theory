@@ -198,6 +198,35 @@ Definition CounitFixed_of_unit_iso (x : D) : sobj C (CounitFixed A) (F x) :=
 
 End Unit.
 
+#[export] Instance transported_unit_Proper {C D : Category}
+  {F : D ⟶ C} {U : C ⟶ D} (A : F ⊣ U) :
+  Proper (equiv ==> equiv) (@transported_unit C D F U A).
+Proof.
+  intros i j [Hto _] x; simpl.
+  apply compose_respects; [ exact (Hto x) | reflexivity ].
+Qed.
+
+#[export] Instance unit_iso_inverse_Proper {C D : Category}
+  {F : D ⟶ C} {U : C ⟶ D} (A : F ⊣ U) (x : D) :
+  Proper (equiv ==> equiv)
+    (fun i : U ◯ F ≅[Fun] Id[D] => unit_iso_inverse A i x).
+Proof.
+  intros i j [Hto Hfrom]; unfold unit_iso_inverse.
+  apply compose_respects; [ apply compose_respects | ].
+  - exact (Hto x).
+  - reflexivity.
+  - exact (Hfrom (U (F x))).
+Qed.
+
+#[export] Instance unit_as_iso_of_iso_Proper {C D : Category}
+  {F : D ⟶ C} {U : C ⟶ D} (A : F ⊣ U) :
+  Proper (equiv ==> equiv) (@unit_as_iso_of_iso C D F U A).
+Proof.
+  intros i j H; split; intro x.
+  - reflexivity.
+  - exact (unit_iso_inverse_Proper A x i j H).
+Qed.
+
 (** ** The counit *)
 
 (* An isomorphism of functors read in the opposite functor category. *)
@@ -220,6 +249,15 @@ Proof.
   - intro x; exact (iso_to_from j x).
   - intro x; exact (iso_from_to j x).
 Defined.
+
+#[export] Instance iso_id_op_Proper {C D : Category}
+  {F : D ⟶ C} {U : C ⟶ D} :
+  Proper (equiv ==> equiv) (@iso_id_op C D F U).
+Proof.
+  intros i j [Hto Hfrom]; split; intro x.
+  - exact (Hfrom x).
+  - exact (Hto x).
+Qed.
 
 Section Counit.
 
@@ -294,6 +332,27 @@ Definition UnitFixed_of_counit_iso (c : C) : sobj D (UnitFixed A) (U c) :=
   unit_iso_of_counit_iso A c (counit_iso_of_iso c).
 
 End Counit.
+
+#[export] Instance counit_iso_inverse_Proper {C D : Category}
+  {F : D ⟶ C} {U : C ⟶ D} (A : F ⊣ U) (c : C) :
+  Proper (equiv ==> equiv)
+    (fun j : F ◯ U ≅[Fun] Id[C] => counit_iso_inverse A j c).
+Proof.
+  intros i j [Hto Hfrom]; unfold counit_iso_inverse.
+  apply compose_respects; [ | apply compose_respects ].
+  - exact (Hto (F (U c))).
+  - reflexivity.
+  - exact (Hfrom c).
+Qed.
+
+#[export] Instance counit_as_iso_of_iso_Proper {C D : Category}
+  {F : D ⟶ C} {U : C ⟶ D} (A : F ⊣ U) :
+  Proper (equiv ==> equiv) (@counit_as_iso_of_iso C D F U A).
+Proof.
+  intros i j H; split; intro c.
+  - reflexivity.
+  - exact (counit_iso_inverse_Proper A c i j H).
+Qed.
 
 (** ** The same from an equivalence of functors *)
 
