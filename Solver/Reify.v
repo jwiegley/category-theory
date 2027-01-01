@@ -13,7 +13,7 @@ Open Scope nat_scope.
 (** * Reification: from a concrete goal to syntactic [Expr]/[Term]
 
     This file is the metaprogramming bridge of the [Solver/] reflective tower
-    (Expr → Denote → Normal → Reify → Decide).  The decision procedure works by
+    (Expr → Denote → Reify → Normal → Decide).  The decision procedure works by
     reflection — it computes on a syntactic mirror of the goal rather than
     reasoning about the goal directly
     (https://en.wikipedia.org/wiki/Computational_reflection) — so something has

@@ -50,14 +50,7 @@ Proof.
 Qed.
 
 Lemma olast_spec : forall a (u : a) us, olast (u :: us) = Nothing → False.
-Proof.
-  intros a u.
-  induction us as [|x xs IHxs]; simpl; intros.
-  - discriminate.
-  - rewrite olast_last in H.
-    rewrite olast_last in IHxs.
-    destruct xs as [|y ys]; discriminate.
-Qed.
+Proof. intros a u us H; rewrite olast_last in H; discriminate. Qed.
 
 (*
 Lemma olast_rcons : forall a (u : a) us, olast (rcons us u) = Just u.
@@ -212,12 +205,7 @@ Lemma Forall_ordered : forall a (R : a → a → Prop) `{Transitive _ R} x y xs,
   R x y → List.Forall (R y) xs → List.Forall (R x) xs.
 Proof.
   intros a R Htrans x y xs Hxy Hf.
-  induction xs as [|z zs IHzs].
-  - constructor.
-  - inversion Hf; subst.
-    constructor.
-    + apply (Htrans x y z); assumption.
-    + apply IHzs; assumption.
+  exact (List.Forall_impl (R x) (fun z Hz => Htrans x y z Hxy Hz) Hf).
 Qed.
 
 Lemma StronglySorted_cat {A : Type} {xs ys : list A} {R : A → A → Prop}
@@ -242,19 +230,9 @@ Proof.
       - rewrite olast_cons, olast_last in Hbridge.
         (* Hbridge : R (last xs'' x') y *)
         (* We need R x y. We have Forall (R x) (x' :: xs'') so R x (last xs'' x'), then transitivity. *)
-        assert (Hlast : forall (us : list A) (u : A),
-                          List.Forall (R x) (u :: us) → R x (last us u)).
-        { clear.
-          intros us. induction us as [|z zs IH]; intros u Hf.
-          - simpl. inversion Hf; subst. assumption.
-          - destruct zs as [|w ws].
-            + simpl. inversion Hf; subst. inversion H2; subst. assumption.
-            + simpl. apply IH.
-              inversion Hf; subst.
-              inversion H2; subst.
-              constructor; assumption.
-        }
-        specialize (Hlast xs'' x' Hfx).
+        assert (Hlast : R x (last xs'' x')).
+        { inversion Hfx; subst.
+          eapply last_Forall; [reflexivity | eassumption | assumption]. }
         eapply transitivity; eassumption.
     }
     (* Now derive Forall (R x) ys *)

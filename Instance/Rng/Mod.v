@@ -104,8 +104,9 @@
     Construction/Opposite.v's [Isomorphism_Opposite] of the same
     identity-carrier isomorphism — and
     [ModFibred := (Grothendieck OpModIndexed)^op].  Extension of scalars,
-    the left adjoint of restriction, is a different matter and is NOT
-    built: the tree has no tensor product for it.
+    the left adjoint of restriction, is a different matter and is not
+    built here: Instance/Mod/Extension.v has it, with
+    [extend_restrict_adjunction], for ring maps with central image.
 
     What is definitional and what is up to ≈, stated exactly, and it is
     the same on both sides.  The OBJECT and HOM TYPES are definitional:

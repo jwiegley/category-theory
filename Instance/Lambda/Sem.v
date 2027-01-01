@@ -151,10 +151,7 @@ Qed.
 
 Lemma ScR_idRen {Γ Γ'} (s : Sub Γ Γ') :
   ScR s idRen = s.
-Proof.
-  induction s; simp ScR; auto.
-  now rewrite RenExp_idRen, IHs.
-Qed.
+Proof. exact (Category.Instance.Lambda.Sub.ScR_idRen s). Qed.
 
 Lemma SubSem_ScR {Γ Γ' Γ''} (s : Sub Γ' Γ'') (r : Ren Γ Γ') (se : SemEnv Γ) :
   SubSem (ScR s r) se = SubSem s (RenSem r se).

@@ -29,10 +29,14 @@ Set Transparent Obligations.
    records that the composite of the composable pair [(f, g)] is [h]. Thus
    [composite f g h] is the proposition "g and f compose to h", [defined f g]
    says their composite exists, and the record's law fields impose Mac Lane's
-   matchability (existence of composites for composable pairs), associativity,
-   and existence of identities. [Category_from_Metacategory] below shows every
-   such metacategory yields a [Category] whose objects are the identity arrows
-   [{i | is_identity i}]. *)
+   matchability (existence of composites for composable pairs) and
+   associativity in a guarded form that assumes both inner composites exist,
+   strictly weaker than his (Theory/Metacategory/General.v). The field for existence of identities is weaker than Mac
+   Lane's axiom; see the note at [identity_law].
+   [Category_from_Metacategory] below shows every such metacategory yields a
+   [Category] whose objects are the identity arrows that compose with
+   themselves (the record [object]); the second condition excludes arrows
+   absent from [pairs], which satisfy [is_identity] vacuously. *)
 
 Record Metacategory := {
   arrow := N;
@@ -65,7 +69,8 @@ Record Metacategory := {
   (* Identity arrows (objects). [u] is an identity when it acts neutrally on
      either side of every composite in which it participates: [f ∘ u ≈ f]
      whenever [f ∘ u] is defined, and [u ∘ g ≈ g] whenever [u ∘ g] is defined.
-     These are exactly the arrows that stand in for objects. *)
+     The arrows that stand in for objects satisfy this and also compose with
+     themselves (the field [obj_def] of [object]). *)
   is_identity (u : arrow) :=
     (∀ f, defined f u → composite f u f) ∧
     (∀ g, defined u g → composite u g g);
@@ -76,21 +81,17 @@ Record Metacategory := {
 
      jww (TODO): The two [->] below should be [/\], and the current form does
      impose no constraint — arrow [1%N] of [Two] is genuinely not an identity,
-     so it witnesses the existential and discharges both implications. But
-     that substitution alone is not a repair: with conjunctions the axiom
-     quantifies over all of [N], while [composable_pairs n] mentions finitely
-     many arrows, so an arrow occurring in no composable pair ([100%N], say)
-     has no flanking identities and the record becomes uninhabitable by every
-     model in this file. A faithful repair must first fix the arrow type:
-     either relativize the axiom to arrows that occur in [pairs], or take
-     [arrow] to be the support of the table rather than all of [N]. Only then
-     does the remaining work — supplying identity witnesses for each example
-     metacategory — become possible. Theory/Metacategory/General.v states the
+     so it witnesses the existential and discharges both implications. The
+     premise [composite x y f] already limits the axiom to arrows that are
+     composites in the table, so conjunctions would ask nothing of an arrow
+     that is never the result of a composite; what the repair needs is
+     identity witnesses for each example metacategory, which are not supplied
+     here. Theory/Metacategory/General.v states the
      axiom in Mac Lane's conjunctive form over an arrow type that is exactly
      the arrows.
 
      The defect does not affect [Category_from_Metacategory], which builds its
-     category from objects [{i | is_identity i}], not from [identity_law].
+     category from the record [object], not from [identity_law].
      Note however that the [obj_def] field of [object] is doing the work this
      axiom should do: it is what excludes arrows that are identities only
      vacuously (every arrow absent from [pairs] satisfies [is_identity]). In
@@ -573,55 +574,3 @@ Proof.
   unfold composable_pairs.
   rewrite N.peano_rect_succ; reflexivity.
 Qed.
-
-Lemma composable_pairs_step_disjoint n m :
-  P.Disjoint m (composable_pairs n) ->
-  P.Disjoint (composable_pairs_step (N.succ n) m) (composable_pairs n).
-Proof.
-  intros.
-  generalize dependent m.
-  induction n using N.peano_rect; intros.
-  - apply P.Disjoint_alt; intros.
-    inversion H1.
-  - rewrite composable_pairs_succ in H.
-Abort.
-
-Lemma composable_pairs_step_find n f g fg :
-  M.find (f, g) (composable_pairs_step (N.succ n) (composable_pairs n)) = Some fg
-    → M.find (f, g) (composable_pairs n) = Some fg ∨
-       M.find (f, g) (composable_pairs_step (N.succ n) (M.empty _)) = Some fg.
-Proof.
-  generalize dependent fg.
-  generalize dependent g.
-  generalize dependent f.
-  induction n using N.peano_rect; intros.
-  - right; auto.
-  - rewrite composable_pairs_succ in *.
-Abort.
-
-(*
-Program Definition from_composablePairs (n : N) : Metacategory := {|
-  pairs := composable_pairs n
-|}.
-Next Obligation.
-  generalize dependent gh.
-  generalize dependent fg.
-  generalize dependent h.
-  generalize dependent g.
-  generalize dependent f.
-  induction n using N.peano_rect; intros.
-    cbn in H; discriminate.
-Next Obligation.
-  generalize dependent gh.
-  generalize dependent fg.
-  generalize dependent h.
-  generalize dependent g.
-  generalize dependent f.
-  induction n; cbn; intros.
-    discriminate.
-Next Obligation.
-  generalize dependent f.
-  generalize dependent y.
-  generalize dependent x.
-  induction n; cbn; intros; eauto.
-*)

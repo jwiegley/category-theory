@@ -5,6 +5,7 @@ Require Import Category.Instance.Proset.Limit.
 Require Import Category.Instance.Proset.Skeletal.
 Require Import Category.Theory.Skeleton.
 Require Import Category.Structure.Monoidal.Preorder.
+Require Import Category.Structure.Monoidal.Preorder.OrderedMonoid.
 Require Import Category.Structure.Monoidal.Preorder.Closed.
 Require Import Category.Structure.Quantale.
 Require Import Stdlib.Classes.RelationClasses.
@@ -68,18 +69,20 @@ Qed.
 Definition cost_plus (a b : Cost) : Cost :=
   exist _ (Rinf_plus (proj1_sig a) (proj1_sig b)) (cost_plus_nonnegative a b).
 
-Definition cost_monoidal : SymmetricMonoidalPreorder cost_preorder.
+Definition Cost_OrderedMonoid : OrderedCommutativeMonoid cost_preorder.
 Proof.
-  refine (symmetric_monoidal_preorder cost_preorder cost_zero cost_plus _ _ _ _ _).
-  - intros [[a|] Ha] [[b|] Hb] [[c|] Hc] [[d|] Hd]; unfold cost_order; cbn;
-      intros; solve [exact I | contradiction | now apply Rplus_le_compat].
+  refine {| ocm_unit := cost_zero; ocm_op := cost_plus |}.
+  - intros [[a|] Ha] [[b|] Hb] [[c|] Hc]; unfold cost_order; cbn;
+      intros; solve [exact I | contradiction | now apply Rplus_le_compat_r].
   - intros [[a|] Ha]; apply cost_ext; cbn; [now rewrite Rplus_0_l|reflexivity].
-  - intros [[a|] Ha]; apply cost_ext; cbn; [now rewrite Rplus_0_r|reflexivity].
   - intros [[a|] Ha] [[b|] Hb] [[c|] Hc]; apply cost_ext; cbn; try reflexivity.
     now rewrite Rplus_assoc.
   - intros [[a|] Ha] [[b|] Hb]; apply cost_ext; cbn; try reflexivity.
     now rewrite Rplus_comm.
 Defined.
+
+Definition cost_monoidal : SymmetricMonoidalPreorder cost_preorder :=
+  OrderedMonoid_SymmetricMonoidalPreorder Cost_OrderedMonoid.
 
 (** [v,w] = max(0,w-v) for finite v and w. An infinite v pays any cost,
     even infinity, so [∞,∞] = 0. A finite v cannot pay infinity. *)

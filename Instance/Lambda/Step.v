@@ -158,34 +158,21 @@ Qed.
 
 Lemma Value_cannot_start {Γ τ} {e e' : Exp Γ τ} :
   (e ---> e') → ¬ ValueP e.
-Proof.
-  repeat intro.
-  dependent induction H0;
-  dependent elimination H;
-  intuition eauto.
-Qed.
+Proof. intros Hstep Hv; exact (Value_irreducible Hv Hstep). Qed.
 
 (* Congruence lemmas restating ST_AppL/ST_AppR with the bound names used by
    downstream developments ([Multi], [Norm]). *)
 Lemma AppL_LAM {Γ dom cod} {e e' : Exp Γ (dom ⟶ cod)} {x : Exp Γ dom} :
   e ---> e' →
   APP e x ---> APP e' x.
-Proof.
-  intros.
-  dependent induction H; now eauto 6.
-Qed.
+Proof. apply ST_AppL. Qed.
 
 Lemma AppR_LAM {Γ dom cod} {e : Exp (dom :: Γ) cod} {x x' : Exp Γ dom} :
   x ---> x' →
   APP (LAM e) x ---> APP (LAM e) x'.
-Proof.
-  intros.
-  dependent induction H; now eauto 6.
-Qed.
+Proof. intro H; apply ST_AppR; [constructor | exact H]. Qed.
 
-(* A term is in normal form for [R] when no [R]-step issues from it.  The
-   commented variant ¬ ∃ t', R t t' is logically equivalent but the ∀/¬ form
-   below is more convenient to apply pointwise. *)
+(* A term is in normal form for [R] when no [R]-step issues from it. *)
 Definition normal_form `(R : crelation X) (t : X) : Type :=
   ∀ t', ¬ R t t'.
 
@@ -195,11 +182,7 @@ Definition deterministic `(R : crelation X) : Type :=
 (* Every value is a normal form (the [normal_form] packaging of irreducibility). *)
 Lemma value_is_nf {Γ τ} (v : Exp Γ τ) :
   ValueP v → normal_form Step v.
-Proof.
-  repeat intro.
-  dependent induction H0;
-  now inv H.
-Qed.
+Proof. intros Hv t Hstep; exact (Value_irreducible Hv Hstep). Qed.
 
 (* Determinism: the CBV strategy contracts a unique redex, so [--->] is a
    partial function.  Overlaps between congruence and contraction rules are

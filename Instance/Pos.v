@@ -49,17 +49,15 @@
     overstate.  The subcategory ITSELF is constructible in a few lines:
     Construction/Subcategory.v's [sobj : C -> Type] takes an arbitrary
     [Type]-valued predicate, so "thin and skeletal" can be selected directly
-    with no equality on [Category] values anywhere.  Nor does "skeletal thin"
-    misdescribe its family: skeletality is exactly what antisymmetry buys (as
-    Instance/Poset.v says), and it strictly excludes preorders -- the
-    two-element indiscrete preorder is thin and NOT skeletal.
+    with no equality on [Category] values anywhere.  The predicates are [Thin]
+    in Structure/Thin.v and [Skeletal] in Theory/Skeleton.v.  As
+    [Proset_Skeletal_iff_Antisymmetric] in Instance/Proset/Skeletal.v
+    shows, skeletality corresponds to antisymmetry with Leibniz equality.
+    Here [pos_antisym] only gives the carrier's setoid equivalence.
 
-    What is genuinely deferred is the AGREEMENT: showing the subcategory
-    presentation matches [Pos] means recovering the carrier setoid and the
-    order from a skeletal thin category, which is real work and is not
-    attempted here.  ([thin] and [skeletal] also have no in-tree predicate
-    today, but that is a "nobody wrote it yet" fact, not a viability
-    argument.)
+    Agreement with the subcategory presentation is therefore not automatic:
+    it would need to account for the carrier setoid as well as the order.
+    That comparison is not attempted here.
 
     A comparison in the other direction is cheap and IS provided:
     [PosetAsCategory] sends a poset to its thin category and

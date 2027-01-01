@@ -128,6 +128,10 @@ Generalizable All Variables.
    in Compositionality (2018) — "Generative Effects: Orders and Galois
    Connections" in its 2019 Cambridge edition — takes a generative
    effect to be an observation that does not preserve binary joins.
+   [HasGenerativeEffect] in Instance/Poset/Preservation.v formalizes
+   this negation; [generative_at_strict] shows why a discrepancy at a
+   given pair can only be a strict increase. In Instance/Poset/Generative.v,
+   [ex113_generative] exhibits a right adjoint with just such an effect.
    A left adjoint preserves all joins, but absence of binary effects
    alone does not imply adjointness: [Test/ProbePosetAFT737.v] gives
    the constant-true counterexample, and Instance/Pos/AFT.v states the
