@@ -19275,6 +19275,46 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Coq_pred_not_injective.'; \
 	  echo 'Print Assumptions Category.Theory.Concrete.Classes.Coq_bool_to_nat_not_surjective.'; \
 	} >> .pa-tmp/pa.v
+	@{ \
+	  echo 'Require Category.Theory.Morphisms.Inverted.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.IsInvertedBy.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.IsIsomorphism_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_respects.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_iff_contained.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_mono.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_iso.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_postcompose.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_reflect.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_postcompose_iff.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_nat_iso.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.IsInvertedBy_Proper.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_id_iff.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.OpClass.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.IsIsomorphism_op.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_op.'; \
+	  echo 'Print Assumptions Category.Theory.Morphisms.Inverted.inverted_op_iff.'; \
+	  echo 'Require Category.Instance.Fun.Inverting.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInvertingSub.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Full.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Incl.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Incl_Full.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Incl_Faithful.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Replete.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_mk.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_hom_iff.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Postcompose.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.FunctorsInverting_Postcompose_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.ZigZagProj_IsInvertedBy.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.ZigZag_inverting.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.reflector_IsInvertedBy.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.ZigZagLift_inverting.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.inverting_iso_at.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.inverting_iso_at_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.ZigZagLift_inverting_respects.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.localization_factors_inverting.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.deloop_nat_Id_not_inverted.'; \
+	} >> .pa-tmp/pa.v
 	@d=.pa-tmp; \
 	coqc -R . Category $$d/pa.v > $$d/pa.out 2>&1; rc=$$?; \
 	grep -vE '^Warning|^\[|^$$' $$d/pa.out || true; \
