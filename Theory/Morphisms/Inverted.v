@@ -26,6 +26,8 @@ Generalizable All Variables.
 Definition IsInvertedBy {C D : Category} (W : MorphismClass C) (F : C ⟶ D) :
   Type := ∀ (x y : C) (f : x ~> y), W x y f → IsIsomorphism (fmap[F] f).
 
+(* Construction/Reflective/FixedPoints.v's [fixed_IsIso_along] is the same
+   statement; the short proof is repeated rather than importing that file. *)
 Lemma IsIsomorphism_respects {C : Category} {x y : C} (f g : x ~> y) :
   f ≈ g → IsIsomorphism f → IsIsomorphism g.
 Proof.
@@ -115,6 +117,8 @@ Definition inverted_id_iff {C : Category} (W : MorphismClass C) :
 Definition OpClass {C : Category} (W : MorphismClass C) : MorphismClass (C^op) :=
   fun x y f => W y x f.
 
+(* Theory/Morphisms/CokernelPair.v's [op_IsIsomorphism_of] is the same
+   construction, repeated here rather than importing that file. *)
 Definition IsIsomorphism_op {C : Category} {x y : C} (f : x ~> y)
   (I : IsIsomorphism f) : @IsIsomorphism (C^op) y x f :=
   @Build_IsIsomorphism (C^op) y x f

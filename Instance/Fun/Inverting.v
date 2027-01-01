@@ -1,7 +1,9 @@
 Require Import Category.Lib.
+Require Import Category.Lib.TList.
 Require Import Category.Theory.Category.
 Require Import Category.Theory.Isomorphism.
 Require Import Category.Theory.Functor.
+Require Import Category.Theory.Natural.Transformation.
 Require Import Category.Theory.Morphisms.Classes.
 Require Import Category.Theory.Morphisms.Inverted.
 Require Import Category.Construction.Subcategory.
@@ -83,6 +85,32 @@ Next Obligation. repeat intro; simpl in *; apply fmap_respects; auto. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. apply fmap_comp. Qed.
 
+(* Naturally isomorphic functors G induce naturally isomorphic
+   postcompositions. *)
+#[export] Instance FunctorsInverting_Postcompose_respects {C D E : Category}
+  (W : MorphismClass C) :
+  Proper (equiv ==> equiv) (@FunctorsInverting_Postcompose C D E W).
+Proof.
+  intros G G' [i N].
+  unshelve eexists.
+  - intro F.
+    unshelve refine (@Build_Isomorphism (FunctorsInverting W E) _ _ _ _ _ _).
+    + unshelve refine (_; I).
+      unshelve refine (@Build_Transform' C E (G ◯ `1 F) (G' ◯ `1 F) (fun x => to (i (fobj[`1 F] x))) _).
+      intros x y f; simpl.
+      rewrite (N _ _ (fmap[`1 F] f)), !comp_assoc, iso_to_from, id_left.
+      reflexivity.
+    + unshelve refine (_; I).
+      unshelve refine (@Build_Transform' C E (G' ◯ `1 F) (G ◯ `1 F) (fun x => from (i (fobj[`1 F] x))) _).
+      intros x y f; simpl.
+      rewrite (N _ _ (fmap[`1 F] f)), <- !comp_assoc, iso_to_from, id_right.
+      reflexivity.
+    + intro x; simpl; rewrite !fmap_id; apply iso_to_from.
+    + intro x; simpl; rewrite !fmap_id; apply iso_from_to.
+  - intros F F' s x; simpl.
+    exact (N _ _ (transform[`1 s] x)).
+Defined.
+
 (** ** Examples *)
 
 Definition ZigZagProj_IsInvertedBy {C : Category} (W : MorphismClass C) :
@@ -101,6 +129,61 @@ Definition reflector_IsInvertedBy {C : Category} {W : MorphismClass C}
 Definition ZigZagLift_inverting {C D : Category} (W : MorphismClass C)
   (F : FunctorsInverting W D) : FracZigZag W ⟶ D :=
   ZigZagLift W (`1 F) (`2 F).
+
+(* Isomorphic objects of [FunctorsInverting W D] have isomorphic lifts. *)
+Definition inverting_iso_at {C D : Category} {W : MorphismClass C}
+  {F G : FunctorsInverting W D} (e : F ≅ G) (x : C) :
+  fobj[`1 F] x ≅ fobj[`1 G] x.
+Proof.
+  refine {| to   := transform[`1 (to e)] x;
+            from := transform[`1 (from e)] x |}.
+  - transitivity (fmap[`1 G] (id[x])); [ exact (iso_to_from e x) | apply fmap_id ].
+  - transitivity (fmap[`1 F] (id[x])); [ exact (iso_from_to e x) | apply fmap_id ].
+Defined.
+
+#[export] Instance ZigZagLift_inverting_respects {C D : Category}
+  (W : MorphismClass C) :
+  Proper (Isomorphism ==> equiv) (@ZigZagLift_inverting C D W).
+Proof.
+  intros F G e; exists (inverting_iso_at e).
+  assert (Hf : ∀ (x y : C) (f : x ~> y),
+    fmap[ZigZagLift_inverting W F] (fmap[ZigZagProj W] f) ≈
+      from (inverting_iso_at e y)
+        ∘ fmap[ZigZagLift_inverting W G] (fmap[ZigZagProj W] f)
+        ∘ to (inverting_iso_at e x)).
+  { intros x y f; unfold ZigZagLift_inverting.
+    rewrite !ZigZagLift_fwd.
+    rewrite <- comp_assoc.
+    pose proof (naturality[`1 (to e)] x y f) as N; simpl in N |- *.
+    rewrite N, comp_assoc.
+    pose proof (iso_from_to (inverting_iso_at e y)) as K; simpl in K.
+    now rewrite K, id_left. }
+  intros x y u.
+  induction u as [| a b s rest IH].
+  - rewrite !fmap_id, id_right; symmetry; apply iso_from_to.
+  - assert (Hu : (s ::: rest)
+                 = @compose (FracZigZag W) a b y rest (tlist_singleton s))
+      by apply tlist_app_cons.
+    assert (He : fmap[ZigZagLift_inverting W F] (tlist_singleton s) ≈
+      from (inverting_iso_at e b)
+        ∘ fmap[ZigZagLift_inverting W G] (tlist_singleton s)
+        ∘ to (inverting_iso_at e a)).
+    { destruct s as [f | [g w]].
+      - exact (Hf a b f).
+      - apply (comp_inverse_unique
+                 (fmap[ZigZagLift_inverting W F] (fmap[ZigZagProj W] g))).
+        + exact (zfwd_zbwd_functor W (ZigZagLift_inverting W F) g w).
+        + rewrite (Hf b a g).
+          rewrite <- !comp_assoc.
+          rewrite (comp_assoc (to (inverting_iso_at e a))), iso_to_from, id_left.
+          rewrite (comp_assoc (fmap[ZigZagLift_inverting W G] _)
+                              (fmap[ZigZagLift_inverting W G] _)).
+          rewrite (zbwd_zfwd_functor W (ZigZagLift_inverting W G) g w), id_left.
+          apply iso_from_to. }
+    rewrite Hu, !fmap_comp, IH, He.
+    rewrite <- !comp_assoc.
+    now rewrite (comp_assoc (to (inverting_iso_at e b))), iso_to_from, id_left.
+Qed.
 
 Definition localization_factors_inverting {C E : Category}
   {W : MorphismClass C} (R : Reflective (C_W W)) (G : FunctorsInverting W E)
