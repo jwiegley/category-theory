@@ -19324,6 +19324,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_map_Proper.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Functor.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_iso_Proper.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Proper.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_invol.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_Id_CoHom_Alt.'; \
@@ -19344,6 +19345,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_compose.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_compose_natural.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_repr_iso.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_repr_iso_Proper.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_adjunction.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.Prof_op_repr_adjunction.'; \
 	} >> .pa-tmp/pa.v

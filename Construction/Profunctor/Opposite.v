@@ -64,6 +64,14 @@ Next Obligation. intros C D P Q R α β x a; reflexivity. Qed.
 Definition Prof_op_iso {C D : Category} {P Q : C ⇸ D} (i : P ≅[Fun] Q) :
   Prof_op P ≅[Fun] Prof_op Q := fobj_iso (Prof_op_Functor C D) P Q i.
 
+#[export] Instance Prof_op_iso_Proper {C D : Category} {P Q : C ⇸ D} :
+  Proper (equiv ==> equiv) (@Prof_op_iso C D P Q).
+Proof.
+  intros i j [Hto Hfrom]; split; intro x.
+  - exact (Hto (snd x, fst x)).
+  - exact (Hfrom (snd x, fst x)).
+Qed.
+
 #[export] Instance Prof_op_Proper {C D : Category} :
   Proper (@equiv _ (Prof_Setoid C D) ==> @equiv _ (Prof_Setoid (D^op) (C^op)))
          (@Prof_op C D).
@@ -300,6 +308,14 @@ Definition Prof_op_repr_iso (i : Repr_left F ≅[Fun] Repr_right U) :
   Repr_left (U^op) ≅[Fun] Repr_right (F^op) :=
   iso_compose (Prof_op_Repr_left F)
     (iso_compose (iso_sym (Prof_op_iso i)) (iso_sym (Prof_op_Repr_right U))).
+
+#[export] Instance Prof_op_repr_iso_Proper :
+  Proper (equiv ==> equiv) Prof_op_repr_iso.
+Proof.
+  intros i j [Hto Hfrom]; split; intros x a.
+  - exact (Hfrom (snd x, fst x) a).
+  - exact (Hto (snd x, fst x) a).
+Qed.
 
 (* The opposite of the isomorphism of representables of F ⊣ U is, read
    backwards, the one of U^op ⊣ F^op. *)
