@@ -19337,6 +19337,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2_cowedge.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2_Proper.'; \
+	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_compose2_leg_Proper.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_to_leg.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_from_leg.'; \
 	  echo 'Print Assumptions Category.Construction.Profunctor.Opposite.prof_op_compose_to_cowedge.'; \

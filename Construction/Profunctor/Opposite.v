@@ -216,6 +216,16 @@ Proof.
   split; [ exact (Hα (c, d) p) | exact (Hβ (d, e) q) ].
 Qed.
 
+#[export] Instance prof_compose2_leg_Proper {C D E : Category}
+  {P P' : C ⇸ D} {Q Q' : D ⇸ E} (c : C) (e : E) (d : D) :
+  Proper (equiv ==> equiv ==> equiv)
+    (fun (α : P ⟹ P') (β : Q ⟹ Q') => prof_compose2_leg α β c e d).
+Proof.
+  intros α α' Hα β β' Hβ [p q].
+  refine (ce_point (prof_integrand P' Q' c e) d (_, _) (_, _) _).
+  split; [ exact (Hα (c, d) p) | exact (Hβ (d, e) q) ].
+Qed.
+
 (* The two coends have the same summands with the factors exchanged, and an
    arrow of D glues them in opposite directions. *)
 Section Compose.
@@ -223,8 +233,8 @@ Section Compose.
 Context {C D E : Category}.
 Context (P : C ⇸ D) (Q : D ⇸ E).
 
-Notation II c e := (prof_integrand P Q c e).
-Notation JJ c e := (prof_integrand (Prof_op Q) (Prof_op P) e c).
+Abbreviation II c e := (prof_integrand P Q c e).
+Abbreviation JJ c e := (prof_integrand (Prof_op Q) (Prof_op P) e c).
 
 Program Definition prof_op_compose_to_leg (c : C) (e : E) (d : D) :
   SetoidMorphism (II c e (d, d)) (coend_apex_setoid (JJ c e)) := {|
