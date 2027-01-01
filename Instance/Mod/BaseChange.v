@@ -70,8 +70,9 @@
    WHY A RING AND NOT A RIG.  [AbTensor] tensors two [AbObject]s, so the
    base must have additive inverses to be tensored at all.  [ring_neg] is
    spent NOWHERE in this file directly; its whole role is that
-   [ring_ab R] is an object of [Ab].  A rig-level analogue would need a
-   tensor of commutative monoids, which the tree does not have.
+   [ring_ab R] is an object of [Ab].  A rig-level analogue would use the
+   tensor of commutative monoids, Instance/CMon/Tensor.v's [CMonTensor],
+   and is not attempted here.
 
    WHAT IS REUSED, NOT REBUILT.
 

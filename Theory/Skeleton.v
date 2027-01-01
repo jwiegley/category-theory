@@ -460,8 +460,10 @@ Definition skeleton_remark {C : Category} (S : Skeleton C) :
    empty, and that its automorphism monoid at [n] is the group of bijections
    of the canonical n-element set — are each cheap over the
    [hom_monoid]/[GrpObject] of Construction/Deloop.v, but they are statements
-   about [Groupoid FinSet], not about a skeleton of anything, and they are
-   left for a follow-up rather than stated. *)
+   about [Groupoid FinSet], not about a skeleton of anything, and are not
+   stated here; Instance/FinSet/Bij.v has since treated the
+   groupoid of finite bijections and its automorphism groups
+   ([Perm_group]). *)
 
 (** ** Mac Lane §IV.4 Exercise 1 *)
 

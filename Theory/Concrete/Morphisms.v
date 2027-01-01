@@ -27,11 +27,11 @@ Generalizable All Variables.
    underlying function is injective is a monomorphism, and one whose
    underlying function is surjective is an epimorphism.
 
-   The two proofs are short and symmetric, and both run entirely through
-   Theory/Concrete.v's [concrete_arrow_eq]: to make two arrows of `C`
-   equivalent under `≈` it suffices that their underlying functions agree
-   pointwise, and that is where the injectivity or surjectivity hypothesis is
-   spent.  Note the direction of the corollary.  The converses are out of
+   The two proofs are short.  The monic one reflects through the faithful
+   underlying functor; the epic one uses Theory/Concrete.v's
+   [concrete_arrow_eq]: to make two arrows of `C` equivalent under `≈` it
+   suffices that their underlying functions agree pointwise, and that is
+   where the surjectivity hypothesis is spent.  Note the direction of the corollary.  The converses are out of
    scope: nothing here says that a monic of a concrete category has injective
    underlying function, and no counterexample to that is exhibited either.
 
@@ -61,11 +61,10 @@ Context `{Con : @Concrete C}.
    then described it as derived from the reflection lemma — an audit caught
    the discrepancy, so the proof now matches the description.
 
-   NOTE THE ASYMMETRY with the epic direction below, which CANNOT take this
-   route: Instance/Sets.v's [surjectivity_is_epic] terminates in an
-   incomplete sketch and does not enter the environment, so there is no
-   independent "surjective implies epic" in [Sets] to reflect through.  That
-   direction is therefore proved directly here, and [Sets_surjective_epic]
+   NOTE THE ASYMMETRY with the epic direction below, which is proved
+   directly.  It was written when Instance/Sets.v had no completed
+   "surjective implies epic" to reflect through; that file now proves
+   [surjective_implies_epic], but the direct proof is kept, and [Sets_surjective_epic]
    below is obtained FROM it rather than the other way round. *)
 Lemma concrete_injective_monic {x y : C} (f : x ~> y) :
   injective (concrete_fun f) → Monic f.
@@ -168,11 +167,8 @@ Definition Coq_bool_to_nat_Monic_reflected :
    [concrete_surjective_epic] at [Sets_Concrete] (Theory/Concrete.v),
    whose underlying-set functor is the identity: there `concrete_fun h` IS `h`,
    so the lemma reads "a surjective setoid map is epic in `Sets`".
-   Instance/Sets.v states the corresponding biconditional as
-   `surjectivity_is_epic`, but that proof is a sketch stopped before
-   completion, so the name never enters the environment and cannot be used
-   here; the header of Instance/Sets.v documents the size obstruction behind
-   the missing direction. *)
+   Instance/Sets.v has since completed the corresponding biconditional,
+   `surjectivity_is_epic`; this instance does not depend on it. *)
 Definition Sets_surjective_epic {X Y : SetoidObject} (h : X ~{Sets}~> Y) :
   surjective h → Epic h :=
   concrete_surjective_epic (Con:=Sets_Concrete) h.

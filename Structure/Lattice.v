@@ -152,11 +152,8 @@ Generalizable All Variables.
    [Sets_Monoid]; it is duplicated rather than imported so that neither
    Section III.6 file depends on the other, and the name is kept distinct
    so that importing both files is unambiguous.  [bool_setoid_obj] below
-   is a SECOND, undeclared duplication of the same kind: it re-declares
-   the two-element setoid this file already imports as
-   Instance/Sets.v's [bool_setoid_object], with which it agrees by
-   [eq_refl].  It is kept only so the witness block reads self-contained,
-   and it is recorded here rather than left for a reader to discover.
+   is a transparent alias of Instance/Sets.v's [bool_setoid_object], kept
+   for its name.
 
    UNIVERSES, measured in the constraint blocks AND in the binders.
    [InternalSemilattice@{u u0 u1}] and [InternalLattice@{u u0 u1}] are over
@@ -569,10 +566,7 @@ End SetsRoundTrip.
 
 Section BoolWitness.
 
-Definition bool_setoid_obj : SetoidObject := {|
-  carrier := bool;
-  is_setoid := {| equiv := @eq bool; setoid_equiv := eq_equivalence |}
-|}.
+Definition bool_setoid_obj : SetoidObject := bool_setoid_object.
 
 #[local] Ltac bool_crush :=
   repeat intro; simpl in *;

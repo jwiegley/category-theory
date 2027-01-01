@@ -277,20 +277,10 @@ End Trivial.
 
 (* ---------- (B) the three objects of 3 ---------- *)
 
-(* [Ord_obj 3] is a record over [nat] with a bound, not a three-constructor
-   inductive, so case analysis on it has to be proved.  The fourth branch
-   is where the bound is spent. *)
+(* Case analysis on the three objects, shared through Instance/Ordinal.v. *)
 Lemma ord3_cases (x : Ord_obj 3) :
   ((x = ord3_0) + (x = ord3_1) + (x = ord3_2))%type.
-Proof.
-  destruct x as [i H]; destruct i as [| [| [| i]]].
-  - left; left; apply ord_obj_eq; reflexivity.
-  - left; right; apply ord_obj_eq; reflexivity.
-  - right; apply ord_obj_eq; reflexivity.
-  - exfalso.
-    exact (le_t_zero_absurd
-             (le_t_SS_inv (le_t_SS_inv (le_t_SS_inv H)))).
-Qed.
+Proof. exact (ord_obj_three_cases x). Qed.
 
 Lemma three_obj_eq_dec (x y : Ord_obj 3) : {x = y} + {x <> y}.
 Proof.

@@ -285,7 +285,7 @@ Generalizable All Variables.
    comparison of the created binary product with any cartesian or
    biproduct structure on [Ab], which would go
    through a discrete diagram and so through Instance/Discrete.v's
-   unannotated [DiscreteCat_Functor].  No [CMon] analogue, though the engine
+   [DiscreteCat_Functor].  No [CMon] analogue, though the engine
    transfers unchanged -- drop [ab_neg] and its two laws.  No monadicity
    statement and no comparison functor, so nothing here says [Ab] IS an
    Eilenberg-Moore category.  No signature-generic statement covering [Grp],

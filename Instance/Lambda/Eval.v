@@ -103,11 +103,8 @@ Equations combine `(c1 : ClEnv Γ) `(c2 : ClEnv Γ') : ClEnv (Γ ++ Γ') :=
   combine NoCl         c2 := c2;
   combine (AddCl c c1) c2 := AddCl c (combine c1 c2).
 
-(* Append [x] to the end of [xs].  NOTE: unused anywhere in the development,
-   and the cons case shadows the parameter [x] with the list head, so this
-   actually duplicates the last element instead of appending the argument
-   ([snoc a [b;c]] computes [[b;c;c]], not [[b;c;a]]).  Kept and corrected
-   here for clarity since it is dead code. *)
+(* Append [x] to the end of [xs]: [snoc a [b;c]] computes [[b;c;a]].
+   Unused in the development. *)
 Fixpoint snoc {a : Type} (x : a) (xs : list a) : list a :=
   match xs with
   | [] => [x]

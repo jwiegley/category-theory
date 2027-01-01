@@ -94,17 +94,19 @@ Generalizable All Variables.
     Adjunction/SAFT/Characterization/Examples.v applies it at [Id[Sets]]
     and at [HomFrom A] under [Untruncate].  [saft_representable] and its
     statement are unchanged.)
-    CONVERSE: it CANNOT be run with the tree's copowers.  Every copower in
-    tree (Structure/Limit/Power.v, which came from #321; #366 added
-    Structure/Limit/Power/Adjunction.v) is indexed by a bare [Type] and so
-    yields plain functions out of the index, where a [Sets]-valued
-    adjunction needs setoid morphisms respecting [≈]; a setoid-indexed
-    copower does not exist in tree (probe N5 pins the mismatch).  So the
+    CONVERSE: it cannot be run with the copowers of
+    Structure/Limit/Power.v (#321) and Structure/Limit/Power/Adjunction.v
+    (#366).  Those are indexed by a bare [Type] and so yield plain
+    functions out of the index, where a [Sets]-valued adjunction needs
+    setoid morphisms respecting [≈] (probe N5 pins the mismatch).  #579 has
+    since built setoid-weighted copowers from cocompleteness
+    (Structure/Limit/Power/SetoidCopower.v), but nothing connects them to
+    the hypothesis used here.  So the
     converse is delivered as an axiom-free CONDITIONAL over
     [HasSetsCopowers], stated exactly as #348's
-    [adjunction_iff_pointwise_representable] consumes it — which makes the
-    hypothesis, by that same biconditional, "the represented functor has a
-    left adjoint".  That is disclosed rather than hidden: the conditional
+    [adjunction_iff_pointwise_representable] consumes it — at the
+    representing object the hypothesis is, by that same biconditional, "the
+    represented functor has a left adjoint".  That is disclosed rather than hidden: the conditional
     is honest, not deep.  Two further disclosures: the hypothesis is
     STRONGER than what is used ([cop] is applied only at the representing
     object), and no inhabitant of it is built by any route — none is shown
@@ -251,7 +253,8 @@ Generalizable All Variables.
     and 8.20 are checked by nix source builds of the committed revision,
     which the PR records.
 
-    NOT DELIVERED.  A setoid-indexed copower, hence no unconditional
+    NOT DELIVERED.  A setoid-indexed copower in the form
+    [HasSetsCopowers] asks for, hence no unconditional
     converse to Exercise 1 (above); any inhabitant of [HasSetsCopowers];
     the rewriting of [GAFT] itself to use the exported step (its lines must
     not move); GAFT as a biconditional; the [Sets_global_points] of the
@@ -558,11 +561,13 @@ Definition saft_representable {C : Category} (K : C ⟶ Sets)
     Structure/Limit/Power/Adjunction.v) are indexed by a
     bare [Type] and so yield plain functions out of the index, where a
     [Sets]-valued adjunction needs setoid morphisms respecting [≈]; a
-    setoid-indexed copower is not in the tree.  [HasSetsCopowers] is that
-    missing structure, stated exactly as the representability #348's
-    biconditional consumes it — so the converse lands as an axiom-free
-    CONDITIONAL, and the condition is, by that same biconditional, "the
-    represented functor has a left adjoint". *)
+    setoid-weighted copower has since been built from cocompleteness in
+    Structure/Limit/Power/SetoidCopower.v (#579), but is not connected to
+    this predicate.  [HasSetsCopowers] states the structure needed as the
+    representability #348's biconditional consumes it, so the converse lands
+    as an axiom-free CONDITIONAL.  It asks for every object [b]; the proof
+    uses only the representing object, where the condition is, by that same
+    biconditional, "the represented functor has a left adjoint". *)
 
 Definition HasSetsCopowers (C : Category) : Type :=
   ∀ (b : C) (X : Sets),

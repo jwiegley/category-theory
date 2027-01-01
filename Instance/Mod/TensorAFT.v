@@ -593,10 +593,10 @@ Generalizable All Variables.
     at [Ring_op Int_Ring], for both the direct and the Mac Lane routes and
     for Exercise 3 -- which was impossible while the construction took a
     solution set it had no honest inhabitant for.  THE OTHER HALF STANDS:
-    the tree still has no non-commutative ring at all
-    (Instance/Mod/Tensor.v records that gap), so Exercise 3's
-    non-commutative reading stays uninstantiated here as elsewhere, the
-    opposite ring of a commutative one being commutative.
+    Exercise 3's non-commutative reading is not instantiated here, the
+    opposite ring of a commutative one being commutative.  The tree now
+    has a non-commutative ring to try, [UT2]
+    (Instance/Rng/Algebras/Associative.v).
 
     (6) NOTHING ABOUT THE BASE-CHANGE CLAUSE of Exercise 3.  Instance/Mod/
     Spanning.v's [bal_change] and [bal_change_surjective] are that clause

@@ -581,18 +581,6 @@ Proof.
   intros a b p. destruct p. now (unfold transport_r).
 Defined.
 
-(* Global Instance proper_transport_hom_cod (C : Category) (c d d': C) (p : d = d')  *)
-(*   : Proper (equiv ==> equiv) (transport (fun z => hom c z) p). *)
-(* Proof. *)
-(*   destruct p. now trivial. *)
-(* Defined. *)
-
-(* Global Instance proper_transport_hom_dom (C : Category) (c c' d: C) (p : c = c')  *)
-(*   : Proper (equiv ==> equiv) (transport (fun z => hom z d) p). *)
-(* Proof. *)
-(*   destruct p. now trivial. *)
-(* Defined. *)
-
 #[export] Instance proper_transport_dom (A: Type) (B : A -> A -> Type)
   (S : forall i j, Setoid (B i j)) (c c' d : A) (p : c = c') :
   Proper (equiv ==> equiv) (Logic.transport (fun z => B z d) p).
