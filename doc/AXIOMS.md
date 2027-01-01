@@ -827,6 +827,25 @@ reports `two_of_bool`, `bool_two_order`, `bool_two_unit`,
   `sig_forall_dec`, `functional_extensionality_dep` and
   `proof_irrelevance`.
 
+`Instance/Cost/Metric.v` (#787), Lawvere metric spaces as categories
+enriched in Cost, is outside the gate: none of its 26 named constants is
+closed. The same sweep reports:
+
+- `FinCost`, `fincost_order`, `fincost_preorder`, `FinCost_Category` and
+  `cost_of_fin`: `sig_forall_dec`.
+- `Cost_Category` and `R_dist`: `sig_forall_dec` and
+  `functional_extensionality_dep`.
+- `fincost_ext` and `fin_of_cost`: `sig_forall_dec` and
+  `proof_irrelevance`.
+- the remaining 17 (`Cost_Monoidal`, `LawvereMetricSpace`,
+  `lawvere_dist`, `lawvere_dist_refl`, `lawvere_triangle`,
+  `lawvere_of_dist`, `R_LawvereMetricSpace`, `short_map`,
+  `cost_functor_iff_short`, `FinCost_OrderedMonoid`, `FinCost_Monoidal`,
+  `fin_enriched_on`, `fin_enriched`, `fin_enriched_on_of`,
+  `finite_cost_enrichment_iff`, `lawvere_of_fin` and
+  `lawvere_of_fin_finite`): `sig_forall_dec`,
+  `functional_extensionality_dep` and `proof_irrelevance`.
+
 For the rig of a quantale (#840), `make print-assumptions` checks all
 non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
 including `Rig_of_Quantale` and `Bool_Rig_iso_Rig_of_Bool_quantale`.
@@ -3392,6 +3411,10 @@ the global context".  Known live uses:
   files, with `Instance/Cost/Bool.v` importing `Stdlib.Reals.Reals`; the
   probe count stays eleven and the development `Rdefinitions` count
   seventeen.
+  CORRECTION (#787): the same count is now twenty-eight development files
+  and twelve probes, with `Instance/Cost/Metric.v` and
+  `Test/ProbeLawvere787.v` importing `Stdlib.Reals.Reals`; the
+  development `Rdefinitions` count stays seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each

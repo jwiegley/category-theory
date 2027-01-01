@@ -95,10 +95,8 @@ Open Scope R_scope.
    (2) LAWVERE GENERALIZED METRIC SPACES.  Lawvere's 1973 paper reads a
        metric space as a category enriched in the poset [0,∞] with addition
        as the tensor — dropping symmetry and separation, which are the two
-       axioms that have no enriched counterpart.  In-tree that reading
-       appears only as prose, in the background essays of
-       Theory/Profunctor.v, Construction/Enriched.v, Instance/Poset.v,
-       Instance/Two.v and Construction/Karoubi.v.  This file does NOT take
+       axioms that bare enrichment does not ask for.  In-tree that reading
+       is Instance/Cost/Metric.v's [LawvereMetricSpace] (#787).  This file does NOT take
        that road: [MetricSpace] below is a record with a distance FUNCTION
        and Fong & Spivak's four axioms, not an [Enriched] instance, and no
        attempt is made here to identify the two presentations.  On
@@ -170,7 +168,9 @@ Open Scope R_scope.
    isometric one.  The completion itself is Instance/Met/Completion.v and
    extended metric spaces are Instance/Met/Extended.v.  CORRECTION (#370):
    the uniformly continuous maps are Instance/Met/Uniform.v's [MetU];
-   short maps are still not built. *)
+   no category of these spaces and their short maps is built.  Short maps
+   between Lawvere metric spaces are Instance/Cost/Metric.v's [short_map]
+   (#787). *)
 
 (** ** A missing standard-library step *)
 
