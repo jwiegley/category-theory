@@ -176,6 +176,10 @@ Arguments unitary_hom_unitary {x y} _.
   equiv := fun u v => unitary_hom u ≈ unitary_hom v
 }.
 
+#[export] Instance unitary_hom_respects {x y : C} :
+  Proper (equiv ==> equiv) (@unitary_hom x y).
+Proof. intros u v E; exact E. Qed.
+
 Definition unitary_hom_iso {x y : C} (u : UnitaryHom x y) : x ≅ y :=
   unitary_iso (unitary_hom u) (unitary_hom_unitary u).
 

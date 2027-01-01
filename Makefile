@@ -19175,6 +19175,8 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_inv_on_right.'; \
 	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_inv_to_right.'; \
 	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.UnitaryHom_Setoid.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_respects.'; \
+	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_id.'; \
 	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_iso_respects.'; \
 	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_comp_respects.'; \
 	  echo 'Print Assumptions Category.Structure.Dagger.Unitary.unitary_hom_dagger_respects.'; \

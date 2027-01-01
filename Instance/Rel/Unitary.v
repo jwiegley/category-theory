@@ -7,7 +7,7 @@ Require Import Category.Structure.Dagger.Unitary.
 Require Import Category.Instance.Coq.
 Require Import Category.Instance.Rel.
 Require Import Category.Instance.Rel.Dagger.
-Require Import Coq.Sets.Ensembles.
+Require Import Stdlib.Sets.Ensembles.
 
 Generalizable All Variables.
 
