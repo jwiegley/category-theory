@@ -12,7 +12,8 @@
     Numbering:
      instrument      an absent name, refused — the refutation keyword is
                      live in this file.
-     N1 UNIVERSE     under [Constraint Set < uh], feeding a [Complete]
+     N1 (REPAIRED)   now a positive control; see the correction in the
+                     body.  As first recorded: under [Constraint Set < uh], feeding a [Complete]
                      instance to Structure/Limit/Product.v's
                      [limit_is_indexed_product] through the UNANNOTATED
                      [DiscreteCat_Functor] is refused with "Cannot enforce
@@ -43,7 +44,7 @@
        extra levels are fresh and bounded only below by C's, so the binder
        adds no refutable constraint; what it witnesses is that
        [indexed_product] applies at [TotalMor C] beside [Small].  The one
-       universe obstruction measured is the [Set] pin of N1.
+       universe obstruction measured was the [Set] pin of N1, since lifted.
 
     Guard coverage: every constant a refutation names is also named
     outside a refutation command (the guard block at the end) — the
@@ -79,7 +80,7 @@ Generalizable All Variables.
 (* instrument: the refutation keyword is live *)
 Fail Check probe423_absent_name.
 
-(** ** A: the [Set] pin of the unannotated discrete-diagram donor *)
+(** ** A: the former [Set] pin of the discrete-diagram donor, lifted *)
 
 Section SetPin.
 

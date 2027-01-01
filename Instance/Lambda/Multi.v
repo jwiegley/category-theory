@@ -13,8 +13,9 @@ Set Equations With UIP.
 
 (** Multi-step reduction: the reflexive-transitive closure of [Step] *)
 
-(* [multi R] is the reflexive-transitive closure of a relation R: the least
-   reflexive and transitive relation containing R.  Applied to the single-step
+(* [multi R] is the reflexive-transitive closure of a relation R.  Together,
+   [multi_R], [multi_PreOrder] and [multi_least_preorder] show it is the
+   least preorder containing R.  Applied to the single-step
    reduction [Step], [multi Step] (written t --->* t') is multi-step reduction,
    relating t to t' when t reduces to t' in zero or more steps:
 
@@ -75,6 +76,22 @@ Program Instance multi_PreOrder `(R : crelation X) :
   PreOrder (multi R).
 Next Obligation. now constructor. Qed.
 Next Obligation. now eapply multi_trans; eauto. Qed.
+
+(* Any preorder containing the generators contains every finite path. *)
+Theorem multi_least_preorder {X : Type} {R : crelation X} {T : crelation X}
+  (P : PreOrder T) (incl : subrelation R T) : subrelation (multi R) T.
+Proof.
+  intros x z path; induction path as [x | x y z step _ tail].
+  - exact (@PreOrder_Reflexive X T P x).
+  - exact (@PreOrder_Transitive X T P x y z (incl x y step) tail).
+Qed.
+
+Theorem multi_monotone {X : Type} {R : crelation X} {T : crelation X}
+  (incl : subrelation R T) : subrelation (multi R) (multi T).
+Proof.
+  apply (multi_least_preorder (multi_PreOrder T)).
+  intros x y step; exact (multi_R T x y (incl x y step)).
+Qed.
 
 Notation " t '--->*' t' " := (multi Step t t') (at level 40).
 

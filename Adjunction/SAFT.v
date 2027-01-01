@@ -319,11 +319,10 @@ Qed.
 
    These are top-level polymorphic definitions rather than section-local ones on
    purpose.  [Complete] forces the diagram category's hom universe to coincide
-   with C's hom universe (see the printed signature of [Complete]), while
-   [DiscreteCat_Functor] emits a diagram whose hom universe is [Set]; reconciling
-   the two requires C's hom universe to absorb [Set], which a polymorphic
-   definition records as a universe constraint but a rigid section variable
-   cannot.  This is the universe-level shadow of the same "no size machinery"
+   with C's hom universe (see the printed signature of [Complete]), and a
+   polymorphic definition records that as a universe constraint where a rigid
+   section variable cannot.  (Before [DiscreteCat_Functor] was annotated in
+   Instance/Discrete.v the diagram's hom universe was [Set] outright.)  This is the universe-level shadow of the same "no size machinery"
    note in the header. *)
 Definition cogen_prod_limit {C : Category} (comp : @Complete C)
   (G : Cogenerator C) := comp _ (DiscreteCat_Functor (cog_obj G)).

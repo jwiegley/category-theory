@@ -986,11 +986,7 @@ Qed.
 Theorem component_bool_excludes_false :
   sobj (DiscreteCat bool) (ComponentSub (DiscreteCat bool) true) false
     → False.
-Proof.
-  intro s.
-  pose proof (discrete_zigzag_eq (DiscreteCat_Discrete bool) s) as H.
-  discriminate H.
-Qed.
+Proof. exact pi0_bool_separates. Qed.
 
 (* A functor from a connected category to a disconnected one.  This is what
    makes [connected_image] the honest statement of the first section: its

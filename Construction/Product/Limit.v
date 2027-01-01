@@ -131,9 +131,8 @@ Generalizable All Variables.
      - Any comparison of [Product_Limit] at a discrete shape with
        [Product_Cartesian], or of the empty-shape limit with
        [Product_Terminal]: both would route through Instance/Discrete.v's
-       universe-unannotated [DiscreteCat_Functor], which pins the ambient
-       hom and proof universes to [Set] (the measurement recorded at
-       Structure/Limit/Product/Finite.v and Functor/Hom/Limit.v).
+       [DiscreteCat_Functor], which pinned the ambient hom and proof
+       universes to [Set] until it was annotated (2026-09-17).
 
    STRICTNESS, MEASURED STRICT FIRST.  Fifteen readbacks close by
    [eq_refl] and ship as [Example]s: the paired apex and legs, the

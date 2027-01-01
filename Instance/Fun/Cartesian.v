@@ -70,7 +70,6 @@ Qed.
 
 #[export] Hint Resolve ump_product_auto1 : cat.
 #[export] Hint Resolve ump_product_auto2 : cat.
-(* #[export] Hint Resolve ump_product' : cat. *)
 
 #[export] Hint Rewrite @exl_fork_assoc  : categories.
 #[export] Hint Rewrite @exl_fork_comp : categories.

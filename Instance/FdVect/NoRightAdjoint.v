@@ -73,8 +73,8 @@ Generalizable All Variables.
     (The issue's own sentence, "the dual of a direct sum is a product",
     describes the OTHER direction: D does carry the direct sum ⊕_ℕ F, a
     colimit of Vct, to a product — that is the positive half below, not
-    the obstruction.)  The tree has no indexed coproducts in [RMod R], and
-    none is needed: the power is [PowLine := ProdMod (fun _ => VctLine)] of
+    the obstruction.)  No indexed coproduct in [RMod R] is
+    needed: the power is [PowLine := ProdMod (fun _ => VctLine)] of
     Instance/Mod/Product.v (new, #433) with coordinate projections
     [vct_coord n], packaged as [PowCocone : Cocone LineDiagram] over the
     constant discrete diagram [LineDiagram : DiscreteCat nat ⟶ Vct^op] and
@@ -146,10 +146,11 @@ Generalizable All Variables.
 
     UNIVERSES ([About] under `Set Printing Universes`, all 41 heads).  No
     [Set] anywhere: the shape is Structure/Limit/Comparison.v's
-    annotated [DiscreteCat_Functor'], because Instance/Discrete.v's
-    unannotated [DiscreteCat_Functor] pins the shape's hom level to [Set]
-    and no cocone in Vct^op can share it (probe N4, "Cannot enforce Set =
-    …").  Every head but [vct_zero_hom] carries the two equations `u0 = u`,
+    [DiscreteCat_Functor'], now an alias of Instance/Discrete.v's
+    [DiscreteCat_Functor].  Before that functor was annotated it pinned the
+    shape's hom level to [Set], which no cocone in Vct^op can share; probe
+    N4 recorded the refusal and is now a positive control.  Every
+    head but [vct_zero_hom] carries the two equations `u0 = u`,
     `u1 = u` identifying the three [FieldObject] levels — they arrive with
     [VctLine := Ring_RMod (field_ring F)] and with [Dual@{u u u _}] alike,
     and [vct_zero_hom], stated over bare objects of Vct, carries none.
@@ -196,8 +197,9 @@ Generalizable All Variables.
     Construction/PROP/Presentation.v owns [quot] and Lib/Datatypes.v
     owns [prod_setoid]).  Test/ProbeDualNoRightAdjoint433.v mirrors the
     `Require` list plus Structure/Monoidal/Dual.v (the #359 control) and
-    Structure/Limit/Product.v (the indexed-product readback) and carries 6
-    refutation commands = 1 instrument + N1, N5 CONVERSION ([VctDual359 F =
+    Structure/Limit/Product.v (the indexed-product readback) and, as
+    measured before N4 became a positive control, carried 6 refutation
+    commands (now 5) = 1 instrument + N1, N5 CONVERSION ([VctDual359 F =
     Dual F] at [eq_refl]: "has type VctDual359 F = VctDual359 F while it is
     expected to have type VctDual359 F = Dual F"; objectwise the same, with
     the carriers accepted beside it) + N2-N3 TYPING (the unconditional

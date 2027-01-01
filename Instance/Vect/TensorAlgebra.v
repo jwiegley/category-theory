@@ -108,11 +108,11 @@ Generalizable All Variables.
 
     THE ROUTE NOT TAKEN, and it was measured rather than guessed.  The
     classical construction T(V) = ⊕_n V^⊗n over Instance/Mod/Tensor.v's
-    binary tensor product is not available in this tree: it needs
-    countable direct sums of modules, and [HasIndexedCoproducts] has
-    exactly one instance anywhere (Instance/Sets/Products.v, at [Sets]),
-    with no [Cocartesian (RMod R)] and no direct sum of modules of any
-    kind.  So T(V) is built directly by generators and relations, which is
+    binary tensor product is not used here: it needs an explicit
+    countable direct sum of modules.  Instance/Mod/Coproduct.v has the
+    binary ones ([RMod_Cocartesian]), and Instance/Mod/Colimit.v obtains
+    colimits abstractly ([RMod_Cocomplete_via_GAFT]), which gives no
+    grading to compute with.  So T(V) is built directly by generators and relations, which is
     the house pattern for exactly this situation — Instance/Ab/Tensor.v,
     Instance/Sets/Coend.v, Instance/Mod/Free.v, Instance/Mod/Tensor.v and
     Instance/Rng/Polynomial.v all present a quotient this way — and the

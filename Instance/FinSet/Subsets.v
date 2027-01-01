@@ -78,12 +78,11 @@ Generalizable All Variables.
         one-line proof.  Essential surjectivity is NOT claimed: it would
         decide an arbitrary Prop-valued predicate.
 
-    (D) [FinSet_Pow_one : Pow 1 = 2] by [eq_refl] -- the missing member of
-        Instance/FinSet/Topos.v's [FinSet_Pow_zero]/[FinSet_Pow_two]
-        family, which lives here rather than there.  The GENERAL form
-        [finpow_is_topos_Pow] is NOT new: Instance/FinSet/Powerset.v
-        already proves [Pow n = finpow n] for open [n], and it is cited,
-        not duplicated.
+    (D) [FinSet_Pow_one : Pow 1 = 2] is now a transparent alias for
+        Instance/FinSet/Topos.v's computation (moved there in #769).
+        The GENERAL form [finpow_is_topos_Pow] is NOT new:
+        Instance/FinSet/Powerset.v already proves [Pow n = finpow n]
+        for open [n], and it is cited, not duplicated.
 
     (E) The INTERNAL inclusion order on the power object at [FinSet]:
         [finpow_subseteq] as a [bool] and
@@ -363,11 +362,8 @@ Defined.
 (* ------------------------------------------------------------------------ *)
 (** ** (D) The power object at 1 *)
 
-(* The missing member of Instance/FinSet/Topos.v's family: [Pow 0 = 1] and
-   [Pow 2 = 4] are there, [Pow 1 = 2] is here.  The GENERAL statement
-   [finpow_is_topos_Pow] is Instance/FinSet/Powerset.v and is cited,
-   not duplicated. *)
-Example FinSet_Pow_one : @Pow FinSet FinSet_Topos 1%nat = 2%nat := eq_refl.
+(* Keep the qualified name available to existing clients. *)
+Definition FinSet_Pow_one := Category.Instance.FinSet.Topos.FinSet_Pow_one.
 
 Example FinSet_Omega_is_two :
   @Ω FinSet FinSet_Terminal FinSet_Classifier = 2%nat := eq_refl.
