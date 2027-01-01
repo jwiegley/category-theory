@@ -56,8 +56,9 @@ Generalizable All Variables.
      - "no cardinality vocabulary beyond the finite counter": true, and
        none is added — but the counter is Theory/Metacategory.v's
        [cardinality], which the issue cites at the wrong place, as it
-       does that constant's note "counts the identity arrows" and
-       [ThreeArrows_card_3]; and it counts OBJECTS, so it is not Riehl
+       does that constant's former note "counts the identity arrows" and
+       [ThreeArrows_card_3]; and it counts diagonal table entries
+       [(i, i) ↦ i], neither objects nor arrows, so it is not Riehl
        3.7.2 either.
      - The Cantor step is in the tree: Instance/Fun/Discrete.v's
        [cantor_predicates] and [cantor_bool] (four lines).  A Structure/
@@ -137,15 +138,12 @@ Generalizable All Variables.
      (6) FROM [Complete], WITHOUT A [Set] PIN.  Section [CompleteBridge]:
          [complete_iprod_obj]/[complete_iprod_proj]/[complete_iprod :
          IsIndexedProduct d …] for any [d : A → C], through
-         Structure/Limit/Comparison.v's annotated [DiscreteCat_Functor'] and
-         [discrete_IsIndexedProduct_of_IsLimitCone]; the unannotated route
-         pins C's hom level to [Set] (probe N1, "Cannot enforce Set = uh"),
-         and the carrier of that pin is Structure/Limit/Product.v's
-         [limit_is_indexed_product], whose binder is [C : Category@{_ Set
-         Set}] — [DiscreteCat_Functor]'s own binder leaves C free; it
-         emits a shape with [Set] homs, and the limit vocabulary identifies
-         the shape's hom level with the ambient's (the equations of the
-         UNIVERSES section below).  This is the [Complete →
+         Structure/Limit/Comparison.v's [DiscreteCat_Functor'] and
+         [discrete_IsIndexedProduct_of_IsLimitCone]; before
+         [DiscreteCat_Functor] was annotated (2026-09-17) the route through
+         Structure/Limit/Product.v's [limit_is_indexed_product] pinned C's
+         hom level to [Set]; probe N1 recorded that refusal and is now a
+         positive control.  This is the [Complete →
          IsIndexedProduct] bridge the tree lacked.  Then the issue's pinned
          [small_complete_is_thin : ArrowIndex C → Complete C → DecHom C →
          Thin C] and [small_cocomplete_is_thin] (Riehl §E.1's cocomplete
@@ -232,8 +230,9 @@ Generalizable All Variables.
        Category.Theory.Functor, the one droppable [Require]; dropped).  No
        collision: each new name has 0 declaration hits elsewhere in the
        tree.
-     - Test/ProbeFreyd423.v mirrors the [Require] list and carries 3
-       refutation commands (1 instrument + N1 UNIVERSE + N2 TYPING), each
+     - Test/ProbeFreyd423.v mirrors the [Require] list and, as measured
+       before N1 became a positive control, carried 3 refutation
+       commands (1 instrument + N1 UNIVERSE + N2 TYPING), each
        stripped one at a time in a copy of the whole file; the involution
        readback at [eq_refl]; three positive controls (the canonical
        witness, the injection of item (5), [Small] coexisting with products
@@ -565,8 +564,8 @@ Universe o h p uo uh up.
 Context {C : Category@{uo uh up}} (comp : @Complete C).
 
 (* The limit of the discrete diagram on [d], through the annotated
-   [DiscreteCat_Functor'] (Structure/Limit/Comparison.v) — the unannotated
-   [DiscreteCat_Functor] pins C's hom and proof levels to [Set] (probe). *)
+   [DiscreteCat_Functor'] (Structure/Limit/Comparison.v) — now an alias of
+   the annotated [DiscreteCat_Functor]. *)
 Definition complete_iprod_obj {A : Type@{o}} (d : A → C) : C :=
   vertex_obj[@limit_cone _ _ _
     (comp (DiscreteCat@{o h p} A) (DiscreteCat_Functor' d))].

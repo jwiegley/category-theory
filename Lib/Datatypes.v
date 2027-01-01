@@ -91,17 +91,7 @@ Qed.
 
 Lemma Forall_app {A} p (l1 l2: list A) :
   Forall p (l1 ++ l2) <-> (Forall p l1 /\ Forall p l2).
-Proof.
-  intros.
-  rewrite !Forall_forall.
-  split; intros.
-    split; intros;
-    apply H; apply in_or_app.
-      left; trivial.
-    right; trivial.
-  apply in_app_or in H0.
-  destruct H, H0; eauto.
-Qed.
+Proof. exact (List.Forall_app p l1 l2). Qed.
 
 Lemma last_Forall A (x y : A) l P :
   last l x = y → Forall P l → P x → P y.
@@ -128,8 +118,8 @@ Qed.
 
 Local Set Warnings "-intuition-auto-with-star".
 
-(* The only inductive types from the standard library used in this development
-   are products and sums, so we must show how they interact with constructive
+(* Products and sums are the standard inductive types used most in this
+   development, so we must show how they interact with constructive
    setoids. *)
 
 (* Product setoid: equivalence is componentwise, the equivalence relation

@@ -18,8 +18,8 @@ Local Set Warnings "-intuition-auto-with-star".
    `A ~> B` is a heterogeneous binary relation `R ⊆ A × B`. We curry this as
    `A → Ensemble B` (equivalently `A → B → Prop`), so `R a b` means
    `(a, b) ∈ R`. Two relations are equivalent when they are pointwise
-   logically equivalent, `f ≈ g := ∀ x y, f x y ↔ g x y` (Prop-valued, so `↔`
-   is the right notion of equality on homs).
+   logically equivalent, `f ≈ g := ∀ x y, f x y ↔ g x y` ([iffT] applied to
+   Prop-valued predicates).
 
     objects               Coq types (sets)
     arrows                relations `R ⊆ A × B`, as `A → Ensemble B`
@@ -30,8 +30,16 @@ Local Set Warnings "-intuition-auto-with-star".
    Identity is [Singleton]: `id A a = Singleton a`, so `In (id A a) b` holds
    iff `b = a` — the diagonal Δ_A. Composition of `R : A ~> B` then `S : B ~> C`
    is `(S ∘ R) a c = ∃ b, R a b ∧ S b c`, the standard existential-witness
-   relational composite (note the diagrammatic order: [compose f g] applies
-   `g` first, then `f`).
+   relational composite (classical order: [compose f g] applies `g` first,
+   then `f`).
+
+   Instance/FinRel.v restricts [Rel] to finite ordinals and constructs the
+   disjoint-union tensor of Seven Sketches, Example 5.8. The old
+   [Rel_Cartesian], [Rel_Cocartesian] and [Rel_Closed] sketches below
+   stay commented out. The categorical product of relations is disjoint
+   union, not the type product: pairing with an empty relation as proposed
+   loses the other component. The [or] and implication sketches concern
+   propositions, not arbitrary types and relations.
 
    Instance/Rel/Rig.v constructs the strict PROP of relations on
    powers of a rig. Instance/Rel/Rig/Graph.v relates its setoid graphs

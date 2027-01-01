@@ -1,41 +1,35 @@
 #!/usr/bin/env bash
-# Clean-room multi-version build check.  Builds the flake packages for the
-# supported Coq versions and runs a docker opam build, then reports failure
-# if any of them fails.
-#
-# WARNING: `git clean -dfx` below removes every untracked file in the tree.
-# Run this only in a throwaway checkout.
-set -uo pipefail
+# Check the committed checkout through both release build routes. CI runs
+# the opam leg separately because the Nix jobs already build the package.
+set -euo pipefail
+cd "$(dirname "$0")"
 
-system=$(nix eval --impure --raw --expr builtins.currentSystem)
+case $#:$* in
+    0:) ;;
+    1:--opam-only) ;;
+    *) echo 'usage: ./check [--opam-only]' >&2; exit 2 ;;
+esac
 
-git clean -dfx
-
-pids=()
-nix build --cores 4 ".#packages.${system}.category-theory_8_19" \
-    > log_8_19.txt 2>&1 &
-pids+=("$!")
-nix build --cores 4 ".#packages.${system}.category-theory_8_20" \
-    > log_8_20.txt 2>&1 &
-pids+=("$!")
-
-rc=0
-
-docker run -t coqorg/coq:dev bash -c '
-    git clone https://github.com/jwiegley/category-theory;
-    cd category-theory;
-    opam update;
-    opam pin add -n -y -k path coq-category-theory .;
-    opam install -y -v -j 2 coq-category-theory --deps-only;
-    opam install -y -v -j 2 coq-category-theory
-' || rc=1
-
-for pid in "${pids[@]}"; do
-    wait "$pid" || rc=1
-done
-
-if [ "$rc" -ne 0 ]; then
-    echo "check: one or more builds FAILED (see log_8_19.txt / log_8_20.txt)"
+if ! git diff --quiet HEAD --; then
+    echo 'check: commit tracked changes first; both builds must use HEAD' >&2
     exit 1
 fi
-echo "check: all builds passed."
+
+opam_build() {
+    local image=rocq/rocq-prover@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93
+    git archive HEAD | docker run --rm -i --platform linux/amd64 "$image" bash -ec '
+        src=$(mktemp -d); cd "$src"; tar xf -
+        bash scripts/opam-release-build.sh
+    '
+}
+
+if [[ $# == 1 ]]; then
+    opam_build
+else
+    nix build --no-link --no-update-lock-file --cores 4 .#default &
+    nix_pid=$!
+    rc=0
+    opam_build || rc=1
+    wait "$nix_pid" || rc=1
+    exit "$rc"
+fi

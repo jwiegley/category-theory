@@ -89,14 +89,11 @@ Generalizable All Variables.
 
 (** ** Additions to the covariant accessor toolkit *)
 
-(* Coherence of [cone_leg], the first-class leg accessor of
-   Structure/Limit/Preservation.v (which provides the analogous
-   [limit_leg_coherence] only for apex-pinned limit witnesses). *)
-
+(* Keep the original accessor name for clients of this module. *)
 Lemma cone_leg_coherence {J C : Category} {F : J ⟶ C} (N : Cone F)
   {x y : J} (f : x ~{J}~> y) :
   fmap[F] f ∘ cone_leg N x ≈ cone_leg N y.
-Proof. exact (@cone_coherence _ _ _ _ (@coneFrom _ _ _ N) x y f). Qed.
+Proof. exact (cone_leg_coh N f). Qed.
 
 (* Rebundling an apex-pinned limit witness as a bundled [Limit]: the
    converse of [limit_is_alimit].  Purely a repackaging; the cone is the

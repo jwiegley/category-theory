@@ -14,7 +14,11 @@ Generalizable All Variables.
 (* Karvonen, "The Way of the Dagger" (2018), Example 2.1.2: FinRel is a full
    subcategory of Rel and PInj a wide one, and both inherit the converse as
    their dagger.  PInj is not full, so [DaggerClosed] is weaker than
-   [Full]. *)
+   [Full].
+
+   The [FinRel] below is not the one of Instance/FinRel.v, whose objects are
+   natural numbers standing for [Fin.t n].  The two share a short name, so a
+   file importing both must qualify it; no comparison is made here. *)
 
 (** ** Finite sets and all relations between them *)
 

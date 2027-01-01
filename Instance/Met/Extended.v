@@ -35,14 +35,15 @@ Open Scope R_scope.
    then, immediately after it, the variant in which the distance is allowed
    the value ∞.  The variant is not an aside for that book: its whole
    enrichment story runs through the quantale Cost = [0,∞], whose monoidal
-   unit is 0 and whose top element ∞ is absorbing for the tensor (addition).
+   unit and top element is 0 and whose bottom element ∞ is absorbing for the
+   tensor (addition): Cost carries the REVERSED numerical order.
    A Cost-enriched category can therefore record "there is no way from a to
    b" as the hom-object ∞, and without that value the enriched reading has
    nothing to say about spaces that fall into separate pieces.  What is
    asserted here is only that ∞ is needed for the structure to exist; NO
-   enriched-category statement is proved in this file, and the identification
-   of Cost-categories with extended metric spaces is not formalized anywhere
-   in this tree.
+   enriched-category statement is proved in this file.  Cost-categories are
+   Instance/Cost/Metric.v's [LawvereMetricSpace] (#787), and no comparison
+   of them with the extended metric spaces below is formalized.
 
    This file supplies the structure and the comparison the book's remark
    needs: [ExtMetricSpace], and the identification of ordinary metric spaces
@@ -117,7 +118,7 @@ Proof.
     solve [ exact I | contradiction | lra ].
 Qed.
 
-(* [RInf] is the top and absorbs addition — the two facts the triangle
+(* [RInf] is the top in the numerical order [Rinf_le] and absorbs addition — the two facts the triangle
    inequality below is argued with.  The two absorption laws are NOT equally
    strict, and the asymmetry is the match order rather than anything
    mathematical: [Rinf_plus] scrutinises its first argument first, so the
