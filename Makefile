@@ -19310,6 +19310,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Fun.Inverting.reflector_IsInvertedBy.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Inverting.ZigZagLift_inverting.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Inverting.inverting_iso_at.'; \
+	  echo 'Print Assumptions Category.Instance.Fun.Inverting.inverting_iso_at_respects.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Inverting.ZigZagLift_inverting_respects.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Inverting.localization_factors_inverting.'; \
 	  echo 'Print Assumptions Category.Instance.Fun.Inverting.deloop_nat_Id_not_inverted.'; \

@@ -10,6 +10,7 @@ Require Import Category.Construction.Subcategory.
 Require Import Category.Construction.Reflective.
 Require Import Category.Construction.Localization.
 Require Import Category.Construction.Localization.Universal.
+Require Import Category.Construction.Quotient.
 Require Import Category.Construction.Fractions.
 Require Import Category.Construction.Deloop.
 Require Import Category.Functor.Construction.Postcompose.
@@ -141,6 +142,15 @@ Proof.
   - transitivity (fmap[`1 F] (id[x])); [ exact (iso_from_to e x) | apply fmap_id ].
 Defined.
 
+#[export] Instance inverting_iso_at_respects {C D : Category}
+  {W : MorphismClass C} {F G : FunctorsInverting W D} (x : C) :
+  Proper (equiv ==> equiv) (fun e : F ≅ G => inverting_iso_at e x).
+Proof.
+  intros e e' E; split; simpl.
+  - exact (fst E x).
+  - exact (snd E x).
+Qed.
+
 #[export] Instance ZigZagLift_inverting_respects {C D : Category}
   (W : MorphismClass C) :
   Proper (Isomorphism ==> equiv) (@ZigZagLift_inverting C D W).
@@ -161,9 +171,10 @@ Proof.
   intros x y u.
   induction u as [| a b s rest IH].
   - rewrite !fmap_id, id_right; symmetry; apply iso_from_to.
-  - assert (Hu : (s ::: rest)
-                 = @compose (FracZigZag W) a b y rest (tlist_singleton s))
-      by apply tlist_app_cons.
+  - assert (Hu : @equiv _ (@homset (FracZigZag W) a y) (s ::: rest)
+                   (@compose (FracZigZag W) a b y rest (tlist_singleton s))).
+    { apply cc_equiv.
+      rewrite (tlist_app_cons s rest); reflexivity. }
     assert (He : fmap[ZigZagLift_inverting W F] (tlist_singleton s) ≈
       from (inverting_iso_at e b)
         ∘ fmap[ZigZagLift_inverting W G] (tlist_singleton s)
@@ -180,7 +191,9 @@ Proof.
                               (fmap[ZigZagLift_inverting W G] _)).
           rewrite (zbwd_zfwd_functor W (ZigZagLift_inverting W G) g w), id_left.
           apply iso_from_to. }
-    rewrite Hu, !fmap_comp, IH, He.
+    rewrite (@fmap_respects _ _ (ZigZagLift_inverting W F) _ _ _ _ Hu).
+    rewrite (@fmap_respects _ _ (ZigZagLift_inverting W G) _ _ _ _ Hu).
+    rewrite !fmap_comp, IH, He.
     rewrite <- !comp_assoc.
     now rewrite (comp_assoc (to (inverting_iso_at e b))), iso_to_from, id_left.
 Qed.
