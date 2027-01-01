@@ -271,9 +271,6 @@ Proof.
       now apply List.in_map.
 Qed.
 
-(* Injectivity of [Fin.FS], proved through a local partial inverse rather
-   than by [injection] on a dependent constructor, so that it holds by
-   plain reduction on every supported version. *)
 (* NOTE ON THE NAME.  Instance/FinSet/Classifier.v and
    Instance/FinSet/Pushout.v already export a [fin_pred], with a
    DIFFERENT type — theirs takes a default value and returns a [Fin.t n],
@@ -284,12 +281,7 @@ Definition fin_pred_option {n : nat} (i : Fin.t (Datatypes.S n)) : option (Fin.t
   Fin.caseS' i (fun _ => option (Fin.t n)) None (fun q => Some q).
 
 Lemma FS_injective {n : nat} (x y : Fin.t n) : Fin.FS x = Fin.FS y → x = y.
-Proof.
-  intro H.
-  apply (f_equal fin_pred_option) in H.
-  simpl in H.
-  now injection H.
-Qed.
+Proof. exact (@Fin.FS_inj n x y). Qed.
 
 (* [Fin.FS] is injective, so it carries duplicate-freeness along. *)
 Lemma nodup_map_FS {k : nat} (l : list (Fin.t k)) :
@@ -589,7 +581,8 @@ Qed.
    constant on isomorphism classes (Cantor's reading), and it separates
    them. *)
 (* NOTE ON THE NAME.  Theory/Metacategory.v exports a [cardinality]
-   that counts the identity arrows of a metacategory — an unrelated notion.
+   that counts the diagonal entries [(i, i) ↦ i] of a composition table —
+   an unrelated notion.
    The prefix here marks this one as the cardinality of an object of
    [Set_f], so the two cannot be confused. *)
 Definition setf_cardinality (A : Set_f) : nat := fs_card A.

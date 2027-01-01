@@ -164,15 +164,10 @@ Generalizable All Variables.
     relations.
 
     ONE DEFERRAL BELONGS HERE.  The collapse is proved as a general
-    identity and is NOT witnessed at a concrete non-commutative ring,
-    because the tree has none: the only closed [RingObject]s in it are
-    [Int_Ring], [Q_Ring], [Zero_Ring], [F2_Ring], [FracRing] and
-    [CRingOb], all commutative; [EndRig] produces a rig rather than a
-    ring, and no endomorphism-RING construction exists.  (Two
-    [RingObject]-valued FORMERS also exist — [Ring_op] and [field_ring] —
-    but neither can introduce non-commutativity from these inputs, the
-    opposite of a commutative ring being commutative and a field being
-    commutative by definition.)  So no claim is made here that
+    identity and is NOT witnessed here at a concrete non-commutative ring.
+    The tree had none when this file was written; it now has [UT2]
+    (Instance/Rng/Algebras/Associative.v, [UT2_not_commutative]), at
+    which the collapse has not been computed.  So no claim is made here that
     the collapse is ever strict — only that it holds, and that it is
     vacuous wherever R is commutative.  (The converse of that last
     implication is not proved and is not true as stated: over any ring

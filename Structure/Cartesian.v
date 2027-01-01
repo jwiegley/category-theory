@@ -493,9 +493,6 @@ Next Obligation. rewrite fork_comp; cat. Qed.
 Definition toggle {x y : C} : (x × y) × (x × y) ~> (x × x) × (y × y) :=
   split exl exl △ split exr exr.
 
-(* Theorem toggle_fork_fork : *)
-(*   toggle ∘ (f △ g) △ (h △ i) ≈  *)
-
 End Cartesian.
 
 Infix "×" := (@product_obj _ _) (at level 41, right associativity) : object_scope.

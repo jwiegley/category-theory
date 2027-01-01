@@ -83,14 +83,14 @@ Generalizable All Variables.
     consequence.  Without such a witness the reader would have no way to
     tell whether [AAlg K] is a proper generalization of [KAlg K] or a
     re-spelling of it, and the tree contained no non-commutative
-    [RingObject] before this file — Instance/Mod/Tensor.v enumerates the
+    [RingObject] before this file — Instance/Mod/Tensor.v then enumerated the
     closed ones ("[Int_Ring], [Q_Ring], [Zero_Ring], [F2_Ring],
     [FracRing] and [CRingOb], all commutative") in the course of deferring
     a result for want of exactly such an object.  That quoted list
     predates Instance/Rng/Polynomial.v and so omits [PolyRing]/[ZPoly];
     the conclusion is unaffected, [PolyRing] being commutative by
     construction (its [pe_mul_comm] constructor).  [UT2] is a closed
-    non-commutative [RingObject] and so supplies what that file records as
+    non-commutative [RingObject] and so supplies what that file recorded as
     missing; whether it makes that file's collapse strict is NOT
     investigated here, and no claim about it is made.
 
@@ -126,9 +126,9 @@ Generalizable All Variables.
         is inhabited for every K with no witness-hunting.
 
     WHAT IS NOT DELIVERED.  No comparison of [AAlg K] with a category of
-    monoid objects in [RMod (`1 K)] — the tree has no monoidal structure
-    on module categories (Instance/Mod/Tensor.v builds the tensor product
-    of two modules as a universal element but no bifunctor, and says so).
+    monoid objects in [RMod (`1 K)] — the comparison is not
+    attempted, although Instance/Mod/Monoidal.v now supplies the monoidal
+    structure on modules over a commutative ring ([ModMonoidal]).
     No opposite-algebra involution, no tensor product of algebras, no
     graded algebras, and in particular no category of graded
     anticommutative algebras — Instance/Vect/TensorAlgebra.v records why
@@ -443,7 +443,7 @@ Example Base_AAlg_unit (K : CRng) (k : carrier (rig_setoid (`1 K))) :
     file's [Matr] is a CATEGORY of matrices, not a ring: its objects are
     the naturals and there is no [RingObject] anywhere in its output.
     The tree contained no non-commutative [RingObject] at all before this
-    file — Instance/Mod/Tensor.v's deferral list says so in terms — so
+    file — Instance/Mod/Tensor.v's deferral list then said so in terms — so
     the witness is new, not a re-packaging. *)
 
 Definition ut2 : Type := (Z * Z * Z)%type.

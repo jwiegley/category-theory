@@ -149,9 +149,10 @@ Generalizable All Variables.
      Instance/Sets/Coequalizer/Interconnect.v is over [Sets], for the
      reason given there; nothing here says anything about FinSet.
 
-   * NO REGULAR-EPI STATEMENT.  [coequalizer_epic] (Structure/Coequalizer.v)
-     gives that the projection is epic, and [Structure/Regular.v]'s
-     [RegularEpi] is not instantiated here.
+   * NO REGULAR-EPI STATEMENT in this file.  [coequalizer_epic]
+     (Structure/Coequalizer.v) gives that the projection is epic.  That
+     every epimorphism of [Sets] is a [RegularEpi] (Structure/Regular.v) is
+     [sets_epic_RegularEpi] in Instance/Sets/Effective.v (#2155).
 
    * NO NORMAL FORM for [coeq_rel], hence no decision procedure: negative
      results about it are obtained by mapping OUT through the mediator

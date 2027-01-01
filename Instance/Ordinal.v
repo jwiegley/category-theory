@@ -1061,8 +1061,9 @@ Qed.
    built arrows-only from a composition table.  It is NOT a rival
    three-object category: under that file's unguarded [identity] field no
    arrow of its table is an identity, so [Three] has no objects at all --
-   a machine-checked fact recorded in that file's header.  No comparison
-   is attempted here.) *)
+   [Three_no_object] there.  The arrows-only [Three] of
+   Theory/Metacategory/ArrowsOnly.v does have three, and Instance/Three.v
+   compares it with the chain on [_3].) *)
 Definition _3@{o h p} : Category@{o h p} := Ordinal@{o h p} 3.
 Definition _4@{o h p} : Category@{o h p} := Ordinal@{o h p} 4.
 
@@ -1087,6 +1088,20 @@ Definition Functor_of_Triple {C : Category} (X : nat → C)
 Definition ord3_0 : Ord_obj 3 := ord_at 0%nat (le_t_S (le_t_S le_t_n)).
 Definition ord3_1 : Ord_obj 3 := ord_at 1%nat (le_t_S le_t_n).
 Definition ord3_2 : Ord_obj 3 := ord_at 2%nat le_t_n.
+
+(* [Ord_obj 3] is a record over [nat] with a bound, so case analysis on its
+   three objects has to be proved; the fourth branch spends the bound. *)
+Lemma ord_obj_three_cases (x : Ord_obj 3) :
+  ((x = ord3_0) + (x = ord3_1) + (x = ord3_2))%type.
+Proof.
+  destruct x as [i H]; destruct i as [| [| [| i]]].
+  - left; left; apply ord_obj_eq; reflexivity.
+  - left; right; apply ord_obj_eq; reflexivity.
+  - right; apply ord_obj_eq; reflexivity.
+  - exfalso.
+    exact (le_t_zero_absurd
+             (le_t_SS_inv (le_t_SS_inv (le_t_SS_inv H)))).
+Defined.
 
 (* ... which restricts on the three generating steps to the three morphisms. *)
 Theorem Functor_of_Triple_step0 {C : Category} (X : nat → C)
