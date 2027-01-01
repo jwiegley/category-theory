@@ -408,11 +408,10 @@ End Engine.
 
 (** ** D: a local pigeonhole principle for [Fin.t]
 
-    Neither statement below exists in the tree; see the header for what
-    was searched and what was reused.  The nearest prior art for
-    [nodup_map_inj] is [map_FS_NoDup] (Instance/Matr/Determinant.v),
-    which is its instance at [h := Fin.FS]; the general statement is
-    absent. *)
+    See the header for what was searched and what was reused.
+    [nodup_map_inj] is also Instance/Ordinal.v's [ord_nodup_map_inj]; the
+    short proof is repeated here rather than importing that file directly.  [map_FS_NoDup] (Instance/Matr/Determinant.v) is its
+    instance at [h := Fin.FS]. *)
 
 Lemma nodup_map_inj {A B : Type} (h : A -> B) (l : list A) :
   (forall x y, h x = h y -> x = y) ->

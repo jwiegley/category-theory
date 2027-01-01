@@ -374,7 +374,7 @@ Generalizable All Variables.
    this file's [RMod_Complete].  No
    comparison of the created product with Instance/Mod/Product.v's
    [ProdMod], which would go through a discrete diagram and so through
-   Instance/Discrete.v's unannotated [DiscreteCat_Functor].  No
+   Instance/Discrete.v's [DiscreteCat_Functor].  No
    monadicity statement and no comparison functor, so nothing here says
    [RMod R] IS an Eilenberg-Moore category over [Ab] (CORRECTION (#465):
    so in this file, but no longer in the tree: Instance/Mod/TensorMonad.v's

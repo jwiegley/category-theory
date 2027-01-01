@@ -75,7 +75,7 @@ Generalizable All Variables.
 
    Quantification over a fixed shape and over an arbitrary class of shapes
    is here; finite shapes and the discrete (product) case are in
-   Structure/Limit/Preservation/Shapes.v, which may import the named shape
+   the unbuilt draft Structure/Limit/Preservation/Shapes.v, which may import the named shape
    categories that this file must not.
 
    None of the classes below is registered for instance resolution:
@@ -292,11 +292,7 @@ Context {J C D : Category}.
 Context (F : C ⟶ D).
 Context {K : J ⟶ C}.
 
-(* The coherence of a cone, read through [cone_leg].  This duplicates
-   [cone_leg_coherence] (Theory/Equivalence/Limit.v), which sits above
-   this layer: importing it here would compile, but it would invert the
-   layering. *)
-
+(* Coherence in terms of the leg accessor, without a limit witness. *)
 Lemma cone_leg_coh (N : Cone K) {x y : J} (f : x ~{J}~> y) :
   fmap[K] f ∘ cone_leg N x ≈ cone_leg N y.
 Proof. exact (@cone_coherence _ _ _ _ (@coneFrom _ _ _ N) x y f). Qed.

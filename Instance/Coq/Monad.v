@@ -82,26 +82,9 @@ Definition when `(b : bool) (x : m ()) : m () :=
 Definition unless `(b : bool) (x : m ()) : m () :=
   if negb b then x else ret tt.
 
-(*
-Fixpoint mapM {Applicative m} {A B} (f : A → m B) (l : list A) :
-  m (list B) :=
-  match l with
-  | nil => ret nil
-  | cons x xs => liftA2 (@cons _) (f x) (mapM f xs)
-  end.
-
-Definition forM {Applicative m} {A B} (l : list A) (f : A → m B) :
-  m (list B) := mapM f l.
-
-Fixpoint mapM_ {Applicative m} {A B} (f : A → m B) (l : list A) : m () :=
-  match l with
-  | nil => ret tt
-  | cons x xs => liftA2 (const id) (f x) (mapM_ f xs)
-  end.
-
-Definition forM_ {Applicative m} {A B} (l : list A) (f : A → m B) : m () :=
-  mapM_ f l.
-*)
+(* The list traversals mapM, forM, mapM_, forM_ and concatMapM need an
+   applicative, not the fixed monad of this section; they are defined in
+   Theory/Coq/List.v on the interface of Theory/Coq/Applicative.v. *)
 
 Definition foldM {A : Type} {B : Type}
   (f : A → B → m A) (s : A) (l : list B) : m A :=
@@ -132,12 +115,6 @@ Fixpoint flatten `(xs : list (list A)) : list A :=
   | nil => nil
   | cons x xs' => app x (flatten xs')
   end.
-
-(*
-Definition concatMapM `{Applicative m} {A B}
-  (f : A → m (list B)) (l : list A) : m (list B) :=
-  fmap flatten (mapM f l).
-*)
 
 Fixpoint replicateM_ (n : nat) (x : m ()) : m () :=
   match n with
