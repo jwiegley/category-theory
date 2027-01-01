@@ -31,7 +31,8 @@ Generalizable All Variables.
    as data.
 
    Effective does not mean split.  A chosen preimage function need not
-   respect `≈`; only its composite with a map respecting the kernel pair does.
+   respect `≈`, but composing it with a map respecting the kernel pair always
+   gives a respectful function.
    [sets_coarsen_effective_split_dec] records the difference: that arrow is
    effective for every P, and a section of it decides P.
 
