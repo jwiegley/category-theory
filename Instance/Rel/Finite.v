@@ -17,8 +17,9 @@ Generalizable All Variables.
    [Full].
 
    The [FinRel] below is not the one of Instance/FinRel.v, whose objects are
-   natural numbers standing for [Fin.t n].  The two share a short name, so a
-   file importing both must qualify it; no comparison is made here. *)
+   natural numbers standing for [Fin.t n].  The two share a short name, and
+   in a file importing both the later import shadows the earlier, so qualify
+   the name there; no comparison is made here. *)
 
 (** ** Finite sets and all relations between them *)
 
@@ -71,6 +72,19 @@ Qed.
 Definition PartialInjection {A B : Type} (R : A ~{Rel}~> B) : Prop :=
   (∀ a b b', R a b → R a b' → b = b') /\
   (∀ a a' b, R a b → R a' b → a = a').
+
+#[export] Instance PartialInjection_respects {A B : Type} :
+  Proper (equiv ==> iff) (@PartialInjection A B).
+Proof.
+  assert (H : ∀ R S : A ~{Rel}~> B,
+             R ≈ S → PartialInjection R → PartialInjection S).
+  { intros R S E [H1 H2]; split.
+    - intros a b b' K K'.
+      exact (H1 a b b' (snd (E a b) K) (snd (E a b') K')).
+    - intros a a' b K K'.
+      exact (H2 a a' b (snd (E a b) K) (snd (E a' b) K')). }
+  intros R S E; split; apply H; [ exact E | symmetry; exact E ].
+Qed.
 
 Lemma PartialInjection_id (A : Type) : PartialInjection (@id Rel A).
 Proof.

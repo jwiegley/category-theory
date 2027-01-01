@@ -18,7 +18,7 @@ Generalizable All Variables.
    A subcategory whose morphisms are closed under the dagger of the ambient
    category is a dagger category, and its inclusion preserves the dagger.  A
    full subcategory is closed under the dagger because it retains every
-   morphism.  The hom-setoid of [Sub] compares underlying morphisms, so the
+   morphism between selected objects.  The hom-setoid of [Sub] compares underlying morphisms, so the
    dagger laws are those of the ambient category.
 
    The daggers are definitions and not instances: resolution cannot find the

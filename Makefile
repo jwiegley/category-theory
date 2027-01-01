@@ -19224,6 +19224,7 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Instance.Rel.Finite.FinRels_Full.'; \
 	  echo 'Print Assumptions Category.Instance.Rel.Finite.FinRel_Dagger.'; \
 	  echo 'Print Assumptions Category.Instance.Rel.Finite.true_false_dagger.'; \
+	  echo 'Print Assumptions Category.Instance.Rel.Finite.PartialInjection_respects.'; \
 	  echo 'Print Assumptions Category.Instance.Rel.Finite.PartialInjection_id.'; \
 	  echo 'Print Assumptions Category.Instance.Rel.Finite.PartialInjection_compose.'; \
 	  echo 'Print Assumptions Category.Instance.Rel.Finite.PInjs_Wide.'; \
