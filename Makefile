@@ -19234,6 +19234,10 @@ print-assumptions: category-theory
 	} >> .pa-tmp/pa.v
 	@{ \
 	  echo 'Require Category.Theory.Concrete.Classes.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.InjectiveClass.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.SurjectiveClass.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.BijectiveClass.'; \
+	  echo 'Print Assumptions Category.Theory.Concrete.Classes.HasSurjectiveInjectiveFactorization.'; \
 	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_in_injective.'; \
 	  echo 'Print Assumptions Category.Theory.Concrete.Classes.bijective_in_surjective.'; \
 	  echo 'Print Assumptions Category.Theory.Concrete.Classes.injective_surjective_in_bijective.'; \

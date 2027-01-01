@@ -30,11 +30,13 @@ Generalizable All Variables.
    The underlying objects are setoids, so injectivity is f a ≈ f b → a ≈ b.
    Surjectivity gives a chosen preimage of every point, hence membership in
    [SurjectiveClass] and [BijectiveClass] is data.  The choice need not
-   respect ≈, so a surjective morphism of [Sets] need not be a split
-   epimorphism.
+   respect ≈, so surjectivity alone supplies no section in [Sets]: a
+   uniform splitting of surjections would decide every proposition
+   ([blanket_splitting_entails_LEM] in Instance/Sets/Regular.v).
 
-   A concrete structure on C gives none on C^op, so the surjective half is
-   not the dual of the injective one.
+   The opposite of the underlying functor of C lands in Sets^op and not in
+   [Sets], so it is not itself a concrete structure on C^op, and the
+   surjective half is proved separately rather than by duality.
 
    Functorial surjective-injective factorizations are not treated: the tree
    has no functorial factorizations (issue #2009). *)
