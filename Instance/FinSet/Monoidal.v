@@ -6,7 +6,6 @@ Require Import Category.Theory.Isomorphism.
 Require Import Category.Theory.Functor.
 Require Import Category.Functor.Bifunctor.
 Require Import Category.Construction.Opposite.
-Require Import Category.Construction.Opposite.Monoidal.
 Require Import Category.Structure.Cartesian.
 Require Import Category.Structure.Cocartesian.
 Require Import Category.Structure.Terminal.
@@ -15,7 +14,7 @@ Require Import Category.Structure.Monoidal.
 Require Import Category.Structure.Monoidal.Strict.
 Require Import Category.Structure.Monoidal.Braided.
 Require Import Category.Structure.Monoidal.Symmetric.
-Require Import Category.Structure.Monoidal.Internal.Product.
+Require Import Category.Structure.Monoidal.Cocartesian.
 Require Import Category.Instance.FinSet.
 Local Open Scope nat_scope.
 
@@ -25,10 +24,9 @@ Local Open Scope nat_scope.
    PDF p. 162, arXiv:1803.05316v3).  Tensor is disjoint union, not the
    cartesian product.  The existing coproduct and initial object on
    [FinSet] are the cartesian and terminal structures on [FinSet^op];
-   [CC_Monoidal], [CC_BraidedMonoidal] and [CC_SymmetricMonoidal] supply
-   the generic cartesian tower, and [Monoidal_op]/[Braided_op]/[Symmetric_op]
-   dualize it back.  All paths project to the same [FinSet_Monoidal]
-   definitionally.  Tensor is [cover] and braid is [paws], at the
+   [Cocartesian_Monoidal] and its braided and symmetric upgrades
+   dualize the cartesian structure back to [FinSet]. All paths project
+   to the same [FinSet_Monoidal] definitionally.  Tensor is [cover] and braid is [paws], at the
    pointwise hom-setoid equality [≈].
 
    Strictness is not a claim that natural-number addition is definitionally
@@ -42,11 +40,11 @@ Local Open Scope nat_scope.
    [Instance/FinSet/PROP.v]. *)
 
 Definition FinSet_Monoidal : @Monoidal FinSet :=
-  @Monoidal_op (FinSet^op) (@CC_Monoidal (FinSet^op) FinSet_Cocartesian FinSet_Initial).
+  Cocartesian_Monoidal (C:=FinSet) (S:=FinSet_Cocartesian) (Z:=FinSet_Initial).
 Definition FinSet_BraidedMonoidal : @BraidedMonoidal FinSet :=
-  @Braided_op (FinSet^op) (@CC_BraidedMonoidal (FinSet^op) FinSet_Cocartesian FinSet_Initial).
+  Cocartesian_BraidedMonoidal (C:=FinSet) (S:=FinSet_Cocartesian) (Z:=FinSet_Initial).
 Definition FinSet_SymmetricMonoidal : @SymmetricMonoidal FinSet :=
-  @Symmetric_op (FinSet^op) (@CC_SymmetricMonoidal (FinSet^op) FinSet_Cocartesian FinSet_Initial).
+  Cocartesian_SymmetricMonoidal (C:=FinSet) (S:=FinSet_Cocartesian) (Z:=FinSet_Initial).
 Example FinSet_shared_monoidal :
   @braided_is_monoidal FinSet
     (@symmetric_is_braided FinSet FinSet_SymmetricMonoidal)
@@ -102,10 +100,10 @@ Qed.
 (** The two vocabularies agree on all morphisms, not only examples. *)
 Lemma FinSet_tensor_is_cover {a b c d : nat} (f : Fin.t a -> Fin.t b) (g : Fin.t c -> Fin.t d) :
   (@bimap FinSet FinSet FinSet (@tensor FinSet FinSet_Monoidal) a b c d f g) ≈[FinSet] (@cover FinSet FinSet_Cocartesian a b c d f g).
-Proof. intros i; reflexivity. Qed.
+Proof. apply cocartesian_tensor_map. Qed.
 Lemma FinSet_braid_is_paws (a b : nat) :
   (@braid FinSet FinSet_BraidedMonoidal a b) ≈[FinSet] (@paws FinSet FinSet_Cocartesian a b).
-Proof. intros i; reflexivity. Qed.
+Proof. exact (@cocartesian_braid FinSet FinSet_Cocartesian FinSet_Initial a b). Qed.
 
 (** All exported instance paths choose the shared monoidal record. *)
 #[export] Existing Instance FinSet_Monoidal.

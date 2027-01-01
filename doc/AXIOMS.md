@@ -96,16 +96,17 @@ important to keep them apart.
    hypergraph and both spider results are inhabited and axiom-free.  See
    the cospan note in [INHABITATION.md](INHABITATION.md).
 
-2. **Axiom-free *as written*, but not yet instantiated.**  `Hypergraph`
-   is a `Class : Type` declaration, and `DecoratedCospan_Hypergraph`
-   is a `Program Definition` living under a section `Context`
-   `{DCHGC : DecCospan_Hypergraph_Coherent}` whose coherence class is
-   NEVER instantiated anywhere in the library (there is no inhabitant
-   of `DecCospan_Hypergraph_Coherent` or of `HypergraphPROP`).  For
-   these, "Closed under the global context" is trivially or vacuously
-   true and certifies no concrete result.  (`PROP` itself, by contrast,
-   IS inhabited — by `FreePROP`, `PresentedPROP`, `Lawvere_PROP`, and
-   `RepeatPROP` — so it is not in this list.)
+   An earlier revision recorded `DecoratedCospan_Hypergraph` as
+   conditional on an uninhabited coherence class. Since #872 the six
+   coherence instances follow from the functor laws for the canonical
+   decoration. The audit checks those instances, `dec_cospan_scfa`, the
+   general theorem, its finite-colimit `Sets` form and both concrete
+   `FinSet` witnesses in `Test/ProbeDecoratedCospan872.v`. Arbitrary
+   choices of identity and merge still require their own proofs.
+
+2. **Auditing a class is not auditing a witness.** `Hypergraph` is a
+   `Class : Type` declaration. The constructions above give inhabitants;
+   the check on the class itself does not.
 
    Running `Print Assumptions` on a `Class` *type* reports the
    assumptions of the type expression, not of any inhabitant — a type
@@ -533,6 +534,14 @@ following specific definitions:
 - `Hypergraph_CompactClosed`
 - `ZX_Cat`
 
+For decorated cospans (#872), the target also checks
+`Coproduct_SymmetricMonoidal`, `add_decoration_exchange`,
+`DecCospan_Coherent_from_lax`, `DecCospan_Bifunctor_Coherent_from_lax`,
+`DecCospan_Monoidal_Coherent_from_lax`, `DecCospan_Braided_Coherent_from_lax`,
+`DecCospan_Symmetric_Coherent_from_lax`, `DecCospan_Hypergraph_Coherent_from_lax`,
+`dec_cospan_scfa`, `DecoratedCospan_Hypergraph_Sets`, and both witnesses
+`FinSetIdentityHypergraph` and `BookHypergraph` in `Test/ProbeDecoratedCospan872.v`.
+
 For the single-object spider (#867), the target also checks
 `fold_mu_of`, `unfold_delta_of`, `fold_eta_of`, `fold_eps_of`,
 `canonical_spider_of`, and its small cases `canonical_spider_of_0_0`,
@@ -586,6 +595,20 @@ It checks the 17 named definitions and examples in `Test/ProbeFinSetPROP827.v`
 global context; the strictness proof uses finite-position injectivity and
 transport, not functional extensionality.
 
+For #828 the gate checks `Groupoid_Forget` and its three obligations in
+`Construction/Groupoid.v`, retaining the checks on the `ForgetCore` alias,
+its faithfulness and the core adjunction. It checks `Bij_empty`, `Bij_PROP`,
+`Bij_StrictPROP` and the permutation normal form in the empty-signature
+construction, including both directions of `FreePROP_Empty_iso_Bij` and
+the examples in `Test/ProbeBij828.v`. The arity transports use decidable
+equality of natural numbers, not a general proof irrelevance axiom.
+
+For #830 the gate checks the finite-relation PROP and its strict refinement,
+the fully faithful inclusion in `Rel`, skeletality, the operations and worked
+tables in `Instance/FinRel.v`, and the examples in `Test/ProbeFinRel830.v`.
+The finite selection in `FinRel_Skeletal` stays in `Prop` and needs no choice
+axiom.
+
 It also checks `StrictPROP`, `prop_of_nat_bijective`, `prop_index`,
 `prop_named_index`, `prop_index_named`, `strict_prop_injective`,
 `strict_prop_every_object_iter`, `prop_object_setoid`, `prop_object_monoid`,
@@ -612,6 +635,15 @@ It also checks `FinSetCospan`, `CospanOperad`, `CospanOperad_types`,
 and `ex696_substitution_direct` in `Instance/FinSet/Cospan/Operad.v`; each reports "Closed under the global
 context".  List UIP for `CospanOperad` follows from decidability of equality
 on naturals.
+
+For the circuit algebra (#881), the closed-only audit checks:
+
+- `Instance/Circuit/Marked.v`: `MarkedCirc`, `wire_circuit`, `wire_tensor`, `wire_decorated`.
+- `Instance/Circuit/Algebra.v`: `assemble`, `assemble_identity`, `assemble_substitution`, `assemble_symmetry`, `CircAction`, `CircAlgebra_with_UIP`, `assemble_decorated`.
+- `Instance/Circuit/Example6100.v`: `ex6100_edges`, `ex6100_vertex_count`, `ex6100_rows`, `closed_circuit_assembly`, `ex688_edges`, `exercise_6_88`.
+
+The concrete results that depend on list UIP are recorded separately under
+“Stdlib axioms” below.
 
 It also checks these declarations in `Test/ProbeSpider868.v`:
 `spider868_single_object_fusion`, `spider868_two_wires`, `spider868_full`, `spider868_zero_glue`,
@@ -673,12 +705,32 @@ witnesses in `Test/ProbeMonoidalPreorder771.v` as well. The exact qualified
 list is in `Makefile`; no choice of arrows from Prop-inhabited homs is
 asserted, and no arbitrary quotient or skeleton existence is assumed.
 
+For the free and commutative squares (#804), `make print-assumptions` checks the declarations in `Instance/Square/Free.v` and the examples in `Test/ProbeFreeSquare804.v`, including the decision procedures, strict uniqueness, reverse refutation and strict isomorphism eliminating the diagonal. The exact qualified list is in `Makefile`. All are closed under the global context.
+
+For binary preservation and generative effects (#764), `make print-assumptions`
+checks the comparisons in `Structure/Limit/BinaryComparison.v`, the order
+predicates and their consequences in `Instance/Poset/Preservation.v`, the
+finite adjunction and its counterexample in `Instance/Poset/Generative.v`,
+and the controls in `Test/ProbeGenerative764.v`. All 59 queries (the `Print
+Assumptions` entries for these four modules in `Makefile`) report “Closed
+under the global context”.
+
+For the meet and join calculus (#761), `make print-assumptions` checks the named definitions and proofs in `Instance/Poset/Meet.v`, `Instance/Poset/Examples.v` and `Test/ProbeMeet761.v`, including the nonexistence and non-skeletality witnesses. The subset comparisons use the two given bounds, not choice or completeness. The exact qualified list is in `Makefile`.
+
+For discrete commutative monoids (#772), `make print-assumptions` checks the named constructions and exercise lemmas in `Instance/Discrete/Monoidal.v` and the witnesses in `Test/ProbeDiscreteMonoidal772.v`. Thinness on `DiscreteCat A` is an explicit hypothesis of that coherence proof, discharged on naturals by decidable equality; the discrete preorder and the setoid construction need no such hypothesis.
+
+For the fixed-carrier free preorder (#763), `make print-assumptions` checks `multi_least_preorder`, `multi_monotone` and the declarations of `Instance/Poset/RelClosure.v` and `Test/ProbeRelClosure763.v`. `decode_complete` takes pointwise decidability explicitly. The probe proves that unrestricted mask completeness is equivalent to excluded middle, not that excluded middle holds. The adjunction and maps-out isomorphism need no decidability or choice.
+
+For finite chains (#765), `make print-assumptions` checks all named declarations in `Instance/Poset/Chain.v` and `Test/ProbeChain765.v`. They are closed under the global context. The comparison uses the finite enumeration's retraction, and the choice of ordinal arrows uses the two conversions between `le_t` and natural-number ≤.
+
 For the preorder adjoint functor theorem (#737), `make print-assumptions`
 checks the named declarations in `Instance/Pos/AFT.v`, its meet and binary
 satellites, and `Test/ProbePosetAFT737.v`. The constructed adjoints use
 chosen bounds as Type-valued data; no choice axiom is assumed. The Boolean
 complete-target probe takes informative weak excluded middle as an explicit
 argument. The exact qualified gate is in `Makefile`.
+
+For divisibility (#758), `make print-assumptions` checks the named declarations of `Instance/Poset/Divisibility.v` and `Test/ProbeDivisibility758.v`, including the finite arrow and cover specifications, both binary universal properties, both arbitrary-diagram characterizations and the refuted bounds. They are closed under the global context. The exact qualified list is in `Makefile`.
 
 For unital commutative quantales (#799), `make print-assumptions` checks
 all named non-local declarations of `Structure/Quantale.v`, its product and
@@ -688,9 +740,46 @@ context. `bool_quantale` takes informative weak excluded middle as an
 explicit argument; `bool_quantale_iff_wlem` proves it necessary for that
 Boolean quantale's chosen arbitrary joins. The exact gate is in `Makefile`.
 
+`Instance/Poset/Numeric.v` (#759) is split across the closed gate. A
+per-declaration `Print Assumptions` sweep of its 28 named definitions,
+lemmas and theorems reports:
+
+- Closed under the global context, and gated in `Makefile`: `Z_Setoid`,
+  `Z_PreOrder`, `Z_Proset`, `Z_TotalOrder`, `nat_in_Z`,
+  `comprehension_nat_nonneg`, `comprehension_nat_not_positive`,
+  `comprehension_empty` and `R_PropEquiv`.
+- `sig_forall_dec` only: `R_PreOrder`, `R_Proset`, `R_order_preserving`,
+  `R_additive`, `R_monotone_functor`, `shift` and `negate`.
+- `sig_forall_dec` and `functional_extensionality_dep`: `R_TotalOrder`,
+  `inv_succ_infimum_zero`, `inv_succ_meet_zero`, `R_Add_CMon`,
+  `R_additive_hom`,
+  `shift_order_preserving`, `shift_not_additive`, `negate_additive`,
+  `negate_not_order_preserving`, `order_preserving_not_additive`,
+  `additive_not_order_preserving` and `identity_both`.
+
+Both are inherited from the standard library's classical real line; the
+file declares no axiom.
+
+For the ordered-commutative-monoid recipe (#774), the 9 `Print Assumptions`
+queries in `Makefile` for `Structure/Monoidal/Preorder/OrderedMonoid.v`
+report “Closed under the global context”. Its instance at the reals,
+`Instance/Reals/Monoidal.v`, is outside that gate: each of its 8 named
+constants (`Reals_Additive_OrderedMonoid`, `Reals_Additive_MonoidalPreorder`, `Reals_Additive_SymmetricMonoidal`, `reals_add_monotone`, `reals_add_unit`, `reals_add_assoc`, `reals_add_comm`, `reals_tensor_unit`) reports
+`sig_forall_dec` and `functional_extensionality_dep`, the footprint already
+recorded above for the real-arithmetic constants of
+`Instance/Poset/Numeric.v`.
+
+`Instance/Poset/Numeric/Monoidal.v` (#783) is split across the closed gate.
+A per-declaration `Print Assumptions` sweep of its 18 named constants
+reports `Z_Add_OrderedMonoid`, `Z_Add_MonoidalPreorder`, `Z_add_weak` and
+`nat_add_base` closed under the global context, and these are gated in
+`Makefile`. Each of the other 14 (`reals_add_weak`, `nat_into_R_strict_monotone`, `floorZ`, `floorZ_spec`, `floorZ_unique`, `floorZ_monotone`, `floor_lax_monotone`, `floorZ_half`, `floorZ_two_halves`, `floor_not_strong`, `floorN`, `clamped_floor_not_lax`, `floorN_superadditive_nonneg`, `floorZ_INR`) reports
+`sig_forall_dec` and `functional_extensionality_dep`, the footprint of the
+classical real line recorded above for `Instance/Poset/Numeric.v`.
+
 The concrete extended-real `Instance/Quantale/Cost.v` is deliberately
 outside that closed gate. A per-declaration `Print Assumptions` sweep of
-its 17 named definitions and lemmas reports:
+its 18 named definitions and lemmas reports:
 
 - `Cost`, `cost_order`, `cost_zero`, and `cost_infinity`: `sig_forall_dec`.
 - `cost_preorder`, `cost_plus_nonnegative`, `cost_plus`, `cost_residual`,
@@ -698,7 +787,7 @@ its 17 named definitions and lemmas reports:
   `functional_extensionality_dep`.
 - `cost_ext` and `cost_antisymmetric`: `sig_forall_dec` and
   `proof_irrelevance`.
-- `cost_monoidal` and `cost_closed`: `sig_forall_dec`,
+- `Cost_OrderedMonoid`, `cost_monoidal` and `cost_closed`: `sig_forall_dec`,
   `functional_extensionality_dep`, and `proof_irrelevance`.
 - `cost_bound_dec` and `cost_joins`: `sig_forall_dec`, `sig_not_dec`,
   and `functional_extensionality_dep`.
@@ -709,6 +798,53 @@ The two `sig_*` names are `ClassicalDedekindReals` assumptions of the
 standard real construction and completeness; `proof_irrelevance` is
 used by `cost_ext` to identify nonnegativity proofs. These are inherited
 only by the concrete real model and its probes, not by generic quantales.
+
+`Instance/Cost.v` (#781), Cost as a symmetric monoidal preorder with its
+opposite, is outside the gate for the same reason. The same sweep of its
+14 named constants reports `sig_forall_dec` alone for
+`cost_infinity_bottom`, `cost_zero_top` and `cost_le`, and
+`sig_forall_dec`, `functional_extensionality_dep` and `proof_irrelevance`
+for the other 11: `Cost_TotalOrder`, `Cost_SymmetricMonoidalPreorder`,
+`Cost_SymmetricMonoidal`, `cost_unit_tensor`, `cost_plus_infinity`,
+`cost_plus_monotone`, `cost_plus_unit`, `cost_plus_assoc`,
+`cost_plus_comm`, `Cost_op_SymmetricMonoidal` and
+`Cost_op_identification`.
+
+`Instance/Cost/Bool.v` (#784), the monoidal monotones between Bool and
+Cost, is split across the gate. The same sweep of its 27 named constants
+reports `two_of_bool`, `bool_two_order`, `bool_two_unit`,
+`bool_two_tensor` and `bool_weak` closed, and these are gated in
+`Makefile`. The other 22 report:
+
+- `bool_to_cost`, `cost_to_bool_finite` and
+  `cost_to_bool_finite_section`: `sig_forall_dec`.
+- `cost_to_bool_zero`, `cost_one` and `cost_to_bool_maps_differ`:
+  `sig_forall_dec` and `functional_extensionality_dep`.
+- `cost_to_bool_finite_spec`: `sig_forall_dec` and `proof_irrelevance`.
+- the remaining 15 (`cost_weak`, the three `*_strict` monotones, their
+  nine `*_monotone`, `*_unit` and `*_tensor` clauses,
+  `cost_to_bool_zero_spec` and `cost_to_bool_zero_section`):
+  `sig_forall_dec`, `functional_extensionality_dep` and
+  `proof_irrelevance`.
+
+`Instance/Cost/Metric.v` (#787), Lawvere metric spaces as categories
+enriched in Cost, is outside the gate: none of its 26 named constants is
+closed. The same sweep reports:
+
+- `FinCost`, `fincost_order`, `fincost_preorder`, `FinCost_Category` and
+  `cost_of_fin`: `sig_forall_dec`.
+- `Cost_Category` and `R_dist`: `sig_forall_dec` and
+  `functional_extensionality_dep`.
+- `fincost_ext` and `fin_of_cost`: `sig_forall_dec` and
+  `proof_irrelevance`.
+- the remaining 17 (`Cost_Monoidal`, `LawvereMetricSpace`,
+  `lawvere_dist`, `lawvere_dist_refl`, `lawvere_triangle`,
+  `lawvere_of_dist`, `R_LawvereMetricSpace`, `short_map`,
+  `cost_functor_iff_short`, `FinCost_OrderedMonoid`, `FinCost_Monoidal`,
+  `fin_enriched_on`, `fin_enriched`, `fin_enriched_on_of`,
+  `finite_cost_enrichment_iff`, `lawvere_of_fin` and
+  `lawvere_of_fin_finite`): `sig_forall_dec`,
+  `functional_extensionality_dep` and `proof_irrelevance`.
 
 For the rig of a quantale (#840), `make print-assumptions` checks all
 non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
@@ -822,6 +958,7 @@ The skeleton development (Mac Lane §IV.4) adds:
 - `skeletality_is_not_equivalence_invariant` (`Theory/Skeleton/Separation.v`)
 - `FinSet_Skeletal` (`Instance/FinSet/Skeleton.v`)
 - `Proset_Skeletal_iff_Antisymmetric` (`Instance/Proset/Skeletal.v`)
+- The `Category.Instance.Poset.Dagger.*` block (#767) checks the dagger preorder round trips and the reconstruction boundary. The equality preorder needs no rigidity hypothesis. The `DiscreteCat` comparison takes `DiscreteRigid`; the converse for thin discrete categories derives object UIP from the existence of an isomorphism, without assuming UIP.
 
 The target further covers the Mac Lane exercise layer — the category of
 groups, and the fixed-factor product functor built over it.  These sit
@@ -3041,6 +3178,43 @@ including its local selected-coproduct field repackaging. The exact names
 are the fully qualified `Print Assumptions` lines in `Makefile`; all 32 report
 “Closed under the global context”.
 
+For #766, `make print-assumptions` checks all 28 definitions and proofs in `Instance/Lambda/Closure.v` and all 8 in `Test/ProbeLambdaClosure766.v` (count `def` and `prf` entries in their `.glob` files). All report “Closed under the global context”. This does not extend to the entire Lambda development: on Rocq 9.3.0 `Print Assumptions` for `strong_normalization`, `Step_deterministic` and `normal_forms_unique` reports `proof_irrelevance`; the new witness and uniqueness proof are independent of those results.
+
+For material collections and catalysis (#777), `make print-assumptions` checks the named public declarations and constructors of `Structure/Monoidal/Preorder/Catalysis.v` and `Instance/Materials.v` and the examples in `Test/ProbeMaterials777.v`. The free extension is unique at `≈`; the reaction order uses inhabited paths in `Prop` without choosing representatives. The non-closedness result concerns the specified `chemistry` generators. The exact qualified list is in `Makefile`.
+
+For database schemas (#805), `make print-assumptions` checks the `Category.Construction.Schema.` block: the presentation and its projection, the column isomorphism, descent, the strict typing comma and instance category, construction and forgetful functor, object and morphism laws, automatic satisfaction, both employee schemas and their equation, counting and typing witnesses. All are closed under the global context.
+
+In `Instance/Lambda/Step.v`, `make print-assumptions` checks `value_is_nf`
+and `AppL_LAM`. Both are closed under the global context. Their earlier
+induction proofs used `proof_irrelevance` and `eq_rect_eq`, respectively.
+The direct proofs use `Value_irreducible` and `ST_AppL`. This does not
+extend to `Step_deterministic`, which still uses `proof_irrelevance`.
+
+For the equivalence between decidable preorders and Bool-categories (#786),
+all 35 `Print Assumptions` queries in `Makefile` for `Construction/Enriched/Cat.v`,
+`Instance/Preord.v`, `Construction/Enriched/Two/Equivalence.v` and
+`Test/ProbeBoolEquivalence786.v` report “Closed under the global context”.
+The general enriched functor setoid does not assume uniqueness of identity
+proofs. The probe uses `UIP_dec` only at the finite object type `ParObj`.
+
+For the coproduct tensor and the product examples (#490), the 46 `Print Assumptions`
+queries in `Makefile` for `Structure/Monoidal/Cocartesian.v`,
+`Instance/CartesianExamples.v`, `Instance/Top/Monoidal.v` and
+`Test/ProbeCocartesian490.v` report “Closed under the global context”.
+The `Top` product example is conditional on binary products; the `PTopCat`
+example supplies them from `PTop_Cartesian` without a hypothesis.
+
+For monoidal monotones and the oplax dual (#782), the 47 `Print Assumptions`
+queries in `Makefile` for `Functor/Structure/Monoidal/Oplax.v`,
+`Functor/Structure/Monoidal/Preorder.v` and `Test/ProbeMonoidalMonotone782.v`
+report “Closed under the global context”.
+
+For the arithmetic monoidal preorders (#775), the 17 `Print Assumptions`
+queries in `Makefile` for `Instance/Nat/Monoidal.v`,
+`Instance/Nat/Divisibility.v` and `Instance/Int/Monoidal.v` report “Closed
+under the global context”. The integer file imports `ZArith` and
+`Instance/Poset/Numeric.v` but uses only that file's closed `Z_PreOrder`.
+
 ## Stdlib axioms
 
 The audited core definitions listed under [How to audit](#how-to-audit)
@@ -3151,6 +3325,7 @@ the global context".  Known live uses:
   for lists of colours. The parametric construction `SetsOperad_with_UIP`,
   comparison `EndOperad_inclusion_with_UIP`, aritywise isomorphism
   `EndOperad_at_with_UIP` and obstruction `Sets_cast_forces_UIP` are closed.
+  `CircAlgebra` and `CircAlgebra_decorated` in `Instance/Circuit/Algebra.v`, and `closed_circuit_example` and `ex6100_agrees_with_ex688` in `Instance/Circuit/Example6100.v`, inherit only `Eqdep.Eq_rect_eq.eq_rect_eq` through the concrete target `SetsOperad`. `CircAction` (including the substitution law itself), `CircAlgebra_with_UIP` with its explicit premise, `closed_circuit_assembly` and `exercise_6_88` report “Closed under the global context”.
 - **The standard-library reals (`ClassicalDedekindReals.sig_forall_dec`,
   `ClassicalDedekindReals.sig_not_dec`,
   `FunctionalExtensionality.functional_extensionality_dep`)** —
@@ -3216,6 +3391,30 @@ the global context".  Known live uses:
   and seven probes, with direct `Stdlib.Reals.Reals` imports in
   `Instance/Quantale/Cost.v` and `Test/ProbeQuantaleCost799.v`; the
   `Rdefinitions` count stays fourteen.
+  CORRECTION (#759): the same count is now twenty-three development files
+  and eight probes, with `Instance/Poset/Numeric.v` and
+  `Test/ProbeNumeric759.v` importing `Stdlib.Reals.Rdefinitions`; the
+  development `Rdefinitions` count is fifteen.
+  CORRECTION (#774): the same count is now twenty-four development files
+  and nine probes, with `Instance/Reals/Monoidal.v` and
+  `Test/ProbeOrderedMonoid774.v` importing `Stdlib.Reals.Rdefinitions`;
+  the development `Rdefinitions` count is sixteen.
+  CORRECTION (#783): the same count is now twenty-five development files
+  and ten probes, with `Instance/Poset/Numeric/Monoidal.v` and
+  `Test/ProbeFloor783.v` importing `Stdlib.Reals.Rdefinitions`; the
+  development `Rdefinitions` count is seventeen.
+  CORRECTION (#781): the same count is now twenty-six development files
+  and eleven probes, with `Instance/Cost.v` and `Test/ProbeCost781.v`
+  importing `Stdlib.Reals.Reals`; the development `Rdefinitions` count
+  stays seventeen.
+  CORRECTION (#784): the same count is now twenty-seven development
+  files, with `Instance/Cost/Bool.v` importing `Stdlib.Reals.Reals`; the
+  probe count stays eleven and the development `Rdefinitions` count
+  seventeen.
+  CORRECTION (#787): the same count is now twenty-eight development files
+  and twelve probes, with `Instance/Cost/Metric.v` and
+  `Test/ProbeLawvere787.v` importing `Stdlib.Reals.Reals`; the
+  development `Rdefinitions` count stays seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each

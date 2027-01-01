@@ -554,6 +554,40 @@ Next Obligation.
   Defined.
 End Free.
 
+(** ** Isomorphisms in a free category
+
+    Fong and Spivak, Seven Sketches, §3.2.5 Exercise 3.33. A single
+    inverse law suffices: concatenation adds lengths, and the hom-setoid
+    never identifies paths of different lengths. This generalizes
+    [Instance/WalkingIso.v]'s [free_iso_lengths] to independent levels. *)
+Lemma free_iso_lengths@{o h p} {Q : Quiver@{o h p}} {x y : Q}
+  (f : x ~{FreeOnQuiver Q}~> y) (g : y ~{FreeOnQuiver Q}~> x)
+  (H : g ∘ f ≈ id) :
+  (tlist_length f = 0)%nat /\ (tlist_length g = 0)%nat.
+Proof.
+  pose proof (tlist'_equiv_lengths _ _ _ _ _ _ _ H) as HL.
+  change (tlist_length (f +++ g) = 0%nat) in HL.
+  rewrite tlist_app_length in HL.
+  destruct (tlist_length f); [ now split | discriminate ].
+Qed.
+
+(** The identity must be transported along the endpoint equality.
+    Matching on the forward path produces that equality without assuming
+    UIP for nodes. The remaining inverse law identifies the return path,
+    so the comparison is of BOTH legs in the isomorphism setoid. *)
+Theorem free_iso_is_id@{o h p} {Q : Quiver@{o h p}} {x y : Q}
+  (i : x ≅[FreeOnQuiver Q] y) :
+  { e : x = y & i ≈ match e in _ = z return x ≅[FreeOnQuiver Q] z with
+                    | eq_refl => iso_id
+                    end }.
+Proof.
+  destruct i as [f g Hfg Hgf].
+  pose proof (proj1 (free_iso_lengths f g Hgf)) as Hf.
+  destruct f; [ | discriminate Hf ].
+  exists eq_refl. split; [ reflexivity | ].
+  transitivity (g ∘ id); [ symmetry; apply id_right | exact Hgf ].
+Qed.
+
 Definition FreeCatFunctor : @Functor QuiverCategory StrictCat :=
   (LeftAdjointFunctorFromUniversalArrows Forgetful
      (fun _ => @UniversalArrowQuiverCat _ )).
