@@ -9560,6 +9560,28 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Theory.Algebra.Rig.Matrix.comparison_22.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Structure.Quantale.Hausdorff.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.quantale_meet.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.quantale_meet_glb.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_to.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_hom.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_to_upper.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_lower.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_greatest.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_to_least.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_monotone.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_singleton.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_refl.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_trans.'; \
+	  echo 'Print Assumptions Category.Structure.Quantale.Hausdorff.hausdorff_enriched.'; \
+	  echo 'Require Category.Instance.Quantale.BoolHausdorff.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolHausdorff.hausdorff_bool_reading_weak.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolHausdorff.hausdorff_bool_reading.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolHausdorff.bool_point.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolHausdorff.PlainBoolReading.'; \
+	  echo 'Print Assumptions Category.Instance.Quantale.BoolHausdorff.plain_bool_reading_em.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Category.Structure.Quantale.Matrix.'; \
 	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.VMatrix.'; \
 	  echo 'Print Assumptions Category.Structure.Quantale.Matrix.VMatrix_Setoid.'; \

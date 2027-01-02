@@ -1042,8 +1042,10 @@ Instance/Quantale/Cost.v
 Instance/Cost.v
 Instance/Cost/Bool.v
 Instance/Cost/Metric.v
+Instance/Cost/Regions.v
 Instance/Quantale/CostRig.v
 Instance/Quantale/BoolMatrix.v
+Instance/Quantale/BoolHausdorff.v
 Instance/Quantale/Identities.v
 Instance/Quantale/Props.v
 Instance/Quantale/CostMatrix.v
@@ -1112,6 +1114,7 @@ Structure/Quantale.v
 Structure/Quantale/Closed.v
 Structure/Quantale/Cartesian.v
 Structure/Quantale/Matrix.v
+Structure/Quantale/Hausdorff.v
 Structure/Quantale/Product.v
 Structure/Quantale/Thin.v
 Structure/Pullback.v
@@ -1601,6 +1604,7 @@ Test/ProbeMaterials777.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeBoolEquivalence786.v
 Test/ProbeBaseChange792.v
+Test/ProbeHausdorff794.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
