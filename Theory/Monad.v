@@ -64,6 +64,15 @@ Generalizable All Variables.
    Mac Lane's Mon_{C^C}, Theory/Algebra/Monoid/Hom.v's [Mon] at the
    composition tensor of Structure/Monoidal/Compose.v.
 
+   CORRECTION (#476).  When this was written nothing in the tree stated
+   that the first resolution is initial and the second terminal.  They
+   are Monad/Resolution.v's [Res_Initial] and [Res_Terminal], in its
+   category [Resolutions T] of the adjunctions defining T, whose arrows
+   are comparisons with their coherence, equal when their functors are
+   naturally isomorphic; the two are objects of one such category only
+   where C's hom level is at most its object level (that file's
+   EXERCISE 4).
+
    Two further readings organize the mathematics.  As an algebraic
    theory in packaged form, a monad carries its variety of algebras
    with it: Linton ("Some aspects of equational categories", La Jolla

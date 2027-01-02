@@ -93,6 +93,13 @@ Generalizable All Variables.
    the comonad side.  The initiality and terminality asserted above are
    Mac Lane's Theorem VI.5.3, which issue #476 tracks.
 
+   ADDENDUM (#476).  On the monad side they are Monad/Resolution.v's
+   [Res_Initial] and [Res_Terminal], in the sense that file states:
+   comparisons with their coherence as arrows, equal when their functors
+   are naturally isomorphic.  The comonad side, the co-Kleisli
+   resolution initial and the co-Eilenberg–Moore one terminal, is not
+   stated.
+
    The transfer package below is what makes this duality a theorem
    scheme rather than a pair of parallel constructions.  Since
    [Comonad C W] IS [@Monad (C^op) (W^op)] and the op involution is

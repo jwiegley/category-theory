@@ -170,7 +170,12 @@ Generalizable All Variables.
    would give as [MonadHom] on C^op with the two comonads exchanged.
    Isomorphisms of [Monads C] are not characterized, and fullness of
    [Monads_Forget] is not claimed.  The Kleisli functor induced by θ is
-   not built. *)
+   not built.  ADDENDUM (#476): Monad/Resolution.v's [mh_inverse_iso]
+   makes a morphism whose components have inverses an isomorphism, and
+   its [Monads_iso_to_from] and [Monads_iso_from_to] give the converse
+   at each component, so the isomorphisms of [Monads C] are
+   characterized by their components; its [mh_Kleisli] is the Kleisli
+   functor induced by θ, f ↦ θ_y ∘ f. *)
 
 (** ** Morphisms of monads *)
 

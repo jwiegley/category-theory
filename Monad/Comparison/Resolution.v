@@ -252,7 +252,12 @@ Generalizable All Variables.
    KM = 1 proving Theorem 1 (i), whose statement Beck.v's
    [beck_monadicity] already proves by the crude route (the cheapest
    variant: those two comparisons, a transport of a comparison along ≈
-   of θ, and two applications of [Comparison_unique]).
+   of θ, and two applications of [Comparison_unique]).  ADDENDUM (#476):
+   Monad/Resolution.v builds the category, [Resolutions T], with the
+   identity, composite and transport of comparisons ([Comparison_id],
+   [Comparison_compose], [Comparison_transport]), and its initial and
+   terminal objects, [Res_Initial] and [Res_Terminal], the latter through
+   [EM_terminal] here.
 
    THE ISSUE'S PREMISES, dated.  Issue #482 was filed on 2026-07-23; its
    Awodey section was appended on 2026-07-29 and its Riehl section on

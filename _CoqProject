@@ -847,6 +847,7 @@ Monad/Adjunction.v
 Monad/Algebra.v
 Monad/Comparison.v
 Monad/Comparison/Resolution.v
+Monad/Resolution.v
 Monad/Compose.v
 Monad/Distributive.v
 Monad/Eilenberg/Moore.v
@@ -1548,6 +1549,7 @@ Test/ProbeContractible480.v
 Test/ProbeReflection481.v
 Test/ProbeParallel1364.v
 Test/ProbeResolution482.v
+Test/ProbeResolutions476.v
 Test/ProbeDinatural2243.v
 Test/ProbeWedge570.v
 Test/ProbeMultiVariable572.v

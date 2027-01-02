@@ -173,7 +173,9 @@ Generalizable All Variables.
    above).  The converse, that every functor X^{T'} → X^T over X comes
    from exactly one morphism of monads, is not proved.  The Kleisli
    functor induced by θ, comonad morphisms and their coalgebras, and
-   θ* as a morphism of adjunctions are not built.  Mac Lane's §VI.2
+   θ* as a morphism of adjunctions are not built (ADDENDUM (#476): the
+   Kleisli functor induced by θ is Monad/Resolution.v's [mh_Kleisli]).
+   Mac Lane's §VI.2
    Theorem 1 (the Eilenberg–Moore adjunction F^T ⊣ G^T induces the
    given monad) is not packaged as an isomorphism in [Monads C]
    (CORRECTION (#482): it is Monad/Comparison/Resolution.v's

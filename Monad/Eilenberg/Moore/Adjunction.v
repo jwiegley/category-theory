@@ -61,7 +61,18 @@ Generalizable All Variables.
     and whose arrow action is this file's [EM_extend] (the inverse
     transpose under [EM_Adjunction]) at [eq_refl], full and faithful onto
     the free algebras.  The terminality and the initiality are Mac Lane's
-    Theorem VI.5.3, which issue #476 tracks. *)
+    Theorem VI.5.3, which issue #476 tracks.
+
+    CORRECTION (#476).  When this was written nothing in the tree backed
+    the terminality or the initiality.  They are Monad/Resolution.v's
+    [Res_Terminal] and [Res_Initial], in its category [Resolutions T] of
+    the adjunctions defining T: its arrows are Monad/Comparison/
+    Resolution.v's comparisons, which carry the coherence [cmp_monad],
+    and two arrows are equal when their functors are naturally
+    isomorphic.  The comparison of the Kleisli resolution into this one
+    is [Kleisli_EM], the only one in that sense ([Kleisli_EM_unique]).
+    The two extremes are objects of one such category only where C's
+    hom level is at most its object level (that file's EXERCISE 4). *)
 
 Section EilenbergMooreAdjunction.
 
