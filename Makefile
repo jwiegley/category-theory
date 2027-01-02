@@ -18894,6 +18894,27 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Test.ProbeGenerative764.fmap_cocone_readback.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Construction.Enriched.BaseChange.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.lax_ap_slide.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.lax_ap_slide_left.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.lax_ap_slide_right.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.Enriched_BaseChange.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.EnrichedFunctor_BaseChange.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.efmap_transport_BaseChange.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange_id_to.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange_id_from.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange_id.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange_compose_to.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange_compose_from.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.BaseChange_compose.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.monotone_base_change.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.monotone_base_change_obj.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.monotone_base_change_hom.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.monotone_base_change_unit.'; \
+	  echo 'Print Assumptions Category.Construction.Enriched.BaseChange.monotone_base_change_comp.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Category.Construction.Enriched.Cat.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Cat.efmap_transport.'; \
 	  echo 'Print Assumptions Category.Construction.Enriched.Cat.EnrichedFunctor_Setoid.'; \
