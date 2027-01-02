@@ -38,7 +38,15 @@ Generalizable All Variables.
    C_T ⟶ C^T in the tree; it is Monad/Kleisli/Comparison.v's [Kleisli_EM],
    full and faithful onto the free algebras.  The terminality and the
    initiality asserted here are Mac Lane's Theorem VI.5.3, which issue #476
-   tracks. *)
+   tracks.
+
+   CORRECTION (#476).  When this was written nothing in the tree backed
+   that terminality or that initiality.  They are Monad/Resolution.v's
+   [Res_Terminal] and [Res_Initial], in its category [Resolutions T] of
+   the adjunctions defining T, whose arrows are comparisons with their
+   coherence compared up to natural isomorphism; the two extremes are
+   objects of one such category only where C's hom level is at most its
+   object level (that file's EXERCISE 4). *)
 
 (* The monad instance is bound by name so that [TAlgebra]'s instance argument
    can be given explicitly in [obj]: were it left to Program, the elaborator

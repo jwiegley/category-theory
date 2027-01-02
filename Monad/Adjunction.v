@@ -36,7 +36,16 @@ Generalizable All Variables.
    Monad/Kleisli.v and Monad/Eilenberg/Moore.v). But the bare composite U ◯ F
    does not by itself remember an adjunction: one could compose Id with an
    arbitrary monad M and recover no adjoint, so a presentation of the monad
-   alone, without the adjunction data, is not enough to reconstruct F and U. *)
+   alone, without the adjunction data, is not enough to reconstruct F and U.
+
+   CORRECTION (#476).  When this was written "(initial)" and
+   "(terminal)" had no statement in the tree.  They are Monad/
+   Resolution.v's [Res_Initial] and [Res_Terminal], in its category
+   [Resolutions T] of the adjunctions defining T, whose arrows are
+   comparisons with their coherence, equal when their functors are
+   naturally isomorphic; the two are objects of one such category only
+   where the hom level of the monad's category is at most its object
+   level (that file's EXERCISE 4). *)
 
 Section AdjunctionMonad.
 

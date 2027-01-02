@@ -2880,6 +2880,12 @@ Among the 117:
   coherence at `EM_Comparison`) are pinned in
   `Test/ProbeResolution482.v`, not constants, and so are not in the gate
 
+For the category of resolutions of a monad (#476), `make print-assumptions`
+checks 111 names of `Monad/Resolution.v`, its definitions and lemmas with the
+record `Resolution`, its projections and its constructor. All are closed. The
+size boundaries of Mac Lane's Exercise 4 are refusals in
+`Test/ProbeResolutions476.v`, not constants, and so are not in the gate.
+
 The `print-assumptions` target checks these ten declarations from
 `Structure/Abelian/Exact.v`: `ExactAt`, `exact_at_zero_tests`,
 `exact_at_quotients`, `exact_at_char`, `exact_at_zero_left`,

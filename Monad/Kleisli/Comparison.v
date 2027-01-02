@@ -307,7 +307,8 @@ Generalizable All Variables.
    notes.  Monad/Adjunction.v's "the Kleisli (initial) and
    Eilenberg–Moore (terminal) resolutions" (2026-06-17) asserts only
    Theorem VI.5.3's initiality and terminality, and is left to #476
-   without a note.  The appended box's "no functor C_T ⟶ C^T exists
+   without a note (ADDENDUM (#476): it carries a CORRECTION (#476)
+   now).  The appended box's "no functor C_T ⟶ C^T exists
    anywhere in the tree" was accurate when appended only with C^T the
    algebras of T itself: [EM_Comparison] at [Kleisli_Adjunction] had
    been constructible since PR #201 (merged 2026-07-19), into the
@@ -404,7 +405,11 @@ Generalizable All Variables.
    C_T, and L is refused the type C_T ⟶ C_T by typing (R13; its type is
    control C41), so #476 needs L transported along an isomorphism of
    monads, or the Kleisli functor of a morphism of monads, which
-   Monad/Morphism.v records as not built.  Riehl's two witnesses of "all
+   Monad/Morphism.v records as not built.  ADDENDUM (#476): Theorem 3 is
+   Monad/Resolution.v's [Res_Initial] and [Res_Terminal], and the
+   initial arrow [Kleisli_arrow] takes the second route, L after the
+   Kleisli functor of θ⁻¹ ([mh_Kleisli], packaged as the comparison
+   [Kleisli_change]).  Riehl's two witnesses of "all
    algebras free", the free vector space monad and the maybe monad: each
    is conditional by the arguments issue #1359 records, which are not
    compiled here (Blass, Contemporary Mathematics 31, 1984, derives the
