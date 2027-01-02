@@ -38,7 +38,8 @@ Generalizable All Variables.
    Hom D ◯ (Id^op ∏⟶ U) are definitionally Repr_left F and Repr_right U. So
    this file is a repackaging, through the profunctor vocabulary, of the two
    conversions already established there — Adjunction_Universal_to_Hom (from the
-   universal-property adjunction Theory/Adjunction.v to the hom-iso form) and
+   componentwise hom-setoid adjunction of Theory/Adjunction.v to the single
+   isomorphism of hom-bifunctors; the name is historical) and
    Adjunction_Hom_to_Universal (back) — bundled into the Type-valued iff
    representable_adjunction. Both directions are genuine, so the iff holds at
    full strength; nothing here is a one-way implication. *)
@@ -51,7 +52,7 @@ Context {F : D ⟶ C}.
 Context {U : C ⟶ D}.
 
 (* Forward direction: an adjunction F ⊣ U transposes to a natural isomorphism of
-   the representable profunctors. Concretely we route the universal-property
+   the representable profunctors. Concretely we route the componentwise
    adjunction through Adjunction_Universal_to_Hom to obtain the hom-bifunctor
    isomorphism hom_adj, whose endpoints are Repr_left F and Repr_right U. *)
 Definition adjunction_to_repr_iso (A : F ⊣ U) :
@@ -60,7 +61,7 @@ Definition adjunction_to_repr_iso (A : F ⊣ U) :
 
 (* Reverse direction: a natural isomorphism Repr_left F ≅ Repr_right U is exactly
    the datum of an Adjunction_Hom (its hom_adj field), which converts back to a
-   universal-property adjunction through Adjunction_Hom_to_Universal. *)
+   componentwise adjunction through Adjunction_Hom_to_Universal. *)
 Definition repr_iso_to_adjunction
   (iso : Repr_left F ≅[[D^op ∏ C, Sets]] Repr_right U) : F ⊣ U :=
   @Adjunction_Hom_to_Universal C D F U {| hom_adj := iso |}.

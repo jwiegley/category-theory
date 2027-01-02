@@ -59,10 +59,10 @@ Generalizable All Variables.
    [functor_ginv], is used.  The second ([to_adj_nat_r]) is componentwise
    identical on both sides.
 
-   Not delivered here: the LEFT adjoint.  The category of fractions, which
-   universally inverts every morphism, is not built in any part, so the
-   adjoint triple Fractions ⊣ Incl ⊣ Core is exhibited only on its
-   right-hand side. *)
+   Not delivered here: the LEFT adjoint, by the category of fractions,
+   which universally inverts every morphism.  It is built in
+   Construction/Fractions/Adjunction.v, where [Fractions_Incl_Adjunction]
+   and [Incl_Core_Adjunction] form the adjoint triple [riehl_4_1_15]. *)
 
 (** ** Functors between groupoids preserve the chosen inverse
 

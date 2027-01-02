@@ -181,8 +181,9 @@ Generalizable All Variables.
    To the issue.  Its "Current state" is right on the absence — at
    bbddaee2, before this file was added, the command
    `rg -c 'Monic|Epic'` over Instance/Fun.v, Instance/Fun/ and
-   Theory/Natural/ returned no hits at all (it now matches this file and
-   nothing else in those locations) — but two of its donor
+   Theory/Natural/ returned no hits at all (a measurement of that commit;
+   Instance/Fun/Abelian.v and Instance/Fun/Classifier.v, among others,
+   have since added such statements) — but two of its donor
    line numbers are stale: [injectivity_is_monic] and
    [surjectivity_is_epic] are both in Instance/Sets.v, neither of them
    where the issue places it.  Both were re-checked here.

@@ -17,6 +17,7 @@ Require Import Category.Lib.Setoid.Propositional.
 Require Import Category.Instance.Sets.
 Require Import Category.Instance.Sets.Propositional.Full.
 Require Import Category.Instance.Fun.
+Require Import Category.Instance.Fun.Morphisms.
 
 Generalizable All Variables.
 
@@ -155,11 +156,7 @@ Defined.
 Lemma unit_iso_inverse_natural {x y : D} (f : x ~> y) :
   f ∘ unit_iso_inverse x ≈ unit_iso_inverse y ∘ fmap[U] (fmap[F] f).
 Proof using A i.
-  rewrite <- (id_right (unit_iso_inverse y ∘ _)).
-  rewrite <- (@is_right_inverse _ _ _ _ (unit_iso_of_iso x)); simpl.
-  rewrite comp_assoc, <- (comp_assoc _ _ (η x)).
-  rewrite (adj_unit_naturality A f), comp_assoc.
-  now rewrite unit_iso_inverse_unit, id_left.
+  exact (nat_inv_natural unit_transform unit_iso_of_iso f).
 Qed.
 
 (* Mathlib's [unitAsIsoOfIso]. *)

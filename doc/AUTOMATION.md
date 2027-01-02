@@ -8,8 +8,8 @@ considered internal to the library and may change without notice.
 ## Tactics
 
 Most tactics live in `Lib/Tactics.v` (loaded transitively by
-`Require Import Category.Lib.`, which is itself the first import of
-every library file).
+`Require Import Category.Lib.`, which almost every library
+file imports).
 
 **Exception:** `Ltac normal` is defined in `Functor/Bifunctor.v` —
 NOT in `Lib/Tactics.v`. To use `normal` in your own code, write
@@ -29,7 +29,7 @@ NOT in `Lib/Tactics.v`. To use `normal` in your own code, write
 | `sapply F`    | term       | Cb-simplified `apply F`.                                       | Lemma application.          | Stable        |
 | `srewrite F`  | term       | Cb-simplified `rewrite F`.                                     | Lemma-driven rewrite.       | Stable        |
 | `srewrite_r F` | term      | Cb-simplified `rewrite <- F`.                                  | Reverse-direction rewrite.  | Stable        |
-| `isomorphism` | no-arg     | Solver for `_ ≅ _` goals (see `Theory/Isomorphism.v`).         | Iso construction.           | Stable        |
+| `isomorphism` | no-arg     | Starts a `_ ≅ _` goal by building the record and leaving its fields open (see `Theory/Isomorphism.v`).         | Iso construction.           | Stable        |
 
 `*` "Internal" means we keep the API working but downstream code
 should prefer the higher-level wrappers `cat` / `cat_simpl`.
@@ -39,7 +39,7 @@ should prefer the higher-level wrappers `cat` / `cat_simpl`.
 | Database         | Contents                                                                                          | Defined in                              |
 |------------------|---------------------------------------------------------------------------------------------------|------------------------------------------|
 | `categories`     | Rewrite rules for category laws: `id_left`, `id_right`, `comp_assoc` (right-associated direction only, to normalise; the forward direction would loop), `fmap_id`, etc. | `Theory/Category.v`, `Lib/Tactics2.v`   |
-| `category_laws`  | `Hint Extern` resolutions for `Reflexive`/`Symmetric`/`Transitive`/`Proper`/`equiv`.              | `Lib/Tactics.v`                          |
+| `category_laws`  | `Hint Extern` resolutions for `equiv` goals: reflexivity, symmetry and guarded transitivity.              | `Lib/Tactics.v`                          |
 | `core`           | Standard Coq + library-installed extensions for `Equivalence`/`Proper`/`Reflexive`/`Symmetric`/`Transitive`. | `Lib/Tactics.v` (via `Hint Extern 1`). |
 
 Both `cat` and `cat_simpl` consult `categories` (via `autorewrite`) and

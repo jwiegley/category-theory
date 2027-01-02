@@ -204,13 +204,14 @@ Proof. exact (proset_transform_iff S T, @proset_transform_unique S T). Qed.
 (** ** Seven Sketches Example 3.57: the functor category is thin *)
 
 (* Thinness of [[C, Proset P]] is uniqueness restated one level up: any two
-   parallel morphisms of the functor category agree under [≈].  (The library
-   has no [Thin] predicate to instantiate — there is no Structure/Thin.v and no
-   such class anywhere in the tree — so the property is stated directly.) *)
+   parallel morphisms of the functor category agree under [≈].  (The
+   property is stated directly.  Structure/Thin.v defines [Thin], and
+   Instance/Proset/Closure.v's [Thin_Fun] is the general result for a thin
+   target.) *)
 
 Theorem Fun_Proset_thin (S T : [C, Proset P])
         (α β : S ~{[C, Proset P]}~> T) : α ≈ β.
-Proof. exact (fun _ => I). Qed.
+Proof. exact (proset_transform_unique α β). Qed.
 
 (* Hence a preorder.  The pointwise order on functors is reflexive and
    transitive because [R] is, so it presents [[C, Proset P]] as a proset. *)

@@ -20,15 +20,17 @@ Section Bicartesian.
    remark are made precise in Structure/Semiadditive.v ([biproduct_addition],
    [bicartesian_preadditive]).
 
-   This file does not introduce a [Bicartesian] class; the structure is simply
-   the conjunction of [Cartesian] and [Cocartesian] in context, declared below.
+   This file does not introduce a [Bicartesian] class; the structure used
+   is the conjunction of [Cartesian] and [Cocartesian] in context, declared
+   below.  Those two classes supply the binary products and coproducts only;
+   the units 1 and 0 are [Terminal] and [Initial], which are not assumed here.
    What it adds is [fork_merge], an interchange law relating the product pairing
    △ ([fork]) to the coproduct copairing ▽ ([merge]) — a fact available only
    when both structures are present. *)
 
 Context {C : Category}.
-Context `{@Cartesian C}.     (* finite products:   x × y, terminal 1 *)
-Context `{@Cocartesian C}.   (* finite coproducts: x + y, initial  0 *)
+Context `{@Cartesian C}.     (* binary products:   x × y *)
+Context `{@Cocartesian C}.   (* binary coproducts: x + y *)
 
 (* Interchange of fork (△) and merge (▽): copairing two pairings equals pairing
    two copairings. Reading the four morphisms as the entries of a 2×2 matrix,

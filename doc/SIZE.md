@@ -7,7 +7,7 @@ and why several of his definitions have no counterpart here.
 The books are cited **by location only**. Their printed text was not consulted
 in writing this document; the locations record where each item is stated, and
 every claim below about the *library* is checked against the source, with the
-file and line given.
+file and construct named.
 
 ---
 
@@ -31,8 +31,7 @@ audited consequence is that the core theory needs no size axiom at all
 
 Since this issue's work, the *vocabulary* also exists: `Theory/Size.v` declares
 `Small` and `LocallySmall`, which before had no declaration anywhere in the tree
-(`Theory/Lawvere/Sets.v` records the gap in passing — "the library has no
-smallness machinery").
+(`Theory/Lawvere/Sets.v` used to record the gap in passing).
 
 ---
 
@@ -97,10 +96,10 @@ element — is what a universe inconsistency expresses instead.
 
 **No counterpart as a predicate**, and this is a real asymmetry worth naming.
 `Small` is a predicate one can assume or conclude. "Large" is not its negation
-in any usable sense: refuting `Small C` for a given `C` would require showing no
-resizing exists at *any* lower levels, which is a statement about the metatheory,
-not a Coq proposition. So the tree can say "this category is small" and cannot
-say "this one is not".
+in full: that no resizing exists at *any* lower levels is a statement about the
+metatheory, not a Coq proposition. At fixed levels the negation is a proposition,
+and `no_initial_not_Small` in `Adjunction/GAFT/Necessity.v` proves
+`Small C → False` from `SmallShapeComplete C` and `@Initial C → False`.
 
 ### remark1 — `Set` is not an object of itself
 
@@ -140,11 +139,11 @@ and would remain one at any levels whatsoever. Pinning instances changes nothing
 
 ### remark2 — which axioms are in force
 
-`doc/AXIOMS.md` is the audit. The headline: **zero axioms** in every
-proof-carrying constant of `Theory/` (excluding `Theory/Coq/`), `Structure/`, and
-`Construction/`; the concrete instance layers (`Instance/`, `Theory/Coq/`) use
-stdlib axioms, enumerated there. In particular no universe axiom is declared
-anywhere — the stratification is structural.
+`doc/AXIOMS.md` is the audit. The library's only `Axiom`/`Parameter`
+declarations are the three ZX phase parameters. The `print-assumptions` gate
+certifies the definitions it enumerates, not every constant of a directory, and
+concrete developments can depend on stdlib axioms, recorded there. In particular
+no universe axiom is declared anywhere — the stratification is structural.
 
 ### remark3 — set-free alternatives
 
@@ -233,11 +232,9 @@ level-agnostic, and the solver picks levels per use site. Neither is more
 correct; the trade is that Riehl's convention keeps statements readable while
 this library's keeps them axiom-free.
 
-Checked: `rg -i 'Grothendieck universe|inaccessible|V_kappa|proper class|Russell'`
-returns only prose hits, all of them in the header essay of `Instance/Cat.v` —
-**no universe axiom is declared anywhere**; the only `Parameter`s in the tree
-are the three documented ZX `Phase` ones in `Instance/ZX.v`. That same essay
-already explains that self-membership is blocked by polymorphism rather than by
+**No universe axiom is declared anywhere**; the only `Parameter`s in the tree
+are the three documented ZX `Phase` ones in `Instance/ZX.v`. The header essay of
+`Instance/Cat.v` explains that self-membership is blocked by polymorphism rather than by
 a size axiom.
 
 ### §1.1 Definition 1.1.6 — small, and the arrows-with-`dom`-and-`cod` packaging
@@ -266,7 +263,7 @@ rather than proving it, which is worth having on record.
 See Awodey 1.12 above. Riehl's use of it — "none of the categories of Example
 1.1.3 is small, but each is locally small" — has an asymmetric fate here: the
 second clause is `locally_small_ambient`, a lemma; the first clause is **not
-statable**, for the reason given under Mac Lane def6.
+stated**; Mac Lane def6 above says what can be.
 
 ### §1.3 — the two tiers `Cat` and `CAT`
 
@@ -354,15 +351,15 @@ and this document still records as absent.
 | def2 (small set/function) | idea present (`Type@{u}`); **no small-set predicate declared** |
 | def4 (small category) | **`Small`**, content proved by rejected trivial discharge |
 | def5 (class, proper class) | no counterpart — needs membership |
-| def6 (large category) | **not statable** — negation is a metatheoretic claim |
+| def6 (large category) | no universe-independent predicate; at fixed levels `Small C → False` is statable (`no_initial_not_Small`, conditional) |
 | remark1 (`Set` not self-membered) | **corrected**: naive check *succeeds*; pinned form rejected; `Sets` case is a type error |
-| remark2 (axioms in force) | `doc/AXIOMS.md` — zero in the core |
+| remark2 (axioms in force) | `doc/AXIOMS.md` — no size axiom declared; the audit covers the definitions it enumerates |
 | remark3 (set-free alternatives) | **both formalized**: `Theory/Metacategory.v`, `Structure/Topos.v` |
 | Awodey 1.11 (small) | `Small` |
 | Awodey 1.12 (locally small) | `LocallySmall` + `locally_small_ambient` |
 | Awodey 8.4 (Yoneda trichotomy) | (iii) cannot arise; (ii) presupposed via the coercion in `Functor/Hom.v`; (i) open |
 | Riehl 1.1.5 (universe convention) | recorded as a deliberate divergence |
 | Riehl 1.1.6 (small + packaging) | `Small` + `ArrowQuiver`/`ArrowQuiverOfCat` (both supplied; their *equivalence* is not established) |
-| Riehl 1.1.7 (locally small) | `locally_small_ambient`; the "not small" half not statable |
+| Riehl 1.1.7 (locally small) | `locally_small_ambient`; the "not small" half not stated |
 | Riehl 1.3 (`Cat`/`CAT`) | single polymorphic construction — witnessed by `Check (Cat : obj[Cat])` |
 | the solution-set size condition | **not a predicate**: the size note in `Structure/Complete.v` states it, `PropEquiv` (`Lib/Setoid/Propositional.v`) discharges it for the concrete algebraic categories (and, since #450, for every setoid variety `SVariety E`, whose `SetoidOpAlgebra` carries `soa_prop`), and `SmallType`/`SmallUpToIso` (`Theory/Size.v`, `Adjunction/GAFT/Resize.v`) are the vocabulary for Mac Lane §V.7's cardinality clause |

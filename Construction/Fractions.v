@@ -172,15 +172,15 @@ Generalizable All Variables.
     right half, the triple [riehl_4_1_15], all over [Cat].  The strict
     statements in THIS file are not superseded and are not weakened: they
     remain the sharper reading, and Test/ProbeFractionsAdjunction972.v pins
-    that the weak one does not imply them.  Nothing else about
+    that the weak one is not accepted in their place, which is a typing
+    boundary and not a proof of non-implication.  Nothing else about
     the right adjoint — the core functor [Cat ⟶ Grpd] and [Incl ⊣ Core] —
-    is in this file.  Nor is there a refutation-probe file under [Test/], so
-    none of the strengths above is guarded against later drift; there is no
-    functoriality of [Fractions] in [C] and no naturality of the bijection in
-    [C] or [D]; and the non-collapse results below are the only non-vacuity —
-    nothing here exhibits a [C] whose projection is NOT faithful, so the
-    reading in which [C[C⁻¹]] merely reproduces [C] is not refuted for any
-    single [C].
+    is in this file.  Functoriality in [C] ([FractionsF]) and naturality of
+    the bijection, a part of the adjunction record, are in
+    Construction/Fractions/Adjunction.v.  The non-collapse results below are
+    the only non-vacuity — nothing here exhibits a [C] whose projection is
+    NOT faithful, so the reading in which [C[C⁻¹]] merely reproduces [C] is
+    not refuted for any single [C].
 
     SCOPE, universes.  [QuotientCong] accepts only a [Category@{o h h}] with
     [o <= h]: the object and proof universes are constrained by

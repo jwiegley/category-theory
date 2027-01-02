@@ -78,9 +78,8 @@ Program Instance Incl : Sub ⟶ C := {
    hypothesis and the conclusion are literally the same statement and the
    proof is [exact]. Nothing about [S] is used — neither closure field, nor
    even that [shom] is inhabited. What the lemma buys is that the argument is
-   now made once, generically, instead of per subcategory: it is exactly the
-   proof re-derived for one particular subcategory at
-   Theory/Sheaf/Category.v.
+   now made once, generically, instead of per subcategory: it is the
+   proof used by [Sheaves_Faithful] in Theory/Sheaf/Category.v.
 
    The substance of a faithfulness claim sits in the hom-setoid being injected
    out of, not in the injection; see Construction/Subcategory/Finite.v for an
@@ -125,10 +124,10 @@ Next Obligation. apply iso_to_from. Qed.
 Next Obligation. apply iso_from_to. Qed.
 
 (* The special case at the identity: two membership proofs for one object
-   give isomorphic — never equal — objects of [Sub].  Theory/Skeleton.v
-   quotes this when explaining why a skeleton's uniqueness clause is stated
-   at the level of [Sub]'s objects rather than their carriers.  Provided
-   for reference; it is [Full_sub_iso] at [iso_id]. *)
+   give isomorphic objects of [Sub], not necessarily equal ones.
+   Theory/Skeleton.v quotes this when explaining why a skeleton's uniqueness
+   clause is stated at the level of [Sub]'s objects rather than their
+   carriers.  Provided for reference; it is [Full_sub_iso] at [iso_id]. *)
 
 Program Definition Full_membership_iso (full : Full) (x : C)
         (p q : sobj S x) : ((x; p) : Sub) ≅[Sub] (x; q) := {|

@@ -91,11 +91,11 @@ Generalizable All Variables.
    Instance/Sets/Regular.v adds about [Sets] is a bound in the other
    direction: the blanket statement is not available there, so the exercise's
    second half stops at the finite case for a reason, and not for want of an
-   argument.  Instance/Sets.v is short of the ingredients in any case: its
-   [surjectivity_is_epic] is abandoned in the epi → surjective direction for
-   an unrelated size reason documented at Instance/Sets.v, so the
-   tree has no route from [Epic] to a fibre witness in [Sets] to begin
-   with. *)
+   argument.  Instance/Sets.v's [epic_implies_surjective] does supply
+   preimages as data; the obstruction is that a chosen preimage function
+   need not respect [≈], and Instance/Sets/Regular.v's
+   [sets_coarsen_retraction_dec] shows that a section of its epimorphism
+   would decide the proposition it is built from. *)
 
 (* ------------------------------------------------------------------------ *)
 (** ** The finite search *)
@@ -288,8 +288,8 @@ Definition finset_every_epi_splits {m n : nat} (f : m ~{FinSet}~> n) :
    (Instance/FinSet/Classifier.v) proves monic in FinSet is exactly
    injective, and [sections_are_monic] would finish the first half -- but
    taking it would place this file downstream of the subobject-classifier
-   development for no gain, and there is no companion epi/surjective
-   characterization for FinSet to run the second half through.
+   development for no gain.  That file also has the companion
+   [finset_epic_iff_surjective] for the second half.
 
    The same two features are what put the search through its paces: the
    missed value forces the fallback, and the shared image forces a choice,

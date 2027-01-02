@@ -116,24 +116,13 @@ Generalizable All Variables.
    but that is a single fixed two-element order presented as a [Cartesian]
    instance rather than as a limit over a discrete diagram.
 
-   SCOPE NOTE on the general identification lemma.  The library contains no
-   thin-category-wide "a limit is a meet" lemma: a case-insensitive search of
-   every .v file for [infimum], [supremum], "greatest lower" and "least
-   upper" returns exactly one hit, the prose comment at Instance/Poset.v.
-   The general identification lemma belongs to issue #422 (MacLane V.2:
-   products in a preorder are greatest lower bounds), whose suggested module
-   is Instance/Proset/Limit.v -- this same directory.  The two theorems below
-   ARE that dictionary at binary discrete shape, proved here because this
-   issue's checkbox needs them; whoever takes #422 should consume and
-   generalize them rather than restate them (issue #737, the poset adjoint
-   functor theorem, consumes #422's lemma and explicitly forbids a second
-   copy).  #223's own checkbox text attributed the lemma to #737; that
-   attribution was wrong at the source.  The two theorems are accordingly
-   proved DIRECTLY, at the two-object discrete shape, over an arbitrary
-   preorder (totality is not needed for the identification — only for
-   existence, which is [TotalOrder_meet] and [TotalOrder_join]).  When the
-   general lemma lands, these become its specialization; until then they
-   stand on their own and depend on nothing that does not exist.
+   SCOPE NOTE on the general identification lemma.  For arbitrary diagrams
+   into a preorder it is Instance/Proset/Limit.v's [proset_limit_iff_glb]
+   and [proset_colimit_iff_lub] (#422), which came after this file.  The two
+   theorems below are proved DIRECTLY, at the two-object discrete shape,
+   over an arbitrary preorder.  Totality is not needed for the
+   identification; [TotalOrder_meet] and [TotalOrder_join] use it as a
+   sufficient condition for the meet and join to exist.
 
    WHAT IS NOT CLAIMED.  The correspondence proved here is between preorders
    and thin categories one object-set at a time.  It is not lifted to an
@@ -753,9 +742,11 @@ Qed.
 
 (** *** Existence in a total order
 
-    The identification above needs no totality; EXISTENCE does.  In a total
-    order the meet of x and y is whichever of the two is below the other,
-    which is exactly what the Type-valued [comparable] lets us compute. *)
+    The identification above needs no totality.  Totality gives a simple
+    construction of the meet and join, though it is not necessary for them
+    to exist.  In a total order the meet of x and y is whichever of the two is
+    below the other, which is exactly what the Type-valued [comparable] lets
+    us compute. *)
 
 Definition tmeet {A : Type} {R : relation A} (T : TotalOrder R) (x y : A) : A :=
   match @total_comparable A R T x y with

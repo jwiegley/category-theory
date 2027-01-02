@@ -38,13 +38,10 @@ Generalizable All Variables.
 
   Where ~~~ should be read as "Morally equivalent to".
 
-  Note: We do not need to define Bifunctors as a separate class, since they
-  can be derived from functors mapping to a category of functors. So in the
-  following two definitions, [P] is effectively our bifunctor.
-
-  The trick to [bimap] is that both the [Functor] instances we need (for
-  [fmap] and [fmap1]), and the [Natural] instance, can be found in the
-  category of functors we're mapping to by applying [P]. *)
+  Note: We do not need to define Bifunctors as a separate class. [Hom C] is a
+  functor out of a product category, and [Curried_Hom C] presents the same
+  action one argument at a time, as a functor into a category of functors. See
+  Functor/Bifunctor.v for [bimap], the action on a pair of arrows. *)
 
 Program Definition Hom `(C : Category) : C^op ∏ C ⟶ Sets := {|
   fobj := fun p => {| carrier   := @hom C (fst p) (snd p)
@@ -124,9 +121,10 @@ Proof.
 Defined.
 
 (* The opposite hom-functor Hom_C^op(-,-) : C ∏ C^op ⟶ Sets, presented two
-   ways. CoHom_Alt is Hom on C^op precomposed with the factor-swap Swap; on the
-   pair (a, b) both forms give the set hom[C^op] a b = hom[C] b a, so they are
-   the same bifunctor (covariant in the first argument, contravariant in the
+   ways. CoHom_Alt is Hom C precomposed with the factor-swap Swap; CoHom uses the
+   homs of C^op directly. On the pair (a, b) both forms give the set
+   hom[C^op] a b = hom[C] b a, and their actions on arrows agree up to
+   associativity (covariant in the first argument, contravariant in the
    second). *)
 Program Definition CoHom_Alt `(C : Category) : C ∏ C^op ⟶ Sets :=
   Hom C ◯ Swap.

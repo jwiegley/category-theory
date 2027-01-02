@@ -162,12 +162,7 @@ Next Obligation. apply (@second_respects _ O). Qed.
 
 #[export] Program Instance cover_respects {a b c d : C} :
   Proper (equiv ==> equiv ==> equiv) (@cover a b c d).
-Next Obligation.
-  proper.
-  unfold cover.
-  rewrites.
-  reflexivity.
-Qed.
+Next Obligation. apply (@split_respects _ O). Qed.
 
 Definition paws {x y : C} : x + y ~{C}~> y + x := @swap _ O _ _.
 
@@ -210,7 +205,7 @@ Ltac unmerge :=
 
 Theorem left_id {x y : C} :
   left (id[x]) ≈ id[x + y].
-Proof. unfold left; cat. Qed.
+Proof. apply (@first_id _ O). Qed.
 
 #[local] Hint Rewrite @left_id : categories.
 
@@ -224,7 +219,7 @@ Proof. apply (@first_fork _ O). Qed.
 
 Theorem right_id {x y : C} :
   right (id[y]) ≈ id[x + y].
-Proof. unfold right; cat. Qed.
+Proof. apply (@second_id _ O). Qed.
 
 #[local] Hint Rewrite @right_id : categories.
 
@@ -284,7 +279,7 @@ Proof. unfold paws; apply (@swap_invol _ O). Qed.
 
 Theorem cover_id {x y : C} :
   cover (id[x]) (id[y]) ≈ id[x + y].
-Proof. now unmerge; cat. Qed.
+Proof. apply (@split_id _ O). Qed.
 
 #[local] Hint Rewrite @cover_id : categories.
 

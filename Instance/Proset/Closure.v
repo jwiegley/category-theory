@@ -184,7 +184,7 @@ Definition MonotoneProset : Category := Proset mm_le_PreOrder.
    Instance/Proset/Monotone.v's [monotone_of_Functor]/
    [Functor_of_monotone] pair; on morphisms, a natural transformation
    between functors of prosets is exactly a pointwise-order proof, and
-   conversely (Theory/Thin.v's [thin_natural] at the thin target). *)
+   conversely (Structure/Thin.v's [thin_natural] at the thin target). *)
 Program Definition Fun_Proset_to :
   @Fun (Proset P) (Proset Q) ⟶ MonotoneProset := {|
   fobj := monotone_of_Functor P Q;
