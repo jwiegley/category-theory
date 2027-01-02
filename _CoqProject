@@ -86,6 +86,7 @@ Construction/Enriched/Natural.v
 Construction/Enriched/Adjunction.v
 Construction/Enriched/Compose.v
 Construction/Enriched/Cat.v
+Construction/Enriched/BaseChange.v
 Construction/Enriched/Ab.v
 Construction/FreeAb.v
 Construction/Additive/Completion/Matrix.v
@@ -1599,6 +1600,7 @@ Test/ProbeDiscreteMonoidal772.v
 Test/ProbeMaterials777.v
 Test/ProbeBoolPreorders785.v
 Test/ProbeBoolEquivalence786.v
+Test/ProbeBaseChange792.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
