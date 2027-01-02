@@ -22,8 +22,8 @@
     `LocallySmall` had no declaration anywhere in the tree, so smallness could
     be neither a hypothesis nor a conclusion -- it could only be chosen at a
     definition site by instantiating universes.  Theory/Lawvere/Sets.v
-    records the consequence in passing ("the library has no smallness
-    machinery").  The predicates below are that missing vocabulary.
+    recorded the consequence in passing.  The predicates below are that
+    missing vocabulary.
 
     THE DESIGN, AND THE ONE THING THAT MAKES IT WORK.  A category is small
     RELATIVE TO A PAIR OF LEVELS when its objects and each of its hom-setoids
@@ -35,8 +35,9 @@
     demonstrating it needs the rejection vernacular, which this file avoids so
     that the [make todo] sweep sees no new hit from here.
 
-    OBJECTS USE [=], HOMS USE [≈].  Objects carry no setoid in this library, so
-    a bijection of object types is Leibniz; that matches Instance/StrictCat.v's
+    OBJECTS USE [ObjEq], HOMS USE [≈].  Objects carry no setoid in this library,
+    so a bijection of object types is stated with the level-polymorphic
+    identity type [ObjEq] below; that matches Instance/StrictCat.v's
     treatment.  Morphisms do carry setoids, and CLAUDE.md's standing rule is
     that [=] is never used on them, so the hom half is a SETOID ISOMORPHISM.
     This is not a stylistic choice: stating the hom round trip with [=] is also
@@ -108,9 +109,10 @@ Class LocallySmall@{o h p uh up | h <= p, uh <= up, uh <= h}
   (* [ls_from] must respect [≈] too.  Without this field the structure is only
      a section/retraction pair and NOT a setoid isomorphism: [ls_from] could
      send [≈]-equal morphisms to unrelated small representatives, and no such
-     field is derivable from the others.  A countermodel exists -- a category
-     whose hom-setoid relates everything, resized by a small setoid that
-     relates nothing, satisfies every other field. *)
+     field is derivable from the others.  A countermodel exists -- a
+     one-object category with homs [bool] under the relation that relates
+     everything, resized to [bool] under [=] by identity maps, satisfies
+     every other field, and this one would identify [true] with [false]. *)
   ls_from_resp : ∀ {x y} (f g : x ~> y),
                  f ≈ g → @Setoid.equiv _ (ls_setoid x y) (ls_from f) (ls_from g);
 

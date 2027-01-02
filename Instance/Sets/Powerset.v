@@ -157,11 +157,12 @@ Generalizable All Variables.
    Instance/Sets/Classifier.v: [Setoid_Lift] re-types a
    [SetoidObject@{o o}] as a [SetoidObject@{so so}] by rebuilding it (the
    library's records are not cumulative), and [PropSetoid] is the
-   truth-value setoid one level up.  Instance/Sets.v records where
-   the want of a level-[o] truth-value object first bites: the reverse
-   direction of [surjectivity_is_epic] ends in a
-   non-completing proof, discarded by the command that throws a
-   proof away, so that lemma never enters the environment.
+   truth-value setoid one level up.  Instance/Sets.v records why
+   the characteristic-map proof of the reverse direction of
+   [surjectivity_is_epic] does not fit at the universe of the given
+   objects: its truth-value object lives one level up.  The lemma itself
+   is proved there in both directions at one universe, through the
+   cokernel pair [CKSetoid] instead of that probe.
 
    One consequence is worth stating plainly, and stating WITH ITS SCOPE.
    Because the codomain category differs from the domain category, the

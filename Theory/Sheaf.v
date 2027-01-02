@@ -111,18 +111,18 @@ Generalizable All Variables.
    reindexing; the sheaf condition is then a descent obligation, taking a
    cover-indexed tuple of locally consistent pieces to a unique whole —
    the agree-on-overlaps merge discipline of distributed data.  The
-   in-tree [Site] and [Sheaf] classes make that obligation a proof
-   obligation whose covering and matching data carry computational
-   witnesses, which is why the file states them over the Type-valued
-   [ForallT] and [ExistsT] rather than the Prop-valued vector predicates.
-   The other half of the story is sheafification: every presheaf reflects
-   into a sheaf, the inclusion into presheaves having a left-exact left
-   adjoint (Wikipedia, "Sheaf (mathematics)"; nLab, "sheaf").  That
-   reflection is the piece deferred here (ledger 1), though
-   Theory/Sheaf/Category.v already builds Sheaves C as the full
-   subcategory of presheaves cut out by [Sheaf].  Presheaf categories
-   themselves recur across the library: the free cocompletion and target
-   of the Yoneda embedding (Instance/Fun.v, Functor/Hom/Yoneda.v), the
+   in-tree [Site] and [Sheaf] classes make the per-leg form of that
+   obligation, described at [Sheaf] below, a proof obligation whose covering
+   and matching data carry computational witnesses, which is why the file
+   states them over the Type-valued [ForallT] and [ExistsT] rather than the
+   Prop-valued vector predicates. The other half of the story is
+   sheafification: every presheaf reflects into a sheaf, the inclusion into
+   presheaves having a left-exact left adjoint (Wikipedia, "Sheaf
+   (mathematics)"; nLab, "sheaf").  That reflection is the piece deferred
+   here (ledger 1), though Theory/Sheaf/Category.v already builds Sheaves C
+   as the full subcategory of presheaves cut out by [Sheaf].  Presheaf
+   categories themselves recur across the library: the free cocompletion and
+   target of the Yoneda embedding (Instance/Fun.v, Functor/Hom/Yoneda.v), the
    subobject presheaf feeding the classifier (Theory/Subobject/Functor.v),
    and the elementary topos development (Structure/Topos.v). *)
 
@@ -185,7 +185,10 @@ Class Site (C : Category) := {
      condition below, but is less general than a full coverage. *)
   coverage (u : C) : covering_family u;
 
-  (* The coverage axiom (pullback stability), per the site reference above. *)
+  (* The coverage axiom (pullback stability), per the site reference above.
+     It does not require [fs] or [hs] to be the families chosen by [coverage],
+     and the empty vector satisfies the conclusion for every input, so it does
+     not enforce stability of the chosen families. *)
   coverage_condition
     (u  : C) (fs : covering_family u)
     (v  : C) (g  : v ~> u) :
@@ -206,7 +209,12 @@ Class Site (C : Category) := {
      are such that fᵢ ∘ g = fⱼ ∘ h,
      we have X(g)(xᵢ) = X(h)(xⱼ),
    then there exists a unique x ∈ X(U)
-   such that X(fᵢ)(x) = xᵢ for all i . *)
+   such that X(fᵢ)(x) = xᵢ for all i .
+
+   [restriction] below is a per-leg approximation of this.  For a section on
+   one leg it asks for compatibility with every section on every leg, and then
+   for a unique extension along that leg alone; it does not quantify over a
+   simultaneous matching family. *)
 
 Class Sheaf `{@Site C} (X : Presheaf C Sets) := {
   restriction :

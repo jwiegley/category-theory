@@ -116,13 +116,15 @@ Open Scope R_scope.
    (√2) and is labelled as ARGUED, not proved, in that file's header.
 
    THE AXIOM FOOTPRINT of this file is measured per constant, not sampled.
-   Mentioning [R] costs nothing (the type is a definition), but any real
-   ARITHMETIC costs the two standard-library axioms [sig_forall_dec] and
-   [functional_extensionality_dep], and COMPLETENESS of the reals costs
-   [sig_not_dec] on top.  Exactly two constants here reach for completeness:
-   [R_Metric_MComplete] and the [CMet] object [R_CMet] built from it, both
-   through [R_complete].  Everything else carries at most the two, and
-   [R_Setoid] and [Nat_Setoid] are closed under the global context.
+   Mentioning [R] costs nothing (the type is a definition).  Real
+   ARITHMETIC costs the standard-library axiom [sig_forall_dec]; the library
+   lemmas used in proofs about it can add [functional_extensionality_dep]
+   (doc/AXIOMS.md gives the counts: 32 constants carry the first alone and
+   27 carry both).  COMPLETENESS of the reals costs [sig_not_dec] on top.
+   Exactly two constants here reach for completeness: [R_Metric_MComplete]
+   and the [CMet] object [R_CMet] built from it, both through [R_complete].
+   Everything else carries at most the first two, and [R_Setoid] and
+   [Nat_Setoid] are closed under the global context.
    Instance/Met/Completion.v, which builds the completion, necessarily
    carries all three on most of its constants; Instance/Met/Extended.v
    carries none of [sig_not_dec] at all.

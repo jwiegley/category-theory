@@ -1,10 +1,12 @@
 (** * Project-wide settings and core library re-exports.
 
-   Establishes the global flags every file in the development inherits
+   Establishes the global flags inherited by every file that imports it
    (primitive projections, universe polymorphism, uniform inductive
    parameters, the "!" single-goal selector, [Default Proof Using "Type"],
-   opaque [Program] obligations, etc.) and re-exports the foundational
-   datatypes.  Importing this module is what puts a file under the
+   opaque [Program] obligations, no intuition negation unfolding, no
+   universe minimization to [Set]) and re-exports the foundational
+   datatypes.  The files it is itself built from cannot inherit them and
+   make their own settings.  Importing this module is what puts a file under the
    library's universe-polymorphic, setoid-based regime. *)
 
 #[export] Set Primitive Projections.

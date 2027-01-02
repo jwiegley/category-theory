@@ -10,8 +10,9 @@
     theorem consumes the cone-level [PreservesImageLimit], and the
     apex-only [PreservesAllLimits] does not ascribe — GAFT's own
     distinction; N5: [HasSetsCopowers] indexes by an object of [Sets], and
-    the [Type]-indexed shape the tree's copowers have does not ascribe,
-    which is exactly why §V.8 Exercise 1's converse is conditional);
+    an index that is a bare [Type] does not typecheck; the setoid-weighted
+    copower of Structure/Limit/Power/SetoidCopower.v is not connected to
+    this predicate, so §V.8 Exercise 1's converse stays conditional here);
     UNIVERSE (N4: the theorem inherits GAFT's pin of the hom AND proof
     universes, so a category declared with them apart is refused).  The
     [eq_refl] readbacks are positive controls: both passages between the
@@ -93,8 +94,9 @@ Fail Check (fun (C : Category) (K : C ⟶ Sets) (comp : @Complete C)
 (* control: the copower hypothesis, indexed by an object of [Sets] *)
 Check (fun (C : Category) => HasSetsCopowers C).
 
-(* N5 TYPING: a [Type]-indexed family — the shape the tree's copowers have
-   — is not a [HasSetsCopowers] *)
+(* N5 TYPING: [HomAfter] expects an object of [Sets] here, and the bare
+   [X : Type] is not one.  This tests the index mismatch, not the absence
+   of setoid-weighted copowers. *)
 Fail Definition p437_type_copowers (C : Category)
   (cop : ∀ (b : C) (X : Type),
       Representable (HomAfter (fobj[@Curried_Hom C] b) X))

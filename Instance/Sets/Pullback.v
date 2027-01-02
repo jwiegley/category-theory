@@ -122,13 +122,13 @@ Generalizable All Variables.
    its header says in terms that the reduction and its converse "ARE
    formalized", naming [equalizer_of_pullback]
    (Structure/Pullback/Reduction.v).  So the GENERIC theorem exists
-   and this file does not supply it.  What did not exist is any
-   INSTANTIATION at a concrete category: searching [IsEqualizer] tree-wide
-   turns up, outside Structure/ and Test/, only [matr_IsEqualizer_op]
-   (Instance/Matr/Coequalizer.v), which is the opposite-category
-   reading of a matrix COequalizer and not a pullback square at all.  (C)
-   below is the first place a pullback in a named category is exhibited as
-   an equalizer.
+   and this file does not supply it.  Concrete [IsEqualizer]
+   witnesses elsewhere include [ab_equalizer_on_kernel]
+   (Instance/Ab/Equalizer.v) and [FinSet_IsEqualizer]
+   (Instance/FinSet/Limit.v); [matr_IsEqualizer_op]
+   (Instance/Matr/Coequalizer.v) is the opposite-category reading of a
+   matrix COequalizer.  What (C) below adds is the application of
+   [equalizer_of_pullback] to the chosen pullback in [Sets].
 
    WHAT IS BUILT
 

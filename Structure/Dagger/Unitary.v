@@ -60,12 +60,8 @@ Definition unitary_is_iso {x y : C} (f : x ~> y) (U : Unitary f) :
   is_left_inverse   := unitary_left
 |}.
 
-Definition unitary_iso {x y : C} (f : x ~> y) (U : Unitary f) : x ≅ y := {|
-  to   := f;
-  from := f†;
-  iso_to_from := unitary_right;
-  iso_from_to := unitary_left
-|}.
+Definition unitary_iso {x y : C} (f : x ~> y) (U : Unitary f) : x ≅ y :=
+  IsIsoToIso f (unitary_is_iso f U).
 
 Lemma iso_dagger_unitary {x y : C} (i : x ≅ y) :
   from i ≈ (to i)† → Unitary (to i).

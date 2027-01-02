@@ -33,7 +33,7 @@ Generalizable All Variables.
    id[F a] : a ~> U (F a) (hom_unit) and counit ε b := from hom_adj id[U b] :
    F (U b) ~> b (hom_counit); these satisfy the triangle identities and so
    recover the counit/unit form [Category.Adjunction.Natural.Transformation]
-   and the universal-morphism form [Category.Theory.Adjunction], with which
+   and the componentwise hom-setoid form [Category.Theory.Adjunction], with which
    this presentation is shown equivalent below (the four conversions). *)
 
 Section AdjunctionHom.
@@ -60,10 +60,10 @@ Context {U : C ⟶ D}.
 
    "This definition is a logical compromise in that it is somewhat more
    difficult to satisfy than the universal morphism definitions [see
-   Category.Theory.Adjunction], and has fewer immediate implications than the
-   counit-unit definition [see Category.Adjunction.Natural.Transformation]. It
-   is useful because of its obvious symmetry, and as a stepping-stone between
-   the other definitions.
+   Category.Theory.Universal.Arrow], and has fewer immediate implications than
+   the counit-unit definition [see
+   Category.Adjunction.Natural.Transformation]. It is useful because of its
+   obvious symmetry, and as a stepping-stone between the other definitions.
 
    "In order to interpret Φ as a natural isomorphism, one must recognize
    homC(F –, –) and homD(–, G –) as functors. In fact, they are both

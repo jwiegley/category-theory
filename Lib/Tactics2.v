@@ -52,13 +52,8 @@ Ltac apply_setoid_morphism :=
 #[export]
 Hint Extern 20 => apply_setoid_morphism : cat.
 
-(* This is tempting but the "proper" script calls
-   intuition, which calls auto with *, so "proper"
-   should probably be a top-level command only. *)
-(* Hint Extern 1 (Proper _ _) => proper : cat. *)
-(* Similarly with cat_simpl. *)
-(* Hint Extern 20 => progress(cat_simpl) : cat. *)
-(* Hint Extern 40 (@hom _ _ _) => hom_to_homset : cat. *)
+(* [proper] and [cat_simpl] are kept out of this database: they call
+   intuition, which calls auto with *, so a hint would search recursively. *)
 #[export] Hint Immediate id : cat.
 
 (* Split a [sigT] goal into its witness and proof, leaving the witness open. *)

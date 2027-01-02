@@ -53,8 +53,8 @@ Generalizable All Variables.
    an arbitrary cartesian category carrying two operations -- not
    order-theoretic, and the bridge between the two readings (a lattice
    object in [Sets] is a poset with all binary meets and joins) is listed
-   below as not delivered.  A later effort wanting the order-theoretic
-   reading will still have to build it.
+   below as not delivered.  CORRECTION: the order reading of
+   [SetoidLattice] is now Structure/Lattice/Order.v's [lattice_le].
 
    NAMING.  [InternalLattice] and [InternalSemilattice] follow
    Structure/Ring.v's [InternalRing] / [InternalSemiring]; that file
@@ -217,6 +217,10 @@ Generalizable All Variables.
      consumed -- so the bridge between this algebraic vocabulary and that
      order-theoretic one remains open, as does #1003's reading of
      lattices as categories.
+     CORRECTION: for [SetoidLattice] the order is now [lattice_le]
+     (Structure/Lattice/Order.v), which is [Type]-valued, and its thin
+     category is in Structure/Lattice/Category.v.  The bridge to
+     Instance/Proset/Limit.v's predicates is still not built.
    - No category of internal lattices, no lattice homomorphisms, no
      forgetful functor, and hence no equivalence packaging the [Sets]
      round trips.
@@ -224,6 +228,11 @@ Generalizable All Variables.
      no powerset lattice (Instance/Sets/Powerset.v is not required) and no
      lattice of opens from Instance/Top.v, so "the opens of a space form a
      lattice object" stays prose.
+     CORRECTION: as setoid lattices both exist now, [powerset_lattice]
+     (Instance/Powerset/BooleanAlgebra.v) and [opens_lattice]
+     (Instance/Top/Opens.v).  The latter is over the [Prop]-valued spaces
+     of Instance/Top/Prop.v, not the [Type]-valued ones of Instance/Top.v,
+     for which there is still none.
    - No closure results: products and exponentials of lattice objects are
      not shown to be lattice objects (Structure/Monoid.v proves the monoid
      analogues [Product_Monoid] and [Hom_Monoid]; neither is lifted).

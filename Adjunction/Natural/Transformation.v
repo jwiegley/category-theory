@@ -20,7 +20,7 @@ Generalizable All Variables.
      fmap[U] (ε X) ∘ η (U X) ≈ id[U X]   (fmap_counit_unit), i.e. Uε ∘ ηU = 1_U.
 
    This is the data of an adjunction with which the hom-set form
-   [Category.Adjunction.Hom] and the universal-morphism form
+   [Category.Adjunction.Hom] and the componentwise hom-setoid form
    [Category.Theory.Adjunction] are shown equivalent: the transposes of the
    identities recover η and ε, and conversely η, ε with these identities
    reconstruct the natural hom-set isomorphism. *)

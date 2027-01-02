@@ -41,7 +41,8 @@ Generalizable All Variables.
     distinct transformations may agree at every [law_of_nat n] while
     differing at the junk object — the bare faithfulness statement does
     not hold at this generality.  Following the SAFT precedent
-    (hypothesis-as-data, since the library has no smallness machinery),
+    (hypothesis-as-data; the vocabulary of Theory/Size.v does not supply
+    the chosen [n] below),
     we take reachability as an explicit hypothesis:
 
         reach : ∀ x : law_cat T, { n : nat & law_of_nat n = x }

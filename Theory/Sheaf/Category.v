@@ -101,21 +101,19 @@ Defined.
     out of a sigma type, and the hom-setoid of [Sub] is equality of
     first projections, so injectivity is immediate. *)
 Lemma Sheaves_Faithful : Functor.Faithful Sheaves_Incl.
-Proof.
-  constructor; simpl; intros x y f g Hfg; exact Hfg.
-Qed.
+Proof. exact (Incl_Faithful (@Presheaves C Sets) Sheaves_sub). Qed.
 
 (** ** Repleteness: the sheaf condition is closed under isomorphism
 
     If X ≅ Y in [Presheaves C Sets] and X is a sheaf, then Y is a
     sheaf.  The unique-gluing data is transported componentwise across
-    the natural isomorphism: a matching family for Y is pulled back
-    along [from iso] to a matching family for X (naturality moves the
+    the natural isomorphism: a per-leg compatible section for Y is
+    pulled back along [from iso] to one for X (naturality moves the
     restriction maps across the components), X's unique glued section
     is pushed forward along [to iso], and its uniqueness transfers
     because the components are mutually inverse setoid bijections.
-    Kept [Defined] so downstream users can compute with the
-    transported gluing data. *)
+    It ends in [Defined], but the transported data does not compute: both
+    passages go through [ForallT_impl], which is opaque. *)
 Theorem sheaf_iso_closed
   (X Y : Presheaf C Sets) (iso : X ≅[@Presheaves C Sets] Y) :
   Sheaf X → Sheaf Y.
@@ -127,8 +125,8 @@ Proof.
   destruct (coverage u) as [n fam].
   apply ForallT_impl.
   intros [uᵢ fᵢ] Hglue yᵢ Hcompat.
-  (* Pull the matching family for Y back along [from iso], obtaining a
-     matching family for X at the pulled-back section. *)
+  (* Pull the compatibility hypothesis for Y back along [from iso], obtaining
+     the one for X at the pulled-back section. *)
   assert (HXc : ∀ (v : C) (g : v ~> uᵢ),
             ForallT (A := ∃ uⱼ, uⱼ ~> u)
               (λ '(uⱼ; fⱼ),
