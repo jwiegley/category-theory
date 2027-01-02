@@ -47,7 +47,8 @@ Generalizable All Variables.
    [monotone_base_change_comp] also uses the symmetry of the target.  The monotones of Instance/Cost/Bool.v
    from Cost to Bool, [cost_to_bool_zero_strict] and
    [cost_to_bool_finite_strict], are applied in Test/ProbeBaseChange792.v.
-   That they induce different preorders is #793. *)
+   That they induce different preorders is proved in
+   Instance/Cost/BaseChange.v (#793). *)
 
 Section Transport.
 Context {V W : Category} `{MV : @Monoidal V} `{MW : @Monoidal W}.

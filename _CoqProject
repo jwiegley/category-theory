@@ -1043,6 +1043,7 @@ Instance/Cost.v
 Instance/Cost/Bool.v
 Instance/Cost/Metric.v
 Instance/Cost/Regions.v
+Instance/Cost/BaseChange.v
 Instance/Quantale/CostRig.v
 Instance/Quantale/BoolMatrix.v
 Instance/Quantale/BoolHausdorff.v
@@ -1605,6 +1606,7 @@ Test/ProbeBoolPreorders785.v
 Test/ProbeBoolEquivalence786.v
 Test/ProbeBaseChange792.v
 Test/ProbeHausdorff794.v
+Test/ProbeCostBaseChange793.v
 Test/ProbeClosedPreorder797.v
 Test/ProbeClosedCalculus798.v
 Test/ProbeQuantale799.v
