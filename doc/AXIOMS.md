@@ -846,6 +846,14 @@ closed. The same sweep reports:
   `lawvere_of_fin_finite`): `sig_forall_dec`,
   `functional_extensionality_dep` and `proof_irrelevance`.
 
+For the Hausdorff distance of a quantale (#794), `make print-assumptions`
+checks every named constant of `Structure/Quantale/Hausdorff.v` and
+`Instance/Quantale/BoolHausdorff.v`. All are closed; the Boolean reading
+takes #799's hypothesis, and for its plain existential excluded middle, as
+arguments. `Instance/Cost/Regions.v` is outside the gate. `Print Assumptions`
+reports `sig_forall_dec` for `spain`, `boston` and `us`, and the four
+assumptions of `cost_quantale` for its other seven constants.
+
 For the rig of a quantale (#840), `make print-assumptions` checks all
 non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
 including `Rig_of_Quantale` and `Bool_Rig_iso_Rig_of_Bool_quantale`.
@@ -3415,6 +3423,9 @@ the global context".  Known live uses:
   and twelve probes, with `Instance/Cost/Metric.v` and
   `Test/ProbeLawvere787.v` importing `Stdlib.Reals.Reals`; the
   development `Rdefinitions` count stays seventeen.
+  CORRECTION (#794): the same count is now twenty-nine development files,
+  with `Instance/Cost/Regions.v` importing `Stdlib.Reals.Reals`; the probe
+  count stays twelve and the development `Rdefinitions` count seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
   inherits the same reals through them. `Print Assumptions` on each
