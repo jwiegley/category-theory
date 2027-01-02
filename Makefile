@@ -19195,6 +19195,13 @@ print-assumptions: category-theory
 	  echo 'Print Assumptions Category.Construction.Enriched.Three.suspects_roundtrip.'; \
 	} >> .pa-tmp/pa.v
 	@{ \
+	  echo 'Require Category.Instance.Cost.BaseChange.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.BaseChange.bool_related.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.BaseChange.bool_related_preorder.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.BaseChange.Region.'; \
+	  echo 'Print Assumptions Category.Instance.Cost.BaseChange.region_below.'; \
+	} >> .pa-tmp/pa.v
+	@{ \
 	  echo 'Require Category.Instance.Cost.Bool.'; \
 	  echo 'Print Assumptions Category.Instance.Cost.Bool.two_of_bool.'; \
 	  echo 'Print Assumptions Category.Instance.Cost.Bool.bool_two_order.'; \

@@ -854,6 +854,20 @@ arguments. `Instance/Cost/Regions.v` is outside the gate. `Print Assumptions`
 reports `sig_forall_dec` for `spain`, `boston` and `us`, and the four
 assumptions of `cost_quantale` for its other seven constants.
 
+For the change of base from Cost to Bool (#793), `make print-assumptions`
+checks the four closed constants of `Instance/Cost/BaseChange.v`:
+`bool_related`, `bool_related_preorder`, `Region` and `region_below`. The
+other twelve are outside the gate:
+
+- `region_points`: `sig_forall_dec`.
+- `zero_monotone`, `finite_monotone`, `basechange_zero`,
+  `basechange_finite`, `basechange_zero_preorder`,
+  `basechange_finite_preorder` and `basechange_zero_vs_finite_differ`:
+  `sig_forall_dec`, `functional_extensionality_dep` and
+  `proof_irrelevance`.
+- `ThreeRegions`, `region_dist_nonzero`, `regions_preorder` and
+  `regions_preorder_containment`: the four assumptions of `cost_quantale`.
+
 For the rig of a quantale (#840), `make print-assumptions` checks all
 non-local definitions and lemmas in `Theory/Algebra/Rig/Quantale.v`,
 including `Rig_of_Quantale` and `Bool_Rig_iso_Rig_of_Bool_quantale`.
@@ -3425,6 +3439,9 @@ the global context".  Known live uses:
   development `Rdefinitions` count stays seventeen.
   CORRECTION (#794): the same count is now twenty-nine development files,
   with `Instance/Cost/Regions.v` importing `Stdlib.Reals.Reals`; the probe
+  count stays twelve and the development `Rdefinitions` count seventeen.
+  CORRECTION (#793): the same count is now thirty development files, with
+  `Instance/Cost/BaseChange.v` importing `Stdlib.Reals.Reals`; the probe
   count stays twelve and the development `Rdefinitions` count seventeen.
   The direct imports are `Functor.v`, `Product.v` and `Homotopy.v` under
   `Instance/Top/FundamentalGroupoid/`; the satellite `Product/Large.v`
